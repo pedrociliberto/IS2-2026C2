@@ -1,11 +1,12 @@
 require 'spec_helper'
+require_relative '../doubles/mock_repository'
 
 describe JobVacancySystem do
   let(:job_offer) { JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', description: 'a nice job') }
 
   let(:job_offer_repository) { MockRepository.new }
-  # let(:job_application_repository) { MockRepository.new }
-  let(:system) { described_class.new(job_offer_repository) }
+  let(:job_application_repository) { MockRepository.new }
+  let(:system) { described_class.new(job_offer_repository, job_application_repository) }
 
   xit 'applies to a job offer with all required fields' do
     job_offer_repository.save(job_offer)
