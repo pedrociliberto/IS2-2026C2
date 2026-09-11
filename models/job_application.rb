@@ -22,4 +22,13 @@ class JobApplication
   def process
     JobVacancy::App.deliver(:notification, :contact_info_email, self)
   end
+
+  def ==(other)
+    other.is_a?(JobApplication) &&
+      @applicant_first_name == other.applicant_first_name &&
+      @applicant_last_name == other.applicant_last_name &&
+      @applicant_email == other.applicant_email &&
+      @applicant_birthdate == other.applicant_birthdate &&
+      @job_offer == other.job_offer
+  end
 end

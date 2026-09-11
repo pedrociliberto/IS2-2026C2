@@ -2,6 +2,7 @@ require 'spec_helper'
 
 describe JobApplication do
   let(:job_offer) { JobOffer.new(title: 'a title') }
+  let(:job_application) { described_class.new('John', 'Doe', 'applicant@test.com', '1970-01-01', job_offer) }
 
   describe 'valid?' do
     it 'should be invalid when email is blank' do
@@ -33,9 +34,20 @@ describe JobApplication do
 
   describe 'process' do
     it 'should deliver contact info notification' do
-      ja = described_class.create_for('John', 'Doe', 'applicant@test.com', '1970-01-01', job_offer)
-      expect(JobVacancy::App).to receive(:deliver).with(:notification, :contact_info_email, ja)
-      ja.process
+      expect(JobVacancy::App).to receive(:deliver).with(:notification, :contact_info_email, job_application)
+      job_application.process
+    end
+  end
+
+  describe '==' do
+    it 'should be equal to job application with same fields' do
+      another_job_application = described_class.new('John', 'Doe', 'applicant@test.com', '1970-01-01', job_offer)
+      expect(job_application).to eq(another_job_application)
+    end
+
+    it 'should not be equal to job application with different fields' do
+      another_job_application = described_class.new('Alan', 'Turing', 'applicant@test.com', '1970-01-01', job_offer)
+      expect(job_application).not_to eq(another_job_application)
     end
   end
 end

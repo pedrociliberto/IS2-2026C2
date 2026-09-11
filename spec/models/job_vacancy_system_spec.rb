@@ -8,7 +8,7 @@ describe JobVacancySystem do
   let(:system) { described_class.new(job_offer_repository, job_application_repository) }
   let(:job_offer) { JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', description: 'a nice job') }
 
-  xit 'applies to a job offer with all required fields' do
+  it 'applies to a job offer with all required fields' do
     job_offer.owner = owner
     job_offer_repository.save(job_offer)
     job_application = system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', '1970-01-01', 1)
