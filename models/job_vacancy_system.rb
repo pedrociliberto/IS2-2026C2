@@ -1,5 +1,5 @@
 class JobVacancySystem
-  def initialize(job_offer_repository, job_application_repository = nil)
+  def initialize(job_offer_repository, job_application_repository)
     @job_offer_repository = job_offer_repository
     @job_application_repository = job_application_repository
   end

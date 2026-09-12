@@ -9,7 +9,7 @@ module JobVacancy
 
     enable :sessions
 
-    set :job_vacancy_system, JobVacancySystem.new(JobOfferRepository.new)
+    set :job_vacancy_system, JobVacancySystem.new(JobOfferRepository.new, JobApplicationRepository.new)
 
     def job_vacancy_system
       settings.job_vacancy_system
