@@ -32,4 +32,11 @@ describe JobVacancySystem do
       system.apply_to_job_offer('Alan', 'Turing', 'jdoe@fi.uba.ar', Date.new(1912, 6, 23), 1)
     end.to raise_error(ApplicationAlreadyExistsError, 'Already applied with this email')
   end
+
+  it 'raises an error when applying to the same offer with the same email twice with different case' do
+    system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
+    expect do
+      system.apply_to_job_offer('John', 'Doe', 'JdoE@fi.UBA.ar', Date.new(1970, 1, 1), 1)
+    end.to raise_error(ApplicationAlreadyExistsError, 'Already applied with this email')
+  end
 end

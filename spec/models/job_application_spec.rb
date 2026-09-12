@@ -6,7 +6,7 @@ describe JobApplication do
 
   describe 'valid?' do
     it 'should be invalid when email is blank' do
-      check_validation(:applicant_email, "Applicant email can't be blank") do
+      check_validation(:applicant_email, 'Applicant email is invalid') do
         described_class.create_for('John', 'Doe', nil, Date.new(1970, 1, 1), job_offer)
       end
     end
@@ -32,6 +32,12 @@ describe JobApplication do
     it 'should be invalid when applicant birthdate is blank' do
       check_validation(:applicant_birthdate, "Applicant birthdate can't be blank") do
         described_class.create_for('John', 'Doe', 'applicant@test.com', nil, job_offer)
+      end
+    end
+
+    it 'should be invalid when email does not have a valid format' do
+      check_validation(:applicant_email, 'Applicant email is invalid') do
+        described_class.create_for('John', 'Doe', 'applicant@test', Date.new(1970, 1, 1), job_offer)
       end
     end
   end
