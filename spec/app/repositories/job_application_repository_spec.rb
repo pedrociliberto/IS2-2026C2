@@ -15,9 +15,9 @@ describe JobApplicationRepository do
     job_offer
   end
 
-  let(:job_application) { JobApplication.new('John', 'Doe', 'applicant@test.com', '1970-01-01', job_offer) }
+  let(:job_application) { JobApplication.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), job_offer) }
 
-  xit 'should find by id' do
+  it 'should find by id' do
     repository.save(job_application)
     found_application = repository.find(job_application.id)
 

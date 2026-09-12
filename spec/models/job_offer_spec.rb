@@ -1,6 +1,11 @@
 require 'spec_helper'
 
 describe JobOffer do
+  let(:job_offer) do
+    described_class.new(title: 'Web Programmers', location: 'New York', description: 'WP New Work', is_active: true,
+                        user_id: 1)
+  end
+
   describe 'valid?' do
     it 'should be invalid when title is blank' do
       check_validation(:title, "Title can't be blank") do
@@ -11,6 +16,21 @@ describe JobOffer do
     it 'should be valid when title is not blank' do
       job_offer = described_class.new(title: 'a title')
       expect(job_offer).to be_valid
+    end
+  end
+
+  describe '==' do
+    it 'should be equal to job offer with same fields' do
+      data = { title: 'Web Programmers', location: 'New York', description: 'WP New Work', is_active: true, user_id: 1 }
+      another_job_offer = described_class.new(data)
+      expect(job_offer).to eq(another_job_offer)
+    end
+
+    it 'should not be equal to job offer with different fields' do
+      data = { title: 'Web Programmers', location: 'Buenos Aires', description: 'WP New Work', is_active: false,
+               user_id: 1 }
+      another_job_offer = described_class.new(data)
+      expect(job_offer).not_to eq(another_job_offer)
     end
   end
 end
