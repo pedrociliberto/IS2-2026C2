@@ -16,6 +16,12 @@ describe JobApplication do
         described_class.create_for('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), nil)
       end
     end
+
+    it 'should be invalid when applicant first name is blank' do
+      check_validation(:applicant_first_name, "Applicant first name can't be blank") do
+        described_class.create_for(nil, 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), job_offer)
+      end
+    end
   end
 
   describe 'create_for' do
