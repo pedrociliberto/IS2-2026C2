@@ -65,6 +65,7 @@ Padrino.before_load do
   Padrino.dependency_paths << Padrino.root('app/repositories/**/*.rb')
   Padrino.dependency_paths << Padrino.root('app/security/**/*.rb')
   Padrino.dependency_paths << Padrino.root('app/forms/**/*.rb')
+  Padrino.dependency_paths << Padrino.root('app/errors/**/*.rb')
 end
 
 #

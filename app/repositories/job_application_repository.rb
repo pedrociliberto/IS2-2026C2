@@ -2,6 +2,13 @@ class JobApplicationRepository < BaseRepository
   self.table_name = :job_applications
   self.model_class = 'JobApplication'
 
+  def find_by_job_offer_and_email(job_offer, applicant_email)
+    found_record = dataset.first(offer_id: job_offer.id, email: applicant_email)
+    return nil if found_record.nil?
+
+    load_object dataset.first(found_record)
+  end
+
   protected
 
   def load_object(a_record)

@@ -17,3 +17,11 @@ Feature: Job Application
       Given I access the offers list page
       When I apply as "John" "" with email "applicant@test.com" born on "1970-01-01"
       Then I receive an error message "can't be blank"
+  
+  Rule: An applicant cannot apply the same offer with the same email twice
+
+    Scenario: Cannot apply the same offer with the same email twice
+      Given I access the offers list page
+      Given I apply as "John" "Doe" with email "applicant@test.com" born on "1970-01-01"
+      When I apply as "Alan" "Turing" with email "applicant@test.com" born on "1912-06-23"
+      Then I receive an error message "Already applied with this email"
