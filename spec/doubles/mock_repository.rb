@@ -16,4 +16,13 @@ class MockRepository
   def find(id)
     return @elements[id] if @elements.key?(id)
   end
+
+  def find_by_job_offer_and_email(job_offer, applicant_email)
+    @elements.values.find do |element|
+      element.respond_to?(:job_offer) &&
+        element.job_offer == job_offer &&
+        element.respond_to?(:applicant_email) &&
+        element.applicant_email == applicant_email
+    end
+  end
 end

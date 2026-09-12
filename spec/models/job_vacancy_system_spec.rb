@@ -1,5 +1,6 @@
 require 'spec_helper'
 require_relative '../doubles/mock_repository'
+require_relative '../../app/errors/job_vacancy_system_errors'
 
 describe JobVacancySystem do
   let(:owner) { User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd') }
@@ -25,7 +26,7 @@ describe JobVacancySystem do
     end.to raise_error(ActiveModel::ValidationError)
   end
 
-  xit 'raises an error when applying to the same offer with the same email twice' do
+  it 'raises an error when applying to the same offer with the same email twice' do
     system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
     expect do
       system.apply_to_job_offer('Alan', 'Turing', 'jdoe@fi.uba.ar', Date.new(1912, 6, 23), 1)
