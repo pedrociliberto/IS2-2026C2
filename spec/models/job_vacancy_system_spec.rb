@@ -6,21 +6,29 @@ describe JobVacancySystem do
   let(:job_offer_repository) { MockRepository.new }
   let(:job_application_repository) { MockRepository.new }
   let(:system) { described_class.new(job_offer_repository, job_application_repository) }
-  let(:job_offer) { JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', description: 'a nice job') }
-
-  it 'applies to a job offer with all required fields' do
+  let!(:job_offer) do
+    job_offer = JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', description: 'a nice job')
     job_offer.owner = owner
     job_offer_repository.save(job_offer)
+    job_offer
+  end
+
+  it 'applies to a job offer with all required fields' do
     job_application = system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
     expected_job_application = JobApplication.new('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), job_offer)
     expect(job_application).to eq(expected_job_application)
   end
 
   it 'raises an error when applying to a job offer with missing required fields' do
-    job_offer.owner = owner
-    job_offer_repository.save(job_offer)
     expect do
       system.apply_to_job_offer('John', nil, 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
     end.to raise_error(ActiveModel::ValidationError)
+  end
+
+  xit 'raises an error when applying to the same offer with the same email twice' do
+    system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
+    expect do
+      system.apply_to_job_offer('Alan', 'Turing', 'jdoe@fi.uba.ar', Date.new(1912, 6, 23), 1)
+    end.to raise_error(ApplicationAlreadyExistsError, 'Already applied with this email')
   end
 end

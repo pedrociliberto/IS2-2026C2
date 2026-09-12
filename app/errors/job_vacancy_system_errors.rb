@@ -1,0 +1,1 @@
+class ApplicationAlreadyExistsError < StandardError; end

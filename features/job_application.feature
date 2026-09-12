@@ -24,4 +24,4 @@ Feature: Job Application
       Given I access the offers list page
       Given I apply as "John" "Doe" with email "applicant@test.com" born on "1970-01-01"
       When I apply as "Alan" "Turing" with email "applicant@test.com" born on "1912-06-23"
-      Then I receive an error message "already applied to Web Programmer with that email"
+      Then I receive an error message "Already applied with this email"
