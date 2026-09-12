@@ -8,8 +8,9 @@ class JobVacancySystem
 
   def apply_to_job_offer(first_name, last_name, email, birthdate, job_offer_id)
     job_offer = @job_offer_repository.find(job_offer_id)
-    assert_applicant_email(email, job_offer)
-    job_application = JobApplication.new(first_name, last_name, email, birthdate, job_offer)
+    decapitalized_email = decapitalize_email(email)
+    assert_applicant_email_uniqueness(decapitalized_email, job_offer)
+    job_application = JobApplication.new(first_name, last_name, decapitalized_email, birthdate, job_offer)
     @job_application_repository.save(job_application)
     job_application.process
     job_application
@@ -17,7 +18,11 @@ class JobVacancySystem
 
   private
 
-  def assert_applicant_email(email, job_offer)
+  def decapitalize_email(email)
+    email.downcase
+  end
+
+  def assert_applicant_email_uniqueness(email, job_offer)
     existing_application = @job_application_repository.find_by_job_offer_and_email(job_offer, email)
     raise ApplicationAlreadyExistsError, MSG_ALREADY_APPLIED_ERROR if existing_application
   end
