@@ -6,15 +6,19 @@
 
   <%= f.label :applicant_first_name %>
   <%= f.text_field :applicant_first_name %>
+  <%= errors_for(@errors, :applicant_first_name) %>
 
   <%= f.label :applicant_last_name %>
   <%= f.text_field :applicant_last_name %>
+  <%= errors_for(@errors, :applicant_last_name) %>
 
   <%= f.label :applicant_email %>
  	<%= f.text_field :applicant_email %>
+  <%= errors_for(@errors, :applicant_email) %>
 
   <%= f.label :applicant_birth_date %>
   <%= f.date_field :applicant_birthdate %>
+  <%= errors_for(@errors, :applicant_birthdate) %>
 
 	<hr/>
   <%= f.submit "Apply", :class => "btn btn-primary" %>

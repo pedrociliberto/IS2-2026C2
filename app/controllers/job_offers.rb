@@ -42,7 +42,7 @@ JobVacancy::App.controllers :job_offers do
     first_name = params[:job_application_form][:applicant_first_name]
     last_name = params[:job_application_form][:applicant_last_name]
     email = params[:job_application_form][:applicant_email]
-    birthdate = Date.parse(params[:job_application_form][:applicant_birthdate])
+    birthdate = parse_to_date(params[:job_application_form][:applicant_birthdate])
 
     job_vacancy_system.apply_to_job_offer(first_name, last_name, email, birthdate, @job_offer_id)
     flash[:success] = 'Contact information sent.'
@@ -51,7 +51,7 @@ JobVacancy::App.controllers :job_offers do
     @job_offer = JobOfferForm.from(JobOfferRepository.new.find(@job_offer_id))
     @job_application = JobApplicationForm.new
     @errors = e.model.errors
-    flash.now[:error] = e.message
+    flash.now[:error] = 'Please review the errors'
     render 'job_offers/apply'
   end
 

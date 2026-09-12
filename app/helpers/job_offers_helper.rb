@@ -4,4 +4,10 @@ JobVacancy::App.helpers do
   def job_offer_params
     params[:job_offer_form].to_h.symbolize_keys
   end
+
+  def parse_to_date(date_string)
+    Date.parse(date_string)
+  rescue Date::Error
+    nil
+  end
 end
