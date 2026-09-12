@@ -4,7 +4,8 @@ class JobApplication
   attr_accessor :applicant_first_name, :applicant_last_name, :applicant_email, :applicant_birthdate, :job_offer, :id,
                 :updated_on, :created_on
 
-  validates :applicant_first_name, :applicant_last_name, :applicant_email, :job_offer, presence: true
+  validates :applicant_first_name, :applicant_last_name, :applicant_email, :applicant_birthdate, :job_offer,
+            presence: true
 
   def initialize(first_name, last_name, email, birthdate, offer, id = nil) # rubocop:disable Metrics/ParameterLists
     @applicant_first_name = first_name

@@ -16,7 +16,7 @@ describe JobVacancySystem do
     expect(job_application).to eq(expected_job_application)
   end
 
-  xit 'raises an error when applying to a job offer with missing required fields' do
+  it 'raises an error when applying to a job offer with missing required fields' do
     job_offer.owner = owner
     job_offer_repository.save(job_offer)
     expect do
