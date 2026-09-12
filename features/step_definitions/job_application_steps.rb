@@ -10,9 +10,12 @@ Given(/^I access the offers list page$/) do
   visit '/job_offers'
 end
 
-When(/^I apply$/) do
+When('I apply as {string} {string} with email {string} born on {string}') do |first_name, last_name, email, birthdate|
   click_link 'Apply'
-  fill_in('job_application_form[applicant_email]', with: 'applicant@test.com')
+  fill_in('job_application_form[applicant_first_name]', with: first_name)
+  fill_in('job_application_form[applicant_last_name]', with: last_name)
+  fill_in('job_application_form[applicant_email]', with: email)
+  fill_in('job_application_form[applicant_birthdate]', with: birthdate)
   click_button('Apply')
 end
 

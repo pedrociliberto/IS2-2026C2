@@ -14,6 +14,7 @@ JobVacancy::App.controllers :health do
   end
 
   get :reset do
+    JobApplicationRepository.new.delete_all
     JobOfferRepository.new.delete_all
     UserRepository.new.delete_all
   end

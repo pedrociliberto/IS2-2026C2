@@ -1,3 +1,6 @@
+require_relative '../models/job_vacancy_system'
+Dir[File.join(__dir__, 'repositories', '*.rb')].sort.each { |file| require file }
+
 module JobVacancy
   class App < Padrino::Application
     register Padrino::Rendering
@@ -5,6 +8,12 @@ module JobVacancy
     register Padrino::Helpers
 
     enable :sessions
+
+    set :job_vacancy_system, JobVacancySystem.new(JobOfferRepository.new, JobApplicationRepository.new)
+
+    def job_vacancy_system
+      settings.job_vacancy_system
+    end
 
     Padrino.configure :development, :test do
       set :delivery_method, file: {

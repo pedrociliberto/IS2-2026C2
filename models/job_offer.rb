@@ -38,4 +38,13 @@ class JobOffer
   def old_offer?
     (Date.today - updated_on) >= 30
   end
+
+  def ==(other)
+    other.is_a?(JobOffer) &&
+      @title == other.title &&
+      @location == other.location &&
+      @description == other.description &&
+      @is_active == other.is_active &&
+      @user_id == other.user_id
+  end
 end

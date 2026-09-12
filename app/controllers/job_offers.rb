@@ -38,10 +38,13 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :apply, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    applicant_email = params[:job_application_form][:applicant_email]
-    @job_application = JobApplication.create_for(applicant_email, @job_offer)
-    @job_application.process
+    @job_offer_id = params[:offer_id]
+    first_name = params[:job_application_form][:applicant_first_name]
+    last_name = params[:job_application_form][:applicant_last_name]
+    email = params[:job_application_form][:applicant_email]
+    birthdate = Date.parse(params[:job_application_form][:applicant_birthdate])
+
+    job_vacancy_system.apply_to_job_offer(first_name, last_name, email, birthdate, @job_offer_id)
     flash[:success] = 'Contact information sent.'
     redirect '/job_offers'
   end
