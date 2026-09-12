@@ -10,4 +10,9 @@ JobVacancy::App.helpers do
   rescue Date::Error
     nil
   end
+
+  def setup_apply_view(offer_id)
+    @job_offer = JobOfferForm.from(JobOfferRepository.new.find(offer_id))
+    @job_application = JobApplicationForm.new
+  end
 end

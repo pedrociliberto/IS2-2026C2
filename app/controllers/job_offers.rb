@@ -26,8 +26,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :apply, with: :offer_id do
-    @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
-    @job_application = JobApplicationForm.new
+    setup_apply_view(params[:offer_id])
     # TODO: validate the current user is the owner of the offer
     render 'job_offers/apply'
   end
@@ -48,10 +47,13 @@ JobVacancy::App.controllers :job_offers do
     flash[:success] = 'Contact information sent.'
     redirect '/job_offers'
   rescue ActiveModel::ValidationError => e
-    @job_offer = JobOfferForm.from(JobOfferRepository.new.find(@job_offer_id))
-    @job_application = JobApplicationForm.new
+    setup_apply_view(@job_offer_id)
     @errors = e.model.errors
     flash.now[:error] = 'Please review the errors'
+    render 'job_offers/apply'
+  rescue StandardError => e
+    setup_apply_view(@job_offer_id)
+    flash.now[:error] = e.message
     render 'job_offers/apply'
   end
 
