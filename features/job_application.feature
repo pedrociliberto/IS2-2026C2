@@ -17,6 +17,11 @@ Feature: Job Application
       Given I access the offers list page
       When I apply as "John" "" with email "applicant@test.com" born on "1970-01-01"
       Then I receive an error message "can't be blank"
+    @wip
+    Scenario: Cannot apply with invalid email
+      Given I access the offers list page
+      When I apply as "John" "Doe" with email "applicant@test" born on "1970-01-01"
+      Then I receive an error message "is invalid"
   
   Rule: An applicant cannot apply the same offer with the same email twice
 
