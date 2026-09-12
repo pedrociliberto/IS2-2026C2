@@ -10,5 +10,5 @@ Feature: Job Application
 
     Scenario: Apply to job offer filling all required fields
       Given I access the offers list page
-      When I apply as "John" "Doe" with email "jdoe@fi.uba.ar" born on "1970-01-01"
+      When I apply as "John" "Doe" with email "applicant@test.com" born on "1970-01-01"
       Then I should receive a mail with offerer info
