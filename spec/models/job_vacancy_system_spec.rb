@@ -15,4 +15,12 @@ describe JobVacancySystem do
     expected_job_application = JobApplication.new('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), job_offer)
     expect(job_application).to eq(expected_job_application)
   end
+
+  xit 'raises an error when applying to a job offer with missing required fields' do
+    job_offer.owner = owner
+    job_offer_repository.save(job_offer)
+    expect do
+      system.apply_to_job_offer('John', '', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
+    end.to raise_error(ActiveModel::ValidationError)
+  end
 end

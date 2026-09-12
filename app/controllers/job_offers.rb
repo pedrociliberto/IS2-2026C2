@@ -47,6 +47,12 @@ JobVacancy::App.controllers :job_offers do
     job_vacancy_system.apply_to_job_offer(first_name, last_name, email, birthdate, @job_offer_id)
     flash[:success] = 'Contact information sent.'
     redirect '/job_offers'
+  rescue ActiveModel::ValidationError => e
+    @job_offer = JobOfferForm.from(JobOfferRepository.new.find(@job_offer_id))
+    @job_application = JobApplicationForm.new
+    @errors = e.model.errors
+    flash.now[:error] = e.message
+    render 'job_offers/apply'
   end
 
   post :create do
