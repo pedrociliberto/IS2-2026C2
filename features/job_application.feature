@@ -12,3 +12,8 @@ Feature: Job Application
       Given I access the offers list page
       When I apply as "John" "Doe" with email "applicant@test.com" born on "1970-01-01"
       Then I should receive a mail with offerer info
+
+    Scenario: Cannot apply with missing fields
+      Given I access the offers list page
+      When I apply as "John" "" with email "applicant@test.com" born on "1970-01-01"
+      Then I receive an error message "can't be blank"

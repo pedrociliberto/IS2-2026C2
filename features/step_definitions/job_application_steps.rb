@@ -29,3 +29,7 @@ Then(/^I should receive a mail with offerer info$/) do
   content.include?(@job_offer.owner.email).should be true
   content.include?(@job_offer.owner.name).should be true
 end
+
+Then('I receive an error message {string}') do |error_message|
+  page.should have_content(error_message)
+end
