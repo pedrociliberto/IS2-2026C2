@@ -10,6 +10,10 @@ Given(/^I access the offers list page$/) do
   visit '/job_offers'
 end
 
+Given('Today is {string}') do |date|
+  page.driver.post('/date', date:)
+end
+
 When('I apply as {string} {string} with email {string} born on {string}') do |first_name, last_name, email, birthdate|
   click_link 'Apply'
   fill_in('job_application_form[applicant_first_name]', with: first_name)

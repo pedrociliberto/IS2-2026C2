@@ -1,8 +1,7 @@
 require 'integration_spec_helper'
 
-describe JobApplicationRepository do
-  let(:repository) { described_class.new }
-
+describe JobApplicationRepository, :integration do
+  let(:repository) { described_class.new(FixedDateProvider.new(Date.today)) }
   let(:user) do
     user = User.new(name: 'Joe', email: 'joe@doe.com', password: 'secure_pwd')
     UserRepository.new.save(user)
@@ -15,7 +14,7 @@ describe JobApplicationRepository do
     job_offer
   end
 
-  let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1)) }
+  let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), Date.new(2026, 1, 1)) }
   let(:job_application) { JobApplication.new(applicant, job_offer) }
 
   it 'should find by id' do

@@ -1,6 +1,6 @@
 require 'integration_spec_helper'
 
-describe UserRepository do
+describe UserRepository, :integration do
   let(:repository) { described_class.new }
 
   it 'should find by email' do

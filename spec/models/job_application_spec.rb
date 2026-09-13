@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 describe JobApplication do
-  let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1)) }
+  let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), Date.new(2026, 1, 1)) }
   let(:job_offer) { JobOffer.new(title: 'a title') }
   let(:job_application) { described_class.new(applicant, job_offer) }
 
@@ -40,7 +40,8 @@ describe JobApplication do
     end
 
     it 'should not be equal to job application with different fields' do
-      another_applicant = Applicant.new('Alan', 'Turing', 'applicant@test.com', Date.new(1970, 1, 1))
+      another_applicant = Applicant.new('Alan', 'Turing', 'applicant@test.com', Date.new(1970, 1, 1),
+                                        Date.new(2026, 1, 1))
       another_job_application = described_class.new(another_applicant, job_offer)
       expect(job_application).not_to eq(another_job_application)
     end

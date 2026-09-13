@@ -1,12 +1,14 @@
 require 'spec_helper'
 require_relative '../doubles/mock_repository'
+require_relative '../doubles/fixed_date_provider'
 require_relative '../../app/errors/job_vacancy_system_errors'
+require_relative '../../app/errors/applicant_errors'
 
 describe JobVacancySystem do
   let(:owner) { User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd') }
+  let(:provider) { FixedDateProvider.new(Date.new(2026, 1, 1)) }
   let(:job_offer_repository) { MockRepository.new }
-  let(:job_application_repository) { MockRepository.new }
-  let(:system) { described_class.new(job_offer_repository, job_application_repository) }
+  let(:system) { described_class.new(job_offer_repository, MockRepository.new, provider) }
   let!(:job_offer) do
     job_offer = JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', description: 'a nice job')
     job_offer.owner = owner
@@ -16,8 +18,9 @@ describe JobVacancySystem do
 
   it 'applies to a job offer with all required fields' do
     job_application = system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
-    expected_job_application = JobApplication.new(Applicant.new('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1)),
-                                                  job_offer)
+    expected_job_application = JobApplication.new(
+      Applicant.new('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), Date.new(2026, 1, 1)), job_offer
+    )
     expect(job_application).to eq(expected_job_application)
   end
 
@@ -39,5 +42,18 @@ describe JobVacancySystem do
     expect do
       system.apply_to_job_offer('John', 'Doe', 'JdoE@fi.UBA.ar', Date.new(1970, 1, 1), 1)
     end.to raise_error(ApplicationAlreadyExistsError, 'Already applied with this email')
+  end
+
+  it 'applies correctly when the applicant is at least 18 years old' do
+    provider.fix_current_date(Date.new(2026, 1, 1))
+    job_application = system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
+    expect(job_application).to be_valid
+  end
+
+  it 'does not apply correctly when the applicant is less than 18 years old' do
+    provider.fix_current_date(Date.new(1980, 1, 1))
+    expect do
+      system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
+    end.to raise_error(ApplicantIsUnderAgeError, 'Must be at least 18 years old to apply')
   end
 end

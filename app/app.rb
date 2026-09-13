@@ -1,4 +1,6 @@
 require_relative '../models/job_vacancy_system'
+require_relative '../spec/doubles/fixed_date_provider'
+require_relative '../models/date_provider/real_date_provider'
 Dir[File.join(__dir__, 'repositories', '*.rb')].sort.each { |file| require file }
 
 module JobVacancy
@@ -9,10 +11,16 @@ module JobVacancy
 
     enable :sessions
 
-    set :job_vacancy_system, JobVacancySystem.new(JobOfferRepository.new, JobApplicationRepository.new)
+    set :date_provider, Padrino.env == :test ? FixedDateProvider.new(Date.today) : RealDateProvider.new
+    set :job_vacancy_system,
+        JobVacancySystem.new(JobOfferRepository.new, JobApplicationRepository.new(date_provider), date_provider)
 
     def job_vacancy_system
       settings.job_vacancy_system
+    end
+
+    def date_provider
+      settings.date_provider
     end
 
     Padrino.configure :development, :test do

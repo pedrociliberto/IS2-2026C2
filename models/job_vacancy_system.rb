@@ -1,16 +1,17 @@
 class JobVacancySystem
   MSG_ALREADY_APPLIED_ERROR = 'Already applied with this email'.freeze
 
-  def initialize(job_offer_repository, job_application_repository)
+  def initialize(job_offer_repository, job_application_repository, date_provider)
     @job_offer_repository = job_offer_repository
     @job_application_repository = job_application_repository
+    @date_provider = date_provider
   end
 
   def apply_to_job_offer(first_name, last_name, email, birthdate, job_offer_id)
     job_offer = @job_offer_repository.find(job_offer_id)
     decapitalized_email = decapitalize_email(email)
     assert_applicant_email_uniqueness(decapitalized_email, job_offer)
-    applicant = Applicant.new(first_name, last_name, decapitalized_email, birthdate)
+    applicant = Applicant.new(first_name, last_name, decapitalized_email, birthdate, @date_provider.current_date)
     job_application = JobApplication.new(applicant, job_offer)
     @job_application_repository.save(job_application)
     job_application.process

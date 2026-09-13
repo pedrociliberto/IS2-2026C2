@@ -38,3 +38,17 @@ Feature: Job Application
       Given I apply as "John" "Doe" with email "applicant@test.com" born on "1970-01-01"
       When I apply as "John" "Doe" with email "AppliCANT@test.COM" born on "1970-01-01"
       Then I receive an error message "Already applied with this email"
+
+  Rule: The applicant must be at least 18 years old
+
+    Scenario: Can apply if applicant is at least 18 years old
+      Given Today is "2026-01-01"
+      And I access the offers list page
+      When I apply as "John" "Doe" with email "applicant@test.com" born on "1970-01-01"
+      Then I should receive a mail with offerer info
+
+    Scenario: Cannot apply if applicant is less than 18 years old
+      Given Today is "2026-01-01"
+      And I access the offers list page
+      When I apply as "John" "Doe" with email "applicant@test.com" born on "2010-01-01"
+      Then I receive an error message "Must be at least 18 years old to apply"
