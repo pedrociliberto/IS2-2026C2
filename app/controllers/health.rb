@@ -23,12 +23,12 @@ JobVacancy::App.controllers :health do
     halt :not_found unless Padrino.env == :test
 
     begin
-      _parsed_date = parse_to_date(Date.parse(params[:date]))
+      parsed_date = parse_to_date(Date.parse(params[:date]))
     rescue Date::Error
       halt :bad_request
     end
 
-    # date_provider.set_current_date(parsed_date)
+    date_provider.fix_current_date(parsed_date)
     status :ok
   end
 end
