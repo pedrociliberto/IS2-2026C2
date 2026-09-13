@@ -15,7 +15,7 @@ describe JobApplicationRepository do
     job_offer
   end
 
-  let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1)) }
+  let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), nil) }
   let(:job_application) { JobApplication.new(applicant, job_offer) }
 
   it 'should find by id' do
