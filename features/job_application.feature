@@ -46,7 +46,7 @@ Feature: Job Application
       And I access the offers list page
       When I apply as "John" "Doe" with email "applicant@test.com" born on "1970-01-01"
       Then I should receive a mail with offerer info
-    @wip
+
     Scenario: Cannot apply if applicant is less than 18 years old
       Given Today is "2026-01-01"
       And I access the offers list page

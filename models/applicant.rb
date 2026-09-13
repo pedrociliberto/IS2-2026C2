@@ -32,8 +32,6 @@ class Applicant
   private
 
   def assert_is_adult(birthdate, current_date)
-    return if current_date.nil? # TODO: Borrar
-
     unless (birthdate >> (ADULT_AGE * MONTHS_IN_A_YEAR)) <= current_date
       raise ApplicantIsUnderAgeError, MSG_UNDER_AGE_ERROR
     end

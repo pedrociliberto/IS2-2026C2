@@ -1,6 +1,6 @@
 require 'integration_spec_helper'
 
-describe JobOfferRepository do
+describe JobOfferRepository, :integration do
   let(:repository) { described_class.new }
 
   let(:owner) do

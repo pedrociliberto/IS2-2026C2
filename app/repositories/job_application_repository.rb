@@ -1,4 +1,9 @@
 class JobApplicationRepository < BaseRepository
+  def initialize(date_provider)
+    super()
+    @date_provider = date_provider
+  end
+
   self.table_name = :job_applications
   self.model_class = 'JobApplication'
 
@@ -13,7 +18,8 @@ class JobApplicationRepository < BaseRepository
 
   def load_object(a_record)
     job_offer = JobOfferRepository.new.find(a_record[:offer_id])
-    applicant = Applicant.new(a_record[:first_name], a_record[:last_name], a_record[:email], a_record[:birthdate], nil)
+    applicant = Applicant.new(a_record[:first_name], a_record[:last_name], a_record[:email], a_record[:birthdate],
+                              @date_provider.current_date)
     JobApplication.new(applicant, job_offer, a_record[:id])
   end
 
