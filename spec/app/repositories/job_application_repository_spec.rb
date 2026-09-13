@@ -15,7 +15,8 @@ describe JobApplicationRepository do
     job_offer
   end
 
-  let(:job_application) { JobApplication.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), job_offer) }
+  let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1)) }
+  let(:job_application) { JobApplication.new(applicant, job_offer) }
 
   it 'should find by id' do
     repository.save(job_application)
@@ -28,7 +29,7 @@ describe JobApplicationRepository do
   it 'should find by offer and email' do
     repository.save(job_application)
     found_application = repository.find_by_job_offer_and_email(job_application.job_offer,
-                                                               job_application.applicant_email)
+                                                               job_application.applicant.email)
 
     expect(found_application).to eq(job_application)
     expect(found_application.id).to eq job_application.id

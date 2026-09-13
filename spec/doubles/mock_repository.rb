@@ -21,8 +21,9 @@ class MockRepository
     @elements.values.find do |element|
       element.respond_to?(:job_offer) &&
         element.job_offer == job_offer &&
-        element.respond_to?(:applicant_email) &&
-        element.applicant_email == applicant_email
+        element.respond_to?(:applicant) &&
+        element.applicant.respond_to?(:email) &&
+        element.applicant.email == applicant_email
     end
   end
 end
