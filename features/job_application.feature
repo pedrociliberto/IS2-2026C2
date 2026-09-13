@@ -40,7 +40,7 @@ Feature: Job Application
       Then I receive an error message "Already applied with this email"
 
   Rule: The applicant must be at least 18 years old
-    @wip
+
     Scenario: Can apply if applicant is at least 18 years old
       Given Today is "2026-01-01"
       And I access the offers list page

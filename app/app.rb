@@ -12,7 +12,7 @@ module JobVacancy
     enable :sessions
 
     set :date_provider, Padrino.env == :test ? FixedDateProvider.new(Date.today) : RealDateProvider.new
-    set :job_vacancy_system, JobVacancySystem.new(JobOfferRepository.new, JobApplicationRepository.new)
+    set :job_vacancy_system, JobVacancySystem.new(JobOfferRepository.new, JobApplicationRepository.new, date_provider)
 
     def job_vacancy_system
       settings.job_vacancy_system

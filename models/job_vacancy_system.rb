@@ -1,9 +1,10 @@
 class JobVacancySystem
   MSG_ALREADY_APPLIED_ERROR = 'Already applied with this email'.freeze
 
-  def initialize(job_offer_repository, job_application_repository)
+  def initialize(job_offer_repository, job_application_repository, date_provider)
     @job_offer_repository = job_offer_repository
     @job_application_repository = job_application_repository
+    @date_provider = date_provider
   end
 
   def apply_to_job_offer(first_name, last_name, email, birthdate, job_offer_id)
