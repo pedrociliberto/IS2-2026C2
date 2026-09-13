@@ -16,7 +16,8 @@ describe JobVacancySystem do
 
   it 'applies to a job offer with all required fields' do
     job_application = system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
-    expected_job_application = JobApplication.new('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), job_offer)
+    expected_job_application = JobApplication.new(Applicant.new('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1)),
+                                                  job_offer)
     expect(job_application).to eq(expected_job_application)
   end
 

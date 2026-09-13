@@ -10,7 +10,8 @@ class JobVacancySystem
     job_offer = @job_offer_repository.find(job_offer_id)
     decapitalized_email = decapitalize_email(email)
     assert_applicant_email_uniqueness(decapitalized_email, job_offer)
-    job_application = JobApplication.new(first_name, last_name, decapitalized_email, birthdate, job_offer)
+    applicant = Applicant.new(first_name, last_name, decapitalized_email, birthdate)
+    job_application = JobApplication.new(applicant, job_offer)
     @job_application_repository.save(job_application)
     job_application.process
     job_application
