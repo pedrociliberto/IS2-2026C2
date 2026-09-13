@@ -1,0 +1,2 @@
+class RealDateProvider < DateProvider
+end

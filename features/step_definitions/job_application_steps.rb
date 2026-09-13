@@ -10,8 +10,8 @@ Given(/^I access the offers list page$/) do
   visit '/job_offers'
 end
 
-And('Today is {string}') do |date|
-  post '/date', date:
+Given('Today is {string}') do |date|
+  page.driver.post('/date', date:)
 end
 
 When('I apply as {string} {string} with email {string} born on {string}') do |first_name, last_name, email, birthdate|
