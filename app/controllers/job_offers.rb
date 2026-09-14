@@ -25,6 +25,9 @@ JobVacancy::App.controllers :job_offers do
     render 'job_offers/edit'
   end
 
+  get :applicants, with: :offer_id do
+  end
+
   get :apply, with: :offer_id do
     setup_apply_view(params[:offer_id])
     # TODO: validate the current user is the owner of the offer
