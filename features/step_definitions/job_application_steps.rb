@@ -23,6 +23,11 @@ When('I apply as {string} {string} with email {string} born on {string}') do |fi
   click_button('Apply')
 end
 
+When('Someone applied with email {string}') do |email|
+  visit '/job_offers'
+  step %(I apply as "John" "Doe" with email "#{email}" born on "1970-01-01")
+end
+
 Then(/^I should receive a mail with offerer info$/) do
   mail_store = "#{Padrino.root}/tmp/emails"
   file = File.open("#{mail_store}/applicant@test.com", 'r')
