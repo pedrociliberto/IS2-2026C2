@@ -33,4 +33,10 @@ describe JobApplicationRepository, :integration do
     expect(found_application).to eq(job_application)
     expect(found_application.id).to eq job_application.id
   end
+
+  it 'should find by offer' do
+    repository.save(job_application)
+    found_applications = repository.find_by_job_offer(job_application.job_offer)
+    expect(found_applications).to include(job_application)
+  end
 end
