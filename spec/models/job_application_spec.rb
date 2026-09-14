@@ -28,8 +28,10 @@ describe JobApplication do
 
   describe 'process' do
     it 'should deliver contact info notification' do
-      expect(JobVacancy::App).to receive(:deliver).with(:notification, :contact_info_email, job_application)
-      job_application.process
+      mailer = instance_double(MailerAdapter)
+      expect(mailer).to receive(:send_contact_info_email).with(job_application.applicant.email,
+                                                               job_application.job_offer)
+      job_application.process(mailer)
     end
   end
 
