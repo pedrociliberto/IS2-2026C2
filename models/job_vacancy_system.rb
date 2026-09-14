@@ -18,8 +18,10 @@ class JobVacancySystem
     job_application
   end
 
-  def applicants_for_job_offer(_job_offer_id)
-    []
+  def applicants_for_job_offer(job_offer_id)
+    job_offer = @job_offer_repository.find(job_offer_id)
+    applications = @job_application_repository.find_by_job_offer(job_offer)
+    applications.map(&:applicant)
   end
 
   private
