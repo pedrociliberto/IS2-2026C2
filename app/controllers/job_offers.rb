@@ -26,6 +26,8 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :applicants, with: :offer_id do
+    @applicants = job_vacancy_system.applicants_for_job_offer(params[:offer_id])
+    render 'job_offers/applicants'
   end
 
   get :apply, with: :offer_id do

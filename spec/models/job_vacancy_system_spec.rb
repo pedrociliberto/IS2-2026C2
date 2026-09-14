@@ -56,4 +56,9 @@ describe JobVacancySystem do
       system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
     end.to raise_error(ApplicantIsUnderAgeError, 'Must be at least 18 years old to apply')
   end
+
+  it 'obtains no applicants for a job offer when there are no applicants' do
+    applicants = system.applicants_for_job_offer(1)
+    expect(applicants).to be_empty
+  end
 end

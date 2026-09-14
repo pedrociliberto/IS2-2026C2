@@ -18,6 +18,10 @@ class JobVacancySystem
     job_application
   end
 
+  def applicants_for_job_offer(_job_offer_id)
+    []
+  end
+
   private
 
   def decapitalize_email(email)
