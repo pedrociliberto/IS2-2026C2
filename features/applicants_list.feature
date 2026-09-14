@@ -6,11 +6,11 @@ Feature: Applicants List for Job Offer
 Background:
   Given only a "Python Developer" offer exists in the offers list
   Given I am logged in as job offerer
-  @wip
+
   Scenario: AL1 - There are no job applicants
     When I see the applicants list for "Python Developer"
     Then There are no applicants listed
-  @wip
+
   Scenario: AL2 - There are job applicants
     Given Someone applied with email "dario_perez@gmail.com"
     And Someone applied with email "juan_fernandez@gmail.com"

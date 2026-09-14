@@ -14,6 +14,11 @@ class JobApplicationRepository < BaseRepository
     load_object dataset.first(found_record)
   end
 
+  def find_by_job_offer(job_offer)
+    found_records = dataset.where(offer_id: job_offer.id)
+    found_records.map { |found_record| load_object(found_record) }
+  end
+
   protected
 
   def load_object(a_record)
