@@ -82,3 +82,7 @@ end
 Then('I should see an error message for repeated email') do
   page.should have_content('Already applied with this email')
 end
+
+Then('I should see an error message for underage applicant') do
+  page.should have_content('Must be at least 18 years old to apply')
+end

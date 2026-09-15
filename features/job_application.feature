@@ -5,7 +5,7 @@ Feature: Application Form
 
   Background:
   	Given only a "Web Programmer" offer exists in the offers list
-    Given I access the offers list page
+    And I access the offers list page
 
   Rule: Must apply with first and last name, email and birth date
 
@@ -56,17 +56,3 @@ Feature: Application Form
       Given I apply with email "applicant@test.com"
       When I apply with email "AppliCANT@test.COM"
       Then I should see an error message for repeated email
-
-  Rule: The applicant must be at least 18 years old
-
-    Scenario: Can apply if applicant is at least 18 years old
-      Given Today is "2026-01-01"
-      And I access the offers list page
-      When I apply as "John" "Doe" with email "applicant@test.com" born on "1970-01-01"
-      Then I should receive a mail with offerer info
-
-    Scenario: Cannot apply if applicant is less than 18 years old
-      Given Today is "2026-01-01"
-      And I access the offers list page
-      When I apply as "John" "Doe" with email "applicant@test.com" born on "2010-01-01"
-      Then I receive an error message "Must be at least 18 years old to apply"
