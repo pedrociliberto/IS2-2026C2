@@ -70,4 +70,9 @@ describe JobVacancySystem do
     expect(applicants.map(&:email)).to include('jdoe@fi.uba.ar')
     expect(applicants.map(&:email)).to include('aturing@fi.uba.ar')
   end
+
+  it 'obtains a job offer given its id' do
+    recovered_offer = system.rescue_job_offer(1)
+    expect(recovered_offer).to eq(job_offer)
+  end
 end

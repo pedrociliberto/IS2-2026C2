@@ -9,7 +9,7 @@ class JobVacancySystem
   end
 
   def apply_to_job_offer(first_name, last_name, email, birthdate, job_offer_id)
-    job_offer = @job_offer_repository.find(job_offer_id)
+    job_offer = rescue_job_offer(job_offer_id)
     decapitalized_email = decapitalize_email(email)
     assert_applicant_email_uniqueness(decapitalized_email, job_offer)
     applicant = Applicant.new(first_name, last_name, decapitalized_email, birthdate, @date_provider.current_date)
@@ -20,9 +20,13 @@ class JobVacancySystem
   end
 
   def applicants_for_job_offer(job_offer_id)
-    job_offer = @job_offer_repository.find(job_offer_id)
+    job_offer = rescue_job_offer(job_offer_id)
     applications = @job_application_repository.find_by_job_offer(job_offer)
     applications.map(&:applicant)
+  end
+
+  def rescue_job_offer(job_offer_id)
+    @job_offer_repository.find(job_offer_id)
   end
 
   private

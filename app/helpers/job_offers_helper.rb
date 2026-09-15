@@ -12,7 +12,7 @@ JobVacancy::App.helpers do
   end
 
   def setup_apply_view(offer_id)
-    @job_offer = JobOfferForm.from(JobOfferRepository.new.find(offer_id)) # TODO: Move to system
+    @job_offer = JobOfferForm.from(job_vacancy_system.rescue_job_offer(offer_id))
     @job_application = JobApplicationForm.new
   end
 end
