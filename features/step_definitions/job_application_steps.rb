@@ -1,4 +1,4 @@
-Given(/^only a "(.*?)" offer exists in the offers list$/) do |job_title|
+Given('(A)(only a) {string} offer exists in the offers list') do |job_title|
   @job_offer = JobOffer.new(title: job_title, location: 'a nice job', description: 'a nice job')
   @job_offer.owner = UserRepository.new.first
   @job_offer.is_active = true
@@ -23,6 +23,30 @@ When('I apply as {string} {string} with email {string} born on {string}') do |fi
   click_button('Apply')
 end
 
+When('I apply with name {string}') do |name|
+  step %(I apply as "#{name}" "Doe" with email "applicant@test.com" born on "1970-01-01")
+end
+
+When('I apply with email {string}') do |email|
+  step %(I apply as "John" "Doe" with email "#{email}" born on "1970-01-01")
+end
+
+When('I apply with birthdate {string}') do |birthdate|
+  step %(I apply as "John" "Doe" with email "applicant@test.com" born on "#{birthdate}")
+end
+
+When('I apply to {string} offer with email {string}') do |job_title, email|
+  visit '/job_offers'
+  within(:xpath, "//tr[contains(., '#{job_title}')] | //div[contains(@class, 'offer')][contains(., '#{job_title}')]") do
+    click_link 'Apply'
+  end
+  fill_in('job_application_form[applicant_first_name]', with: 'John')
+  fill_in('job_application_form[applicant_last_name]', with: 'Doe')
+  fill_in('job_application_form[applicant_email]', with: email)
+  fill_in('job_application_form[applicant_birthdate]', with: '1970-01-01')
+  click_button('Apply')
+end
+
 When('Someone applied with email {string}') do |email|
   visit '/job_offers'
   step %(I apply as "John" "Doe" with email "#{email}" born on "1970-01-01")
@@ -39,6 +63,26 @@ Then(/^I should receive a mail with offerer info$/) do
   content.include?(@job_offer.owner.name).should be true
 end
 
-Then('I receive an error message {string}') do |error_message|
-  page.should have_content(error_message)
+Then('I should receive two emails with offerer info') do
+  mail_store = "#{Padrino.root}/tmp/emails"
+  file1 = File.open("#{mail_store}/applicant@test.com", 'r')
+  content1 = file1.read
+  content1.include?('Web Programmer').should be true
+  content1.include?('Software Engineer').should be true
+end
+
+Then('I should see a confirmation message') do
+  page.should have_content('Contact information sent')
+end
+
+Then('I should see an error message') do
+  page.should have_content('Please review the errors')
+end
+
+Then('I should see an error message for repeated email') do
+  page.should have_content('Already applied with this email')
+end
+
+Then('I should see an error message for underage applicant') do
+  page.should have_content('Must be at least 18 years old to apply')
 end

@@ -12,8 +12,8 @@ class JobApplication
     validate!
   end
 
-  def process
-    JobVacancy::App.deliver(:notification, :contact_info_email, self)
+  def process(mailer)
+    mailer.send_contact_info_email(@applicant.email, @job_offer)
   end
 
   def ==(other)

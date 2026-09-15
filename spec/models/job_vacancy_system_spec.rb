@@ -5,11 +5,12 @@ require_relative '../../app/errors/job_vacancy_system_errors'
 require_relative '../../app/errors/applicant_errors'
 
 describe JobVacancySystem do
-  let(:owner) { User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd') }
   let(:provider) { FixedDateProvider.new(Date.new(2026, 1, 1)) }
   let(:job_offer_repository) { MockRepository.new }
-  let(:system) { described_class.new(job_offer_repository, MockRepository.new, provider) }
+  let(:mailer) { instance_double(MailerAdapter, send_contact_info_email: true) }
+  let(:system) { described_class.new(job_offer_repository, MockRepository.new, provider, mailer) }
   let!(:job_offer) do
+    owner = User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd')
     job_offer = JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', description: 'a nice job')
     job_offer.owner = owner
     job_offer_repository.save(job_offer)
@@ -68,5 +69,18 @@ describe JobVacancySystem do
     applicants = system.applicants_for_job_offer(1)
     expect(applicants.map(&:email)).to include('jdoe@fi.uba.ar')
     expect(applicants.map(&:email)).to include('aturing@fi.uba.ar')
+  end
+
+  it 'obtains a job offer given its id' do
+    recovered_offer = system.rescue_job_offer(1)
+    expect(recovered_offer).to eq(job_offer)
+  end
+
+  it 'deletes a job offer and its applications' do
+    system.apply_to_job_offer('Joe', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
+    system.delete_job_offer(1)
+
+    expect(system.rescue_job_offer(1)).to be_nil
+    expect(system.applicants_for_job_offer(1)).to be_empty
   end
 end
