@@ -36,7 +36,7 @@ class JobVacancySystem
   end
 
   def assert_applicant_email_uniqueness(email, job_offer)
-    existing_application = @job_application_repository.find_by_job_offer_and_email(job_offer, email)
+    existing_application = @job_application_repository.find_existing_application(job_offer, email)
     raise ApplicationAlreadyExistsError, MSG_ALREADY_APPLIED_ERROR if existing_application
   end
 end

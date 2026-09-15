@@ -7,7 +7,7 @@ class JobApplicationRepository < BaseRepository
   self.table_name = :job_applications
   self.model_class = 'JobApplication'
 
-  def find_by_job_offer_and_email(job_offer, applicant_email)
+  def find_existing_application(job_offer, applicant_email)
     found_record = dataset.first(offer_id: job_offer.id, email: applicant_email)
     return nil if found_record.nil?
 

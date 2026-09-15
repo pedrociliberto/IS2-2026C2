@@ -27,8 +27,8 @@ describe JobApplicationRepository, :integration do
 
   it 'should find by offer and email' do
     repository.save(job_application)
-    found_application = repository.find_by_job_offer_and_email(job_application.job_offer,
-                                                               job_application.applicant.email)
+    found_application = repository.find_existing_application(job_application.job_offer,
+                                                             job_application.applicant.email)
 
     expect(found_application).to eq(job_application)
     expect(found_application.id).to eq job_application.id

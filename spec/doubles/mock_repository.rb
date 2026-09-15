@@ -17,7 +17,7 @@ class MockRepository
     return @elements[id] if @elements.key?(id)
   end
 
-  def find_by_job_offer_and_email(job_offer, applicant_email)
+  def find_existing_application(job_offer, applicant_email)
     @elements.values.find do |element|
       element.respond_to?(:job_offer) &&
         element.job_offer == job_offer &&
