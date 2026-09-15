@@ -13,6 +13,10 @@ class MockRepository
     a_record
   end
 
+  def destroy(a_record)
+    @elements.delete(a_record.id)
+  end
+
   def find(id)
     return @elements[id] if @elements.key?(id)
   end

@@ -29,6 +29,15 @@ class JobVacancySystem
     @job_offer_repository.find(job_offer_id)
   end
 
+  def delete_job_offer(job_offer_id)
+    job_offer = rescue_job_offer(job_offer_id)
+    applications = @job_application_repository.find_by_job_offer(job_offer)
+    applications.each do |application|
+      @job_application_repository.destroy(application)
+    end
+    @job_offer_repository.destroy(job_offer)
+  end
+
   private
 
   def decapitalize_email(email)

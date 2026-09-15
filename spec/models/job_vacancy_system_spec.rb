@@ -75,4 +75,12 @@ describe JobVacancySystem do
     recovered_offer = system.rescue_job_offer(1)
     expect(recovered_offer).to eq(job_offer)
   end
+
+  it 'deletes a job offer and its applications' do
+    system.apply_to_job_offer('Joe', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
+    system.delete_job_offer(1)
+
+    expect(system.rescue_job_offer(1)).to be_nil
+    expect(system.applicants_for_job_offer(1)).to be_empty
+  end
 end
