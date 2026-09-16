@@ -14,5 +14,8 @@ JobVacancy::App.helpers do
   def setup_apply_view(offer_id)
     @job_offer = JobOfferForm.from(job_vacancy_system.rescue_job_offer(offer_id))
     @job_application = JobApplicationForm.new
+  rescue StandardError => e
+    flash[:error] = e.message
+    redirect '/job_offers'
   end
 end
