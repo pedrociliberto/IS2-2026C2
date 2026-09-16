@@ -28,6 +28,9 @@ JobVacancy::App.controllers :job_offers do
   get :applicants, with: :offer_id do
     @applicants = job_vacancy_system.applicants_for_job_offer(params[:offer_id])
     render 'job_offers/applicants'
+  rescue StandardError => e
+    flash[:error] = e.message
+    redirect '/job_offers/my'
   end
 
   get :apply, with: :offer_id do
@@ -104,7 +107,12 @@ JobVacancy::App.controllers :job_offers do
   end
 
   delete :destroy do
-    if job_vacancy_system.delete_job_offer(params[:offer_id])
+    deleted = begin
+      job_vacancy_system.delete_job_offer(params[:offer_id])
+    rescue StandardError
+      nil
+    end
+    if deleted
       flash[:success] = 'Offer deleted'
     else
       flash.now[:error] = 'Offer could not be deleted'

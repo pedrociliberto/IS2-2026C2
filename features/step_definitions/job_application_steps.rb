@@ -1,3 +1,8 @@
+CONTACT_INFORMATION_SENT_MESSAGE = 'Contact information sent'.freeze
+REVIEW_ERRORS_MESSAGE = 'Please review the errors'.freeze
+ALREADY_APPLIED_MESSAGE = 'Already applied with this email'.freeze
+UNDERAGE_MESSAGE = 'Must be at least 18 years old to apply'.freeze
+
 Given('(A)(only a) {string} offer exists in the offers list') do |job_title|
   @job_offer = JobOffer.new(title: job_title, location: 'a nice job', description: 'a nice job')
   @job_offer.owner = UserRepository.new.first
@@ -37,9 +42,7 @@ end
 
 When('I apply to {string} offer with email {string}') do |job_title, email|
   visit '/job_offers'
-  within(:xpath, "//tr[contains(., '#{job_title}')] | //div[contains(@class, 'offer')][contains(., '#{job_title}')]") do
-    click_link 'Apply'
-  end
+  find("[data-title='#{job_title}']").click_link('Apply')
   fill_in('job_application_form[applicant_first_name]', with: 'John')
   fill_in('job_application_form[applicant_last_name]', with: 'Doe')
   fill_in('job_application_form[applicant_email]', with: email)
@@ -72,17 +75,17 @@ Then('I should receive two emails with offerer info') do
 end
 
 Then('I should see a confirmation message') do
-  page.should have_content('Contact information sent')
+  page.should have_content(CONTACT_INFORMATION_SENT_MESSAGE)
 end
 
 Then('I should see an error message') do
-  page.should have_content('Please review the errors')
+  page.should have_content(REVIEW_ERRORS_MESSAGE)
 end
 
 Then('I should see an error message for repeated email') do
-  page.should have_content('Already applied with this email')
+  page.should have_content(ALREADY_APPLIED_MESSAGE)
 end
 
 Then('I should see an error message for underage applicant') do
-  page.should have_content('Must be at least 18 years old to apply')
+  page.should have_content(UNDERAGE_MESSAGE)
 end

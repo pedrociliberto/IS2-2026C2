@@ -58,6 +58,13 @@ Given(/^I have "(.*?)" offer in my offers list$/) do |offer_title|
   visit '/job_offers/new'
   fill_in('job_offer_form[title]', with: offer_title)
   click_button('Create')
+  visit '/job_offers/my'
+  click_button('Activate')
+end
+
+And(/^There is an application for "(.*?)"$/) do |offer_title|
+  step %(I apply to "#{offer_title}" offer with email "john.doe@example.com")
+  visit '/job_offers/my'
 end
 
 When(/^I change the title to "(.*?)"$/) do |new_title|

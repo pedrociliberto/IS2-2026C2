@@ -1,5 +1,6 @@
 class JobVacancySystem
   MSG_ALREADY_APPLIED_ERROR = 'Already applied with this email'.freeze
+  MSG_JOB_OFFER_NOT_FOUND_ERROR = 'Job offer not found'.freeze
 
   def initialize(job_offer_repository, job_application_repository, date_provider, mailer)
     @job_offer_repository = job_offer_repository
@@ -21,17 +22,19 @@ class JobVacancySystem
 
   def applicants_for_job_offer(job_offer_id)
     job_offer = rescue_job_offer(job_offer_id)
-    applications = @job_application_repository.find_by_job_offer(job_offer)
+    applications = rescue_applications_by_job_offer(job_offer)
     applications.map(&:applicant)
   end
 
   def rescue_job_offer(job_offer_id)
     @job_offer_repository.find(job_offer_id)
+  rescue StandardError
+    raise JobOfferNotFoundError, MSG_JOB_OFFER_NOT_FOUND_ERROR
   end
 
   def delete_job_offer(job_offer_id)
     job_offer = rescue_job_offer(job_offer_id)
-    applications = @job_application_repository.find_by_job_offer(job_offer)
+    applications = rescue_applications_by_job_offer(job_offer)
     applications.each do |application|
       @job_application_repository.destroy(application)
     end
@@ -39,6 +42,10 @@ class JobVacancySystem
   end
 
   private
+
+  def rescue_applications_by_job_offer(job_offer)
+    @job_application_repository.find_by_job_offer(job_offer)
+  end
 
   def decapitalize_email(email)
     email.downcase

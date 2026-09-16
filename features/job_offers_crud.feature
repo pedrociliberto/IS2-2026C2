@@ -6,19 +6,26 @@ Feature: Job Offers CRUD
   Background:
   	Given I am logged in as job offerer
 
-  Scenario: Create new offer
+  Scenario: JO1 - Create new offer
     When I create a new offer with "Programmer vacancy" as the title
     Then I should see a offer created confirmation message
     And I should see "Programmer vacancy" in my offers list
 
-  Scenario: Update offer
+  Scenario: JO2 - Update offer
     Given I have "Programmer vacancy" offer in my offers list
     When I change the title to "Programmer vacancy!!!"
     Then I should see a offer updated confirmation message
     And I should see "Programmer vacancy!!!" in my offers list
 
-  Scenario: Delete offer
+  Scenario: JO3 - Delete offer
     Given I have "Programmer vacancy" offer in my offers list
     When I delete it
     Then I should see a offer deleted confirmation message
-    And I should not see "Programmer vacancy!!!" in my offers list
+    And I should not see "Programmer vacancy" in my offers list
+
+  Scenario: JO4 - Delete offer with applications
+    Given I have "Programmer vacancy" offer in my offers list
+    And There is an application for "Programmer vacancy"
+    When I delete it
+    Then I should see a offer deleted confirmation message
+    And I should not see "Programmer vacancy" in my offers list
