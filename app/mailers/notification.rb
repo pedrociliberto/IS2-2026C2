@@ -41,11 +41,11 @@
 #
 
 JobVacancy::App.mailer :notification do
-  email :contact_info_email do |job_application|
-    from 'Job Vacancy <no_reply@jobvacancy.com>'
-    to job_application.applicant_email
+  email :contact_info_email do |to_email, job_offer|
+    from 'Job Vacancy <no_reply@jobvacancy.com.ar>'
+    to to_email
     subject 'Job Application: Contact information'
-    locals job_offer: job_application.job_offer
+    locals(job_offer:)
     content_type :plain
     render 'notification/contant_info_email'
   end

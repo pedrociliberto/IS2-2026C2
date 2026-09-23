@@ -1,12 +1,21 @@
 require 'integration_spec_helper'
 
-describe JobOfferRepository do
+describe JobOfferRepository, :integration do
   let(:repository) { described_class.new }
 
   let(:owner) do
     user = User.new(name: 'Joe', email: 'joe@doe.com', crypted_password: 'secure_pwd')
     UserRepository.new.save(user)
     user
+  end
+
+  describe 'find' do
+    it 'finds a job offer by id' do
+      job_offer = JobOffer.new(title: 'a title', is_active: true, user_id: owner.id)
+      repository.save(job_offer)
+      found_job_offer = repository.find(job_offer.id)
+      expect(found_job_offer.id).to eq(job_offer.id)
+    end
   end
 
   describe 'deactive_old_offers' do

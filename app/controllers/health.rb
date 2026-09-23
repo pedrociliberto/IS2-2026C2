@@ -14,7 +14,21 @@ JobVacancy::App.controllers :health do
   end
 
   get :reset do
+    JobApplicationRepository.new.delete_all
     JobOfferRepository.new.delete_all
     UserRepository.new.delete_all
+  end
+
+  post :date do
+    halt :not_found unless Padrino.env == :test
+
+    begin
+      parsed_date = parse_to_date(Date.parse(params[:date]))
+    rescue Date::Error
+      halt :bad_request
+    end
+
+    date_provider.fix_current_date(parsed_date)
+    status :ok
   end
 end

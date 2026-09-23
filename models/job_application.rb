@@ -1,21 +1,24 @@
 class JobApplication
   include ActiveModel::Validations
 
-  attr_accessor :applicant_email, :job_offer
+  attr_accessor :applicant, :job_offer, :id, :updated_on, :created_on
 
-  validates :applicant_email, :job_offer, presence: true
+  validates :applicant, :job_offer, presence: true
 
-  def initialize(email, offer)
-    @applicant_email = email
+  def initialize(applicant, offer, id = nil)
+    @applicant = applicant
     @job_offer = offer
+    @id = id
     validate!
   end
 
-  def self.create_for(email, offer)
-    JobApplication.new(email, offer)
+  def process(mailer)
+    mailer.send_contact_info_email(@applicant.email, @job_offer)
   end
 
-  def process
-    JobVacancy::App.deliver(:notification, :contact_info_email, self)
+  def ==(other)
+    other.is_a?(JobApplication) &&
+      @applicant == other.applicant &&
+      @job_offer == other.job_offer
   end
 end

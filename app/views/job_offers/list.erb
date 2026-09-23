@@ -16,7 +16,7 @@
 	</tr>
 	<% @offers.each do | offer| %>
 
-	<tr>
+	<tr data-title="<%= offer.title %>">
 		<td>
 			<%= offer.title %>
 		</td>

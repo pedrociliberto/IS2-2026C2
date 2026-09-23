@@ -1,3 +1,9 @@
+require_relative '../models/job_vacancy_system'
+require_relative '../spec/doubles/fixed_date_provider'
+require_relative '../models/date_provider/real_date_provider'
+require_relative 'mailers/mailer_adapter'
+Dir[File.join(__dir__, 'repositories', '*.rb')].sort.each { |file| require file }
+
 module JobVacancy
   class App < Padrino::Application
     register Padrino::Rendering
@@ -5,6 +11,19 @@ module JobVacancy
     register Padrino::Helpers
 
     enable :sessions
+
+    set :date_provider, Padrino.env == :test ? FixedDateProvider.new(Date.today) : RealDateProvider.new
+    set :job_vacancy_system,
+        JobVacancySystem.new(JobOfferRepository.new, JobApplicationRepository.new(date_provider), date_provider,
+                             MailerAdapter.new)
+
+    def job_vacancy_system
+      settings.job_vacancy_system
+    end
+
+    def date_provider
+      settings.date_provider
+    end
 
     Padrino.configure :development, :test do
       set :delivery_method, file: {

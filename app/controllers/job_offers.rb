@@ -25,9 +25,16 @@ JobVacancy::App.controllers :job_offers do
     render 'job_offers/edit'
   end
 
+  get :applicants, with: :offer_id do
+    @applicants = job_vacancy_system.applicants_for_job_offer(params[:offer_id])
+    render 'job_offers/applicants'
+  rescue StandardError => e
+    flash[:error] = e.message
+    redirect '/job_offers/my'
+  end
+
   get :apply, with: :offer_id do
-    @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
-    @job_application = JobApplicationForm.new
+    setup_apply_view(params[:offer_id])
     # TODO: validate the current user is the owner of the offer
     render 'job_offers/apply'
   end
@@ -38,12 +45,24 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :apply, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    applicant_email = params[:job_application_form][:applicant_email]
-    @job_application = JobApplication.create_for(applicant_email, @job_offer)
-    @job_application.process
+    @job_offer_id = params[:offer_id]
+    first_name = params[:job_application_form][:applicant_first_name]
+    last_name = params[:job_application_form][:applicant_last_name]
+    email = params[:job_application_form][:applicant_email]
+    birthdate = parse_to_date(params[:job_application_form][:applicant_birthdate])
+
+    job_vacancy_system.apply_to_job_offer(first_name, last_name, email, birthdate, @job_offer_id)
     flash[:success] = 'Contact information sent.'
     redirect '/job_offers'
+  rescue ActiveModel::ValidationError => e
+    setup_apply_view(@job_offer_id)
+    @errors = e.model.errors
+    flash.now[:error] = 'Please review the errors'
+    render 'job_offers/apply'
+  rescue StandardError => e
+    setup_apply_view(@job_offer_id)
+    flash.now[:error] = e.message
+    render 'job_offers/apply'
   end
 
   post :create do
@@ -88,11 +107,15 @@ JobVacancy::App.controllers :job_offers do
   end
 
   delete :destroy do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    if JobOfferRepository.new.destroy(@job_offer)
+    deleted = begin
+      job_vacancy_system.delete_job_offer(params[:offer_id])
+    rescue StandardError
+      nil
+    end
+    if deleted
       flash[:success] = 'Offer deleted'
     else
-      flash.now[:error] = 'Title is mandatory'
+      flash.now[:error] = 'Offer could not be deleted'
     end
     redirect 'job_offers/my'
   end

@@ -15,7 +15,7 @@
     }
   },
   "remoteEnv": {
-    "RACK_ENV": "test"
+    "RACK_ENV": "development"
   },
-  "postCreateCommand": "RACK_ENV=test bundle exec rake db:migrate"
+  "postCreateCommand": "RACK_ENV=development bundle exec rake db:migrate"
 }

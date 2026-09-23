@@ -1,0 +1,1 @@
+class ApplicantIsUnderAgeError < StandardError; end

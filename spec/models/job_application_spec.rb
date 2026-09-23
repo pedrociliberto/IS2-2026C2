@@ -1,41 +1,51 @@
 require 'spec_helper'
 
 describe JobApplication do
+  let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), Date.new(2026, 1, 1)) }
   let(:job_offer) { JobOffer.new(title: 'a title') }
+  let(:job_application) { described_class.new(applicant, job_offer) }
 
   describe 'valid?' do
-    it 'should be invalid when email is blank' do
-      check_validation(:applicant_email, "Applicant email can't be blank") do
-        described_class.create_for(nil, job_offer)
+    it 'should be invalid when applicant is blank' do
+      check_validation(:applicant, "Applicant can't be blank") do
+        described_class.new(nil, job_offer)
       end
     end
 
     it 'should be invalid when offer is blank' do
       check_validation(:job_offer, "Job offer can't be blank") do
-        described_class.create_for('applicant@test.com', nil)
+        described_class.new(applicant, nil)
       end
     end
   end
 
-  describe 'create_for' do
-    it 'should set applicant_email' do
-      email = 'applicant@test.com'
-      ja = described_class.create_for(email, job_offer)
-      expect(ja.applicant_email).to eq(email)
-    end
-
-    it 'should set job_offer' do
-      offer = job_offer
-      ja = described_class.create_for('applicant@test.com', offer)
-      expect(ja.job_offer).to eq(offer)
+  describe 'new' do
+    it 'should be valid when all required fields are provided' do
+      job_application = described_class.new(applicant, job_offer)
+      expect(job_application).to be_valid
     end
   end
 
   describe 'process' do
     it 'should deliver contact info notification' do
-      ja = described_class.create_for('applicant@test.com', job_offer)
-      expect(JobVacancy::App).to receive(:deliver).with(:notification, :contact_info_email, ja)
-      ja.process
+      mailer = instance_double(MailerAdapter)
+      expect(mailer).to receive(:send_contact_info_email).with(job_application.applicant.email,
+                                                               job_application.job_offer)
+      job_application.process(mailer)
+    end
+  end
+
+  describe '==' do
+    it 'should be equal to job application with same fields' do
+      another_job_application = described_class.new(applicant, job_offer)
+      expect(job_application).to eq(another_job_application)
+    end
+
+    it 'should not be equal to job application with different fields' do
+      another_applicant = Applicant.new('Alan', 'Turing', 'applicant@test.com', Date.new(1970, 1, 1),
+                                        Date.new(2026, 1, 1))
+      another_job_application = described_class.new(another_applicant, job_offer)
+      expect(job_application).not_to eq(another_job_application)
     end
   end
 end
