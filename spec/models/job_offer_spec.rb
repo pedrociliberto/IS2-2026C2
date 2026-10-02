@@ -33,4 +33,12 @@ describe JobOffer do
       expect(job_offer).not_to eq(another_job_offer)
     end
   end
+
+  it 'should be invalid when required experience is negative' do
+    data = { title: 'Web Programmers', location: 'New York', description: 'WP New Work', is_active: true,
+             user_id: 1, experience: -5 }
+    expect do
+      described_class.new(data)
+    end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
+  end
 end

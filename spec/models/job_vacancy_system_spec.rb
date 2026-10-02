@@ -26,7 +26,7 @@ describe JobVacancySystem do
     expect(created_job_offer).to eq(job_offer)
   end
 
-  xit 'raises an error when the required experience is a negative number' do
+  it 'raises an error when the required experience is a negative number' do
     owner = User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd')
     job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: -5, description: 'a nice job' }
     expect do

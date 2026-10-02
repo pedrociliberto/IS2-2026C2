@@ -11,7 +11,7 @@ class JobOffer
     @id = data[:id]
     @title = data[:title]
     @location = data[:location]
-    @experience = data[:experience] ? data[:experience].to_i : 0
+    @experience = convert_required_experience(data[:experience])
     @description = data[:description]
     @is_active = data[:is_active]
     @updated_on = data[:updated_on]
@@ -48,5 +48,14 @@ class JobOffer
       @description == other.description &&
       @is_active == other.is_active &&
       @user_id == other.user_id
+  end
+
+  private
+
+  def convert_required_experience(experience)
+    experience = experience ? experience.to_i : 0
+    raise MustBeNaturalNumberError, 'Must be a natural number' if experience.negative?
+
+    experience
   end
 end
