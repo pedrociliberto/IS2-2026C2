@@ -14,7 +14,7 @@ Feature: Job Offer Required Experience
     Scenario: RE2 - Required experience is 1 year
       When I create a new offer with 1 year of required experience
       Then I should see the offer created with 1 year of required experience
-    @wip
+
     Scenario: RE3 - Required experience is 0 years
       When I create a new offer with "0" years of required experience
       Then I should see the offer created with no required experience

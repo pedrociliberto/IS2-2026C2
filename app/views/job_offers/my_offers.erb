@@ -21,7 +21,11 @@
 			<%= offer.description %>
 		</td>		
 		<td>
-			<%= offer.experience %> <%= offer.experience == 1 ? 'year' : 'years' %>
+			<% if offer.experience.positive? %>
+				<%= offer.experience %> <%= offer.experience == 1 ? 'year' : 'years' %>
+			<% else %>
+				No experience required
+			<% end %>
 		</td>
 		<td>
 			<%= offer.is_active %>
