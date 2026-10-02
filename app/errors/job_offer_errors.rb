@@ -1,0 +1,1 @@
+class MustBeNaturalNumberError < StandardError; end

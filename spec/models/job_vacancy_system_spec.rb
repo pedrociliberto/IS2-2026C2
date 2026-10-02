@@ -3,6 +3,7 @@ require_relative '../doubles/mock_repository'
 require_relative '../doubles/fixed_date_provider'
 require_relative '../../app/errors/job_vacancy_system_errors'
 require_relative '../../app/errors/applicant_errors'
+require_relative '../../app/errors/job_offer_errors'
 
 describe JobVacancySystem do
   let(:provider) { FixedDateProvider.new(Date.new(2026, 1, 1)) }
@@ -23,6 +24,14 @@ describe JobVacancySystem do
     job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 5, description: 'a nice job' }
     created_job_offer = system.create_job_offer(job_offer_params, owner)
     expect(created_job_offer).to eq(job_offer)
+  end
+
+  xit 'raises an error when the required experience is a negative number' do
+    owner = User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd')
+    job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: -5, description: 'a nice job' }
+    expect do
+      system.create_job_offer(job_offer_params, owner)
+    end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'applies to a job offer with all required fields' do
