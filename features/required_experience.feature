@@ -10,7 +10,7 @@ Feature: Job Offer Required Experience
     Scenario: RE1 - Required experience is a natural number
       When I create a new offer with "5" years of required experience
       Then I should see the offer created with "5" years of required experience
-    @wip
+
     Scenario: RE2 - Required experience is 1 year
       When I create a new offer with 1 year of required experience
       Then I should see the offer created with 1 year of required experience

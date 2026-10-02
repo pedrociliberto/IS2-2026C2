@@ -21,7 +21,7 @@
 			<%= offer.description %>
 		</td>		
 		<td>
-			<%= offer.experience %> years
+			<%= offer.experience %> <%= offer.experience == 1 ? 'year' : 'years' %>
 		</td>
 		<td>
 			<%= offer.is_active %>
