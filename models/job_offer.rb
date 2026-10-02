@@ -2,7 +2,7 @@ class JobOffer
   include ActiveModel::Validations
 
   attr_accessor :id, :user, :user_id, :title,
-                :location, :description, :is_active,
+                :location, :experience, :description, :is_active,
                 :updated_on, :created_on
 
   validates :title, presence: true
@@ -11,6 +11,7 @@ class JobOffer
     @id = data[:id]
     @title = data[:title]
     @location = data[:location]
+    @experience = data[:experience]
     @description = data[:description]
     @is_active = data[:is_active]
     @updated_on = data[:updated_on]
@@ -43,6 +44,7 @@ class JobOffer
     other.is_a?(JobOffer) &&
       @title == other.title &&
       @location == other.location &&
+      @experience == other.experience &&
       @description == other.description &&
       @is_active == other.is_active &&
       @user_id == other.user_id

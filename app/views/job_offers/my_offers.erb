@@ -3,11 +3,12 @@
 	<tr>
 		<th>Title</th>
 		<th>Location</th>
+		<th>Required Experience</th>
 		<th>Description</th>
 		<th>Is active</th>
 		<th>Actions</th>
 	</tr>
-	<% @offers.each do | offer| %>
+	<% @offers.each do |offer| %>
 
 	<tr>
 			<td>
@@ -15,6 +16,9 @@
 		</td>
 		<td>
 			<%= offer.location %>
+		</td>
+		<td>
+			<%= offer.experience %> years
 		</td>
 		<td>
 			<%= offer.description %>
