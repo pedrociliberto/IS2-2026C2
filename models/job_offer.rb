@@ -11,7 +11,7 @@ class JobOffer
     @id = data[:id]
     @title = data[:title]
     @location = data[:location]
-    @experience = data[:experience]
+    @experience = data[:experience] ? data[:experience].to_i : 0
     @description = data[:description]
     @is_active = data[:is_active]
     @updated_on = data[:updated_on]

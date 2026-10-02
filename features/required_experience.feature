@@ -7,7 +7,6 @@ Feature: Job Offer Required Experience
     Given I am logged in as job offerer
 
   Rule: Required experience must be a natural number
-    @wip
     Scenario: RE1 - Required experience is a natural number
       When I create a new offer with "5" years of required experience
       Then I should see the offer created with "5" years of required experience

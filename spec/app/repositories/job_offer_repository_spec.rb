@@ -16,6 +16,13 @@ describe JobOfferRepository, :integration do
       found_job_offer = repository.find(job_offer.id)
       expect(found_job_offer.id).to eq(job_offer.id)
     end
+
+    it 'rescues required experience correctly' do
+      job_offer = JobOffer.new(title: 'a title', experience: 5, is_active: true, user_id: owner.id)
+      repository.save(job_offer)
+      found_job_offer = repository.find(job_offer.id)
+      expect(found_job_offer.experience).to eq(5)
+    end
   end
 
   describe 'deactive_old_offers' do
