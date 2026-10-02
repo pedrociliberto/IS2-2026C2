@@ -11,10 +11,18 @@ describe JobVacancySystem do
   let(:system) { described_class.new(job_offer_repository, MockRepository.new, provider, mailer) }
   let!(:job_offer) do
     owner = User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd')
-    job_offer = JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', description: 'a nice job')
+    job_offer = JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', experience: 5,
+                             description: 'a nice job')
     job_offer.owner = owner
     job_offer_repository.save(job_offer)
     job_offer
+  end
+
+  it 'creates a job offer with all required fields' do
+    owner = User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd')
+    job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 5, description: 'a nice job' }
+    created_job_offer = system.create_job_offer(job_offer_params, owner)
+    expect(created_job_offer).to eq(job_offer)
   end
 
   it 'applies to a job offer with all required fields' do

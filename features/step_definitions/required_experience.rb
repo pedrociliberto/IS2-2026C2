@@ -41,4 +41,3 @@ end
 Then(/^I should see an error message indicating the required experience cannot be greater than 40 years$/) do
   page.should have_content(REQUIRED_EXPERIENCE_TOO_HIGH_ERROR_MESSAGE)
 end
-

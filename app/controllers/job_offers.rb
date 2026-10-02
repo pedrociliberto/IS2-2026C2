@@ -66,12 +66,9 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :create do
-    job_offer = JobOffer.new(job_offer_params)
-    job_offer.owner = current_user
-    if JobOfferRepository.new.save(job_offer)
-      flash[:success] = 'Offer created'
-      redirect '/job_offers/my'
-    end
+    job_vacancy_system.create_job_offer(job_offer_params, current_user)
+    flash[:success] = 'Offer created'
+    redirect '/job_offers/my'
   rescue ActiveModel::ValidationError => e
     @job_offer = JobOfferForm.new
     @errors = e.model.errors

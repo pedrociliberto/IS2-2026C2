@@ -9,6 +9,13 @@ class JobVacancySystem
     @mailer = mailer
   end
 
+  def create_job_offer(job_offer_params, owner)
+    job_offer = JobOffer.new(job_offer_params)
+    job_offer.owner = owner
+    @job_offer_repository.save(job_offer)
+    job_offer
+  end
+
   def apply_to_job_offer(first_name, last_name, email, birthdate, job_offer_id)
     job_offer = rescue_job_offer(job_offer_id)
     decapitalized_email = decapitalize_email(email)
