@@ -1,4 +1,6 @@
 class JobOffer
+  MUST_BE_NATURAL_NUMBER_ERROR = 'Must be a natural number'.freeze
+
   include ActiveModel::Validations
 
   attr_accessor :id, :user, :user_id, :title,
@@ -11,7 +13,7 @@ class JobOffer
     @id = data[:id]
     @title = data[:title]
     @location = data[:location]
-    @experience = convert_required_experience(data[:experience])
+    @experience = validate_required_experience(data[:experience])
     @description = data[:description]
     @is_active = data[:is_active]
     @updated_on = data[:updated_on]
@@ -52,10 +54,31 @@ class JobOffer
 
   private
 
-  def convert_required_experience(experience)
-    experience = experience ? experience.to_i : 0
-    raise MustBeNaturalNumberError, 'Must be a natural number' if experience.negative?
+  def validate_required_experience(experience)
+    return 0 if experience.nil? || experience == '' # Temporal, para que no fallen los escenarios ya desarrollados.
 
-    experience
+    assert_required_experience_is_not_decimal(experience)
+    experience_as_a_number = convert_required_experience(experience)
+    assert_required_experience_is_not_negative(experience_as_a_number)
+
+    experience_as_a_number
+  end
+
+  def convert_required_experience(experience)
+    Integer(experience)
+  rescue ArgumentError, TypeError
+    raise_must_be_natural_number_error
+  end
+
+  def assert_required_experience_is_not_decimal(experience)
+    raise_must_be_natural_number_error if experience.is_a?(Float)
+  end
+
+  def assert_required_experience_is_not_negative(experience)
+    raise_must_be_natural_number_error if experience.negative?
+  end
+
+  def raise_must_be_natural_number_error
+    raise MustBeNaturalNumberError, MUST_BE_NATURAL_NUMBER_ERROR
   end
 end
