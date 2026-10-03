@@ -21,7 +21,7 @@ describe JobOfferRepository, :integration do
       job_offer = JobOffer.new(title: 'a title', experience: 5, is_active: true, user_id: owner.id)
       repository.save(job_offer)
       found_job_offer = repository.find(job_offer.id)
-      expect(found_job_offer.experience).to eq(5)
+      expect(found_job_offer.experience).to eq(JobOfferExperience.new(5))
     end
   end
 

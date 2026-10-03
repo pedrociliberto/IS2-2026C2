@@ -78,6 +78,13 @@ describe JobOffer do
     data = { title: 'Web Programmers', location: 'New York', description: 'WP New Work', is_active: true,
              user_id: 1 }
     job_offer = described_class.new(data)
-    expect(job_offer.experience).to eq(0)
+    expect(job_offer.experience).to eq(JobOfferExperience.new(0))
+  end
+
+  it 'should return the required years of experience' do
+    data = { title: 'Web Programmers', location: 'New York', description: 'WP New Work', is_active: true,
+             user_id: 1, experience: 5 }
+    job_offer = described_class.new(data)
+    expect(job_offer.required_experience).to eq(5)
   end
 end

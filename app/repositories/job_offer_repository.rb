@@ -37,7 +37,7 @@ class JobOfferRepository < BaseRepository
     {
       title: offer.title,
       location: offer.location,
-      experience: offer.experience,
+      experience: offer.required_experience,
       description: offer.description,
       is_active: offer.is_active,
       user_id: offer.owner&.id || offer.user_id

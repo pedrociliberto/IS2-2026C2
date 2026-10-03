@@ -68,7 +68,7 @@ describe JobVacancySystem do
   it 'creates a job offer when the required experience is not filled' do
     job_offer_params = { title: 'Web Programmer', location: 'a nice job', description: 'a nice job' }
     new_job_offer = system.create_job_offer(job_offer_params, owner)
-    expect(new_job_offer.experience).to eq(0)
+    expect(new_job_offer.experience).to eq(JobOfferExperience.new(0))
   end
 
   it 'applies to a job offer with all required fields' do
