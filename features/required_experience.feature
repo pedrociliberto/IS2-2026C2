@@ -18,7 +18,7 @@ Feature: Job Offer Required Experience
     Scenario: RE3 - Required experience is 0 years
       When I create a new offer with "0" years of required experience
       Then I should see the offer created with no required experience
-    @wip  
+ 
     Scenario: RE4 - Required experience is a negative number
       When I create a new offer with "-1" years of required experience
       Then I should see an error message indicating the required experience is not a natural number

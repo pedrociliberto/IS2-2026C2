@@ -74,6 +74,12 @@ JobVacancy::App.controllers :job_offers do
     @errors = e.model.errors
     flash.now[:error] = 'Please review the errors'
     render 'job_offers/new'
+  rescue StandardError => e
+    @job_offer = JobOfferForm.new
+    @errors = ActiveModel::Errors.new(@job_offer)
+    @errors.add(:experience, e.message)
+    flash.now[:error] = 'Please review the errors'
+    render 'job_offers/new'
   end
 
   post :update, with: :offer_id do
