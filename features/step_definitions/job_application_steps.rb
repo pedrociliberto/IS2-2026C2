@@ -4,9 +4,9 @@ ALREADY_APPLIED_MESSAGE = 'Already applied with this email'.freeze
 UNDERAGE_MESSAGE = 'Must be at least 18 years old to apply'.freeze
 
 Given('(A)(only a) {string} offer exists in the offers list') do |job_title|
-  @job_offer = JobOffer.new(title: job_title, location: 'a nice job', description: 'a nice job')
-  @job_offer.owner = UserRepository.new.first
-  @job_offer.is_active = true
+  user = UserRepository.new.first
+  details = JobOfferDetails.new(user, job_title, 'a nice job', 'a nice job')
+  @job_offer = JobOffer.new(details, true)
 
   JobOfferRepository.new.save @job_offer
 end

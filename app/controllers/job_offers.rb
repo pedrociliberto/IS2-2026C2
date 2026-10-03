@@ -66,7 +66,13 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :create do
-    job_vacancy_system.create_job_offer(job_offer_params, current_user)
+    job_vacancy_system.create_job_offer(
+      job_offer_params[:title],
+      job_offer_params[:location],
+      job_offer_params[:description],
+      job_offer_params[:experience],
+      current_user
+    )
     flash[:success] = 'Offer created'
     redirect '/job_offers/my'
   rescue ActiveModel::ValidationError => e
@@ -78,8 +84,14 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :update, with: :offer_id do
-    @job_offer = JobOffer.new(job_offer_params.merge(id: params[:offer_id]))
-    @job_offer.owner = current_user
+    details = JobOfferDetails.new(
+      current_user,
+      job_offer_params[:title],
+      job_offer_params[:location],
+      job_offer_params[:description],
+      job_offer_params[:experience]
+    )
+    @job_offer = JobOffer.new(details, nil, params[:offer_id])
 
     if JobOfferRepository.new.save(@job_offer)
       flash[:success] = 'Offer updated'

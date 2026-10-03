@@ -26,11 +26,26 @@ class JobOfferRepository < BaseRepository
   protected
 
   def load_object(a_record)
-    job_offer = super
-    # TODO: Eager load user to avoid N+1 queries
-    user = UserRepository.new.find(job_offer.user_id)
-    job_offer.owner = user
+    user = UserRepository.new.find(a_record[:user_id])
+    job_offer = build_job_offer(a_record, user)
+    assign_metadata(job_offer, a_record)
     job_offer
+  end
+
+  def build_job_offer(a_record, user)
+    details = JobOfferDetails.new(
+      user,
+      a_record[:title],
+      a_record[:location],
+      a_record[:description],
+      a_record[:experience]
+    )
+    JobOffer.new(details, a_record[:is_active], a_record[:id])
+  end
+
+  def assign_metadata(job_offer, a_record)
+    job_offer.updated_on = a_record[:updated_on]
+    job_offer.created_on = a_record[:created_on]
   end
 
   def changeset(offer)
@@ -40,7 +55,7 @@ class JobOfferRepository < BaseRepository
       experience: offer.required_experience,
       description: offer.description,
       is_active: offer.is_active,
-      user_id: offer.owner&.id || offer.user_id
+      user_id: offer.owner&.id
     }
   end
 end

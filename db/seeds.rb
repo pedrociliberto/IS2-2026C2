@@ -16,16 +16,10 @@ offer_repository = JobOfferRepository.new
 
 return unless offer_repository.all.count.zero?
 
-ruby_offer = JobOffer.new(title: 'Ruby Dev',
-                          location: 'Baires, Argentina',
-                          description: 'Remote',
-                          is_active: true)
-ruby_offer.owner = test_user
+ruby_details = JobOfferDetails.new(test_user, 'Ruby Dev', 'Baires, Argentina', 'Remote')
+ruby_offer = JobOffer.new(ruby_details, true)
 offer_repository.save ruby_offer
 
-node_offer = JobOffer.new(title: 'Node Dev',
-                          location: 'Rio, Brazil',
-                          description: 'Remote',
-                          is_active: true)
-node_offer.owner = test_user
+node_details = JobOfferDetails.new(test_user, 'Node Dev', 'Rio, Brazil', 'Remote')
+node_offer = JobOffer.new(node_details, true)
 offer_repository.save node_offer

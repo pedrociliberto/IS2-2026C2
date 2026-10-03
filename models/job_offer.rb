@@ -1,38 +1,50 @@
-require_relative '../models/job_offer_experience'
+require_relative '../models/job_offer_details'
 
 class JobOffer
-  NO_REQUIRED_EXPERIENCE = 0
-  THRESHOLD_REQUIRED_EXPERIENCE = 40
-  MUST_BE_NATURAL_NUMBER_ERROR = 'Must be a natural number'.freeze
-  CANT_BE_GREATER_THAN_40_YEARS_ERROR = "Can't be greater than 40 years".freeze
-
   include ActiveModel::Validations
 
-  attr_accessor :id, :user, :user_id, :title,
-                :location, :experience, :description, :is_active,
-                :updated_on, :created_on
+  attr_accessor :id, :is_active, :updated_on, :created_on
+  attr_reader :details
 
   validates :title, presence: true
 
-  def initialize(data = {})
-    @id = data[:id]
-    @title = data[:title]
-    @location = data[:location]
-    @experience = JobOfferExperience.new(data[:experience])
-    @description = data[:description]
-    @is_active = data[:is_active]
-    @updated_on = data[:updated_on]
-    @created_on = data[:created_on]
-    @user_id = data[:user_id]
+  def initialize(details, is_active = nil, id = nil)
+    @details = details
+    @is_active = is_active
+    @id = id
     validate!
+  end
+
+  def title
+    @details.title
+  end
+
+  def location
+    @details.location
+  end
+
+  def description
+    @details.description
+  end
+
+  def experience
+    @details.experience
   end
 
   def owner
     user
   end
 
-  def owner=(a_user)
-    self.user = a_user
+  def user
+    @details.user
+  end
+
+  def user_id
+    @details.user_id
+  end
+
+  def required_experience
+    @details.required_experience
   end
 
   def activate
@@ -47,17 +59,9 @@ class JobOffer
     (Date.today - updated_on) >= 30
   end
 
-  def required_experience
-    experience.years
-  end
-
   def ==(other)
     other.is_a?(JobOffer) &&
-      @title == other.title &&
-      @location == other.location &&
-      @experience == other.experience &&
-      @description == other.description &&
-      @is_active == other.is_active &&
-      @user_id == other.user_id
+      @details == other.details &&
+      @is_active == other.is_active
   end
 end

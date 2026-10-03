@@ -2,7 +2,8 @@ require 'spec_helper'
 
 describe JobApplication do
   let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), Date.new(2026, 1, 1)) }
-  let(:job_offer) { JobOffer.new(title: 'a title') }
+  let(:owner) { User.new(id: 1, name: 'Alan', email: 'alan@turing.com') }
+  let(:job_offer) { JobOffer.new(JobOfferDetails.new(owner, 'a title')) }
   let(:job_application) { described_class.new(applicant, job_offer) }
 
   describe 'valid?' do

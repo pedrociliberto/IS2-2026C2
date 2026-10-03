@@ -9,7 +9,7 @@ describe JobApplicationRepository, :integration do
   end
 
   let(:job_offer) do
-    job_offer = JobOffer.new(title: 'a title', user_id: user.id)
+    job_offer = JobOffer.new(JobOfferDetails.new(user, 'a title'))
     JobOfferRepository.new.save(job_offer)
     job_offer
   end

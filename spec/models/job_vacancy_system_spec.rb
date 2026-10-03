@@ -14,60 +14,49 @@ describe JobVacancySystem do
   end
   let(:owner) { User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd') }
   let!(:job_offer) do
-    job_offer = JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', experience: 5,
-                             description: 'a nice job')
-    job_offer.owner = owner
+    details = JobOfferDetails.new(owner, 'Web Programmer', 'a nice job', 'a nice job', 5)
+    job_offer = JobOffer.new(details, nil, 1)
     job_offer_repository.save(job_offer)
     job_offer
   end
 
   it 'creates a job offer with all required fields' do
-    job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 5, description: 'a nice job' }
-    created_job_offer = system.create_job_offer(job_offer_params, owner)
+    created_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, owner)
     expect(created_job_offer).to eq(job_offer)
   end
 
   it 'raises an error when the required experience is a negative number' do
-    job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: -5, description: 'a nice job' }
     expect do
-      system.create_job_offer(job_offer_params, owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', -5, owner)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'raises an error when the required experience is a decimal number' do
-    job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 5.5, description: 'a nice job' }
     expect do
-      system.create_job_offer(job_offer_params, owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5.5, owner)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'raises an error when the required experience is not a number' do
-    job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 'five',
-                         description: 'a nice job' }
     expect do
-      system.create_job_offer(job_offer_params, owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 'five', owner)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'raises an error when the required experience is greater than 40 years' do
-    job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 41,
-                         description: 'a nice job' }
     expect do
-      system.create_job_offer(job_offer_params, owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 41, owner)
     end.to raise_error(MustBeLowerThanThresholdError, "Can't be greater than 40 years")
   end
 
   it 'creates a job offer when the required experience is exactly 40 years' do
-    job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 40,
-                         description: 'a nice job' }
     expect do
-      system.create_job_offer(job_offer_params, owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 40, owner)
     end.not_to raise_error
   end
 
   it 'creates a job offer when the required experience is not filled' do
-    job_offer_params = { title: 'Web Programmer', location: 'a nice job', description: 'a nice job' }
-    new_job_offer = system.create_job_offer(job_offer_params, owner)
+    new_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', nil, owner)
     expect(new_job_offer.experience).to eq(JobOfferExperience.new(0))
   end
 

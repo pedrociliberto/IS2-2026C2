@@ -9,9 +9,9 @@ class JobVacancySystem
     @mailer = mailer
   end
 
-  def create_job_offer(job_offer_params, owner)
-    job_offer = JobOffer.new(job_offer_params)
-    job_offer.owner = owner
+  def create_job_offer(title, location, description, experience, owner)
+    details = JobOfferDetails.new(owner, title, location, description, experience)
+    job_offer = JobOffer.new(details)
     @job_offer_repository.save(job_offer)
     job_offer
   end
