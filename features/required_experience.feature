@@ -40,7 +40,7 @@ Feature: Job Offer Required Experience
     Scenario: RE8 - Required experience is exactly 40 years
       When I create a new offer with "40" years of required experience
       Then I should see the offer created with "40" years of required experience
-    @wip
+
     Scenario: RE9 - Required experience is greater than 40 years
       When I create a new offer with "41" years of required experience
       Then I should see an error message indicating the required experience cannot be greater than 40 years

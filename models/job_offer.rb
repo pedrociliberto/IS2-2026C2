@@ -1,5 +1,7 @@
 class JobOffer
+  THRESHOLD_REQUIRED_EXPERIENCE = 40
   MUST_BE_NATURAL_NUMBER_ERROR = 'Must be a natural number'.freeze
+  CANT_BE_GREATER_THAN_40_YEARS_ERROR = "Can't be greater than 40 years".freeze
 
   include ActiveModel::Validations
 
@@ -60,6 +62,7 @@ class JobOffer
     assert_required_experience_is_not_decimal(experience)
     experience_as_a_number = convert_required_experience(experience)
     assert_required_experience_is_not_negative(experience_as_a_number)
+    assert_required_experience_is_lower_than_threshold(experience_as_a_number)
 
     experience_as_a_number
   end
@@ -76,6 +79,13 @@ class JobOffer
 
   def assert_required_experience_is_not_negative(experience)
     raise_must_be_natural_number_error if experience.negative?
+  end
+
+  def assert_required_experience_is_lower_than_threshold(experience)
+    if experience >= THRESHOLD_REQUIRED_EXPERIENCE
+      raise MustBeLowerThanThresholdError,
+            CANT_BE_GREATER_THAN_40_YEARS_ERROR
+    end
   end
 
   def raise_must_be_natural_number_error

@@ -57,4 +57,12 @@ describe JobOffer do
       described_class.new(data)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
+
+  it 'should be invalid when required experience is greater than 40 years' do
+    data = { title: 'Web Programmers', location: 'New York', description: 'WP New Work', is_active: true,
+             user_id: 1, experience: 41 }
+    expect do
+      described_class.new(data)
+    end.to raise_error(MustBeLowerThanThresholdError, "Can't be greater than 40 years")
+  end
 end
