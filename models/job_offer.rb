@@ -66,7 +66,7 @@ class JobOffer
 
   def convert_required_experience(experience)
     Integer(experience)
-  rescue ArgumentError, TypeError
+  rescue StandardError
     raise_must_be_natural_number_error
   end
 

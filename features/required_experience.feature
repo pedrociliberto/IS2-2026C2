@@ -26,7 +26,7 @@ Feature: Job Offer Required Experience
     Scenario: RE5 - Required experience is a decimal number
       When I create a new offer with "2.5" years of required experience
       Then I should see an error message indicating the required experience is not a natural number
-    @wip
+
     Scenario: RE6 - Required experience is not a number
       When I create a new offer with "five" years of required experience
       Then I should see an error message indicating the required experience is not a natural number
