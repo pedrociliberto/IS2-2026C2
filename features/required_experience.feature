@@ -32,8 +32,8 @@ Feature: Job Offer Required Experience
       Then I should see an error message indicating the required experience is not a natural number
 
   Rule: Required experience must not be greater than 40 years
-    @wip  
-    Scenario: RE7 - Required experience is less than 40 years
+
+    Scenario: RE7 - Required experience is lower than 40 years
       When I create a new offer with "39" years of required experience
       Then I should see the offer created with "39" years of required experience
     @wip
