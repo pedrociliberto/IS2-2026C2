@@ -13,17 +13,16 @@ Feature: Registration Strong Password
   @wip
     Scenario: SP2 - Password is shorter than 10 characters
       When I register with password "Pass12"
-      Then I should see an error message
+      Then I should see an error message indicating the password is not strong enough
     
   Rule: Password must contain at least one uppercase letter
   @wip
     Scenario: SP3 - Password contains no uppercase letters
       When I register with password "longpassword12"
-      Then I should see an error message
+      Then I should see an error message indicating the password is not strong enough
 
   Rule: Password must contain at least one digit
   @wip
     Scenario: SP4 - Password contains no digits
       When I register with password "LongPassword"
-      Then I should see an error message
-
+      Then I should see an error message indicating the password is not strong enough
