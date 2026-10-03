@@ -46,7 +46,6 @@ Feature: Job Offer Required Experience
       Then I should see an error message indicating the required experience cannot be greater than 40 years
 
   Rule: Required experience is optional
-    @wip
     Scenario: RE10 - Required experience defaults to 0 years if not filled
       When I create a new offer without required experience
       Then I should see the offer created with no required experience

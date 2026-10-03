@@ -73,4 +73,11 @@ describe JobOffer do
       described_class.new(data)
     end.not_to raise_error
   end
+
+  it 'should be valid when required experience is not filled' do
+    data = { title: 'Web Programmers', location: 'New York', description: 'WP New Work', is_active: true,
+             user_id: 1 }
+    job_offer = described_class.new(data)
+    expect(job_offer.experience).to eq(0)
+  end
 end

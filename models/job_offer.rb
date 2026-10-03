@@ -1,4 +1,5 @@
 class JobOffer
+  NO_REQUIRED_EXPERIENCE = 0
   THRESHOLD_REQUIRED_EXPERIENCE = 40
   MUST_BE_NATURAL_NUMBER_ERROR = 'Must be a natural number'.freeze
   CANT_BE_GREATER_THAN_40_YEARS_ERROR = "Can't be greater than 40 years".freeze
@@ -57,7 +58,7 @@ class JobOffer
   private
 
   def validate_required_experience(experience)
-    return 0 if experience.nil? || experience == '' # Temporal, para que no fallen los escenarios ya desarrollados.
+    return NO_REQUIRED_EXPERIENCE if experience_not_filled?(experience)
 
     assert_required_experience_is_not_decimal(experience)
     experience_as_a_number = convert_required_experience(experience)
@@ -65,6 +66,10 @@ class JobOffer
     assert_required_experience_is_lower_than_threshold(experience_as_a_number)
 
     experience_as_a_number
+  end
+
+  def experience_not_filled?(experience)
+    experience.nil? || experience.to_s.strip.empty?
   end
 
   def convert_required_experience(experience)
