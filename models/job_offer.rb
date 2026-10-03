@@ -82,7 +82,7 @@ class JobOffer
   end
 
   def assert_required_experience_is_lower_than_threshold(experience)
-    if experience >= THRESHOLD_REQUIRED_EXPERIENCE
+    if experience > THRESHOLD_REQUIRED_EXPERIENCE
       raise MustBeLowerThanThresholdError,
             CANT_BE_GREATER_THAN_40_YEARS_ERROR
     end

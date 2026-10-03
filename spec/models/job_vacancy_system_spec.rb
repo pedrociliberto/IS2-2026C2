@@ -57,6 +57,14 @@ describe JobVacancySystem do
     end.to raise_error(MustBeLowerThanThresholdError, "Can't be greater than 40 years")
   end
 
+  it 'creates a job offer when the required experience is exactly 40 years' do
+    job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 40,
+                         description: 'a nice job' }
+    expect do
+      system.create_job_offer(job_offer_params, owner)
+    end.not_to raise_error
+  end
+
   it 'applies to a job offer with all required fields' do
     job_application = system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
     expected_job_application = JobApplication.new(

@@ -65,4 +65,12 @@ describe JobOffer do
       described_class.new(data)
     end.to raise_error(MustBeLowerThanThresholdError, "Can't be greater than 40 years")
   end
+
+  it 'should be valid when required experience is exactly 40 years' do
+    data = { title: 'Web Programmers', location: 'New York', description: 'WP New Work', is_active: true,
+             user_id: 1, experience: 40 }
+    expect do
+      described_class.new(data)
+    end.not_to raise_error
+  end
 end
