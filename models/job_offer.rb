@@ -1,3 +1,5 @@
+require_relative '../models/job_offer_experience'
+
 class JobOffer
   NO_REQUIRED_EXPERIENCE = 0
   THRESHOLD_REQUIRED_EXPERIENCE = 40

@@ -18,4 +18,11 @@ JobVacancy::App.helpers do
     flash[:error] = e.message
     redirect '/job_offers'
   end
+
+  def render_new_with_errors(errors)
+    @job_offer = JobOfferForm.new
+    @errors = errors
+    flash.now[:error] = 'Please review the errors'
+    render 'job_offers/new'
+  end
 end
