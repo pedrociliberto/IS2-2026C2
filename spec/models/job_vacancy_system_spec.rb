@@ -8,10 +8,12 @@ require_relative '../../app/errors/job_offer_errors'
 describe JobVacancySystem do
   let(:provider) { FixedDateProvider.new(Date.new(2026, 1, 1)) }
   let(:job_offer_repository) { MockRepository.new }
-  let(:mailer) { instance_double(MailerAdapter, send_contact_info_email: true) }
-  let(:system) { described_class.new(job_offer_repository, MockRepository.new, provider, mailer) }
+  let(:system) do
+    mailer = instance_double(MailerAdapter, send_contact_info_email: true)
+    described_class.new(job_offer_repository, MockRepository.new, provider, mailer)
+  end
+  let(:owner) { User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd') }
   let!(:job_offer) do
-    owner = User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd')
     job_offer = JobOffer.new(id: 1, title: 'Web Programmer', location: 'a nice job', experience: 5,
                              description: 'a nice job')
     job_offer.owner = owner
@@ -20,14 +22,12 @@ describe JobVacancySystem do
   end
 
   it 'creates a job offer with all required fields' do
-    owner = User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd')
     job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 5, description: 'a nice job' }
     created_job_offer = system.create_job_offer(job_offer_params, owner)
     expect(created_job_offer).to eq(job_offer)
   end
 
   it 'raises an error when the required experience is a negative number' do
-    owner = User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd')
     job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: -5, description: 'a nice job' }
     expect do
       system.create_job_offer(job_offer_params, owner)
@@ -35,7 +35,6 @@ describe JobVacancySystem do
   end
 
   it 'raises an error when the required experience is a decimal number' do
-    owner = User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd')
     job_offer_params = { title: 'Web Programmer', location: 'a nice job', experience: 5.5, description: 'a nice job' }
     expect do
       system.create_job_offer(job_offer_params, owner)
