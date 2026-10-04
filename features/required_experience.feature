@@ -49,3 +49,9 @@ Feature: Job Offer Required Experience
     Scenario: RE10 - Required experience defaults to 0 years if not filled
       When I create a new offer without required experience
       Then I should see the offer created with no required experience
+
+  Scenario: RE11 - Required experience is shown in the offers list
+      Given I create a new offer with "5" years of required experience
+      When I activate the offer
+      And I access the offers list page
+      Then I should see the offer with "5" years of required experience

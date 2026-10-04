@@ -22,6 +22,10 @@ When(/^I create a new offer with "(.*?)" as the title$/) do |title|
   click_button('Create')
 end
 
+When(/^I activate the offer$/) do
+  click_button('Activate')
+end
+
 Then(/^I should see a offer created confirmation message$/) do
   page.should have_content(OFFER_CREATED_MESSAGE)
 end

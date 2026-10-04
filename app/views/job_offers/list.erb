@@ -12,6 +12,7 @@
 		<th>Title</th>
 		<th>Location</th>
 		<th>Description</th>
+		<th>Required Experience</th>
 		<th>Actions</th>
 	</tr>
 	<% @offers.each do | offer| %>
@@ -25,6 +26,13 @@
 		</td>
 		<td>
 			<%= offer.description %>
+		</td>
+		<td>
+			<% if offer.required_experience.positive? %>
+				<%= offer.required_experience %> <%= offer.required_experience == 1 ? 'year' : 'years' %>
+			<% else %>
+				No experience required
+			<% end %>
 		</td>		
 		<td>
 			<%= link_to 'Apply', url_for(:job_offers, :apply, :offer_id => offer.id), :class => "btn btn-primary" %>
