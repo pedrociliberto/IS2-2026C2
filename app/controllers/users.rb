@@ -22,5 +22,9 @@ JobVacancy::App.controllers :users do
       flash.now[:error] = 'Passwords do not match'
       render 'users/new'
     end
+  rescue PasswordError
+    @user = User.new
+    flash.now[:error] = 'Password must contain at least: 10 characters, 1 uppercase letter (A-Z), 1 number (0-9).'
+    render 'users/new'
   end
 end
