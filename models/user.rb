@@ -4,6 +4,7 @@ class User
   attr_accessor :id, :name, :email, :crypted_password, :updated_on, :created_on
 
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
+  MIN_LEN_PASSWORD = 10
 
   validates :name, :crypted_password, presence: true
   validates :email, presence: true, format: { with: VALID_EMAIL_REGEX,
@@ -31,6 +32,15 @@ class User
   private
 
   def validate_password(password)
-    raise PasswordError if !password.nil? && password.length < 10
+    return if password.nil?
+    raise PasswordError unless long_enough?(password) && has_uppercase?(password)
+  end
+
+  def long_enough?(password)
+    password.length >= MIN_LEN_PASSWORD
+  end
+
+  def has_uppercase?(password)
+    password.match?(/[A-Z]/)
   end
 end

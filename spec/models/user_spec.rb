@@ -44,14 +44,14 @@ describe User do
         .to raise_error(PasswordError)
     end
 
-    xit 'should raise error if password has no uppercase letters' do
+    it 'should raise error if password has no uppercase letters' do
       expect { described_class.new(name: 'John Doe', email: 'john', password: 'longpassword12') }
         .to raise_error(PasswordError)
     end
   end
 
   describe 'has password?' do
-    let(:password) { 'large_password' }
+    let(:password) { 'Large_password1' }
     let(:user) do
       described_class.new(password:,
                           email: 'john.doe@someplace.com',
