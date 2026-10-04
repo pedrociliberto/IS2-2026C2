@@ -133,4 +133,19 @@ describe JobVacancySystem do
     expect(user).to have_attributes(name: 'John Doe', email: 'johndoe@example.com')
     expect(user.has_password?('Password123')).to be true
   end
+
+  it 'does not register a user with a password shorter than 10 characters' do
+    expect { system.register_user(name: 'John Doe', email: 'johndoe@example.com', password: 'Pass123') }
+      .to raise_error(PasswordError)
+  end
+
+  it 'does not register a user with a password without uppercase letters' do
+    expect { system.register_user(name: 'John Doe', email: 'johndoe@example.com', password: 'password123') }
+      .to raise_error(PasswordError)
+  end
+
+  it 'does not register a user with a password without digits' do
+    expect { system.register_user(name: 'John Doe', email: 'johndoe@example.com', password: 'PasswordABC') }
+      .to raise_error(PasswordError)
+  end
 end
