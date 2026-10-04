@@ -33,7 +33,7 @@ class User
 
   def validate_password(password)
     return if password.nil?
-    raise PasswordError unless long_enough?(password) && has_uppercase?(password)
+    raise PasswordError unless long_enough?(password) && has_uppercase?(password) && has_number?(password)
   end
 
   def long_enough?(password)
@@ -42,5 +42,9 @@ class User
 
   def has_uppercase?(password)
     password.match?(/[A-Z]/)
+  end
+
+  def has_number?(password)
+    password.match?(/[0-9]/)
   end
 end

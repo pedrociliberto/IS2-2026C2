@@ -22,7 +22,7 @@ Feature: Registration Strong Password
       Then I should see an error message indicating the password is not strong enough
 
   Rule: Password must contain at least one digit
-  @wip
+  
     Scenario: SP4 - Password contains no digits
       When I register with password "LongPassword"
       Then I should see an error message indicating the password is not strong enough

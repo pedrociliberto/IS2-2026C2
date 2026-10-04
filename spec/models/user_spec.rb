@@ -49,7 +49,7 @@ describe User do
         .to raise_error(PasswordError)
     end
 
-    xit 'should raise error if password has no numbers' do
+    it 'should raise error if password has no numbers' do
       expect { described_class.new(name: 'John Doe', email: 'john', password: 'Longpassword') }
         .to raise_error(PasswordError)
     end
