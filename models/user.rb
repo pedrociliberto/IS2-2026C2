@@ -20,9 +20,17 @@ class User
                         end
     @updated_on = data[:updated_on]
     @created_on = data[:created_on]
+
+    validate_password(data[:password])
   end
 
   def has_password?(password)
     Crypto.decrypt(crypted_password) == password
+  end
+
+  private
+
+  def validate_password(password)
+    raise PasswordError if !password.nil? && password.length < 10
   end
 end

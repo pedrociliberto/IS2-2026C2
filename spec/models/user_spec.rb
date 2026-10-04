@@ -38,13 +38,13 @@ describe User do
     end
   end
 
-  xit "should raise error if password's length is less than 10" do
+  it "should raise error if password's length is less than 10" do
     expect { described_class.new(name: 'John Doe', email: 'john', password: 'short') }
       .to raise_error(PasswordError)
   end
 
   describe 'has password?' do
-    let(:password) { 'password' }
+    let(:password) { 'large_password' }
     let(:user) do
       described_class.new(password:,
                           email: 'john.doe@someplace.com',
