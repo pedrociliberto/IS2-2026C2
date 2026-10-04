@@ -38,9 +38,16 @@ describe User do
     end
   end
 
-  it "should raise error if password's length is less than 10" do
-    expect { described_class.new(name: 'John Doe', email: 'john', password: 'short') }
-      .to raise_error(PasswordError)
+  describe 'password validation' do
+    it "should raise error if password's length is less than 10" do
+      expect { described_class.new(name: 'John Doe', email: 'john', password: 'short') }
+        .to raise_error(PasswordError)
+    end
+
+    xit 'should raise error if password has no uppercase letters' do
+      expect { described_class.new(name: 'John Doe', email: 'john', password: 'longpassword12') }
+        .to raise_error(PasswordError)
+    end
   end
 
   describe 'has password?' do
