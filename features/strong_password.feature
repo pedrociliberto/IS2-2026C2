@@ -4,7 +4,7 @@ Feature: Registration Strong Password
   I want to register with a strong password
 
   Rule: Password must comply with all security requirements
-  @wip
+  
     Scenario: SP1 - Password complies with all requirements
       When I register with password "LongPassword12"
       Then I should see a successful registration message
