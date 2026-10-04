@@ -7,8 +7,8 @@ class User
   VALID_PASSWORD_REGEX = /\A(?=.*[A-Z])(?=.*[0-9]).{10,}\z/
 
   validates :name, :crypted_password, presence: true
-  validates :email, presence: true, format: { with: VALID_EMAIL_REGEX,
-                                              message: 'invalid' }
+  validates :email, format: { with: VALID_EMAIL_REGEX,
+                              message: 'invalid format' }
 
   def initialize(name, email, crypted_password)
     @name = name
@@ -18,8 +18,12 @@ class User
   end
 
   def self.register(name, email, password)
+    user = User.new(name, email, Crypto.encrypt(password))
     validate_password(password)
-    User.new(name, email, Crypto.encrypt(password))
+    user
+  rescue ActiveModel::ValidationError => e
+    e.model.errors.add(:base, 'Password invalid format') unless password.to_s.match?(VALID_PASSWORD_REGEX)
+    raise e
   end
 
   def has_password?(password)
