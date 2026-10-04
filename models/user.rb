@@ -22,6 +22,7 @@ class User
     @updated_on = data[:updated_on]
     @created_on = data[:created_on]
 
+    validate!
     validate_password(data[:password])
   end
 

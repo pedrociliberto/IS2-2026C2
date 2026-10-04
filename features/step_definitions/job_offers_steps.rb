@@ -10,8 +10,8 @@ end
 
 Given(/^I am logged in as job offerer$/) do
   visit '/login'
-  fill_in('user[email]', with: 'offerer@test.com')
-  fill_in('user[password]', with: 'Large_Passw0rd!1')
+  fill_in('user_form[email]', with: 'offerer@test.com')
+  fill_in('user_form[password]', with: 'Large_Passw0rd!1')
   click_button('Login')
   page.should have_content('offerer@test.com')
 end

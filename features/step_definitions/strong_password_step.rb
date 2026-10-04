@@ -6,10 +6,10 @@ DEFAULT_EMAIL = 'user1234@test.com'.freeze
 
 When(/^I register with password "(.*?)"$/) do |password|
   visit '/register'
-  fill_in('user[name]', with: DEFAULT_NAME)
-  fill_in('user[email]', with: DEFAULT_EMAIL)
-  fill_in('user[password]', with: password)
-  fill_in('user[password_confirmation]', with: password)
+  fill_in('user_form[name]', with: DEFAULT_NAME)
+  fill_in('user_form[email]', with: DEFAULT_EMAIL)
+  fill_in('user_form[password]', with: password)
+  fill_in('user_form[password_confirmation]', with: password)
   click_button('Create')
 end
 

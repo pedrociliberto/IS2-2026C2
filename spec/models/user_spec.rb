@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 describe User do
-  subject(:user) { described_class.new({}) }
+  subject(:user) { described_class.new(name: 'John', email: 'john@doe.com', password: 'Large_password1') }
 
   describe 'model' do
     it { is_expected.to respond_to(:id) }
@@ -12,45 +12,39 @@ describe User do
 
   describe 'valid?' do
     it 'should be false when name is blank' do
-      user = described_class.new(email: 'john.doe@someplace.com',
-                                 crypted_password: 'a_secure_passWord!')
-      expect(user.valid?).to eq false
-      expect(user.errors).to have_key(:name)
+      expect { described_class.new(email: 'john.doe@someplace.com', password: 'Large_password1') }
+        .to raise_error(ActiveModel::ValidationError) { |e| expect(e.model.errors).to have_key(:name) }
     end
 
-    it 'should be false when email is not valid' do
-      user = described_class.new(name: 'John Doe', email: 'john',
-                                 crypted_password: 'a_secure_passWord!')
-      expect(user.valid?).to eq false
-      expect(user.errors).to have_key(:email)
+    it 'should be invalid when email is not valid' do
+      expect { described_class.new(name: 'John Doe', email: 'john', password: 'Large_password1') }
+        .to raise_error(ActiveModel::ValidationError) { |e| expect(e.model.errors).to have_key(:email) }
     end
 
-    it 'should be false when password is blank' do
-      user = described_class.new(name: 'John Doe', email: 'john')
-      expect(user.valid?).to eq false
-      expect(user.errors).to have_key(:crypted_password)
+    it 'should be invalid when password is blank' do
+      expect { described_class.new(name: 'John Doe', email: 'john@doe.com') }
+        .to raise_error(ActiveModel::ValidationError) { |e| expect(e.model.errors).to have_key(:crypted_password) }
     end
 
-    it 'should be true when all field are valid' do
-      user = described_class.new(name: 'John Doe', email: 'john@doe.com',
-                                 crypted_password: 'a_secure_passWord!')
-      expect(user.valid?).to eq true
+    it 'should be valid when all fields are valid' do
+      expect { described_class.new(name: 'John Doe', email: 'john@doe.com', password: 'Large_password1') }
+        .not_to raise_error
     end
   end
 
   describe 'password validation' do
     it "should raise error if password's length is less than 10" do
-      expect { described_class.new(name: 'John Doe', email: 'john', password: 'Short1') }
+      expect { described_class.new(name: 'John Doe', email: 'john@doe.com', password: 'Short1') }
         .to raise_error(PasswordError)
     end
 
     it 'should raise error if password has no uppercase letters' do
-      expect { described_class.new(name: 'John Doe', email: 'john', password: 'longpassword12') }
+      expect { described_class.new(name: 'John Doe', email: 'john@doe.com', password: 'longpassword12') }
         .to raise_error(PasswordError)
     end
 
     it 'should raise error if password has no numbers' do
-      expect { described_class.new(name: 'John Doe', email: 'john', password: 'Longpassword') }
+      expect { described_class.new(name: 'John Doe', email: 'john@doe.com', password: 'Longpassword') }
         .to raise_error(PasswordError)
     end
   end
