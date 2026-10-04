@@ -1,7 +1,11 @@
 require 'spec_helper'
 
 describe JobOfferDetails do
-  let(:owner) { User.new(id: 1, name: 'Alan', email: 'alan@turing.com', password: 'Securepwd5') }
+  let(:owner) do
+    user = User.register('Alan', 'alan@turing.com', 'Securepwd5')
+    user.id = 1
+    user
+  end
   let(:details) { described_class.new(owner, 'Web Programmers', 'New York', 'WP New Work', 5) }
 
   describe 'attributes' do

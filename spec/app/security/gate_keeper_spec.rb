@@ -7,7 +7,7 @@ describe GateKeeper do
   let(:invalid_password) { 'invalid_pwd' }
 
   let(:current_user) do
-    user = User.new(name: 'Joe', email: 'joe@doe.com', password: valid_password)
+    user = User.register('Joe', 'joe@doe.com', valid_password)
     UserRepository.new.save(user)
     user
   end

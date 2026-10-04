@@ -4,7 +4,7 @@ describe JobOfferRepository, :integration do
   let(:repository) { described_class.new }
 
   let(:owner) do
-    user = User.new(name: 'Joe', email: 'joe@doe.com', crypted_password: 'secure_pwd')
+    user = User.register('Joe', 'joe@doe.com', 'Large_secure_pwd1')
     UserRepository.new.save(user)
     user
   end

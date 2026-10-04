@@ -4,7 +4,7 @@ describe UserRepository, :integration do
   let(:repository) { described_class.new }
 
   it 'should find by email' do
-    joe_user = User.new(name: 'Joe', email: 'joe@doe.com', password: 'Securepwd5')
+    joe_user = User.register('Joe', 'joe@doe.com', 'Securepwd5')
     repository.save(joe_user)
 
     found_user = repository.find_by_email(joe_user.email)
@@ -15,7 +15,7 @@ describe UserRepository, :integration do
 
   it 'should retrieve all users' do
     initial_user_count = repository.all.size
-    some_user = User.new(name: 'Joe', email: 'joe@doe.com', password: 'Securepwd5')
+    some_user = User.register('Joe', 'joe@doe.com', 'Large_secure_pwd1')
     repository.save(some_user)
 
     users = repository.all

@@ -16,4 +16,12 @@ class UserRepository < BaseRepository
       email: user.email
     }
   end
+
+  def load_object(row)
+    user = User.new(row[:name], row[:email], row[:crypted_password])
+    user.id = row[:id]
+    user.created_on = row[:created_on]
+    user.updated_on = row[:updated_on]
+    user
+  end
 end

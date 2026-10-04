@@ -12,7 +12,7 @@ describe JobVacancySystem do
     mailer = instance_double(MailerAdapter, send_contact_info_email: true)
     described_class.new(job_offer_repository, MockRepository.new, MockRepository.new, provider, mailer)
   end
-  let(:owner) { User.new(name: 'Alan', email: 'alan@turing.com', password: 'Securepwd5') }
+  let(:owner) { User.register('Alan', 'alan@turing.com', 'Securepwd5') }
   let!(:job_offer) do
     details = JobOfferDetails.new(owner, 'Web Programmer', 'a nice job', 'a nice job', 5)
     job_offer = JobOffer.new(details, nil, 1)
@@ -128,24 +128,24 @@ describe JobVacancySystem do
   end
 
   it 'registers a user with valid data' do
-    user = system.register_user(name: 'John Doe', email: 'johndoe@example.com', password: 'Password123')
+    user = system.register_user('John Doe', 'johndoe@example.com', 'Password123')
 
     expect(user).to have_attributes(name: 'John Doe', email: 'johndoe@example.com')
     expect(user.has_password?('Password123')).to be true
   end
 
   it 'does not register a user with a password shorter than 10 characters' do
-    expect { system.register_user(name: 'John Doe', email: 'johndoe@example.com', password: 'Pass123') }
+    expect { system.register_user('John Doe', 'johndoe@example.com', 'Pass123') }
       .to raise_error(PasswordError)
   end
 
   it 'does not register a user with a password without uppercase letters' do
-    expect { system.register_user(name: 'John Doe', email: 'johndoe@example.com', password: 'password123') }
+    expect { system.register_user('John Doe', 'johndoe@example.com', 'password123') }
       .to raise_error(PasswordError)
   end
 
   it 'does not register a user with a password without digits' do
-    expect { system.register_user(name: 'John Doe', email: 'johndoe@example.com', password: 'PasswordABC') }
+    expect { system.register_user('John Doe', 'johndoe@example.com', 'PasswordABC') }
       .to raise_error(PasswordError)
   end
 end

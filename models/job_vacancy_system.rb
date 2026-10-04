@@ -10,8 +10,8 @@ class JobVacancySystem
     @mailer = mailer
   end
 
-  def register_user(user_data)
-    user = User.new(user_data)
+  def register_user(name, email, password)
+    user = User.register(name, email, password)
     @user_repository.save(user)
     user
   end

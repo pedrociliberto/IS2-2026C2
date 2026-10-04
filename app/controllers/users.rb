@@ -8,8 +8,7 @@ JobVacancy::App.controllers :users do
     password_confirmation = params[:user_form][:password_confirmation]
     params[:user_form].reject! { |k, _| k == 'password_confirmation' }
 
-    user = User.new(params[:user_form])
-
+    user = User.register(params[:user_form][:name], params[:user_form][:email], params[:user_form][:password])
     if params[:user_form][:password] != password_confirmation
       @user = UserForm.new
       flash.now[:error] = 'Passwords do not match'
