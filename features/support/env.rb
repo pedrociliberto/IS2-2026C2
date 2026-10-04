@@ -23,7 +23,7 @@ unless user_repository.all.count.positive?
   user = User.new(
     email: 'offerer@test.com',
     name: 'Offerer',
-    password: 'Passw0rd!'
+    password: 'Large_Passw0rd!1'
   )
 
   user_repository.save(user)

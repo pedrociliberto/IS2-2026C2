@@ -17,7 +17,7 @@ A Docker compose setup is provided with the project, to use it you just need to 
 3. Run **_RACK_ENV=development bundle exec rake db:migrate db:seed_**, to setup the development database
 4. Run **_bundle exec padrino start -p 3000 -h 0.0.0.0_**, to start the application
 
-For authenticating as an offerer you can use the credentials offerer@test.com / Passw0rd!
+For authenticating as an offerer you can use the credentials offerer@test.com / Large_Passw0rd!1
 
 ## Running in Production mode
 

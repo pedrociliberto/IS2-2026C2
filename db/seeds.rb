@@ -5,7 +5,7 @@ user_repository = UserRepository.new
 unless user_repository.all.count.positive?
   test_user = User.new(email: 'offerer@test.com',
                        name: 'Offerer',
-                       password: 'Passw0rd!')
+                       password: 'Large_Passw0rd!1')
 
   user_repository.save test_user
 end
