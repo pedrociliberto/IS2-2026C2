@@ -37,4 +37,10 @@ class MockRepository
         element.job_offer == job_offer
     end
   end
+
+  def find_by_email(email)
+    @elements.values.find do |element|
+      element.respond_to?(:email) && element.email == email
+    end
+  end
 end

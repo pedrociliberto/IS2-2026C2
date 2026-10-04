@@ -10,7 +10,7 @@ describe JobVacancySystem do
   let(:job_offer_repository) { MockRepository.new }
   let(:system) do
     mailer = instance_double(MailerAdapter, send_contact_info_email: true)
-    described_class.new(job_offer_repository, MockRepository.new, provider, mailer)
+    described_class.new(job_offer_repository, MockRepository.new, MockRepository.new, provider, mailer)
   end
   let(:owner) { User.new(name: 'Alan', email: 'alan@turing.com', crypted_password: 'secure_pwd') }
   let!(:job_offer) do
@@ -125,5 +125,12 @@ describe JobVacancySystem do
 
     expect(system.rescue_job_offer(1)).to be_nil
     expect(system.applicants_for_job_offer(1)).to be_empty
+  end
+
+  it 'registers a user with valid data' do
+    user = system.register_user(name: 'John Doe', email: 'johndoe@example.com', password: 'Password123')
+
+    expect(user).to have_attributes(name: 'John Doe', email: 'johndoe@example.com')
+    expect(user.has_password?('Password123')).to be true
   end
 end
