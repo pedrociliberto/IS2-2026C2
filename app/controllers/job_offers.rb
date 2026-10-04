@@ -76,11 +76,11 @@ JobVacancy::App.controllers :job_offers do
     flash[:success] = 'Offer created'
     redirect '/job_offers/my'
   rescue ActiveModel::ValidationError => e
-    render_new_with_errors(e.model.errors)
+    render_with_errors('job_offers/new', e.model.errors)
   rescue StandardError => e
     errors = ActiveModel::Errors.new(JobOfferForm.new)
     errors.add(:experience, e.message)
-    render_new_with_errors(errors)
+    render_with_errors('job_offers/new', errors)
   end
 
   post :update, with: :offer_id do
@@ -98,10 +98,11 @@ JobVacancy::App.controllers :job_offers do
       redirect '/job_offers/my'
     end
   rescue ActiveModel::ValidationError => e
-    @job_offer = JobOfferForm.new
-    @errors = e.model.errors
-    flash.now[:error] = 'Please review the errors'
-    render 'job_offers/edit'
+    render_with_errors('job_offers/edit', e.model.errors)
+  rescue StandardError => e
+    errors = ActiveModel::Errors.new(JobOfferForm.new)
+    errors.add(:experience, e.message)
+    render_with_errors('job_offers/edit', errors)
   end
 
   put :activate, with: :offer_id do
