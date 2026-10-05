@@ -21,43 +21,51 @@ describe JobVacancySystem do
   end
 
   it 'creates a job offer with all required fields' do
-    created_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, owner)
+    created_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 10, 1),
+                                                owner)
     expect(created_job_offer).to eq(job_offer)
   end
 
   it 'raises an error when the required experience is a negative number' do
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', -5, owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', -5, Date.new(2026, 10, 1), owner)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'raises an error when the required experience is a decimal number' do
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5.5, owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5.5, Date.new(2026, 10, 1), owner)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'raises an error when the required experience is not a number' do
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 'five', owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 'five', Date.new(2026, 10, 1), owner)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'raises an error when the required experience is greater than 40 years' do
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 41, owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 41, Date.new(2026, 10, 1), owner)
     end.to raise_error(MustBeLowerThanThresholdError, "Can't be greater than 40 years")
   end
 
   it 'creates a job offer when the required experience is exactly 40 years' do
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 40, owner)
+      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 40, Date.new(2026, 10, 1), owner)
     end.not_to raise_error
   end
 
   it 'creates a job offer when the required experience is not filled' do
-    new_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', nil, owner)
+    new_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', nil, Date.new(2026, 10, 1),
+                                            owner)
     expect(new_job_offer.experience).to eq(JobOfferExperience.new(0))
+  end
+
+  xit 'creates a job offer with a future expiration date' do
+    new_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 10, 1),
+                                            owner)
+    expect(new_job_offer.expiration_date).to eq(Date.new(2026, 10, 1))
   end
 
   it 'applies to a job offer with all required fields' do

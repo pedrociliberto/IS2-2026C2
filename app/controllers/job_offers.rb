@@ -71,6 +71,7 @@ JobVacancy::App.controllers :job_offers do
       job_offer_params[:location],
       job_offer_params[:description],
       job_offer_params[:experience],
+      job_offer_params[:expiration_date],
       current_user
     )
     flash[:success] = 'Offer created'
