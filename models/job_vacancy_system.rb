@@ -16,10 +16,10 @@ class JobVacancySystem
     user
   end
 
-  def create_job_offer(title, location, description, experience, _expiration_date, owner)  # rubocop:disable Metrics/ParameterLists
-    # valid_expiration_date = JobOfferExpirationDate.new(expiration_date, @date_provider.current_date)
+  def create_job_offer(title, location, description, experience, expiration_date, owner)  # rubocop:disable Metrics/ParameterLists
+    _valid_expiration_date = JobOfferExpirationDate.new(expiration_date, @date_provider.current_date)
     details = JobOfferDetails.new(owner, title, location, description, experience)
-    job_offer = JobOffer.new(details)
+    job_offer = JobOffer.new(details) # Debería recibir expiration_date y current_date
     @job_offer_repository.save(job_offer)
     job_offer
   end
