@@ -7,6 +7,9 @@
   <%= f.label :experience, :caption => "Required years of experience" %>
   <%= f.text_field :experience, :class => "input-block-level" %>
 	<%= errors_for(@errors, :experience) %>
+  <%= f.label :expiration_date %>
+  <%= f.date_field :expiration_date, :class => "input-block-level" %>
+	<%= errors_for(@errors, :expiration_date) %>
   <%= f.label :description %>
   <%= f.text_area :description, :class => "input-block-level" %>
 	<%= errors_for(@errors, :description) %>
