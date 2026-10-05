@@ -8,7 +8,7 @@ Feature: Job offer expiration date
     And Today is "2026-10-01"
 
   Rule: The offer must have a valid expiration date
-    @wip
+
     Scenario: JOED1 - Offer is created with a future expiration date
       When I create a new offer with expiration date "2026-10-15"
       Then I should see an offer created with expiration date "2026-10-15"

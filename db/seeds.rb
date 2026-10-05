@@ -15,9 +15,9 @@ offer_repository = JobOfferRepository.new
 return unless offer_repository.all.count.zero?
 
 ruby_details = JobOfferDetails.new(test_user, 'Ruby Dev', 'Baires, Argentina', 'Remote')
-ruby_offer = JobOffer.new(ruby_details, true)
+ruby_offer = JobOffer.new(ruby_details, Date.new(2026, 1, 10), Date.new(2026, 1, 10), true)
 offer_repository.save ruby_offer
 
 node_details = JobOfferDetails.new(test_user, 'Node Dev', 'Rio, Brazil', 'Remote')
-node_offer = JobOffer.new(node_details, true)
+node_offer = JobOffer.new(node_details, Date.new(2026, 1, 10), Date.new(2026, 1, 10), true)
 offer_repository.save node_offer

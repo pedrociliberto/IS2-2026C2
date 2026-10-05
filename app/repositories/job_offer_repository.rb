@@ -40,8 +40,8 @@ class JobOfferRepository < BaseRepository
       a_record[:description],
       a_record[:experience]
     )
-    # Manejar correctamente:
-    JobOffer.new(details, Date.new(2026, 1, 10), Date.new(2026, 1, 1), a_record[:is_active], a_record[:id])
+    JobOffer.new(details, a_record[:expiration_date], a_record[:expiration_date] - 1, a_record[:is_active],
+                 a_record[:id])
   end
 
   def assign_metadata(job_offer, a_record)
@@ -54,6 +54,7 @@ class JobOfferRepository < BaseRepository
       title: offer.title,
       location: offer.location,
       experience: offer.required_experience,
+      expiration_date: offer.expiration_date,
       description: offer.description,
       is_active: offer.is_active,
       user_id: offer.owner&.id
