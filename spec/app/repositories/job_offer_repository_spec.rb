@@ -11,13 +11,14 @@ describe JobOfferRepository, :integration do
 
   describe 'find' do
     it 'finds a job offer by id' do
-      job_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title'))
+      job_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title'), Date.new(2026, 1, 10), Date.new(2026, 1, 1))
       repository.save(job_offer)
       expect(repository.find(job_offer.id).id).to eq(job_offer.id)
     end
 
     it 'rescues required experience correctly' do
-      job_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title', nil, nil, 5))
+      job_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title', nil, nil, 5), Date.new(2026, 1, 10),
+                               Date.new(2026, 1, 1))
       repository.save(job_offer)
       expect(repository.find(job_offer.id).experience).to eq(JobOfferExperience.new(5))
     end
@@ -25,14 +26,16 @@ describe JobOfferRepository, :integration do
 
   describe 'deactive_old_offers' do
     let!(:today_offer) do
-      today_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title'), true)
+      today_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title'), Date.new(2026, 1, 10), Date.new(2026, 1, 1),
+                                 true)
       today_offer.updated_on = Date.today
       repository.save(today_offer)
       today_offer
     end
 
     let!(:thirty_day_offer) do
-      thirty_day_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title'), true)
+      thirty_day_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title'), Date.new(2026, 1, 10),
+                                      Date.new(2026, 1, 1), true)
       thirty_day_offer.updated_on = Date.today - 45
       repository.save(thirty_day_offer)
       thirty_day_offer

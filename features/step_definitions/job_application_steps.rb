@@ -6,7 +6,7 @@ UNDERAGE_MESSAGE = 'Must be at least 18 years old to apply'.freeze
 Given('(A)(only a) {string} offer exists in the offers list') do |job_title|
   user = UserRepository.new.first
   details = JobOfferDetails.new(user, job_title, 'a nice job', 'a nice job')
-  @job_offer = JobOffer.new(details, true)
+  @job_offer = JobOffer.new(details, Date.new(2026, 10, 1), Date.new(2026, 1, 1), true, 1)
 
   JobOfferRepository.new.save @job_offer
 end

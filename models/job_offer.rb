@@ -1,4 +1,5 @@
 require_relative '../models/job_offer_details'
+require_relative '../models/job_offer_expiration_date'
 
 class JobOffer
   include ActiveModel::Validations
@@ -8,8 +9,9 @@ class JobOffer
 
   validates :title, presence: true
 
-  def initialize(details, is_active = nil, id = nil)
+  def initialize(details, expiration_date, current_date, is_active = nil, id = nil)
     @details = details
+    @expiration_date = JobOfferExpirationDate.new(expiration_date, current_date)
     @is_active = is_active
     @id = id
     validate!
@@ -29,6 +31,10 @@ class JobOffer
 
   def experience
     @details.experience
+  end
+
+  def expiration_date
+    @expiration_date.expiration_date
   end
 
   def owner
@@ -62,6 +68,7 @@ class JobOffer
   def ==(other)
     other.is_a?(JobOffer) &&
       @details == other.details &&
+      @expiration_date.expiration_date == other.expiration_date &&
       @is_active == other.is_active
   end
 end

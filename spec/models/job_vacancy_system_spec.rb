@@ -15,7 +15,7 @@ describe JobVacancySystem do
   let(:owner) { User.register_with_strong_password('Alan', 'alan@turing.com', 'Securepwd5') }
   let!(:job_offer) do
     details = JobOfferDetails.new(owner, 'Web Programmer', 'a nice job', 'a nice job', 5)
-    job_offer = JobOffer.new(details, nil, 1)
+    job_offer = JobOffer.new(details, Date.new(2026, 10, 1), Date.new(2026, 1, 1), nil, 1)
     job_offer_repository.save(job_offer)
     job_offer
   end
@@ -62,7 +62,7 @@ describe JobVacancySystem do
     expect(new_job_offer.experience).to eq(JobOfferExperience.new(0))
   end
 
-  xit 'creates a job offer with a future expiration date' do
+  it 'creates a job offer with a future expiration date' do
     new_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 10, 1),
                                             owner)
     expect(new_job_offer.expiration_date).to eq(Date.new(2026, 10, 1))

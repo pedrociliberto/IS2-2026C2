@@ -1,9 +1,11 @@
 require 'spec_helper'
 
 describe JobOfferExpirationDate do
+  let(:job_offer_expiration_date) { described_class.new(Date.new(2026, 1, 10), Date.new(2026, 1, 1)) }
+  let(:current_date) { Date.new(2026, 1, 1) }
+  let(:expiration_date) { Date.new(2026, 1, 10) }
+
   it 'should be created with a future expiration date' do
-    current_date = Date.new(2026, 1, 1)
-    expiration_date = Date.new(2026, 1, 10)
     expect { described_class.new(expiration_date, current_date) }.not_to raise_error
   end
 end
