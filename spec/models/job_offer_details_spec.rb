@@ -2,7 +2,7 @@ require 'spec_helper'
 
 describe JobOfferDetails do
   let(:owner) do
-    user = User.register('Alan', 'alan@turing.com', 'Securepwd5')
+    user = User.register_with_strong_password('Alan', 'alan@turing.com', 'Securepwd5')
     user.id = 1
     user
   end

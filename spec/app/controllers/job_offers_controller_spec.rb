@@ -2,7 +2,7 @@ require 'integration_spec_helper'
 
 describe 'JobOffersController' do
   let(:current_user) do
-    user = User.register('Joe', 'joe@doe.com', 'Large_password1')
+    user = User.register_with_strong_password('Joe', 'joe@doe.com', 'Large_password1')
     UserRepository.new.save(user)
     user
   end

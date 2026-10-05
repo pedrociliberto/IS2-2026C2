@@ -12,7 +12,7 @@ describe JobVacancySystem do
     mailer = instance_double(MailerAdapter, send_contact_info_email: true)
     described_class.new(job_offer_repository, MockRepository.new, MockRepository.new, provider, mailer)
   end
-  let(:owner) { User.register('Alan', 'alan@turing.com', 'Securepwd5') }
+  let(:owner) { User.register_with_strong_password('Alan', 'alan@turing.com', 'Securepwd5') }
   let!(:job_offer) do
     details = JobOfferDetails.new(owner, 'Web Programmer', 'a nice job', 'a nice job', 5)
     job_offer = JobOffer.new(details, nil, 1)

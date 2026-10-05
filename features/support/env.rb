@@ -20,7 +20,7 @@ end
 
 user_repository = UserRepository.new
 unless user_repository.all.count.positive?
-  user = User.register('Offerer', 'offerer@test.com', 'Large_Passw0rd!1')
+  user = User.register_with_strong_password('Offerer', 'offerer@test.com', 'Large_Passw0rd!1')
 
   user_repository.save(user)
 end

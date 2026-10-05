@@ -11,7 +11,7 @@ class JobVacancySystem
   end
 
   def register_user(name, email, password)
-    user = User.register(name, email, password)
+    user = User.register_with_strong_password(name, email, password)
     @user_repository.save(user)
     user
   end

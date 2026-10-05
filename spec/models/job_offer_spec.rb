@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 describe JobOffer do
-  let(:owner) { User.register('Alan', 'alan@turing.com', 'Securepwd5') }
+  let(:owner) { User.register_with_strong_password('Alan', 'alan@turing.com', 'Securepwd5') }
   let(:details) { JobOfferDetails.new(owner, 'Web Programmers', 'New York', 'WP New Work') }
   let(:job_offer) { described_class.new(details, true) }
 

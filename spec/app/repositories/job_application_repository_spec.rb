@@ -3,7 +3,7 @@ require 'integration_spec_helper'
 describe JobApplicationRepository, :integration do
   let(:repository) { described_class.new(FixedDateProvider.new(Date.today)) }
   let(:user) do
-    user = User.register('Joe', 'joe@doe.com', 'Large_secure_pwd1')
+    user = User.register_with_strong_password('Joe', 'joe@doe.com', 'Large_secure_pwd1')
     UserRepository.new.save(user)
     user
   end
