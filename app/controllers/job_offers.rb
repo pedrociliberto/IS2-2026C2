@@ -125,6 +125,13 @@ JobVacancy::App.controllers :job_offers do
     render 'job_offers/inquire'
   end
 
+  post :inquire, with: :offer_id do
+    form = params[:job_offer_inquiry_form]
+    job_vacancy_system.inquire(params[:offer_id], form[:name], form[:last_name], form[:email], form[:description])
+    flash[:success] = 'Inquiry sent'
+    redirect '/job_offers'
+  end
+
   delete :destroy do
     deleted = begin
       job_vacancy_system.delete_job_offer(params[:offer_id])

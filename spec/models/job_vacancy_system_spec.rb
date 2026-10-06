@@ -6,12 +6,13 @@ require_relative '../../app/errors/applicant_errors'
 require_relative '../../app/errors/job_offer_errors'
 
 describe JobVacancySystem do
+  subject(:system) do
+    described_class.new(job_offer_repository, MockRepository.new, MockRepository.new, provider, mailer)
+  end
+
   let(:provider) { FixedDateProvider.new(Date.new(2026, 1, 1)) }
   let(:job_offer_repository) { MockRepository.new }
   let(:mailer) { instance_double(MailerAdapter, send_contact_info_email: true, send_inquiry_email: true) }
-  let(:system) do
-    described_class.new(job_offer_repository, MockRepository.new, MockRepository.new, provider, mailer)
-  end
   let(:owner) { User.register_with_strong_password('Alan', 'alan@turing.com', 'Securepwd5') }
   let!(:job_offer) do
     details = JobOfferDetails.new(owner, 'Web Programmer', 'a nice job', 'a nice job', 5)

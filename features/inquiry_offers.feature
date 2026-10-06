@@ -8,7 +8,7 @@ Feature: Job Offer Inquiry
     Given there is an offer "Java Developer" created by a job offerer
     And I am on the inquiry page of the offer "Java Developer"
 
-  @wip
+  
   Rule: All fields are required
     Scenario: CO1 - All fields are filled
       When I inquire with name "Juan", last name "Allegri", email "juan.allegri@gmail.com" and description "Is the position remote?"
