@@ -7,15 +7,13 @@ describe JobApplicationRepository, :integration do
     UserRepository.new.save(user)
     user
   end
-
   let(:job_offer) do
     job_offer = JobOffer.new(JobOfferDetails.new(user, 'a title'), Date.new(2026, 1, 10), Date.new(2026, 1, 1))
     JobOfferRepository.new.save(job_offer)
     job_offer
   end
-
   let(:applicant) { Applicant.new('John', 'Doe', 'applicant@test.com', Date.new(1970, 1, 1), Date.new(2026, 1, 1)) }
-  let(:job_application) { JobApplication.new(applicant, job_offer) }
+  let(:job_application) { JobApplication.new(applicant, job_offer, Date.new(2026, 1, 1)) }
 
   it 'should find by id' do
     repository.save(job_application)

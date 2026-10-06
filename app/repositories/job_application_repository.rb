@@ -25,7 +25,7 @@ class JobApplicationRepository < BaseRepository
     job_offer = JobOfferRepository.new.find(a_record[:offer_id])
     applicant = Applicant.new(a_record[:first_name], a_record[:last_name], a_record[:email], a_record[:birthdate],
                               @date_provider.current_date)
-    JobApplication.new(applicant, job_offer, a_record[:id])
+    JobApplication.new(applicant, job_offer, @date_provider.current_date, a_record[:id])
   end
 
   def changeset(job_application)

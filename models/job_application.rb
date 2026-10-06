@@ -5,9 +5,10 @@ class JobApplication
 
   validates :applicant, :job_offer, presence: true
 
-  def initialize(applicant, offer, id = nil)
+  def initialize(applicant, offer, current_date, id = nil)
     @applicant = applicant
     @job_offer = offer
+    @current_date = current_date
     @id = id
     validate!
   end
