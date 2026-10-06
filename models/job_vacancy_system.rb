@@ -55,6 +55,12 @@ class JobVacancySystem
     @job_offer_repository.destroy(job_offer)
   end
 
+  def inquire(job_offer_id, name, last_name, email, description)
+    job_offer = rescue_job_offer(job_offer_id)
+    inquiry = JobOfferInquiry.new(job_offer, name, last_name, email, description)
+    inquiry.process(@mailer)
+  end
+
   private
 
   def rescue_applications_by_job_offer(job_offer)

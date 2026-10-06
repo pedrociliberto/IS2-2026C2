@@ -8,8 +8,8 @@ require_relative '../../app/errors/job_offer_errors'
 describe JobVacancySystem do
   let(:provider) { FixedDateProvider.new(Date.new(2026, 1, 1)) }
   let(:job_offer_repository) { MockRepository.new }
+  let(:mailer) { instance_double(MailerAdapter, send_contact_info_email: true, send_inquiry_email: true) }
   let(:system) do
-    mailer = instance_double(MailerAdapter, send_contact_info_email: true)
     described_class.new(job_offer_repository, MockRepository.new, MockRepository.new, provider, mailer)
   end
   let(:owner) { User.register_with_strong_password('Alan', 'alan@turing.com', 'Securepwd5') }
@@ -155,5 +155,10 @@ describe JobVacancySystem do
   it 'does not register a user with a password without digits' do
     expect { system.register_user('John Doe', 'johndoe@example.com', 'PasswordABC') }
       .to raise_error(PasswordError)
+  end
+
+  it 'sends the inquiry to the owner of the job offer' do
+    expect(mailer).to receive(:send_inquiry_email).with(job_offer, an_instance_of(JobOfferInquiry))
+    system.inquire(1, 'Juan', 'Allegri', 'juan.allegri@gmail.com', 'Is the position remote?')
   end
 end
