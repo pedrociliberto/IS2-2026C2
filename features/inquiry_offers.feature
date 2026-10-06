@@ -24,7 +24,7 @@ Feature: Job Offer Inquiry
       Then I should see an error message indicating that fields cannot be left empty
       And the job offerer should not receive an email
 
-    @wip
+    
     Scenario: CO3 - Last name is missing
       When I inquire with name "Juan", last name "", email "juan.allegri@gmail.com" and description "Is the position remote?"
       Then I should see an error message indicating that fields cannot be left empty
