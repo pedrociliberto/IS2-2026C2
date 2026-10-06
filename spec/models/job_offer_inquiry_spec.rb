@@ -38,4 +38,10 @@ describe JobOfferInquiry do
       described_class.new(job_offer, 'Juan', 'Allegri', '', 'Is the position remote?')
     end
   end
+
+  it 'is invalid when description is blank' do
+    check_validation(:description, "Description can't be blank") do
+      described_class.new(job_offer, 'Juan', 'Allegri', 'juan.allegri@gmail.com', '')
+    end
+  end
 end

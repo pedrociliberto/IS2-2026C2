@@ -2,7 +2,7 @@ class JobOfferInquiry
   include ActiveModel::Validations
   attr_reader :job_offer, :name, :last_name, :email, :description
 
-  validates :name, :last_name, :email, presence: true
+  validates :name, :last_name, :email, :description, presence: true
 
   def initialize(job_offer, name, last_name, email, description)
     @job_offer = job_offer
