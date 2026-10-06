@@ -50,4 +50,10 @@ describe JobOfferInquiry do
       described_class.new(job_offer, 'Juan', 'Allegri', 'juan.allegri@gmail.com', 'a' * 501)
     end
   end
+
+  it 'is invalid when description has only white-space characters' do
+    check_validation(:description, "Description can't be blank") do
+      described_class.new(job_offer, 'Juan', 'Allegri', 'juan.allegri@gmail.com', ' ' * 250)
+    end
+  end
 end
