@@ -44,4 +44,10 @@ describe JobOfferInquiry do
       described_class.new(job_offer, 'Juan', 'Allegri', 'juan.allegri@gmail.com', '')
     end
   end
+
+  it 'is invalid when description is longer than 500 characters' do
+    check_validation(:description, 'Description cannot be longer than 500 characters') do
+      described_class.new(job_offer, 'Juan', 'Allegri', 'juan.allegri@gmail.com', 'a' * 501)
+    end
+  end
 end

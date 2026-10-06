@@ -2,7 +2,11 @@ class JobOfferInquiry
   include ActiveModel::Validations
   attr_reader :job_offer, :name, :last_name, :email, :description
 
+  LONG_DESCRIPTION_ERROR = 'cannot be longer than 500 characters'.freeze
+  MAX_DESCRIPTION_LEN = 500
+
   validates :name, :last_name, :email, :description, presence: true
+  validates :description, length: { maximum: MAX_DESCRIPTION_LEN, message: LONG_DESCRIPTION_ERROR }
 
   def initialize(job_offer, name, last_name, email, description)
     @job_offer = job_offer
