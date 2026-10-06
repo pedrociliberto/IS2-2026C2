@@ -87,7 +87,7 @@ describe JobVacancySystem do
     end.to raise_error(ExpirationDateInPastError, 'Must be a date after today')
   end
 
-  xit 'raises an error when creating a job offer without an expiration date' do
+  it 'raises an error when creating a job offer without an expiration date' do
     expect do
       system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, nil, owner)
     end.to raise_error(ActiveModel::ValidationError)

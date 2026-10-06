@@ -32,7 +32,6 @@ Feature: Job offer expiration date
       Then I should see the offer with expiration date "2026-10-15" in my offers list
 
   Rule: The expiration date is a mandatory field
-    @wip
     Scenario: JOED6 - Offer is not created without an expiration date
       When I create a new offer with expiration date ""
       Then I should see an error message

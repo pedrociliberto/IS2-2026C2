@@ -7,7 +7,7 @@ class JobOffer
   attr_accessor :id, :is_active, :updated_on, :created_on
   attr_reader :details
 
-  validates :title, presence: true
+  validates :title, :expiration_date, presence: true
 
   def initialize(details, expiration_date, current_date, is_active = nil, id = nil)
     @details = details

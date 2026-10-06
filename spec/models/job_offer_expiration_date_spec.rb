@@ -24,4 +24,9 @@ describe JobOfferExpirationDate do
       described_class.new(Date.new(2026, 1, 1), current_date)
     end.to raise_error(ExpirationDateInPastError, 'Must be a date after today')
   end
+
+  it 'expiration date should be nil when created without it' do
+    job_offer_expiration_date = described_class.new(nil, current_date)
+    expect(job_offer_expiration_date.expiration_date).to be_nil
+  end
 end
