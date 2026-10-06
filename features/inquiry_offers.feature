@@ -42,7 +42,6 @@ Feature: Job Offer Inquiry
 
   Rule: Description must not be longer than 500 characters
 
-    @wip
     Scenario: CO6 - Description is exactly 500 characters long
       When I inquire with a description of 500 characters
       Then I should see an inquiry sent confirmation message
