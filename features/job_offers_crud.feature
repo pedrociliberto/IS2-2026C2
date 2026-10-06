@@ -5,6 +5,7 @@ Feature: Job Offers CRUD
 
   Background:
   	Given I am logged in as job offerer
+    And Today is "2025-01-01"
 
   Scenario: JO1 - Create new offer
     When I create a new offer with "Programmer vacancy" as the title

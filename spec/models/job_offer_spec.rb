@@ -95,7 +95,7 @@ describe JobOffer do
     end.not_to raise_error
   end
 
-  xit 'should be invalid when created with an expiration date in the past' do
+  it 'should be invalid when created with an expiration date in the past' do
     details = JobOfferDetails.new(owner, 'Web Programmers', 'New York', 'WP New Work', 5)
     expect do
       described_class.new(details, Date.new(2025, 9, 20), Date.new(2026, 1, 1))

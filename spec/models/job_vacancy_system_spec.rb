@@ -75,7 +75,7 @@ describe JobVacancySystem do
     expect(new_job_offer.expiration_date).to eq(Date.new(2026, 1, 2))
   end
 
-  xit 'raises an error when creating a job offer with an expiration date in the past' do
+  it 'raises an error when creating a job offer with an expiration date in the past' do
     expect do
       system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2025, 9, 20), owner)
     end.to raise_error(ExpirationDateInPastError, 'Must be a date after today')

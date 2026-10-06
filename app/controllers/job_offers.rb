@@ -92,8 +92,8 @@ JobVacancy::App.controllers :job_offers do
       job_offer_params[:description],
       job_offer_params[:experience]
     )
-    @job_offer = JobOffer.new(details, job_offer_params[:expiration_date], date_provider.current_date, nil,
-                              params[:offer_id])
+    @job_offer = JobOffer.new(details, parse_to_date(job_offer_params[:expiration_date]), date_provider.current_date,
+                              nil, params[:offer_id])
 
     if JobOfferRepository.new.save(@job_offer)
       flash[:success] = 'Offer updated'

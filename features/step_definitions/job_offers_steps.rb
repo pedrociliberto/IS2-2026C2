@@ -4,6 +4,8 @@ OFFER_DELETED_MESSAGE = 'Offer deleted'.freeze
 REGISTRATION_MENU = 'register'.freeze
 JOB_OFFERS_MENU = 'Job offers'.freeze
 
+EXPIRATION_DATE = '2026-01-01'.freeze
+
 When(/^I browse the default page$/) do
   visit '/'
 end
@@ -19,7 +21,7 @@ end
 When(/^I create a new offer with "(.*?)" as the title$/) do |title|
   visit '/job_offers/new'
   fill_in('job_offer_form[title]', with: title)
-  fill_in('job_offer_form[expiration_date]', with: '2026-01-01')
+  fill_in('job_offer_form[expiration_date]', with: EXPIRATION_DATE)
   click_button('Create')
 end
 
@@ -62,7 +64,7 @@ Given(/^I have "(.*?)" offer in my offers list$/) do |offer_title|
 
   visit '/job_offers/new'
   fill_in('job_offer_form[title]', with: offer_title)
-  fill_in('job_offer_form[expiration_date]', with: '2026-01-01')
+  fill_in('job_offer_form[expiration_date]', with: EXPIRATION_DATE)
   click_button('Create')
   visit '/job_offers/my'
   click_button('Activate')
@@ -76,7 +78,7 @@ end
 When(/^I change the title to "(.*?)"$/) do |new_title|
   click_link('Edit')
   fill_in('job_offer_form[title]', with: new_title)
-  fill_in('job_offer_form[expiration_date]', with: '2026-01-01')
+  fill_in('job_offer_form[expiration_date]', with: EXPIRATION_DATE)
   click_button('Save')
 end
 

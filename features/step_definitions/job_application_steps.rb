@@ -16,7 +16,7 @@ Given(/^I access the offers list page$/) do
 end
 
 Given('Today is {string}') do |date|
-  page.driver.post('/date', date:)
+  JobVacancy::App.settings.date_provider.fix_current_date(Date.parse(date))
 end
 
 When('I apply as {string} {string} with email {string} born on {string}') do |first_name, last_name, email, birthdate|

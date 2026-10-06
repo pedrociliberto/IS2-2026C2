@@ -5,6 +5,7 @@ Feature: Job Offer Required Experience
 
   Background:
     Given I am logged in as job offerer
+    And Today is "2025-01-01"
 
   Rule: Required experience must be a natural number
     Scenario: RE1 - Required experience is a natural number
