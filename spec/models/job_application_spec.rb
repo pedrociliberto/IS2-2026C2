@@ -35,6 +35,12 @@ describe JobApplication do
       expect { described_class.new(applicant, expired_job_offer, current_date) }.to \
         raise_error(ExpiredJobOfferError, 'This offer has expired. You can no longer apply to it.')
     end
+
+    it 'should be valid when job offer is expiring today' do
+      expiring_today_job_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title'), Date.new(2026, 1, 1),
+                                              Date.new(2025, 1, 1))
+      expect { described_class.new(applicant, expiring_today_job_offer, current_date) }.not_to raise_error
+    end
   end
 
   describe 'process' do

@@ -51,7 +51,7 @@ Feature: Job offer expiration date
       Given there is an offer with expiration date "2026-09-01"
       When I apply to the offer
       Then I should see an error message indicating the offer has expired
-    @wip
+
     Scenario: JOED10 - Applicant can apply on the expiration date
       Given there is an offer with expiration date "2026-10-01"
       When I apply to the offer

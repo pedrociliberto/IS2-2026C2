@@ -142,6 +142,12 @@ describe JobVacancySystem do
       raise_error(ExpiredJobOfferError, 'This offer has expired. You can no longer apply to it.')
   end
 
+  it 'applies correctly when applying on the expiration date of a job offer' do
+    provider.fix_current_date(Date.new(2026, 10, 1))
+    job_application = system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
+    expect(job_application).to be_valid
+  end
+
   it 'obtains no applicants for a job offer when there are no applicants' do
     applicants = system.applicants_for_job_offer(1)
     expect(applicants).to be_empty
