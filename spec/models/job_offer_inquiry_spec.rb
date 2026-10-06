@@ -32,4 +32,10 @@ describe JobOfferInquiry do
       described_class.new(job_offer, 'Juan', '', 'juan.allegri@gmail.com', 'Is the position remote?')
     end
   end
+
+  it 'is invalid when email is blank' do
+    check_validation(:email, "Email can't be blank") do
+      described_class.new(job_offer, 'Juan', 'Allegri', '', 'Is the position remote?')
+    end
+  end
 end
