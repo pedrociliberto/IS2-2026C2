@@ -26,4 +26,10 @@ describe JobOfferInquiry do
       described_class.new(job_offer, '', 'Allegri', 'juan.allegri@gmail.com', 'Is the position remote?')
     end
   end
+
+  it 'is invalid when last name is blank' do
+    check_validation(:last_name, "Last name can't be blank") do
+      described_class.new(job_offer, 'Juan', '', 'juan.allegri@gmail.com', 'Is the position remote?')
+    end
+  end
 end
