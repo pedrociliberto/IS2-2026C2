@@ -1,6 +1,6 @@
 INQUIRY_SENT_MESSAGE = 'Inquiry sent'.freeze
 EMPTY_FIELDS_ERROR_MESSAGE = "can't be blank".freeze
-DESCRIPTION_TOO_LONG_ERROR_MESSAGE = 'Description cannot be longer than 500 characters'.freeze
+DESCRIPTION_TOO_LONG_ERROR_MESSAGE = 'cannot be longer than 500 characters'.freeze
 
 Given('there is an offer {string} created by a job offerer') do |title|
   step %(A "#{title}" offer exists in the offers list)

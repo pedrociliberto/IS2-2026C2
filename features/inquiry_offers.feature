@@ -47,7 +47,6 @@ Feature: Job Offer Inquiry
       Then I should see an inquiry sent confirmation message
       And the job offerer should receive an email
 
-    @wip
     Scenario: CO7 - Description is longer than 500 characters
       When I inquire with a description of 501 characters
       Then I should see an error message indicating the description cannot be longer than 500 characters
