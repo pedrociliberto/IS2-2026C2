@@ -41,7 +41,7 @@ Feature: Job offer expiration date
     Scenario: JOED7 - Applicant sees the expiration date in the job offers list
       Given there is an offer with expiration date "2026-10-15"
       Then I should see the offer with expiration date "2026-10-15"
-    @wip
+
     Scenario: JOED8 - Applicant applies to an active offer
       Given there is an offer with expiration date "2026-10-15"
       When I apply to the offer
