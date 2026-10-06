@@ -11,6 +11,6 @@ class JobOfferExpirationDate
   private
 
   def assert_expiration_date_is_in_the_future(expiration_date, current_date)
-    raise ExpirationDateInPastError, MUST_BE_A_DATE_AFTER_TODAY_ERROR if expiration_date < current_date
+    raise ExpirationDateInPastError, MUST_BE_A_DATE_AFTER_TODAY_ERROR if expiration_date <= current_date
   end
 end

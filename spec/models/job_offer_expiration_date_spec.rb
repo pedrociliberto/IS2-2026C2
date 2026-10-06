@@ -18,4 +18,10 @@ describe JobOfferExpirationDate do
       described_class.new(Date.new(2025, 9, 20), current_date)
     end.to raise_error(ExpirationDateInPastError, 'Must be a date after today')
   end
+
+  it 'should raise an error when created with today as expiration date' do
+    expect do
+      described_class.new(Date.new(2026, 1, 1), current_date)
+    end.to raise_error(ExpirationDateInPastError, 'Must be a date after today')
+  end
 end
