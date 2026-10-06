@@ -26,7 +26,7 @@ Feature: Job offer expiration date
       When I create a new offer with expiration date "2026-10-01"
       Then I should see an error message
       And the offer should not be created
-    @wip
+
     Scenario: JOED5 - Offerer sees the expiration date in my offers
       Given I have an offer with expiration date "2026-10-15"
       Then I should see the offer with expiration date "2026-10-15" in my offers list
