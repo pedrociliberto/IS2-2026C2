@@ -38,7 +38,6 @@ Feature: Job offer expiration date
       And the offer should not be created
 
   Rule: Applying to an expired offer is not allowed
-    @wip
     Scenario: JOED7 - Applicant sees the expiration date in the job offers list
       Given there is an offer with expiration date "2026-10-15"
       Then I should see the offer with expiration date "2026-10-15"

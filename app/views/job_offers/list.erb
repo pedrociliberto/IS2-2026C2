@@ -13,6 +13,7 @@
 		<th>Location</th>
 		<th>Description</th>
 		<th>Required Experience</th>
+		<th>Expiration Date</th>
 		<th>Actions</th>
 	</tr>
 	<% @offers.each do | offer| %>
@@ -33,6 +34,9 @@
 			<% else %>
 				No experience required
 			<% end %>
+		</td>
+		<td>
+			<%= offer.expiration_date %>
 		</td>		
 		<td>
 			<%= link_to 'Apply', url_for(:job_offers, :apply, :offer_id => offer.id), :class => "btn btn-primary" %>
