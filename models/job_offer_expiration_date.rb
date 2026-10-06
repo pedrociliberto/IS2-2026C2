@@ -8,6 +8,10 @@ class JobOfferExpirationDate
     @expiration_date = expiration_date
   end
 
+  def has_passed?(current_date)
+    !@expiration_date.nil? && @expiration_date < current_date
+  end
+
   private
 
   def assert_expiration_date_is_in_the_future(expiration_date, current_date)

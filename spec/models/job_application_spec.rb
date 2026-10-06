@@ -29,7 +29,7 @@ describe JobApplication do
       expect(job_application).to be_valid
     end
 
-    xit 'should be invalid when job offer is expired' do
+    it 'should be invalid when job offer is expired' do
       expired_job_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title'), Date.new(2025, 1, 2),
                                        Date.new(2025, 1, 1))
       expect { described_class.new(applicant, expired_job_offer, current_date) }.to \

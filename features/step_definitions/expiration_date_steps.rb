@@ -2,6 +2,7 @@ DEFAULT_OFFER_TITLE = 'Ruby Dev'.freeze
 
 OLD_DATE = '2025-07-01'.freeze
 CURRENT_DATE = '2026-10-01'.freeze
+OFFER_EXPIRED_ERROR_MESSAGE = 'This offer has expired. You can no longer apply to it.'.freeze
 
 When('I create a new offer with expiration date {string}') do |expiration_date|
   visit '/job_offers/new'
@@ -48,4 +49,8 @@ end
 
 Then('I should see an application sent confirmation message') do
   step %(I should see a confirmation message)
+end
+
+Then('I should see an error message indicating the offer has expired') do
+  page.should have_content(OFFER_EXPIRED_ERROR_MESSAGE)
 end

@@ -8,7 +8,7 @@ class JobApplication
   validates :applicant, :job_offer, presence: true
 
   def initialize(applicant, offer, current_date, id = nil)
-    # assert_offer_is_not_expired(offer, current_date)
+    assert_offer_is_not_expired(offer, current_date)
     @applicant = applicant
     @job_offer = offer
     @current_date = current_date
@@ -27,6 +27,6 @@ class JobApplication
   end
 
   def assert_offer_is_not_expired(offer, current_date)
-    raise ExpiredJobOfferError, OFFER_EXPIRED_ERROR if offer.expiration_date < current_date
+    raise ExpiredJobOfferError, OFFER_EXPIRED_ERROR if !offer.nil? && offer.is_expired?(current_date)
   end
 end

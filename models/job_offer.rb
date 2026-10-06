@@ -65,6 +65,10 @@ class JobOffer
     (Date.today - updated_on) >= 30
   end
 
+  def is_expired?(current_date)
+    !@expiration_date.nil? && @expiration_date.has_passed?(current_date)
+  end
+
   def ==(other)
     other.is_a?(JobOffer) &&
       @details == other.details &&

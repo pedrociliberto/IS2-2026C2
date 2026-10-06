@@ -134,11 +134,11 @@ describe JobVacancySystem do
     end.to raise_error(ApplicantIsUnderAgeError, 'Must be at least 18 years old to apply')
   end
 
-  xit 'raises an error when applying to an expired job offer' do
+  it 'raises an error when applying to an expired job offer' do
     provider.fix_current_date(Date.new(2025, 7, 1))
-    system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2025, 9, 1), owner)
+    offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2025, 9, 1), owner)
     provider.fix_current_date(Date.new(2026, 1, 1))
-    expect { system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1) }.to \
+    expect { system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), offer.id) }.to \
       raise_error(ExpiredJobOfferError, 'This offer has expired. You can no longer apply to it.')
   end
 
