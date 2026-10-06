@@ -25,6 +25,10 @@ unless user_repository.all.count.positive?
   user_repository.save(user)
 end
 
+Before do
+  FileUtils.rm_rf("#{Padrino.root}/tmp/emails")
+end
+
 Around do |_scenario, block|
   DB.transaction(rollback: :always, auto_savepoint: true) { block.call }
 end

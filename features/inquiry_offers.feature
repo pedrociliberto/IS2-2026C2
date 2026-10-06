@@ -19,7 +19,6 @@ Feature: Job Offer Inquiry
         | email       | juan.allegri@gmail.com  |
         | description | Is the position remote? |
     
-    @wip
     Scenario: CO2 - Name is missing
       When I inquire with name "", last name "Allegri", email "juan.allegri@gmail.com" and description "Is the position remote?"
       Then I should see an error message indicating that fields cannot be left empty

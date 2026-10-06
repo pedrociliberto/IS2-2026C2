@@ -130,6 +130,12 @@ JobVacancy::App.controllers :job_offers do
     job_vacancy_system.inquire(params[:offer_id], form[:name], form[:last_name], form[:email], form[:description])
     flash[:success] = 'Inquiry sent'
     redirect '/job_offers'
+  rescue ActiveModel::ValidationError => e
+    @job_offer = e.model.job_offer
+    @errors = e.model.errors
+    @inquiry = JobOfferInquiryForm.new
+    flash.now[:error] = 'Please review the errors'
+    render 'job_offers/inquire'
   end
 
   delete :destroy do

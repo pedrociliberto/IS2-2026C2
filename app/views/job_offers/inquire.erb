@@ -5,6 +5,7 @@
 
   <%= f.label :name %>
   <%= f.text_field :name %>
+  <%= errors_for(@errors, :name) %>
 
   <%= f.label :last_name %>
   <%= f.text_field :last_name %>
