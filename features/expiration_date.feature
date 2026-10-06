@@ -12,7 +12,7 @@ Feature: Job offer expiration date
     Scenario: JOED1 - Offer is created with a future expiration date
       When I create a new offer with expiration date "2026-10-15"
       Then I should see an offer created with expiration date "2026-10-15"
-    @wip
+ 
     Scenario: JOED2 - Offer is created with tomorrow as expiration date
       When I create a new offer with expiration date "2026-10-02"
       Then I should see an offer created with expiration date "2026-10-02"

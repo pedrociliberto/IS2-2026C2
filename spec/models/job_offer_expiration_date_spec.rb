@@ -8,4 +8,8 @@ describe JobOfferExpirationDate do
   it 'should be created with a future expiration date' do
     expect { described_class.new(expiration_date, current_date) }.not_to raise_error
   end
+
+  it 'should be created with tomorrow as expiration date' do
+    expect { described_class.new(Date.new(2026, 1, 2), current_date) }.not_to raise_error
+  end
 end

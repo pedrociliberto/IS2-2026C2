@@ -87,4 +87,11 @@ describe JobOffer do
       described_class.new(details, Date.new(2026, 1, 10), Date.new(2026, 1, 1))
     end.not_to raise_error
   end
+
+  it 'should be valid when created with tomorrow as expiration date' do
+    details = JobOfferDetails.new(owner, 'Web Programmers', 'New York', 'WP New Work', 5)
+    expect do
+      described_class.new(details, Date.new(2026, 1, 2), Date.new(2026, 1, 1))
+    end.not_to raise_error
+  end
 end
