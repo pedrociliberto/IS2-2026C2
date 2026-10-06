@@ -16,7 +16,7 @@ Feature: Job offer expiration date
     Scenario: JOED2 - Offer is created with tomorrow as expiration date
       When I create a new offer with expiration date "2026-10-02"
       Then I should see an offer created with expiration date "2026-10-02"
-    @wip
+
     Scenario: JOED3 - Offer is not created with a past expiration date
       When I create a new offer with expiration date "2026-09-20"
       Then I should see an error message

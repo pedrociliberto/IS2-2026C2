@@ -80,7 +80,7 @@ JobVacancy::App.controllers :job_offers do
     render_with_errors('job_offers/new', e.model.errors)
   rescue StandardError => e
     errors = ActiveModel::Errors.new(JobOfferForm.new)
-    errors.add(:experience, e.message)
+    errors.add(e.for_symbol, e.message)
     render_with_errors('job_offers/new', errors)
   end
 
