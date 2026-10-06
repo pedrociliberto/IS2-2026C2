@@ -49,4 +49,12 @@ JobVacancy::App.mailer :notification do
     content_type :plain
     render 'notification/contant_info_email'
   end
+  email :inquiry_email do |job_offer, inquiry|
+    from 'Job Vacancy <no_reply@jobvacancy.com.ar>'
+    to job_offer.owner.email
+    subject "Job Inquiry: #{job_offer.title}"
+    locals(job_offer:, inquiry:)
+    content_type :plain
+    render 'notification/inquiry_email'
+  end
 end

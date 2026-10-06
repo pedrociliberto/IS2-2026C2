@@ -1,8 +1,23 @@
 require 'spec_helper'
 
 describe JobOfferInquiry do
+  let(:owner) { User.register_with_strong_password('Alan', 'alan@turing.com', 'Large_password1') }
+  let(:job_offer) do
+    JobOffer.new(JobOfferDetails.new(owner, 'a title'), Date.new(2026, 1, 10), Date.new(2026, 1, 1), true)
+  end
+  let(:inquiry) do
+    described_class.new(job_offer, 'Juan', 'Allegri', 'juan.allegri@gmail.com', 'Is the position remote?')
+  end
+
   it 'is created when all fields are filled' do
-    inquiry = described_class.new('Juan', 'Allegri', 'juan.allegri@gmail.com', 'Is the position remote?')
     expect(inquiry).to have_attributes(name: 'Juan', last_name: 'Allegri', email: 'juan.allegri@gmail.com')
+  end
+
+  describe 'process' do
+    it 'should deliver the inquiry to the job offer owner' do
+      mailer = instance_double(MailerAdapter)
+      expect(mailer).to receive(:send_inquiry_email).with(job_offer, inquiry)
+      inquiry.process(mailer)
+    end
   end
 end
