@@ -1,5 +1,8 @@
 DEFAULT_OFFER_TITLE = 'Ruby Dev'.freeze
 
+OLD_DATE = '2025-07-01'.freeze
+CURRENT_DATE = '2026-10-01'.freeze
+
 When('I create a new offer with expiration date {string}') do |expiration_date|
   visit '/job_offers/new'
   fill_in('job_offer_form[title]', with: DEFAULT_OFFER_TITLE)
@@ -27,8 +30,10 @@ Then('I should see the offer with expiration date {string} in my offers list') d
 end
 
 Given('there is an offer with expiration date {string}') do |expiration_date|
+  step %(Today is "#{OLD_DATE}")
   step %(I create a new offer with expiration date "#{expiration_date}")
   step %(I activate the offer)
+  step %(Today is "#{CURRENT_DATE}")
 end
 
 Then('I should see the offer with expiration date {string}') do |expiration_date|

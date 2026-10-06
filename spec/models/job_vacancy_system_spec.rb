@@ -4,6 +4,7 @@ require_relative '../doubles/fixed_date_provider'
 require_relative '../../app/errors/job_vacancy_system_errors'
 require_relative '../../app/errors/applicant_errors'
 require_relative '../../app/errors/job_offer_errors'
+require_relative '../../app/errors/job_application_errors'
 
 describe JobVacancySystem do
   subject(:system) do
@@ -132,6 +133,14 @@ describe JobVacancySystem do
     expect do
       system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1)
     end.to raise_error(ApplicantIsUnderAgeError, 'Must be at least 18 years old to apply')
+  end
+
+  xit 'raises an error when applying to an expired job offer' do
+    provider.fix_current_date(Date.new(2025, 7, 1))
+    system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2025, 9, 1), owner)
+    provider.fix_current_date(Date.new(2026, 1, 1))
+    expect { system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), 1) }.to \
+      raise_error(ExpiredJobOfferError, 'This offer has expired. You can no longer apply to it.')
   end
 
   it 'obtains no applicants for a job offer when there are no applicants' do
