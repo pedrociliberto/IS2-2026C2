@@ -1,4 +1,4 @@
-@wip
+
 Feature: Job Offer Inquiry
   In order to resolve my doubts about an offer
   As a job applicant

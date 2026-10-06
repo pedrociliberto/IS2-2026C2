@@ -119,6 +119,12 @@ JobVacancy::App.controllers :job_offers do
     redirect '/job_offers/my'
   end
 
+  get :inquire, with: :offer_id do
+    @job_offer = JobOfferRepository.new.find(params[:offer_id])
+    @inquiry = JobOfferInquiryForm.new
+    render 'job_offers/inquire'
+  end
+
   delete :destroy do
     deleted = begin
       job_vacancy_system.delete_job_offer(params[:offer_id])
