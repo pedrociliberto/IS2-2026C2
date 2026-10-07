@@ -11,6 +11,7 @@ variables:
   DB_HOST: postgres
   TEST_DB_URL: postgres://jobvacancy:jobvacancy@postgres/jobvacancy_test
   CUCUMBER_PUBLISH_QUIET: 'true'
+  ENABLE_DATE_ENDPOINT: 'true'
 
 stages:
   - build
