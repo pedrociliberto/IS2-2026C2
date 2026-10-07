@@ -25,6 +25,7 @@ services:
     environment:
       CUCUMBER_PUBLISH_QUIET: "true"
       RACK_ENV: "development"
+      ENABLE_DATE_ENDPOINT: "true"
       TEST_DB_URL: "postgres://postgres:example@test_db:5432/postgres"
       DEV_DB_URL: "postgres://postgres:example@dev_db:5432/postgres"
     depends_on:

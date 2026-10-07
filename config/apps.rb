@@ -29,7 +29,7 @@ Padrino.configure_apps do
   # enable :sessions
   set :session_secret, '7e63453fa5919ce024c6431db73166888f20a4fd5c4effd8e49dadce8f7c630a'
   set :protection, true
-  set :protect_from_csrf, true
+  set :protect_from_csrf, except: ['/health/date', '/health/reset_date']
 end
 
 # Mounts the core application for this project

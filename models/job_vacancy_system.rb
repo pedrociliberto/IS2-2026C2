@@ -2,6 +2,8 @@ class JobVacancySystem
   MSG_ALREADY_APPLIED_ERROR = 'Already applied with this email'.freeze
   MSG_JOB_OFFER_NOT_FOUND_ERROR = 'Job offer not found'.freeze
 
+  attr_accessor :date_provider
+
   def initialize(job_offer_repository, job_application_repository, user_repository, date_provider, mailer)
     @job_offer_repository = job_offer_repository
     @job_application_repository = job_application_repository

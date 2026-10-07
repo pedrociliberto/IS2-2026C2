@@ -19,8 +19,8 @@ JobVacancy::App.controllers :health do
     UserRepository.new.delete_all
   end
 
-  post :date do
-    halt :not_found unless Padrino.env == :test
+  post :date, csrf_protection: false do
+    halt :not_found unless ENV['ENABLE_DATE_ENDPOINT'] == 'true'
 
     begin
       parsed_date = parse_to_date(params[:date])
@@ -28,7 +28,17 @@ JobVacancy::App.controllers :health do
       halt :bad_request
     end
 
-    date_provider.fix_current_date(parsed_date)
+    job_vacancy_system.date_provider = FixedDateProvider.new(parsed_date)
+    settings.date_provider = job_vacancy_system.date_provider
+
+    status :ok
+  end
+
+  post :reset_date, csrf_protection: false do
+    halt :not_found unless ENV['ENABLE_DATE_ENDPOINT'] == 'true'
+
+    job_vacancy_system.date_provider = RealDateProvider.new
+    settings.date_provider = job_vacancy_system.date_provider
     status :ok
   end
 end
