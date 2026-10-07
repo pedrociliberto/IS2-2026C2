@@ -4,13 +4,13 @@ NO_REQUIRED_EXPERIENCE = 'No experience required'.freeze
 REQUIRED_EXPERIENCE_ERROR_MESSAGE = 'Must be a natural number'.freeze
 REQUIRED_EXPERIENCE_TOO_HIGH_ERROR_MESSAGE = "Can't be greater than 40 years".freeze
 
-EXPIRATION_DATE = '2026-01-01'.freeze
+EXPIRATION_DATE_FOR_EXPERIENCE = '2026-01-01'.freeze
 
 When(/^I create a new offer with "(.*?)" years of required experience$/) do |experience|
   visit '/job_offers/new'
   fill_in('job_offer_form[title]', with: 'Ruby Dev')
   fill_in('job_offer_form[experience]', with: experience)
-  fill_in('job_offer_form[expiration_date]', with: EXPIRATION_DATE)
+  fill_in('job_offer_form[expiration_date]', with: EXPIRATION_DATE_FOR_EXPERIENCE)
   click_button('Create')
 end
 
