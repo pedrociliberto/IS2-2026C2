@@ -16,7 +16,7 @@ When('I inquire with name {string}, last name {string}, email {string} and descr
   fill_in('job_offer_inquiry_form[last_name]', with: last_name)
   fill_in('job_offer_inquiry_form[email]', with: email)
   fill_in('job_offer_inquiry_form[description]', with: description)
-  click_button('Send')
+  click_button('Submit')
 end
 
 When('I inquire with a description of {int} characters') do |length|
