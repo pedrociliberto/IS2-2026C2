@@ -18,6 +18,7 @@
       	</div>
       	<div class="profile">
 						<% if signed_in? %>
+            <%= link_to 'Edit profile', url_for(:users, :edit) %>
 							<%= current_user.email %>
 						<% end %>
 				</div>

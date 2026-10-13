@@ -30,6 +30,7 @@ end
 
 Given('I am on the edit profile page') do
   visit EDIT_PROFILE_PATH
+  expect(page.status_code).to eq(200)
 end
 
 When('I update my profile with name {string}, password {string} and confirmation {string}') do |name, password, confirmation|
