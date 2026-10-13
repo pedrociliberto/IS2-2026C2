@@ -33,6 +33,11 @@ class User
     mailer.send_password_recovery_email(self, temporary_password)
   end
 
+  def update_profile(name)
+    @name = name
+    validate!
+  end
+
   def has_password?(password)
     Crypto.decrypt(crypted_password) == password
   end

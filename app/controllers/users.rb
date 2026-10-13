@@ -32,7 +32,7 @@ JobVacancy::App.controllers :users do
     render 'users/new'
   end
 
-  get :edit, map: '/edit_profile' do
+  get :edit_profile, map: '/edit_profile' do
     @edit_form = EditForm.new
     render 'users/edit'
   end

@@ -79,4 +79,16 @@ describe User do
       user.establish_temporary_password(mailer, password_generator)
     end
   end
+
+  describe 'update_profile' do
+    let(:user) do
+      described_class.register_with_strong_password('John Doe', 'john@doe.com', 'Large_password1').tap { |u| u.id = 1 }
+    end
+
+    it 'updates the name and keeps the password when no new password is given' do
+      user.update_profile('Kent Beck')
+      expect(user.name).to eq('Kent Beck')
+      expect(user).to have_password('Large_password1')
+    end
+  end
 end
