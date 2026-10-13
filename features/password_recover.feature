@@ -17,7 +17,6 @@ Feature: Recover Password
       Then I should see a message indicating that a recovery email has been sent only if the email address matches an active account
 
   Rule: Must receive a recovery email with a temporary new password
-
     Scenario: RP3 - User receives a recovery email with a temporary new password
       Given the generated temporary password will be "TemporaryPassword12"
       When I submit the password recovery form with email "user@example.com"
@@ -26,13 +25,12 @@ Feature: Recover Password
         | Password  | TemporaryPassword12                                                                       |
 
   Rule: Must be able to log in with the temporary new password
-    @wip
     Scenario: RP4 - User can log in with the temporary new password
       Given the generated temporary password will be "TemporaryPassword12"
       And I submit the password recovery form with email "user@example.com"
       When I log in with the temporary new password
       Then I should see a successful login message
-    @wip
+
     Scenario: RP5 - User cannot log in with the old password
       Given I submit the password recovery form with email "user@example.com"
       When I log in with the old password "LongPassword12"
