@@ -48,6 +48,8 @@ JobVacancy::App.controllers :health do
     temporary_password = params[:temporary_password]
     settings.password_generator = MockPasswordGenerator.new(temporary_password)
     status :ok
+  rescue PasswordError
+    halt :bad_request
   end
 
   post :reset_temporary_password, map: '/reset_temporary_password', csrf_protection: false do
