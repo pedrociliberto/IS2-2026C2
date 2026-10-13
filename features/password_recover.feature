@@ -11,7 +11,7 @@ Feature: Recover Password
     Scenario: RP1 - User provides a registered email address
       When I submit the password recovery form with email "user@example.com"
       Then I should see a message indicating that a recovery email has been sent only if the email address matches an active account
-    @wip
+
     Scenario: RP2 - User provides an unregistered email address
       When I submit the password recovery form with email "nonexistent@example.com"
       Then I should see a message indicating that a recovery email has been sent only if the email address matches an active account
