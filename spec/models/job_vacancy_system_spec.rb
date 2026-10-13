@@ -14,7 +14,10 @@ describe JobVacancySystem do
 
   let(:provider) { FixedDateProvider.new(Date.new(2026, 1, 1)) }
   let(:job_offer_repository) { MockRepository.new }
-  let(:mailer) { instance_double(MailerAdapter, send_contact_info_email: true, send_inquiry_email: true) }
+  let(:mailer) do
+    instance_double(MailerAdapter, send_contact_info_email: true, send_inquiry_email: true,
+                                   send_password_recovery_email: nil)
+  end
   let(:owner) { User.register_with_strong_password('Alan', 'alan@turing.com', 'Securepwd5') }
   let!(:job_offer) do
     details = JobOfferDetails.new(owner, 'Web Programmer', 'a nice job', 'a nice job', 5)
@@ -202,13 +205,13 @@ describe JobVacancySystem do
     system.inquire(1, 'Juan', 'Allegri', 'juan.allegri@gmail.com', 'Is the position remote?')
   end
 
-  xit 'sends a recovery password email for a registered user' do
+  it 'sends a recovery password email for a registered user' do
     system.register_user('John Doe', 'johndoe@example.com', 'Password123')
     expect(mailer).to receive(:send_password_recovery_email).with(an_instance_of(User), an_instance_of(String))
     system.recover_password('johndoe@example.com', MockPasswordGenerator.new)
   end
 
-  xit 'sets a temporary password for a registered user' do
+  it 'sets a temporary password for a registered user' do
     user = system.register_user('John Doe', 'johndoe@example.com', 'Password123')
     mock_password_generator = MockPasswordGenerator.new
     system.recover_password('johndoe@example.com', mock_password_generator)

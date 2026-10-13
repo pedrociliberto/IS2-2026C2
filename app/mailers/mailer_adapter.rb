@@ -6,4 +6,8 @@ class MailerAdapter
   def send_inquiry_email(job_offer, inquiry)
     JobVacancy::App.deliver(:notification, :inquiry_email, job_offer, inquiry)
   end
+
+  def send_password_recovery_email(user, temporary_password)
+    JobVacancy::App.deliver(:notification, :password_recovery_email, user, temporary_password)
+  end
 end
