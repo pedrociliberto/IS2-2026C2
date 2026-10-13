@@ -62,7 +62,7 @@ JobVacancy::App.mailer :notification do
     to user.email
     subject 'Password recovery'
     locals(user:, temporary_password:)
-    content_type :plain
+    content_type :html
     render 'notification/password_recovery_email'
   end
 end
