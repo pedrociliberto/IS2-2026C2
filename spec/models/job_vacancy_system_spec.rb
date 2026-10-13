@@ -204,6 +204,6 @@ describe JobVacancySystem do
   xit 'sends a recovery password email for a registered user' do
     system.register_user('John Doe', 'johndoe@example.com', 'Password123')
     expect(mailer).to receive(:send_password_recovery_email).with(an_instance_of(User), an_instance_of(String))
-    system.recover_password('johndoe@example.com')
+    system.recover_password('johndoe@example.com', MockPasswordGenerator.new)
   end
 end

@@ -63,11 +63,10 @@ class JobVacancySystem
     inquiry.process(@mailer)
   end
 
-  def recover_password(email)
+  def recover_password(email, password_generator)
     user = rescue_user_by_email(email)
     return unless user
 
-    password_generator = PasswordGenerator.new
     user.establish_temporary_password(@mailer, password_generator)
     @user_repository.save(user)
   end

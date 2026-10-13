@@ -1,4 +1,5 @@
 require 'spec_helper'
+require_relative '../doubles/mock_password_generator'
 
 describe User do
   subject(:user) { described_class.register_with_strong_password('John', 'john@doe.com', 'Large_password1') }
@@ -66,11 +67,11 @@ describe User do
 
   describe 'establishes a temporary password' do
     let(:mailer) { instance_double('Mailer', send_password_recovery_email: nil) }
-    let(:password_generator) { instance_double('PasswordGenerator', generate_secure_password: 'TemporaryPassword12') }
+    let(:password_generator) { MockPasswordGenerator.new }
 
     it 'should set a secure temporary password' do
       user.establish_temporary_password(mailer, password_generator)
-      expect(user.has_password?('TemporaryPassword12')).to be true
+      expect(user.has_password?(password_generator.mock_password)).to be true
     end
   end
 end
