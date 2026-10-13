@@ -27,6 +27,12 @@ class User
     raise e
   end
 
+  def establish_temporary_password(mailer, password_generator)
+    temporary_password = password_generator.generate_secure_password
+    self.crypted_password = Crypto.encrypt(temporary_password)
+    mailer.send_password_recovery_email(self, temporary_password)
+  end
+
   def has_password?(password)
     Crypto.decrypt(crypted_password) == password
   end

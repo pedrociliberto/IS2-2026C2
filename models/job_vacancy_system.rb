@@ -67,7 +67,8 @@ class JobVacancySystem
     user = rescue_user_by_email(email)
     return unless user
 
-    user.set_temporary_password(@mailer)
+    password_generator = PasswordGenerator.new
+    user.establish_temporary_password(@mailer, password_generator)
     @user_repository.save(user)
   end
 

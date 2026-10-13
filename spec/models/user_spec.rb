@@ -63,4 +63,14 @@ describe User do
       expect(user).to have_password(password)
     end
   end
+
+  describe 'establishes a temporary password' do
+    let(:mailer) { instance_double('Mailer', send_password_recovery_email: nil) }
+    let(:password_generator) { instance_double('PasswordGenerator', generate_secure_password: 'TemporaryPassword12') }
+
+    it 'should set a secure temporary password' do
+      user.establish_temporary_password(mailer, password_generator)
+      expect(user.has_password?('TemporaryPassword12')).to be true
+    end
+  end
 end
