@@ -15,7 +15,7 @@ Given('I register with email {string} and password {string}') do |email, passwor
 end
 
 And('I access the recover password page') do
-  visit '/password_recover'
+  visit '/recover_password'
 end
 
 Given('the generated temporary password will be {string}') do |temporary_password|

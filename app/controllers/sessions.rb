@@ -5,8 +5,12 @@ JobVacancy::App.controllers :sessions do
   end
 
   get :recover_password, map: '/recover_password' do
-    @user = UserForm.new
+    @password_recover_form = PasswordRecoverForm.new
     render 'sessions/recover_password'
+  end
+
+  post :recover_password do
+    _email = params[:password_recover_form][:email]
   end
 
   post :create do
