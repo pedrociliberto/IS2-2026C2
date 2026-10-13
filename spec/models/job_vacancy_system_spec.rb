@@ -200,4 +200,10 @@ describe JobVacancySystem do
     expect(mailer).to receive(:send_inquiry_email).with(job_offer, an_instance_of(JobOfferInquiry))
     system.inquire(1, 'Juan', 'Allegri', 'juan.allegri@gmail.com', 'Is the position remote?')
   end
+
+  xit 'sends a recovery password email for a registered user' do
+    system.register_user('John Doe', 'johndoe@example.com', 'Password123')
+    expect(mailer).to receive(:send_password_recovery_email).with(an_instance_of(User), an_instance_of(String))
+    system.recover_password('johndoe@example.com')
+  end
 end

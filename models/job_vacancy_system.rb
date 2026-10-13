@@ -63,10 +63,22 @@ class JobVacancySystem
     inquiry.process(@mailer)
   end
 
+  def recover_password(email)
+    user = rescue_user_by_email(email)
+    return unless user
+
+    user.set_temporary_password(@mailer)
+    @user_repository.save(user)
+  end
+
   private
 
   def rescue_applications_by_job_offer(job_offer)
     @job_application_repository.find_by_job_offer(job_offer)
+  end
+
+  def rescue_user_by_email(email)
+    @user_repository.find_by_email(email)
   end
 
   def decapitalize_email(email)

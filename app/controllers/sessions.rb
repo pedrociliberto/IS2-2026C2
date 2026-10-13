@@ -11,6 +11,7 @@ JobVacancy::App.controllers :sessions do
 
   post :recover_password do
     _email = params[:password_recover_form][:email]
+    # job_vacancy_system.recover_password(email)
 
     @user = UserForm.new
     flash[:notice] =
