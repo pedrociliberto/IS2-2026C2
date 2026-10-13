@@ -5,6 +5,7 @@ require_relative '../../app/errors/job_vacancy_system_errors'
 require_relative '../../app/errors/applicant_errors'
 require_relative '../../app/errors/job_offer_errors'
 require_relative '../../app/errors/job_application_errors'
+require_relative '../doubles/mock_password_generator'
 
 describe JobVacancySystem do
   subject(:system) do
@@ -205,5 +206,12 @@ describe JobVacancySystem do
     system.register_user('John Doe', 'johndoe@example.com', 'Password123')
     expect(mailer).to receive(:send_password_recovery_email).with(an_instance_of(User), an_instance_of(String))
     system.recover_password('johndoe@example.com', MockPasswordGenerator.new)
+  end
+
+  xit 'sets a temporary password for a registered user' do
+    user = system.register_user('John Doe', 'johndoe@example.com', 'Password123')
+    mock_password_generator = MockPasswordGenerator.new
+    system.recover_password('johndoe@example.com', mock_password_generator)
+    expect(user.has_password?(mock_password_generator.mock_password)).to be true
   end
 end

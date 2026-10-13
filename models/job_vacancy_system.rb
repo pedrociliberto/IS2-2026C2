@@ -14,7 +14,7 @@ class JobVacancySystem
 
   def register_user(name, email, password)
     user = User.register_with_strong_password(name, email, password)
-    @user_repository.save(user)
+    save_user(user)
     user
   end
 
@@ -68,7 +68,7 @@ class JobVacancySystem
     return unless user
 
     user.establish_temporary_password(@mailer, password_generator)
-    @user_repository.save(user)
+    save_user(user)
   end
 
   private
@@ -79,6 +79,10 @@ class JobVacancySystem
 
   def rescue_user_by_email(email)
     @user_repository.find_by_email(email)
+  end
+
+  def save_user(user)
+    @user_repository.save(user)
   end
 
   def decapitalize_email(email)

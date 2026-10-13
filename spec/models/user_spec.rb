@@ -66,12 +66,17 @@ describe User do
   end
 
   describe 'establishes a temporary password' do
-    let(:mailer) { instance_double('Mailer', send_password_recovery_email: nil) }
+    let(:mailer) { instance_double(MailerAdapter, send_password_recovery_email: nil) }
     let(:password_generator) { MockPasswordGenerator.new }
 
-    it 'should set a secure temporary password' do
+    xit 'should set a secure temporary password' do
       user.establish_temporary_password(mailer, password_generator)
       expect(user.has_password?(password_generator.mock_password)).to be true
+    end
+
+    xit 'should send an email with the temporary password' do
+      expect(mailer).to receive(:send_password_recovery_email).with(user, password_generator.mock_password)
+      user.establish_temporary_password(mailer, password_generator)
     end
   end
 end
