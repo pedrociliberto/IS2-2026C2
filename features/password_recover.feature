@@ -17,7 +17,7 @@ Feature: Recover Password
       Then I should see a message indicating that a recovery email has been sent only if the email address matches an active account
 
   Rule: Must receive a recovery email with a temporary new password
-    @wip
+
     Scenario: RP3 - User receives a recovery email with a temporary new password
       Given the generated temporary password will be "TemporaryPassword12"
       When I submit the password recovery form with email "user@example.com"

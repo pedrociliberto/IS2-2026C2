@@ -22,6 +22,7 @@ end
 
 Given('the generated temporary password will be {string}') do |temporary_password|
   page.driver.post('/temporary_password', temporary_password:)
+  @temporary_password = temporary_password
   visit '/recover_password'
 end
 

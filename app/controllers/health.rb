@@ -49,4 +49,11 @@ JobVacancy::App.controllers :health do
     settings.password_generator = MockPasswordGenerator.new(temporary_password)
     status :ok
   end
+
+  post :reset_temporary_password, map: '/reset_temporary_password', csrf_protection: false do
+    halt :not_found unless ENV['ENABLE_TEST_ENDPOINTS'] == 'true'
+
+    settings.password_generator = SecurePasswordGenerator.new
+    status :ok
+  end
 end

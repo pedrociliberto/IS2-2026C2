@@ -3,6 +3,7 @@ require_relative '../spec/doubles/fixed_date_provider'
 require_relative '../models/date_provider/real_date_provider'
 require_relative 'mailers/mailer_adapter'
 require_relative '../spec/doubles/mock_password_generator'
+require_relative '../models/password_generator/secure_password_generator'
 Dir[File.join(__dir__, 'repositories', '*.rb')].sort.each { |file| require file }
 
 module JobVacancy
@@ -14,7 +15,7 @@ module JobVacancy
     enable :sessions
 
     set :date_provider, Padrino.env == :test ? FixedDateProvider.new(Date.today) : RealDateProvider.new
-    set :password_generator, MockPasswordGenerator.new
+    set :password_generator, SecurePasswordGenerator.new
     set :job_vacancy_system,
         JobVacancySystem.new(JobOfferRepository.new, JobApplicationRepository.new(date_provider), UserRepository.new,
                              date_provider, MailerAdapter.new)
