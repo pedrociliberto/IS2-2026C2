@@ -8,7 +8,6 @@ Feature: Recover Password
     And I access the recover password page
     
   Rule: Must not disclose whether the email address is registered
-    @wip
     Scenario: RP1 - User provides a registered email address
       When I submit the password recovery form with email "user@example.com"
       Then I should see a message indicating that a recovery email has been sent only if the email address matches an active account

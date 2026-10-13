@@ -11,6 +11,12 @@ JobVacancy::App.controllers :sessions do
 
   post :recover_password do
     _email = params[:password_recover_form][:email]
+
+    @user = UserForm.new
+    flash[:notice] =
+      'We have processed your request. If the email address matches an active account on our
+       platform, we will send you a message with the next steps.'
+    redirect '/login'
   end
 
   post :create do

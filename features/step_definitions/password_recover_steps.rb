@@ -1,8 +1,10 @@
 DEFAULT_NAME_RECOVERY = 'John Doe'.freeze
 DEFAULT_EMAIL_RECOVERY = 'user@example.com'.freeze
 
-RECOVERY_SUBMITTED_MESSAGE = 'We have processed your request. If the email address matches an active account on our
- platform, we will send you a message with the next steps.'.freeze
+RECOVERY_SUBMITTED_MESSAGE =
+  'We have processed your request. If the email address matches an active ' \
+  'account on our platform, we will send you a message with the next steps.'
+  .freeze
 INVALID_CREDENTIALS_ERROR_MESSAGE = 'Invalid credentials'.freeze
 
 Given('I register with email {string} and password {string}') do |email, password|
