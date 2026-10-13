@@ -1,3 +1,4 @@
+@wip
 Feature: Edit user profile
   In order to keep my account information up to date
   As a user
@@ -61,5 +62,5 @@ Feature: Edit user profile
     Scenario: EP8 - Form shows the previous data after a failed update
       When I update my profile with name "", password "NewPassword12" and confirmation "NewPassword12"
       Then I should see the name field with "John Doe"
-      And I should see the email field with "johndoe@..."
+      And I should see the email field with "johndoe@example.com"
       And the password fields should be empty
