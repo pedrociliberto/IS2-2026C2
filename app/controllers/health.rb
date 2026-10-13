@@ -19,8 +19,8 @@ JobVacancy::App.controllers :health do
     UserRepository.new.delete_all
   end
 
-  post :date, csrf_protection: false do
-    halt :not_found unless ENV['ENABLE_DATE_ENDPOINT'] == 'true'
+  post :date, map: '/date', csrf_protection: false do
+    halt :not_found unless ENV['ENABLE_TEST_ENDPOINTS'] == 'true'
 
     begin
       parsed_date = parse_to_date(params[:date])
@@ -34,11 +34,19 @@ JobVacancy::App.controllers :health do
     status :ok
   end
 
-  post :reset_date, csrf_protection: false do
-    halt :not_found unless ENV['ENABLE_DATE_ENDPOINT'] == 'true'
+  post :reset_date, map: '/reset_date', csrf_protection: false do
+    halt :not_found unless ENV['ENABLE_TEST_ENDPOINTS'] == 'true'
 
     job_vacancy_system.date_provider = RealDateProvider.new
     settings.date_provider = job_vacancy_system.date_provider
+    status :ok
+  end
+
+  post :temporary_password, map: '/temporary_password', csrf_protection: false do
+    halt :not_found unless ENV['ENABLE_TEST_ENDPOINTS'] == 'true'
+
+    temporary_password = params[:temporary_password]
+    settings.password_generator = MockPasswordGenerator.new(temporary_password)
     status :ok
   end
 end

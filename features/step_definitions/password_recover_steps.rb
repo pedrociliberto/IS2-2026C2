@@ -21,8 +21,8 @@ And('I access the recover password page') do
 end
 
 Given('the generated temporary password will be {string}') do |temporary_password|
-  @temporary_password = temporary_password
-  # Posts to the password recovery endpoint
+  page.driver.post('/temporary_password', temporary_password:)
+  visit '/recover_password'
 end
 
 When('I submit the password recovery form with email {string}') do |email|

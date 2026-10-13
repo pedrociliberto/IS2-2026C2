@@ -1,5 +1,5 @@
 class MockPasswordGenerator
-  DEFAULT_PASSWORD = 'TemporaryPassword12'.freeze
+  DEFAULT_PASSWORD = 'TemporaryPassword12345'.freeze
 
   attr_reader :mock_password
 
