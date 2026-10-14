@@ -27,74 +27,83 @@ describe JobVacancySystem do
   end
 
   it 'creates a job offer with all required fields' do
-    created_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 10, 1),
-                                                owner)
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 10, 1), owner)
+    created_job_offer = system.create_job_offer(parameters)
     expect(created_job_offer).to eq(job_offer)
   end
 
   it 'raises an error when the required experience is a negative number' do
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', -5, Date.new(2026, 10, 1), owner)
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', -5, Date.new(2026, 10, 1), owner)
+      system.create_job_offer(parameters)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'raises an error when the required experience is a decimal number' do
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 5.5, Date.new(2026, 10, 1), owner)
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5.5, Date.new(2026, 10, 1), owner)
+      system.create_job_offer(parameters)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'raises an error when the required experience is not a number' do
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 'five', Date.new(2026, 10, 1),
+                                        owner)
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 'five', Date.new(2026, 10, 1), owner)
+      system.create_job_offer(parameters)
     end.to raise_error(MustBeNaturalNumberError, 'Must be a natural number')
   end
 
   it 'raises an error when the required experience is greater than 40 years' do
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 41, Date.new(2026, 10, 1), owner)
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 41, Date.new(2026, 10, 1), owner)
+      system.create_job_offer(parameters)
     end.to raise_error(MustBeLowerThanThresholdError, "Can't be greater than 40 years")
   end
 
   it 'creates a job offer when the required experience is exactly 40 years' do
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 40, Date.new(2026, 10, 1), owner)
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 40, Date.new(2026, 10, 1), owner)
+      system.create_job_offer(parameters)
     end.not_to raise_error
   end
 
   it 'creates a job offer when the required experience is not filled' do
-    new_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', nil, Date.new(2026, 10, 1),
-                                            owner)
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', nil, Date.new(2026, 10, 1), owner)
+    new_job_offer = system.create_job_offer(parameters)
     expect(new_job_offer.experience).to eq(JobOfferExperience.new(0))
   end
 
   it 'creates a job offer with a future expiration date' do
-    new_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 10, 1),
-                                            owner)
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 10, 1), owner)
+    new_job_offer = system.create_job_offer(parameters)
     expect(new_job_offer.expiration_date).to eq(Date.new(2026, 10, 1))
   end
 
   it 'creates a job offer with tomorrow as expiration date' do
-    new_job_offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 1, 2),
-                                            owner)
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 1, 2), owner)
+    new_job_offer = system.create_job_offer(parameters)
     expect(new_job_offer.expiration_date).to eq(Date.new(2026, 1, 2))
   end
 
   it 'raises an error when creating a job offer with an expiration date in the past' do
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2025, 9, 20), owner)
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2025, 9, 20), owner)
+      system.create_job_offer(parameters)
     end.to raise_error(ExpirationDateInPastError, 'Must be a date after today')
   end
 
   it 'raises an error when creating a job offer with an expiration date of today' do
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 1, 1), owner)
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2026, 1, 1), owner)
+      system.create_job_offer(parameters)
     end.to raise_error(ExpirationDateInPastError, 'Must be a date after today')
   end
 
   it 'raises an error when creating a job offer without an expiration date' do
+    parameters = JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 5, nil, owner)
     expect do
-      system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, nil, owner)
+      system.create_job_offer(parameters)
     end.to raise_error(ActiveModel::ValidationError)
   end
 
@@ -138,12 +147,20 @@ describe JobVacancySystem do
     end.to raise_error(ApplicantIsUnderAgeError, 'Must be at least 18 years old to apply')
   end
 
-  it 'raises an error when applying to an expired job offer' do
-    provider.fix_current_date(Date.new(2025, 7, 1))
-    offer = system.create_job_offer('Web Programmer', 'a nice job', 'a nice job', 5, Date.new(2025, 9, 1), owner)
-    provider.fix_current_date(Date.new(2026, 1, 1))
-    expect { system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), offer.id) }.to \
-      raise_error(ExpiredJobOfferError, 'This offer has expired. You can no longer apply to it.')
+  describe 'when applying to an expired job offer' do
+    def create_expired_job_offer
+      provider.fix_current_date(Date.new(2025, 7, 1))
+      system.create_job_offer(JobOfferParameters.new('Web Programmer', 'a nice job', 'a nice job', 5,
+                                                     Date.new(2025, 9, 1), owner))
+    end
+
+    it 'raises an error when applying to an expired job offer' do
+      offer = create_expired_job_offer
+      provider.fix_current_date(Date.new(2026, 1, 1))
+
+      expect { system.apply_to_job_offer('John', 'Doe', 'jdoe@fi.uba.ar', Date.new(1970, 1, 1), offer.id) }
+        .to raise_error(ExpiredJobOfferError, 'This offer has expired. You can no longer apply to it.')
+    end
   end
 
   it 'applies correctly when applying on the expiration date of a job offer' do
@@ -178,7 +195,7 @@ describe JobVacancySystem do
     expect(system.applicants_for_job_offer(1)).to be_empty
   end
 
-  it 'registers a user with valid data' do
+  it 'registers a user with valid parameters' do
     user = system.register_user('John Doe', 'johndoe@example.com', 'Password123')
 
     expect(user).to have_attributes(name: 'John Doe', email: 'johndoe@example.com')

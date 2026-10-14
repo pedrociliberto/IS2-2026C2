@@ -1,3 +1,5 @@
+require_relative '../models/job_offer_parameters'
+
 class JobVacancySystem
   MSG_ALREADY_APPLIED_ERROR = 'Already applied with this email'.freeze
   MSG_JOB_OFFER_NOT_FOUND_ERROR = 'Job offer not found'.freeze
@@ -25,9 +27,10 @@ class JobVacancySystem
     user
   end
 
-  def create_job_offer(title, location, description, experience, expiration_date, owner)  # rubocop:disable Metrics/ParameterLists
-    details = JobOfferDetails.new(owner, title, location, description, experience)
-    job_offer = JobOffer.new(details, expiration_date, @date_provider.current_date)
+  def create_job_offer(job_offer_parameters)
+    details = JobOfferDetails.new(job_offer_parameters.owner, job_offer_parameters.title, job_offer_parameters.location,
+                                  job_offer_parameters.description, job_offer_parameters.experience)
+    job_offer = JobOffer.new(details, job_offer_parameters.expiration_date, @date_provider.current_date)
     @job_offer_repository.save(job_offer)
     job_offer
   end

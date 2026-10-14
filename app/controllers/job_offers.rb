@@ -66,7 +66,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :create do
-    job_vacancy_system.create_job_offer(
+    job_offer_parameters = JobOfferParameters.new(
       job_offer_params[:title],
       job_offer_params[:location],
       job_offer_params[:description],
@@ -74,6 +74,7 @@ JobVacancy::App.controllers :job_offers do
       parse_to_date(job_offer_params[:expiration_date]),
       current_user
     )
+    job_vacancy_system.create_job_offer(job_offer_parameters)
     flash[:success] = 'Offer created'
     redirect '/job_offers/my'
   rescue ActiveModel::ValidationError => e
