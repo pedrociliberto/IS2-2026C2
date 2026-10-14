@@ -18,6 +18,13 @@ class JobVacancySystem
     user
   end
 
+  def edit_user_profile(user_id, name)
+    user = @user_repository.find(user_id)
+    user.update_profile(name)
+    save_user(user)
+    user
+  end
+
   def create_job_offer(title, location, description, experience, expiration_date, owner)  # rubocop:disable Metrics/ParameterLists
     details = JobOfferDetails.new(owner, title, location, description, experience)
     job_offer = JobOffer.new(details, expiration_date, @date_provider.current_date)

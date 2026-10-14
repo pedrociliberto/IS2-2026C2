@@ -217,4 +217,10 @@ describe JobVacancySystem do
     system.recover_password('johndoe@example.com', mock_password_generator)
     expect(user.has_password?(mock_password_generator.mock_password)).to be true
   end
+
+  it 'edits the name of a registered user' do
+    user = system.register_user('John Doe', 'johndoe@example.com', 'Password123')
+    edited_user = system.edit_user_profile(user.id, 'Kent Beck')
+    expect(edited_user.name).to eq('Kent Beck')
+  end
 end

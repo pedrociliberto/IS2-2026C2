@@ -9,7 +9,6 @@ Feature: Edit user profile
     And I am on the edit profile page
 
   Rule: Only the modified fields are updated
-
     @wip
     Scenario: EP1 - Update only the name
       When I update my profile with name "Kent Beck", password "" and confirmation ""
