@@ -253,4 +253,12 @@ describe JobVacancySystem do
     expect(user.name).to eq('John Doe')
     expect(user).to have_password('Password123')
   end
+
+  it 'raises an error and keeps the previous data when the new password is weak' do
+    user = system.register_user('John Doe', 'johndoe@example.com', 'Password123')
+    expect { system.edit_user_profile(user.id, 'Kent Beck', 'Pass12') }.to raise_error(PasswordError)
+    expect(user.name).to eq('John Doe')
+    expect(user).to have_password('Password123')
+  end
+
 end
