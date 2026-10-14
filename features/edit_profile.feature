@@ -48,7 +48,6 @@ Feature: Edit user profile
 
   Rule: Password must be confirmed
 
-    @wip
     Scenario: EP6 - Password confirmation does not match
       When I update my profile with name "John Doe", password "NewPassword12" and confirmation "OtherPassword12"
       Then I should see an error message indicating the passwords do not match

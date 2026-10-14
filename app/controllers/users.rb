@@ -38,6 +38,13 @@ JobVacancy::App.controllers :users do
   end
 
   post :update do
+    password_confirmation = params[:edit_form][:password_confirmation]
+
+    if params[:edit_form][:new_password] != password_confirmation
+      @edit_form = EditForm.new
+      flash.now[:error] = 'Passwords do not match'
+      return render('users/edit')
+    end
     job_vacancy_system.edit_user_profile(current_user.id, params[:edit_form][:name], params[:edit_form][:new_password])
     if params[:edit_form][:new_password].present?
       flash[:success] = 'Profile updated. Log in again with your new data.'
