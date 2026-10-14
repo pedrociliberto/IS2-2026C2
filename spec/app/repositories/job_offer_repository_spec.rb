@@ -103,5 +103,10 @@ describe JobOfferRepository, :integration do
       offer = save_offer('Ruby Dev', Date.new(2026, 3, 10))
       expect(found_offer_ids('Ruby')).to include(offer.id)
     end
+
+    it 'does not return expired offers that match the title' do
+      offer = save_offer('Ruby Dev', Date.new(2026, 2, 20))
+      expect(found_offer_ids('Ruby')).not_to include(offer.id)
+    end
   end
 end

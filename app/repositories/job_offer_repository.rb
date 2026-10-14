@@ -10,8 +10,9 @@ class JobOfferRepository < BaseRepository
     load_collection dataset.where(user_id: user.id)
   end
 
-  def search_active_not_expired_by_title(title, _current_date)
+  def search_active_not_expired_by_title(title, current_date)
     load_collection(dataset.where(is_active: true)
+                           .where { expiration_date >= current_date }
                            .where(Sequel.like(:title, "%#{title}%")))
   end
 
