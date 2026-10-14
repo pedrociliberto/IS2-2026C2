@@ -81,6 +81,10 @@ class JobVacancySystem
     save_user(user)
   end
 
+  def passwords_match?(password, password_confirmation)
+    password == password_confirmation
+  end
+
   private
 
   def rescue_applications_by_job_offer(job_offer)

@@ -260,4 +260,8 @@ describe JobVacancySystem do
     expect(user.name).to eq('John Doe')
     expect(user).to have_password('Password123')
   end
+
+  it 'validates two matching passwords' do
+    expect(system.passwords_match?('Password123', 'Password123')).to be true
+  end
 end
