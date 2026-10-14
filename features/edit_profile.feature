@@ -25,7 +25,6 @@ Feature: Edit user profile
       And my name should be "John Doe"
       And I am able to log in with password "NewPassword12"
 
-    @wip
     Scenario: EP3 - Update name and password
       When I update my profile with name "Kent Beck", password "NewPassword12" and confirmation "NewPassword12"
       Then I should see a profile updated confirmation message
