@@ -41,7 +41,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :search do
-    @offers = JobOfferRepository.new.search_by_title(params[:q])
+    @offers = job_vacancy_system.search_active_not_expired_job_offers(params[:q])
     render 'job_offers/list'
   end
 

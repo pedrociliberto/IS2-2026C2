@@ -25,7 +25,6 @@ Feature: Only non-expired offers are visible
       When I access the offers list page
       Then I should not see the offer in the offers list
     
-    @wip
     Scenario: VO5 - Expired offer is not shown in search results
       Given Today is "2026-10-16"
       When I search for the offer
