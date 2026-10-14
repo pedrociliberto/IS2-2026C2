@@ -5,7 +5,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :index do
-    @offers = JobOfferRepository.new.all_active
+    @offers = JobOfferRepository.new.all_active_not_expired(date_provider.current_date)
     render 'job_offers/list'
   end
 
@@ -15,7 +15,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :latest do
-    @offers = JobOfferRepository.new.all_active
+    @offers = JobOfferRepository.new.all_active_not_expired(date_provider.current_date)
     render 'job_offers/list'
   end
 

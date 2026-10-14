@@ -19,7 +19,7 @@ Feature: Only non-expired offers are visible
       When I access the offers list page
       Then I should see the offer in the offers list
 
-    @wip
+    
     Scenario: VO3 - Offer is not visible after its expiration date
       Given Today is "2026-10-16"
       When I access the offers list page
