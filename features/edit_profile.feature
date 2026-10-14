@@ -17,7 +17,7 @@ Feature: Edit user profile
       And my name should be "Kent Beck"
       And I am able to log in with password "Large_Passw0rd!1"
 
-    @wip
+    
     Scenario: EP2 - Update only the password
       When I update my profile with name "John Doe", password "NewPassword12" and confirmation "NewPassword12"
       Then I should see a profile updated confirmation message

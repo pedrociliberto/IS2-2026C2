@@ -38,8 +38,13 @@ JobVacancy::App.controllers :users do
   end
 
   post :update do
-    job_vacancy_system.edit_user_profile(current_user.id, params[:edit_form][:name])
+    job_vacancy_system.edit_user_profile(current_user.id, params[:edit_form][:name], params[:edit_form][:new_password])
     flash[:success] = 'Profile updated'
-    redirect '/edit_profile'
+    if params[:edit_form][:new_password].present?
+      sign_out
+      redirect '/login'
+    else
+      redirect '/edit_profile'
+    end
   end
 end

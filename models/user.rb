@@ -35,7 +35,7 @@ class User
 
   def update_profile(name, password)
     @name = name
-    if password
+    if password.present?
       self.class.validate_password_strength(password)
       @crypted_password = Crypto.encrypt(password)
     end
