@@ -36,4 +36,10 @@ JobVacancy::App.controllers :users do
     @edit_form = EditForm.new
     render 'users/edit'
   end
+
+  post :update do
+    job_vacancy_system.edit_user_profile(current_user.id, params[:edit_form][:name])
+    flash[:success] = 'Profile updated'
+    redirect '/edit_profile'
+  end
 end
