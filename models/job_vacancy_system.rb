@@ -20,6 +20,10 @@ class JobVacancySystem
     user
   end
 
+  def active_job_offers
+    @job_offer_repository.all_active_not_expired(@date_provider.current_date)
+  end
+
   def edit_user_profile(user_id, name, password = nil)
     user = @user_repository.find(user_id)
     user.update_profile(name, password)

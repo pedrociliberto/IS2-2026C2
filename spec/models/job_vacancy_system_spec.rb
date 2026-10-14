@@ -264,4 +264,23 @@ describe JobVacancySystem do
   it 'validates two matching passwords' do
     expect(system.passwords_match?('Password123', 'Password123')).to be true
   end
+
+  describe 'active job offers' do
+    def active_offer_expiring_on(date)
+      details = JobOfferDetails.new(owner, 'Ruby Dev', 'caba', 'nice job', 0)
+      job_offer_repository.save(JobOffer.new(details, date, Date.new(2026, 1, 1), true))
+    end
+
+    it 'returns an active offer on its expiration date' do
+      offer = active_offer_expiring_on(Date.new(2026, 1, 10))
+      system.date_provider = FixedDateProvider.new(Date.new(2026, 1, 10))
+      expect(system.active_job_offers).to include(offer)
+    end
+
+    it 'does not return an active offer after its expiration date' do
+      offer = active_offer_expiring_on(Date.new(2026, 1, 10))
+      system.date_provider = FixedDateProvider.new(Date.new(2026, 1, 11))
+      expect(system.active_job_offers).not_to include(offer)
+    end
+  end
 end

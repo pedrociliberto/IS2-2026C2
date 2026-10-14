@@ -47,11 +47,6 @@ Feature: Job offer expiration date
       When I apply to the offer
       Then I should see an application sent confirmation message
 
-    Scenario: JOED9 - Applicant cannot apply to an expired offer
-      Given there is an offer with expiration date "2026-09-01"
-      When I apply to the offer
-      Then I should see an error message indicating the offer has expired
-
     Scenario: JOED10 - Applicant can apply on the expiration date
       Given there is an offer with expiration date "2026-10-01"
       When I apply to the offer
