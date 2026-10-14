@@ -55,4 +55,26 @@ describe JobOfferRepository, :integration do
       expect(not_updated_offer.is_active).to eq true
     end
   end
+
+  describe 'all_active_not_expired' do
+    let(:current_date) { Date.new(2026, 3, 1) }
+    let!(:active_offer) { save_offer(Date.new(2026, 3, 10), true) }
+    let!(:active_expired_offer) { save_offer(Date.new(2026, 2, 28), true) }
+
+    def save_offer(expiration_date, is_active)
+      job_offer = JobOffer.new(JobOfferDetails.new(owner, 'a title'), expiration_date, Date.new(2026, 1, 1), is_active)
+      repository.save(job_offer)
+      job_offer
+    end
+
+    it 'returns active offers that are not expired' do
+      offer_ids = repository.all_active_not_expired(current_date).map(&:id)
+      expect(offer_ids).to include(active_offer.id)
+    end
+
+    it 'does not return expired offers' do
+      offer_ids = repository.all_active_not_expired(current_date).map(&:id)
+      expect(offer_ids).not_to include(active_expired_offer.id)
+    end
+  end
 end
