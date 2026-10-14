@@ -47,10 +47,8 @@ class User
     Crypto.decrypt(crypted_password) == password
   end
 
-
   def self.validate_password_strength(password)
     raise PasswordError unless password.to_s.match?(VALID_PASSWORD_REGEX)
   end
   private_class_method :validate_password_strength
-  
 end
