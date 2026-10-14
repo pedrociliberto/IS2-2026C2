@@ -10,6 +10,11 @@ class JobOfferRepository < BaseRepository
     load_collection dataset.where(user_id: user.id)
   end
 
+  def search_active_not_expired_by_title(title, _current_date)
+    load_collection(dataset.where(is_active: true)
+                           .where(Sequel.like(:title, "%#{title}%")))
+  end
+
   def deactivate_old_offers
     all_active.each do |offer|
       if offer.old_offer?

@@ -87,4 +87,21 @@ describe JobOfferRepository, :integration do
       expect(active_not_expired_offer_ids).not_to include(offer.id)
     end
   end
+
+  describe 'search_active_not_expired_by_title' do
+    def save_offer(title, expiration_date)
+      job_offer = JobOffer.new(JobOfferDetails.new(owner, title), expiration_date, Date.new(2026, 1, 1), true)
+      repository.save(job_offer)
+      job_offer
+    end
+
+    def found_offer_ids(title)
+      repository.search_active_not_expired_by_title(title, Date.new(2026, 3, 1)).map(&:id)
+    end
+
+    it 'returns active offers that are not expired and match the title' do
+      offer = save_offer('Ruby Dev', Date.new(2026, 3, 10))
+      expect(found_offer_ids('Ruby')).to include(offer.id)
+    end
+  end
 end
