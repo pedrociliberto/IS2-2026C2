@@ -60,7 +60,6 @@ Feature: Edit user profile
       Then I should see an error message indicating the password is not strong enough
       And my profile should remain unchanged
 
-    @wip
     Scenario: EP8 - Form shows the previous data after a failed update
       When I update my profile with name "", password "NewPassword12" and confirmation "NewPassword12"
       Then I should see the name field with "John Doe"

@@ -33,7 +33,7 @@ JobVacancy::App.controllers :users do
   end
 
   get :edit_profile, map: '/edit_profile' do
-    @edit_form = EditForm.new
+    @edit_form = EditForm.from(current_user)
     render 'users/edit'
   end
 
@@ -41,7 +41,7 @@ JobVacancy::App.controllers :users do
     password_confirmation = params[:edit_form][:password_confirmation]
 
     if params[:edit_form][:new_password] != password_confirmation
-      @edit_form = EditForm.new
+      @edit_form = EditForm.from(current_user)
       flash.now[:error] = 'Passwords do not match'
       return render('users/edit')
     end
@@ -56,11 +56,11 @@ JobVacancy::App.controllers :users do
     end
   rescue ActiveModel::ValidationError => e
     flash.now[:error] = e.model.errors.full_messages.join(', ')
-    @edit_form = EditForm.new
+    @edit_form = EditForm.from(current_user)
     render 'users/edit'
   rescue PasswordError
     flash.now[:error] = 'Password must contain at least: 10 characters, 1 uppercase letter (A-Z), 1 number (0-9).'
-    @edit_form = EditForm.new
+    @edit_form = EditForm.from(current_user)
     render 'users/edit'
   end
 end
