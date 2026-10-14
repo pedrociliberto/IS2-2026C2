@@ -1,5 +1,11 @@
 MY_OFFERS_PATH = '/job_offers/my'.freeze
 
+When('I search for the offer') do
+  visit '/job_offers'
+  fill_in('q', with: DEFAULT_OFFER_TITLE)
+  click_button('search')
+end
+
 Then('I should see the offer in the offers list') do
   expect(page.status_code).to eq(200)
   page.should have_content(DEFAULT_OFFER_TITLE)
