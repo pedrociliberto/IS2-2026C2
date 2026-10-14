@@ -47,5 +47,9 @@ JobVacancy::App.controllers :users do
       flash[:success] = 'Profile updated'
       redirect '/edit_profile'
     end
+  rescue ActiveModel::ValidationError => e
+    flash.now[:error] = e.model.errors.full_messages.join(', ')
+    @edit_form = EditForm.new
+    render 'users/edit'
   end
 end

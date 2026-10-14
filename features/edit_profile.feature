@@ -41,7 +41,6 @@ Feature: Edit user profile
 
   Rule: Name cannot be empty
 
-    @wip
     Scenario: EP5 - Name is empty
       When I update my profile with name "", password "" and confirmation ""
       Then I should see an error message indicating the name cannot be empty
