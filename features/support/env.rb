@@ -27,6 +27,7 @@ end
 
 Before do
   FileUtils.rm_rf("#{Padrino.root}/tmp/emails")
+  page.driver.post('/date', date: '2026-01-01')
 end
 
 Around do |_scenario, block|
