@@ -240,4 +240,10 @@ describe JobVacancySystem do
     edited_user = system.edit_user_profile(user.id, 'Kent Beck', nil)
     expect(edited_user.name).to eq('Kent Beck')
   end
+
+  it 'edits the password of a registered user' do
+    user = system.register_user('John Doe', 'johndoe@example.com', 'Password123')
+    edited_user = system.edit_user_profile(user.id, 'John Doe', 'Largepassword1')
+    expect(edited_user).to have_password('Largepassword1')
+  end
 end
