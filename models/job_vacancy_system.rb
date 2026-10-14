@@ -21,7 +21,9 @@ class JobVacancySystem
   end
 
   def active_job_offers
-    @job_offer_repository.all_active_not_expired(@date_provider.current_date)
+    current_date = @date_provider.current_date
+    deactivate_expired_offers(current_date)
+    @job_offer_repository.all_active_not_expired(current_date)
   end
 
   def edit_user_profile(user_id, name, password = nil)
@@ -90,6 +92,15 @@ class JobVacancySystem
   end
 
   private
+
+  def deactivate_expired_offers(current_date)
+    @job_offer_repository.all_active.each do |offer|
+      next unless offer.is_expired?(current_date)
+
+      offer.deactivate
+      @job_offer_repository.save(offer)
+    end
+  end
 
   def rescue_applications_by_job_offer(job_offer)
     @job_application_repository.find_by_job_offer(job_offer)

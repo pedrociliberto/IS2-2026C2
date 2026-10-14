@@ -282,5 +282,12 @@ describe JobVacancySystem do
       system.date_provider = FixedDateProvider.new(Date.new(2026, 1, 11))
       expect(system.active_job_offers).not_to include(offer)
     end
+
+    it 'deactivates an active offer after its expiration date' do
+      offer = active_offer_expiring_on(Date.new(2026, 1, 10))
+      system.date_provider = FixedDateProvider.new(Date.new(2026, 1, 11))
+      system.active_job_offers
+      expect(offer.is_active).to be false
+    end
   end
 end

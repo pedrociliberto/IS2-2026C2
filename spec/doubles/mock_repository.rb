@@ -44,6 +44,12 @@ class MockRepository
     end
   end
 
+  def all_active
+    @elements.values.select do |element|
+      element.respond_to?(:is_active) && element.is_active
+    end
+  end
+
   def all_active_not_expired(current_date)
     @elements.values.select do |element|
       element.respond_to?(:is_active) && element.is_active && !element.is_expired?(current_date)
