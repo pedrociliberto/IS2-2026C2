@@ -96,5 +96,11 @@ describe User do
       expect(user.name).to eq('John Doe')
       expect(user).to have_password('New_password1')
     end
+
+    it 'raises a validation error and keeps the previous data when the name is empty' do
+      expect { user.update_profile('', 'New_password1') }.to raise_error(ActiveModel::ValidationError)
+      expect(user.name).to eq('John Doe')
+      expect(user).to have_password('Large_password1')
+    end
   end
 end

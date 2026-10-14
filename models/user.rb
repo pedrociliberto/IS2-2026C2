@@ -34,12 +34,14 @@ class User
   end
 
   def update_profile(name, password)
+    self.class.validate_password_strength(password) if password.present?
+    previous_name = @name
     @name = name
-    if password.present?
-      self.class.validate_password_strength(password)
-      @crypted_password = Crypto.encrypt(password)
-    end
     validate!
+    @crypted_password = Crypto.encrypt(password) if password.present?
+  rescue ActiveModel::ValidationError
+    @name = previous_name
+    raise
   end
 
   def has_password?(password)
