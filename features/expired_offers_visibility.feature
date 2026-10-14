@@ -9,7 +9,6 @@ Feature: Only non-expired offers are visible
 
   Rule: Only current offers are visible
 
-    @wip
     Scenario: VO1 - Offer is visible before its expiration date
       Given Today is "2026-10-14"
       When I access the offers list page
