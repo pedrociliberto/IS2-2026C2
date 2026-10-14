@@ -246,4 +246,11 @@ describe JobVacancySystem do
     edited_user = system.edit_user_profile(user.id, 'John Doe', 'Largepassword1')
     expect(edited_user).to have_password('Largepassword1')
   end
+
+  it 'raises an error and keeps the previous data when the name is empty' do
+    user = system.register_user('John Doe', 'johndoe@example.com', 'Password123')
+    expect { system.edit_user_profile(user.id, '', 'Largepassword1') }.to raise_error(ActiveModel::ValidationError)
+    expect(user.name).to eq('John Doe')
+    expect(user).to have_password('Password123')
+  end
 end
