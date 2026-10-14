@@ -289,5 +289,11 @@ describe JobVacancySystem do
       system.active_job_offers
       expect(offer.is_active).to be false
     end
+
+    it 'does not find an offer by title after its expiration date' do
+      offer = active_offer_expiring_on(Date.new(2026, 1, 10))
+      system.date_provider = FixedDateProvider.new(Date.new(2026, 1, 11))
+      expect(system.search_active_not_expired_job_offers('Ruby')).not_to include(offer)
+    end
   end
 end

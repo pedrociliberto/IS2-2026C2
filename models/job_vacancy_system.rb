@@ -26,6 +26,10 @@ class JobVacancySystem
     @job_offer_repository.all_active_not_expired(current_date)
   end
 
+  def search_active_not_expired_job_offers(title)
+    @job_offer_repository.search_active_not_expired_by_title(title, @date_provider.current_date)
+  end
+
   def edit_user_profile(user_id, name, password = nil)
     user = @user_repository.find(user_id)
     user.update_profile(name, password)
@@ -80,7 +84,7 @@ class JobVacancySystem
   end
 
   def recover_password(email, password_generator)
-    user = rescue_user_by_email(email)
+    user = @user_repository.find_by_email(email)
     return unless user
 
     user.establish_temporary_password(@mailer, password_generator)
@@ -104,10 +108,6 @@ class JobVacancySystem
 
   def rescue_applications_by_job_offer(job_offer)
     @job_application_repository.find_by_job_offer(job_offer)
-  end
-
-  def rescue_user_by_email(email)
-    @user_repository.find_by_email(email)
   end
 
   def save_user(user)

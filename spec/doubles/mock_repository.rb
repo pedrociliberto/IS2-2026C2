@@ -55,4 +55,8 @@ class MockRepository
       element.respond_to?(:is_active) && element.is_active && !element.is_expired?(current_date)
     end
   end
+
+  def search_active_not_expired_by_title(title, current_date)
+    all_active_not_expired(current_date).select { |offer| offer.title.include?(title) }
+  end
 end
