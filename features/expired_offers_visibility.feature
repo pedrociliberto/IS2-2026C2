@@ -14,7 +14,6 @@ Feature: Only non-expired offers are visible
       When I access the offers list page
       Then I should see the offer in the offers list
 
-    @wip
     Scenario: VO2 - Offer is visible until the end of its expiration date
       Given Today is "2026-10-15"
       When I access the offers list page
