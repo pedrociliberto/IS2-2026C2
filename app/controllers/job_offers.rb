@@ -1,6 +1,7 @@
 JobVacancy::App.controllers :job_offers do
   get :my do
     @offers = JobOfferRepository.new.find_by_owner(current_user)
+    @current_date = date_provider.current_date
     render 'job_offers/my_offers'
   end
 

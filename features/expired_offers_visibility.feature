@@ -27,7 +27,6 @@ Feature: Only non-expired offers are visible
 
   Rule: An expired offer is deactivated
 
-    @wip
     Scenario: VO4 - Expired offer is deactivated
       Given Today is "2026-10-16"
       When I access the offers list page
