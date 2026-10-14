@@ -32,7 +32,6 @@ Feature: Edit user profile
       And my name should be "Kent Beck"
       And I am able to log in with password "NewPassword12"
 
-    @wip
     Scenario: EP4 - Submit without changes
       When I update my profile with name "John Doe", password "" and confirmation ""
       Then I should see a profile updated confirmation message
