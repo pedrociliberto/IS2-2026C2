@@ -237,7 +237,7 @@ describe JobVacancySystem do
 
   it 'edits the name of a registered user' do
     user = system.register_user('John Doe', 'johndoe@example.com', 'Password123')
-    edited_user = system.edit_user_profile(user.id, 'Kent Beck')
+    edited_user = system.edit_user_profile(user.id, 'Kent Beck', nil)
     expect(edited_user.name).to eq('Kent Beck')
   end
 end

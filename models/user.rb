@@ -33,8 +33,12 @@ class User
     mailer.send_password_recovery_email(self, temporary_password)
   end
 
-  def update_profile(name)
+  def update_profile(name, password)
     @name = name
+    if password
+      self.class.validate_password_strength(password)
+      @crypted_password = Crypto.encrypt(password)
+    end
     validate!
   end
 
@@ -45,5 +49,4 @@ class User
   def self.validate_password_strength(password)
     raise PasswordError unless password.to_s.match?(VALID_PASSWORD_REGEX)
   end
-  private_class_method :validate_password_strength
 end

@@ -86,9 +86,15 @@ describe User do
     end
 
     it 'updates the name and keeps the password when no new password is given' do
-      user.update_profile('Kent Beck')
+      user.update_profile('Kent Beck', nil)
       expect(user.name).to eq('Kent Beck')
       expect(user).to have_password('Large_password1')
+    end
+
+    it 'updates the password and keeps the name when name remains the same' do
+      user.update_profile('John Doe', 'New_password1')
+      expect(user.name).to eq('John Doe')
+      expect(user).to have_password('New_password1')
     end
   end
 end

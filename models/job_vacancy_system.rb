@@ -20,9 +20,9 @@ class JobVacancySystem
     user
   end
 
-  def edit_user_profile(user_id, name)
+  def edit_user_profile(user_id, name, password = nil)
     user = @user_repository.find(user_id)
-    user.update_profile(name)
+    user.update_profile(name, password)
     save_user(user)
     user
   end
