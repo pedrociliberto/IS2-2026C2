@@ -84,6 +84,6 @@ Then('I should see the email field with {string}') do |email|
 end
 
 Then('the password fields should be empty') do
-  page.should have_field('edit_form[new_password]', with: '')
-  page.should have_field('edit_form[password_confirmation]', with: '')
+  find_field('edit_form[new_password]').value.to_s.should be_empty
+  find_field('edit_form[password_confirmation]').value.to_s.should be_empty
 end
