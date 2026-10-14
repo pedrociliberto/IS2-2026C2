@@ -58,5 +58,9 @@ JobVacancy::App.controllers :users do
     flash.now[:error] = e.model.errors.full_messages.join(', ')
     @edit_form = EditForm.new
     render 'users/edit'
+  rescue PasswordError
+    flash.now[:error] = 'Password must contain at least: 10 characters, 1 uppercase letter (A-Z), 1 number (0-9).'
+    @edit_form = EditForm.new
+    render 'users/edit'
   end
 end

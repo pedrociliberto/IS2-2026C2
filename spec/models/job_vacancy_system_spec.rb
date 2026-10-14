@@ -260,5 +260,4 @@ describe JobVacancySystem do
     expect(user.name).to eq('John Doe')
     expect(user).to have_password('Password123')
   end
-
 end

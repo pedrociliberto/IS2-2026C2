@@ -108,6 +108,5 @@ describe User do
       expect(user.name).to eq('John Doe')
       expect(user).to have_password('Large_password1')
     end
-
   end
 end

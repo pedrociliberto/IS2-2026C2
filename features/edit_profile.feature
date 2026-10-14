@@ -55,7 +55,6 @@ Feature: Edit user profile
 
   Rule: A failed update keeps the previous state
 
-    @wip
     Scenario: EP7 - Valid name with invalid password does not update the name
       When I update my profile with name "KentBeck", password "Pass12" and confirmation "Pass12"
       Then I should see an error message indicating the password is not strong enough
