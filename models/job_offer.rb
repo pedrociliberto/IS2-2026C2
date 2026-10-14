@@ -75,4 +75,8 @@ class JobOffer
       @expiration_date.expiration_date == other.expiration_date &&
       @is_active == other.is_active
   end
+
+  def can_be_activated?(current_date)
+    !is_expired?(current_date) && !is_active
+  end
 end

@@ -42,7 +42,7 @@
                 <button type='submit' title="Delete offer" rel='tooltip' class="btn btn-secondary" >Delete
                 </button>
        <% end %>
-       <% if !offer.is_active && !offer.is_expired?(@current_date) %>
+       <% if offer.can_be_activated?(@current_date) %>
 				<%- form_tag url(:job_offers, :activate, :offer_id => offer.id), :method => :put, :style => 'display:inline' do %>
 	                <button type='submit' title="Activate offer" rel='tooltip' class="btn btn-secondary" >Activate
 	                </button>
