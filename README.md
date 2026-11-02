@@ -1,7 +1,7 @@
 REST API
 ========
 
-[![pipeline status](https://gitlab.com/fiuba-memo2/ejemplos/restapi/badges/main/pipeline.svg)](https://gitlab.com/fiuba-memo2/ejemplos/restapi/commits/main)
+[![pipeline status](https://gitlab.com/fiuba-memo2/ejemplos/restapi/badges/main/pipeline.svg)](https://gitlab.com/fiuba-memo2/tp2/nogoya-api/-/commits/main)
 
 Este proyecto está basado en:
 
@@ -31,3 +31,7 @@ Finalmente para ejecutar la aplicación (ejecución de migrations y web):
 
     ./start_app.sh
 
+Status Page
+-----------------
+
+Link a la página de estado de la aplicación: [https://stats.uptimerobot.com/xEeV9oTUPk](https://stats.uptimerobot.com/xEeV9oTUPk)
