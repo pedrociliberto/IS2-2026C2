@@ -42,3 +42,7 @@ El log level se especifica en la configuracion con uno de los siguientes valores
 # Más información
 
 Para utilizar otras funcionalidades de Telegram como los Keyboards especiales ver la doc en: https://github.com/atipugin/telegram-bot-ruby
+
+# Status Page
+
+Link a la página de estado del bot: [https://stats.uptimerobot.com/xEeV9oTUPk](https://stats.uptimerobot.com/xEeV9oTUPk)
