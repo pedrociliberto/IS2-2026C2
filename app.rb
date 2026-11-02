@@ -51,7 +51,7 @@ def servir_swagger
 end
 
 get '/version' do
-  json({ version: Version.current })
+  json({ version: Version.current, equipo: 'nogoya' })
 end
 
 get '/openapi.json' do
