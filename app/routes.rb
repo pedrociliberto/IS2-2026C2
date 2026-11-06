@@ -58,15 +58,7 @@ class Routes
   end
 
   default do |bot, message|
-    @sistema_fiuflix.manejar_mensaje(message)
-    text = <<~TEXT
-      ¡Bienvenido a FiuFlix! 🎬🍿
-      Para continuar, tenés que registrarte en la plataforma. Ingresá los siguientes datos:
-      - Correo electrónico
-      - Nombre
-      - Apellido
-      Ejemplo: "usuario@ejemplo.com Nombre Apellido"
-    TEXT
-    bot.api.send_message(chat_id: message.chat.id, text: text.strip)
+    respuesta = @sistema_fiuflix.manejar_mensaje(message.chat.id, message.text)
+    bot.api.send_message(chat_id: message.chat.id, text: respuesta.strip)
   end
 end
