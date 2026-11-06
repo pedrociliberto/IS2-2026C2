@@ -87,6 +87,17 @@ describe 'BotClient' do
     app.run_once
   end
 
+  it 'deberia obtener mensaje de saludo y responder con mensaje de registro' do
+    token = 'fake_token'
+
+    when_i_send_text(token, 'Hola, buenas tardes')
+    then_i_get_text(token, "¡Bienvenido a FiuFlix! 🎬🍿\nPara continuar, tenés que registrarte en la plataforma. Ingresá los siguientes datos:\n- Correo electrónico\n- Nombre\n- Apellido\nEjemplo: \"usuario@ejemplo.com Nombre Apellido\"")
+
+    app = BotClient.new(token)
+
+    app.run_once
+  end
+
   it 'should get a /say_hi message and respond with Hola Emilio' do
     token = 'fake_token'
 
@@ -136,17 +147,6 @@ describe 'BotClient' do
 
     when_i_send_keyboard_updates(token, 'Quien se queda con el trono?', '2')
     then_i_get_text(token, 'A mi también me encantan los dragones!')
-
-    app = BotClient.new(token)
-
-    app.run_once
-  end
-
-  it 'should get an unknown message message and respond with Do not understand' do
-    token = 'fake_token'
-
-    when_i_send_text(token, '/unknown')
-    then_i_get_text(token, 'Uh? No te entiendo! Me repetis la pregunta?')
 
     app = BotClient.new(token)
 

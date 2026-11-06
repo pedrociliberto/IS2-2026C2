@@ -1,0 +1,2 @@
+class ConectorApi
+end
