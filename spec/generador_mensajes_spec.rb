@@ -1,0 +1,16 @@
+require 'spec_helper'
+
+require "#{File.dirname(__FILE__)}/../dominio/generador_mensajes"
+
+describe 'GeneradorMensajes' do
+  it 'deberia generar mensaje de bienvenida' do # rubocop:disable RSpec/ExampleLength
+    expect(GeneradorMensajes.generar_mensaje_bienvenida).to eq(<<~TEXT)
+      ¡Bienvenido a FiuFlix! 🎬🍿
+      Para continuar, tenés que registrarte en la plataforma. Ingresá los siguientes datos:
+      - Correo electrónico
+      - Nombre
+      - Apellido
+      Ejemplo: "usuario@ejemplo.com Nombre Apellido"
+    TEXT
+  end
+end
