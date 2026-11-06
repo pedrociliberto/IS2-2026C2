@@ -6,7 +6,16 @@ class SistemaFiuFlix
   end
 
   def manejar_mensaje(chat_id, _mensaje)
-    usuario = @conector_api.obtener_usuario_con_chat_id(chat_id)
-    GeneradorMensajes.generar_mensaje_bienvenida if usuario.nil?
+    usuario = @conector_api.recuperar_usuario_con_chat_id(chat_id)
+    if es_primer_mensaje?(usuario)
+      @conector_api.guardar_usuario(Usuario.new(chat_id, nil))
+      GeneradorMensajes.generar_mensaje_bienvenida
+    end
+  end
+
+  private
+
+  def es_primer_mensaje?(usuario)
+    usuario.nil?
   end
 end

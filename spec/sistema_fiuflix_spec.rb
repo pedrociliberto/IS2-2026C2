@@ -1,9 +1,10 @@
 require 'spec_helper'
 
 require "#{File.dirname(__FILE__)}/../dominio/sistema_fiuflix"
+require "#{File.dirname(__FILE__)}/doubles/conector_api_mock"
 
 describe 'SistemaFiuFlix' do
-  let(:conector_api) { instance_double(ConectorApi, obtener_usuario_con_chat_id: nil) }
+  let(:conector_api) { ConectorApiMock.new }
   let(:sistema_fiuflix) do
     SistemaFiuFlix.new(conector_api)
   end
