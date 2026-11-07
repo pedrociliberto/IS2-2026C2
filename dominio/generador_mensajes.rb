@@ -9,4 +9,8 @@ class GeneradorMensajes
       Ejemplo: "usuario@ejemplo.com Nombre Apellido"
     TEXT
   end
+
+  def self.generar_mensaje_confirmacion_registro
+    '¡Has sido registrado exitosamente! 😃'
+  end
 end

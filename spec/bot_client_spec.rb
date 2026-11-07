@@ -106,7 +106,7 @@ describe 'BotClient' do
     procesar_mensaje_de_registro(token)
   end
 
-  xit 'deberia obtener datos de registro validos y responder con mensaje de confirmacion' do # rubocop:disable RSpec/ExampleLength, RSpec/PendingWithoutReason
+  it 'deberia obtener datos de registro validos y responder con mensaje de confirmacion' do # rubocop:disable RSpec/ExampleLength
     token = 'fake_token'
 
     procesar_mensaje_de_registro(token)

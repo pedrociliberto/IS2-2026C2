@@ -13,4 +13,8 @@ describe 'GeneradorMensajes' do
       Ejemplo: "usuario@ejemplo.com Nombre Apellido"
     TEXT
   end
+
+  it 'deberia generar mensaje de confirmacion de registro' do
+    expect(GeneradorMensajes.generar_mensaje_confirmacion_registro).to eq('¡Has sido registrado exitosamente! 😃')
+  end
 end

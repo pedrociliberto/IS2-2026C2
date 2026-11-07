@@ -23,7 +23,7 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
   end
 
-  xit 'deberia obtener datos de registro validos y responder con mensaje de confirmacion luego de la bienvenida' do # rubocop:disable RSpec/PendingWithoutReason
+  it 'deberia obtener datos de registro validos y responder con mensaje de confirmacion luego de la bienvenida' do
     sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
     mensaje = 'usuario@ejemplo.com Juan Pérez'
     respuesta_esperada = '¡Has sido registrado exitosamente! 😃'
