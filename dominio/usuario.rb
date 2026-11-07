@@ -5,4 +5,8 @@ class Usuario
     @chat_id = chat_id
     @estado = estado
   end
+
+  def actualizar_estado(nuevo_estado)
+    @estado = nuevo_estado
+  end
 end
