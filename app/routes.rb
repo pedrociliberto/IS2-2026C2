@@ -12,7 +12,7 @@ class Routes
     attr_accessor :sistema_fiuflix
   end
 
-  @sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIaMock.new)
+  @sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIAMock.new)
 
   on_message '/start' do |bot, message|
     bot.api.send_message(chat_id: message.chat.id, text: "Hola, #{message.from.first_name}")

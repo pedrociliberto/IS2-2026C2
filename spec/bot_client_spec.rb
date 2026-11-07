@@ -88,7 +88,7 @@ end
 
 describe 'BotClient' do
   before(:each) do
-    Routes.sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIaMock.new)
+    Routes.sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIAMock.new)
   end
 
   it 'should get a /version message and respond with current version' do

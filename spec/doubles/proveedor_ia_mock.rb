@@ -1,6 +1,6 @@
 require_relative '../../dominio/datos_registro'
 
-class ProveedorIaMock
+class ProveedorIAMock
   CANTIDAD_DATOS_REGISTRO = 3
   SEPARACION_DATOS_REGISTRO = ' '.freeze
 

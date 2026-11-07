@@ -5,7 +5,7 @@ require "#{File.dirname(__FILE__)}/doubles/conector_api_mock"
 require "#{File.dirname(__FILE__)}/doubles/proveedor_ia_mock"
 
 describe 'SistemaFiuFlix' do
-  let(:sistema_fiuflix) { SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIaMock.new) }
+  let(:sistema_fiuflix) { SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIAMock.new) }
 
   it 'deberia obtener mensaje de saludo y responder con mensaje de registro cuando el usuario no esta registrado' do # rubocop:disable RSpec/ExampleLength
     mensaje = 'Hola, buenas tardes'

@@ -27,6 +27,8 @@ class SistemaFiuFlix
     procesamientos_por_estado = {
       registrando: method(:procesar_mensaje_de_registro)
       # TODO: Agregar más estados y sus correspondientes métodos de procesamiento
+      # - si el estado es "disponible", se debería procesar la intención con lenguaje natural.
+      # - si el estado es "calificando", se debería a procesar la calificación o mostrar nuevamente la solicitud de calificación.
     }
 
     procesamientos_por_estado[usuario.estado].call(usuario, mensaje)
