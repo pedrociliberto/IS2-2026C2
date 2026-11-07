@@ -10,4 +10,6 @@ class ConectorApiMock
   def guardar_usuario(usuario)
     @usuarios[usuario.chat_id] = usuario
   end
+
+  def registrar_datos_usuario(usuario, datos_registro) end
 end

@@ -32,9 +32,9 @@ class SistemaFiuFlix
     procesamientos_por_estado[usuario.estado].call(usuario, mensaje)
   end
 
-  def procesar_mensaje_de_registro(usuario, _mensaje)
-    # datos_registro = @proveedor_ia.parsear_datos_registro(mensaje)
-    # @conector_api.registrar_datos_usuario(usuario, datos_registro)
+  def procesar_mensaje_de_registro(usuario, mensaje)
+    datos_registro = @proveedor_ia.parsear_datos_registro(mensaje)
+    @conector_api.registrar_datos_usuario(usuario, datos_registro)
     usuario.actualizar_estado(:disponible)
     @conector_api.guardar_usuario(usuario)
     GeneradorMensajes.generar_mensaje_confirmacion_registro
