@@ -2,8 +2,9 @@ require_relative '../dominio/generador_mensajes'
 require_relative '../dominio/usuario'
 
 class SistemaFiuFlix
-  def initialize(conector_api)
+  def initialize(conector_api, proveedor_ia)
     @conector_api = conector_api
+    @proveedor_ia = proveedor_ia
   end
 
   def manejar_mensaje(chat_id, mensaje)
@@ -31,7 +32,11 @@ class SistemaFiuFlix
     procesamientos_por_estado[usuario.estado].call(usuario, mensaje)
   end
 
-  def procesar_mensaje_de_registro(_usuario, _mensaje)
+  def procesar_mensaje_de_registro(usuario, _mensaje)
+    # datos_registro = @proveedor_ia.parsear_datos_registro(mensaje)
+    # @conector_api.registrar_datos_usuario(usuario, datos_registro)
+    # usuario.actualizar_estado(:disponible)
+    @conector_api.guardar_usuario(usuario)
     GeneradorMensajes.generar_mensaje_confirmacion_registro
   end
 end

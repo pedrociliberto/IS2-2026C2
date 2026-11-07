@@ -6,6 +6,7 @@ require 'web_mock'
 require "#{File.dirname(__FILE__)}/../app/bot_client"
 require "#{File.dirname(__FILE__)}/../dominio/sistema_fiuflix"
 require "#{File.dirname(__FILE__)}/doubles/conector_api_mock"
+require "#{File.dirname(__FILE__)}/doubles/proveedor_ia_mock"
 
 def when_i_send_text(token, message_text)
   body = { "ok": true, "result": [{ "update_id": 693_981_718,
@@ -87,7 +88,7 @@ end
 
 describe 'BotClient' do
   before(:each) do
-    Routes.sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new)
+    Routes.sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIaMock.new)
   end
 
   it 'should get a /version message and respond with current version' do
