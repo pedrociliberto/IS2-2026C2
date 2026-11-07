@@ -9,10 +9,7 @@ class SistemaFiuFlix
 
   def manejar_mensaje(chat_id, mensaje)
     usuario = @conector_api.recuperar_usuario_con_chat_id(chat_id)
-    if es_primer_mensaje?(usuario)
-      @conector_api.guardar_usuario(Usuario.new(chat_id, :registrando))
-      return GeneradorMensajes.generar_mensaje_bienvenida
-    end
+    return procesar_mensaje_de_bienvenida(chat_id) if es_primer_mensaje?(usuario)
 
     procesar_mensaje_de(usuario, mensaje)
   end
@@ -32,6 +29,11 @@ class SistemaFiuFlix
     }
 
     procesamientos_por_estado[usuario.estado].call(usuario, mensaje)
+  end
+
+  def procesar_mensaje_de_bienvenida(chat_id)
+    @conector_api.guardar_usuario(Usuario.new(chat_id, :registrando))
+    GeneradorMensajes.generar_mensaje_bienvenida
   end
 
   def procesar_mensaje_de_registro(usuario, mensaje)
