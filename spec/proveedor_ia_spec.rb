@@ -40,8 +40,8 @@ describe 'ProveedorIA' do
   let(:base_url) { 'https://urlficticia.com/v1beta' }
 
   before(:each) do
-    stub_const('ProveedorIA::MODELO', modelo)
-    stub_const('ProveedorIA::API_KEY', api_key)
+    stub_const('ProveedorIA::MODELO_IA', modelo)
+    stub_const('ProveedorIA::API_KEY_IA', api_key)
   end
 
   it 'deberia parsear datos de registro' do # rubocop:disable RSpec/ExampleLength

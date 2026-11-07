@@ -3,11 +3,11 @@ require 'json'
 require_relative 'datos_registro'
 
 class ProveedorIA
-  URL_BASE_GEMINI = 'https://generativelanguage.googleapis.com/v1beta'.freeze
-  MODELO = ENV['MODELO'].freeze
-  API_KEY = ENV['GEMINI_API_KEY'].freeze
+  URL_BASE_IA = ENV['URL_BASE_IA'].freeze
+  MODELO_IA = ENV['MODELO_IA'].freeze
+  API_KEY_IA = ENV['API_KEY_IA'].freeze
 
-  def initialize(url_base = URL_BASE_GEMINI)
+  def initialize(url_base = URL_BASE_IA)
     @cliente = Faraday.new(url: url_base) do |f|
       f.request :json
       f.response :json
@@ -55,8 +55,8 @@ class ProveedorIA
       }
     }
 
-    respuesta = @cliente.post("models/#{MODELO}:generateContent") do |req|
-      req.headers['x-goog-api-key'] = API_KEY
+    respuesta = @cliente.post("models/#{MODELO_IA}:generateContent") do |req|
+      req.headers['x-goog-api-key'] = API_KEY_IA
       req.headers['Content-Type'] = 'application/json'
       req.body = payload
     end
