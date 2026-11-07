@@ -7,6 +7,10 @@ require "#{File.dirname(__FILE__)}/../spec/doubles/conector_api_mock"
 class Routes
   include Routing
 
+  class << self
+    attr_accessor :sistema_fiuflix
+  end
+
   @sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new)
 
   on_message '/start' do |bot, message|

@@ -3,9 +3,10 @@ require "#{File.dirname(__FILE__)}/../app/routes"
 require 'semantic_logger'
 
 class BotClient
-  def initialize(token = ENV['TELEGRAM_TOKEN'], log_level = ENV['LOG_LEVEL'] || 'error', log_url = ENV['LOG_URL'])
+  def initialize(token = ENV['TELEGRAM_TOKEN'], log_level = ENV['LOG_LEVEL'] || 'error', log_url = ENV['LOG_URL'], sistema: nil)
     @token = token
     @username = ENV['TELEGRAM_USERNAME']
+    @sistema_fiuflix = sistema
     SemanticLogger.default_level = log_level.to_sym
     SemanticLogger.add_appender(
       io: $stdout
@@ -50,6 +51,7 @@ class BotClient
   def handle_message(message, bot)
     @logger.debug "From: @#{message.from.username}, message: #{message.inspect}"
 
+    Routes.sistema_fiuflix = @sistema_fiuflix if @sistema_fiuflix
     Routes.new.handle(bot, message)
   end
 end

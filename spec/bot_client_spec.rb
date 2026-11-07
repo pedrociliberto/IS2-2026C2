@@ -4,6 +4,8 @@ require 'web_mock'
 # require 'vcr_helper'
 
 require "#{File.dirname(__FILE__)}/../app/bot_client"
+require "#{File.dirname(__FILE__)}/../dominio/sistema_fiuflix"
+require "#{File.dirname(__FILE__)}/doubles/conector_api_mock"
 
 def when_i_send_text(token, message_text)
   body = { "ok": true, "result": [{ "update_id": 693_981_718,
@@ -75,7 +77,19 @@ def then_i_get_keyboard_message(token, message_text)
     .to_return(status: 200, body: body.to_json, headers: {})
 end
 
+def procesar_mensaje_de_registro(token)
+  when_i_send_text(token, 'Hola, buenas tardes')
+  then_i_get_text(token, "¡Bienvenido a FiuFlix! 🎬🍿\nPara continuar, tenés que registrarte en la plataforma. Ingresá los siguientes datos:\n- Correo electrónico\n- Nombre\n- Apellido\nEjemplo: \"usuario@ejemplo.com Nombre Apellido\"")
+
+  app = BotClient.new(token)
+  app.run_once
+end
+
 describe 'BotClient' do
+  before(:each) do
+    Routes.sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new)
+  end
+
   it 'should get a /version message and respond with current version' do
     token = 'fake_token'
 
@@ -89,9 +103,15 @@ describe 'BotClient' do
 
   it 'deberia obtener mensaje de saludo y responder con mensaje de registro' do
     token = 'fake_token'
+    procesar_mensaje_de_registro(token)
+  end
 
-    when_i_send_text(token, 'Hola, buenas tardes')
-    then_i_get_text(token, "¡Bienvenido a FiuFlix! 🎬🍿\nPara continuar, tenés que registrarte en la plataforma. Ingresá los siguientes datos:\n- Correo electrónico\n- Nombre\n- Apellido\nEjemplo: \"usuario@ejemplo.com Nombre Apellido\"")
+  xit 'deberia obtener datos de registro validos y responder con mensaje de confirmacion' do # rubocop:disable RSpec/ExampleLength, RSpec/PendingWithoutReason
+    token = 'fake_token'
+
+    procesar_mensaje_de_registro(token)
+    when_i_send_text(token, 'juanperez@gmail.com Juan Pérez')
+    then_i_get_text(token, '¡Has sido registrado exitosamente! 😃')
 
     app = BotClient.new(token)
 

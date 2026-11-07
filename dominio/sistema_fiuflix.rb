@@ -1,4 +1,5 @@
 require_relative '../dominio/generador_mensajes'
+require_relative '../dominio/usuario'
 
 class SistemaFiuFlix
   def initialize(conector_api)
