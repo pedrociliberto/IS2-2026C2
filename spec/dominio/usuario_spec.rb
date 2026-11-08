@@ -8,4 +8,11 @@ describe 'RepositorioUsuarios', :integration do
     expect(juan.email).to eq('juan@test.com')
     expect(juan.chat_id).to eq(123)
   end
+
+  it 'deberia crearse con nombre y apellido' do
+    usuario = Usuario.new('juan@test.com', 123, 'Juan', 'Perez')
+
+    expect(usuario.nombre).to eq('Juan')
+    expect(usuario.apellido).to eq('Perez')
+  end
 end
