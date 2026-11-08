@@ -11,5 +11,7 @@ class ConectorApiMock
     @usuarios[usuario.chat_id] = usuario
   end
 
-  def registrar_datos_usuario(usuario, datos_registro) end
+  def registrar_datos_usuario(usuario, _datos_registro)
+    @usuarios[usuario.chat_id] = usuario
+  end
 end
