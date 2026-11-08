@@ -5,7 +5,7 @@ class Sistema
   end
 
   def guardar_chat(chat_id, estado)
-    chat = Chat.new(chat_id)
+    chat = @repositorio_chats.buscar_por_chat_id(chat_id) || Chat.new(chat_id)
     chat.actualizar_estado(estado)
     @repositorio_chats.save(chat)
   end

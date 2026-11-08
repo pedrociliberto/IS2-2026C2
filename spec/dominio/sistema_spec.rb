@@ -18,4 +18,12 @@ describe 'Sistema' do
     sistema.guardar_chat(123, 'registrando')
     expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('registrando')
   end
+
+  it 'deberia actualizar el estado de un chat existente' do
+    sistema.guardar_chat(123, 'registrando')
+
+    sistema.guardar_chat(123, 'disponible')
+
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('disponible')
+  end
 end
