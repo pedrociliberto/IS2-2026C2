@@ -10,7 +10,9 @@ class ConectorApi
   end
 
   def recuperar_usuario_con_chat_id(chat_id)
-    @cliente.get("usuarios/#{chat_id}")
-    nil
+    respuesta = @cliente.get("usuarios/#{chat_id}")
+    return nil if respuesta.status == 404
+
+    Usuario.new(respuesta.body['chat_id'], respuesta.body['estado'].to_sym)
   end
 end
