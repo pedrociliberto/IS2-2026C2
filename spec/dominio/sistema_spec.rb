@@ -5,8 +5,9 @@ require_relative '../../dominio/chat'
 require_relative '../doubles/repositorio_chats_mock'
 
 describe 'Sistema' do
+  let(:repositorio_usuarios) { RepositorioUsuariosMock.new }
   let(:repositorio_chats) { RepositorioChatsMock.new }
-  let(:sistema) { Sistema.new(RepositorioUsuariosMock.new, repositorio_chats) }
+  let(:sistema) { Sistema.new(repositorio_usuarios, repositorio_chats) }
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do
     usuario = sistema.crear_usuario('juan@test.com', 123)
@@ -24,6 +25,17 @@ describe 'Sistema' do
 
     sistema.guardar_chat(123, 'disponible')
 
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('disponible')
+  end
+
+  it 'deberia registrar al usuario y actualizar el estado del chat' do
+    sistema.guardar_chat(123, 'registrando')
+
+    sistema.registrar_usuario(123, 'Tobias', 'Fontana', 'test@test.com', 'disponible')
+
+    usuario = repositorio_usuarios.buscar_por_chat_id(123)
+    expect(usuario).to have_attributes(nombre: 'Tobias', apellido: 'Fontana',
+                                       email: 'test@test.com')
     expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('disponible')
   end
 end
