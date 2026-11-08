@@ -2,6 +2,7 @@ require 'spec_helper'
 require 'web_mock'
 require_relative '../dominio/conector_api'
 require_relative '../dominio/usuario'
+require_relative '../dominio/datos_registro'
 
 describe 'ConectorApi' do
   let(:url_base) { 'http://fake_url.com' }
@@ -32,6 +33,17 @@ describe 'ConectorApi' do
     stub = stub_request(:put, "#{url_base}/usuarios/123").with(body: { estado: 'registrando' })
 
     conector_api.guardar_usuario(Usuario.new(123, :registrando))
+
+    expect(stub).to have_been_requested
+  end
+
+  it 'deberia enviar los datos de registro y el estado del usuario a la api' do
+    body_esperado = { nombre: 'Dalmiro', apellido: 'Correa', email: 'dal@test.com', estado: 'disponible' }
+    stub = stub_request(:patch, "#{url_base}/usuarios/123").with(body: body_esperado)
+    usuario = Usuario.new(123, :disponible)
+    datos = DatosRegistro.new('Dalmiro', 'Correa', 'dal@test.com')
+
+    conector_api.registrar_datos_usuario(usuario, datos)
 
     expect(stub).to have_been_requested
   end

@@ -19,4 +19,13 @@ class ConectorApi
   def guardar_usuario(usuario)
     @cliente.put("usuarios/#{usuario.chat_id}", { estado: usuario.estado })
   end
+
+  def registrar_datos_usuario(usuario, datos_registro)
+    @cliente.patch("usuarios/#{usuario.chat_id}", {
+                     nombre: datos_registro.nombre,
+                     apellido: datos_registro.apellido,
+                     email: datos_registro.email,
+                     estado: usuario.estado
+                   })
+  end
 end
