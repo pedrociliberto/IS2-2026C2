@@ -11,4 +11,8 @@ describe 'RepositorioChats', :integration do
 
     expect(repositorio.buscar_por_chat_id(123).estado).to eq('disponible')
   end
+
+  it 'deberia devolver nil si no existe un chat con ese chat_id' do
+    expect(RepositorioChats.new.buscar_por_chat_id(999)).to be_nil
+  end
 end

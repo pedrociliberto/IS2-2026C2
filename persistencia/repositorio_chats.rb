@@ -5,7 +5,10 @@ class RepositorioChats < AbstractRepository
   self.model_class = 'Chat'
 
   def buscar_por_chat_id(chat_id)
-    load_object(dataset.where(chat_id:).first)
+    fila = dataset.where(chat_id:).first
+    return nil if fila.nil?
+
+    load_object(fila)
   end
 
   protected
