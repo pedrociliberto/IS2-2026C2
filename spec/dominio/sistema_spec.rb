@@ -38,4 +38,9 @@ describe 'Sistema' do
                                        email: 'test@test.com')
     expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('disponible')
   end
+
+  it 'deberia buscar un chat por su chat_id' do
+    sistema.guardar_chat(123, 'registrando')
+    expect(sistema.buscar_chat(123).estado).to eq('registrando')
+  end
 end

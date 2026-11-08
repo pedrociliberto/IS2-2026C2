@@ -10,6 +10,10 @@ class Sistema
     @repositorio_chats.save(chat)
   end
 
+  def buscar_chat(chat_id)
+    @repositorio_chats.buscar_por_chat_id(chat_id)
+  end
+
   def registrar_usuario(chat_id, nombre, apellido, email, estado)
     @repositorio_usuarios.save(Usuario.new(email, chat_id, nombre, apellido))
     guardar_chat(chat_id, estado)
