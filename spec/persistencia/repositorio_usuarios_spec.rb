@@ -16,4 +16,14 @@ describe 'RepositorioUsuarios', :integration do
     repositorio.save(juan)
     expect(repositorio.all.size).to be(cantidad_de_usuarios_iniciales + 1)
   end
+
+  it 'deberia devolver un usuario por chat_id si ya esta registrado' do
+    repositorio = RepositorioUsuarios.new
+    juan = Usuario.new('juan@test.com', 123)
+    repositorio.save(juan)
+    usuario_encontrado = repositorio.buscar_por_chat_id(123)
+    expect(usuario_encontrado.id).to eq(juan.id)
+    expect(usuario_encontrado.email).to eq('juan@test.com')
+    expect(usuario_encontrado.chat_id).to eq(123)
+  end
 end

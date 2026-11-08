@@ -4,6 +4,10 @@ class RepositorioUsuarios < AbstractRepository
   self.table_name = :usuarios
   self.model_class = 'Usuario'
 
+  def buscar_por_chat_id(chat_id)
+    load_object dataset.where(chat_id: chat_id).first
+  end
+
   protected
 
   def load_object(a_hash)
