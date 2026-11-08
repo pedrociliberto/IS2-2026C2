@@ -44,7 +44,7 @@ describe 'ProveedorIA' do
     stub_const('ProveedorIA::API_KEY_IA', api_key)
   end
 
-  it 'deberia parsear datos de registro' do # rubocop:disable RSpec/ExampleLength
+  it 'deberia parsear datos de registro' do
     stub_request_obtener_datos_registro_exito(base_url, modelo, api_key)
 
     proveedor_ia = ProveedorIA.new(base_url)
