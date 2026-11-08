@@ -1,6 +1,13 @@
 class Sistema
-  def initialize(repositorio_usuarios)
+  def initialize(repositorio_usuarios, repositorio_chats)
     @repositorio_usuarios = repositorio_usuarios
+    @repositorio_chats = repositorio_chats
+  end
+
+  def guardar_chat(chat_id, estado)
+    chat = Chat.new(chat_id)
+    chat.actualizar_estado(estado)
+    @repositorio_chats.save(chat)
   end
 
   def crear_usuario(email, chat_id)

@@ -18,7 +18,7 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  set :sistema, Sistema.new(RepositorioUsuarios.new)
+  set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioChats.new)
   customer_logger.info('Iniciando sistema...')
 end
 
