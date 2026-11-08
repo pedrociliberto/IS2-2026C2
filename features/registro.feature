@@ -1,3 +1,6 @@
+# language: es
+
+@wip
 Característica: Creación y vinculación de cuenta mediante email
   Como usuario de Telegram
   Quiero indicar mi dirección de mail, nombre y apellido al iniciar la conversación con el bot

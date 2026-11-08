@@ -11,7 +11,9 @@ Dado('que no soy un usuario registrado') do
   # nada que hacer: la base arranca vacía
 end
 
-Cuando('intento registrar una cuenta con nombre {string} apellido {string} y mail {string}') do |nombre, apellido, email|
+Cuando(
+  'intento registrar una cuenta con nombre {string} apellido {string} y mail {string}'
+) do |nombre, apellido, email|
   registrar_usuario(nombre, apellido, email)
 end
 
