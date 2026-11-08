@@ -1,6 +1,7 @@
 require 'spec_helper'
 require 'web_mock'
 require_relative '../dominio/conector_api'
+require_relative '../dominio/usuario'
 
 describe 'ConectorApi' do
   let(:url_base) { 'http://fake_url.com' }
@@ -25,5 +26,13 @@ describe 'ConectorApi' do
 
     expect(usuario.chat_id).to eq(123)
     expect(usuario.estado).to eq(:registrando)
+  end
+
+  it 'deberia enviar el estado del usuario a la api al guardarlo' do
+    stub = stub_request(:put, "#{url_base}/usuarios/123").with(body: { estado: 'registrando' })
+
+    conector_api.guardar_usuario(Usuario.new(123, :registrando))
+
+    expect(stub).to have_been_requested
   end
 end

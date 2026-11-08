@@ -15,4 +15,8 @@ class ConectorApi
 
     Usuario.new(respuesta.body['chat_id'], respuesta.body['estado'].to_sym)
   end
+
+  def guardar_usuario(usuario)
+    @cliente.put("usuarios/#{usuario.chat_id}", { estado: usuario.estado })
+  end
 end
