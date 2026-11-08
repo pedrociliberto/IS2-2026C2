@@ -78,9 +78,9 @@ get '/usuarios' do
   json(respuesta)
 end
 
-post '/usuarios' do
-  logger.debug("POST /usuarios: #{@params}")
-  usuario = sistema.crear_usuario(@params[:email])
+post '/usuarios/:chat_id' do |chat_id|
+  logger.debug("POST /usuarios/#{chat_id}: #{@params}")
+  usuario = sistema.crear_usuario(@params[:email], chat_id)
   status 201
   { id: usuario.id, email: usuario.email }.to_json
 end
