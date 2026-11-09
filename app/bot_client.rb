@@ -1,27 +1,14 @@
 require 'telegram/bot'
 require "#{File.dirname(__FILE__)}/../app/routes"
-require 'semantic_logger'
+require "#{File.dirname(__FILE__)}/../app/logger_configurator"
 
 class BotClient
   def initialize(token = ENV['TELEGRAM_TOKEN'], log_level = ENV['LOG_LEVEL'] || 'error', log_url = ENV['LOG_URL'], sistema: nil)
     @token = token
     @username = ENV['TELEGRAM_USERNAME']
     @sistema_fiuflix = sistema
-    SemanticLogger.default_level = log_level.to_sym
-    SemanticLogger.add_appender(
-      io: $stdout
-    )
-    unless log_url.nil? || log_url.empty?
-      SemanticLogger.add_appender(
-        appender: :http,
-        url: log_url,
-        application: 'bot',
-        header: {
-          'Authorization' => "Bearer #{ENV['LOG_TOKEN']}",
-          'Content-Type' => 'application/x-ndjson'
-        }
-      )
-    end
+
+    LoggerConfigurator.configure(log_level, log_url, ENV['LOG_TOKEN'])
     @logger = SemanticLogger['BotClient']
   end
 

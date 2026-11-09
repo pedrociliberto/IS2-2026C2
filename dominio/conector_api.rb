@@ -1,9 +1,12 @@
 require 'faraday'
+require 'semantic_logger'
 
 URL_BASE_API = ENV['URL_BASE_API'].freeze
 OK_STATUS = 200
 
 class ConectorApi
+  include SemanticLogger::Loggable
+
   def initialize(url_base = URL_BASE_API)
     @cliente = Faraday.new(url: url_base) do |f|
       f.request :json
@@ -13,6 +16,7 @@ class ConectorApi
   end
 
   def recuperar_usuario_con_chat_id(chat_id)
+    logger.info("Recuperando usuario con chat_id: #{chat_id}")
     respuesta = @cliente.get("usuarios/#{chat_id}/chat")
     return nil if respuesta.status != OK_STATUS
 
@@ -20,6 +24,7 @@ class ConectorApi
   end
 
   def recuperar_datos_usuario(usuario)
+    logger.info("Recuperando datos del usuario con chat_id: #{usuario.chat_id}")
     respuesta = @cliente.get("usuarios/#{usuario.chat_id}")
     return nil if respuesta.status != OK_STATUS
 
@@ -27,10 +32,12 @@ class ConectorApi
   end
 
   def guardar_usuario(usuario)
+    logger.info("Guardando usuario con chat_id: #{usuario.chat_id} y estado: #{usuario.estado}")
     @cliente.put("usuarios/#{usuario.chat_id}", { estado: usuario.estado.to_s })
   end
 
   def registrar_datos_usuario(usuario, datos_registro)
+    logger.info("Registrando datos del usuario con chat_id: #{usuario.chat_id}")
     @cliente.patch("usuarios/#{usuario.chat_id}", {
                      nombre: datos_registro.nombre,
                      apellido: datos_registro.apellido,

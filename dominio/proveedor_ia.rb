@@ -1,8 +1,11 @@
 require 'faraday'
 require 'json'
+require 'semantic_logger'
 require_relative 'datos_registro'
 
 class ProveedorIA
+  include SemanticLogger::Loggable
+
   URL_BASE_IA = ENV['URL_BASE_IA'].freeze
   MODELO_IA = ENV['MODELO_IA'].freeze
   API_KEY_IA = ENV['API_KEY_IA'].freeze
@@ -16,6 +19,7 @@ class ProveedorIA
   end
 
   def parsear_datos_registro(mensaje)
+    logger.info('Consultando IA para parsear datos de registro...')
     # TODO: agregar manejo de errores y validaciones para US6 en la instrucción y schema
 
     instruccion = <<~INSTRUCCION
@@ -55,6 +59,7 @@ class ProveedorIA
       }
     }
 
+    logger.debug('Enviando solicitud a la API del modelo de IA...')
     respuesta = @cliente.post("models/#{MODELO_IA}:generateContent") do |req|
       req.headers['x-goog-api-key'] = API_KEY_IA
       req.headers['Content-Type'] = 'application/json'
@@ -67,13 +72,15 @@ class ProveedorIA
   def procesar_respuesta_gemini(respuesta)
     unless respuesta.success?
       mensaje_error = respuesta.body.dig('error', 'message') || "HTTP #{respuesta.status}"
-      raise ArgumentError, "Error de la API de Gemini: #{mensaje_error}"
+      logger.error("Error en la respuesta de la API de IA: #{mensaje_error}")
+      raise ArgumentError, "Error de la API de IA: #{mensaje_error}"
     end
 
     cuerpo = respuesta.body
     texto_generado = cuerpo.dig('candidates', 0, 'content', 'parts', 0, 'text')
     raise ArgumentError, 'Respuesta vacía o bloqueada por políticas de seguridad' if texto_generado.nil?
 
+    logger.info('Respuesta de la API de IA recibida correctamente.')
     JSON.parse(texto_generado)
   end
 
