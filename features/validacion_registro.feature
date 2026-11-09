@@ -9,7 +9,7 @@ Característica: Validación de datos en el registro
     Dado que no soy un usuario registrado
 
   Regla: El correo electrónico debe poseer un formato válido
-    @wip
+
     Escenario: VR1 - Rechazo de registro con correo electrónico sin arroba
       Cuando intento registrarme con el correo "juan.perezgmail.com"
       Entonces veo un mensaje de error indicando que el formato del correo electrónico es inválido

@@ -59,7 +59,9 @@ Entonces(
 end
 
 Entonces('se me solicita ingresar los datos nuevamente') do
-  expect(JSON.parse(@response.body)['estado']).to eq('registrando')
+  respuesta = Faraday.get("/usuarios/#{CHAT_ID}")
+  expect(respuesta.status).to eq(200)
+  expect(JSON.parse(respuesta.body)['estado']).to eq('registrando')
 end
 
 Entonces('veo una confirmación de registro exitoso') do
