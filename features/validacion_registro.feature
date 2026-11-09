@@ -55,7 +55,7 @@ Característica: Validación de datos en el registro
       Y se me solicita ingresar los datos nuevamente
 
   Regla: Se debe insistir con el registro hasta que se ingresen los datos correctamente
-    @wip
+
     Escenario: VR9 - Se insiste con el registro ante intentos fallidos hasta completarlo correctamente
       Cuando intento registrarme con nombre "Juan1", apellido "Perez" y correo "juan.perez@gmail.com"
       Entonces veo un mensaje de error solicitando ingresar los datos nuevamente

@@ -24,6 +24,18 @@ Cuando(
   @resultado_registro = intentar_registro(nombre, apellido, email)
 end
 
+Cuando(
+  'reintento registrarme con nombre {string}, apellido {string} y correo {string}'
+) do |nombre, apellido, email|
+  step %(intento registrarme con nombre "#{nombre}", apellido "#{apellido}" y correo "#{email}")
+end
+
+Cuando(
+  'finalmente ingreso nombre {string}, apellido {string} y correo {string} válidos'
+) do |nombre, apellido, email|
+  step %(intento registrarme con nombre "#{nombre}", apellido "#{apellido}" y correo "#{email}")
+end
+
 Dado('que existe una cuenta registrada con el correo {string}') do |email|
   headers = { 'Content-Type' => 'application/json' }
   respuesta_put = Faraday.put("/usuarios/#{CHAT_ID}", { estado: 'registrando' }.to_json, headers)
@@ -62,6 +74,10 @@ Entonces('se me solicita ingresar los datos nuevamente') do
   respuesta = Faraday.get("/usuarios/#{CHAT_ID}")
   expect(respuesta.status).to eq(200)
   expect(JSON.parse(respuesta.body)['estado']).to eq('registrando')
+end
+
+Entonces('veo un mensaje de error solicitando ingresar los datos nuevamente') do
+  step %(se me solicita ingresar los datos nuevamente)
 end
 
 Entonces('veo una confirmación de registro exitoso') do
