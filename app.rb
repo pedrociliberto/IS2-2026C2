@@ -13,6 +13,9 @@ FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
 MSJ_DE_ERROR_CHAT_ID_INVALIDO = 'chat_id debe ser un número'.freeze
 MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
 
+STATUS_BAD_REQUEST = 400
+STATUS_NOT_FOUND = 404
+
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
@@ -109,12 +112,13 @@ patch '/usuarios/:chat_id' do |chat_id|
                                     @params[:email], @params[:estado])
 
   status :ok
+  {}.to_json
 end
 
 get '/usuarios/:chat_id' do |chat_id|
   chat_id = pasar_a_entero(chat_id)
   usuario = sistema_fiuflix.buscar_usuario(chat_id)
-  responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, :not_found) if usuario.nil?
+  responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, STATUS_NOT_FOUND) if usuario.nil?
 
   status :ok
   {
@@ -126,11 +130,20 @@ get '/usuarios/:chat_id' do |chat_id|
   }.to_json
 end
 
+get '/usuarios/:chat_id/chat' do |chat_id|
+  chat_id = pasar_a_entero(chat_id)
+  chat = sistema_fiuflix.buscar_chat(chat_id)
+  responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, STATUS_NOT_FOUND) if chat.nil?
+
+  status :ok
+  { chat_id: chat.chat_id, estado: chat.estado }.to_json
+end
+
 helpers do
   def pasar_a_entero(posible_entero)
     Integer(posible_entero)
   rescue TypeError, ArgumentError
-    responder_error(MSJ_DE_ERROR_CHAT_ID_INVALIDO, :bad_request)
+    responder_error(MSJ_DE_ERROR_CHAT_ID_INVALIDO, STATUS_BAD_REQUEST)
   end
 
   def responder_error(mensaje, status)
