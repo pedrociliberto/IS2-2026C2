@@ -21,3 +21,9 @@ class ApellidoVacioError < StandardError
     super('El apellido debe ser una cadena válida')
   end
 end
+
+class NombreApellidoConNumerosError < StandardError
+  def initialize
+    super('Ni el nombre ni el apellido pueden contener números')
+  end
+end

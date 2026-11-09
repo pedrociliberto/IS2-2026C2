@@ -43,7 +43,7 @@ Característica: Validación de datos en el registro
       Y se me solicita ingresar los datos nuevamente
 
   Regla: Ni el nombre ni el apellido pueden contener números
-    @wip
+
     Escenario: VR7 - Rechazo de registro cuando el nombre contiene números
       Cuando intento registrarme con el nombre "Juan123"
       Entonces veo un mensaje de error indicando que ni el nombre ni el apellido pueden contener números
