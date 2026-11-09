@@ -7,6 +7,11 @@ require "#{File.dirname(__FILE__)}/doubles/proveedor_ia_mock"
 describe 'SistemaFiuFlix' do
   let(:sistema_fiuflix) { SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIAMock.new) }
 
+  def procesar_registro
+    sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
+    sistema_fiuflix.manejar_mensaje(1, 'usuario@ejemplo.com Juan Pérez')
+  end
+
   it 'deberia obtener mensaje de saludo y responder con mensaje de registro cuando el usuario no esta registrado' do
     mensaje = 'Hola, buenas tardes'
     respuesta_esperada = <<~TEXT
@@ -25,6 +30,13 @@ describe 'SistemaFiuFlix' do
     sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
     mensaje = 'usuario@ejemplo.com Juan Pérez'
     respuesta_esperada = '¡Has sido registrado exitosamente! 😃'
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+  end
+
+  it 'deberia responder con un mensaje de saludo cuando el usuario ya esta registrado y envia un mensaje saludando' do
+    procesar_registro
+    mensaje = 'Hola, ¿cómo estás?'
+    respuesta_esperada = '¡Hola Juan! ¿En qué puedo ayudarte? 😃'
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
   end
 end
