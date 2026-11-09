@@ -47,4 +47,17 @@ describe 'ConectorApi' do
 
     expect(stub).to have_been_requested
   end
+
+  it 'deberia devolver los datos de registro del usuario cuando existen en la api' do
+    stub_request(:get, "#{url_base}/usuarios/123/datos")
+      .to_return(status: 200,
+                 body: { nombre: 'Dalmiro', apellido: 'Correa', email: 'dal@test.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    datos = conector_api.recuperar_datos_usuario(Usuario.new(123, :disponible))
+
+    expect(datos.nombre).to eq('Dalmiro')
+    expect(datos.apellido).to eq('Correa')
+    expect(datos.email).to eq('dal@test.com')
+  end
 end

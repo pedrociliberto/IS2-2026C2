@@ -16,6 +16,13 @@ class ConectorApi
     Usuario.new(respuesta.body['chat_id'], respuesta.body['estado'].to_sym)
   end
 
+  def recuperar_datos_usuario(usuario)
+    respuesta = @cliente.get("usuarios/#{usuario.chat_id}/datos")
+    return nil if respuesta.status == 404
+
+    DatosRegistro.new(respuesta.body['nombre'], respuesta.body['apellido'], respuesta.body['email'])
+  end
+
   def guardar_usuario(usuario)
     @cliente.put("usuarios/#{usuario.chat_id}", { estado: usuario.estado })
   end
