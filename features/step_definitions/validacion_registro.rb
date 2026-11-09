@@ -70,6 +70,13 @@ Entonces(
   )
 end
 
+Entonces(
+  'veo un mensaje de error indicando que el correo electrónico ya se encuentra registrado'
+) do
+  expect(@response.status).to eq(400)
+  expect(JSON.parse(@response.body)['error']).to eq('El correo electrónico ya está registrado')
+end
+
 Entonces('se me solicita ingresar los datos nuevamente') do
   respuesta = Faraday.get("/usuarios/#{CHAT_ID}")
   expect(respuesta.status).to eq(200)
