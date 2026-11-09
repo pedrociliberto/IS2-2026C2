@@ -10,6 +10,9 @@ Dir[File.join(__dir__, 'persistencia', '*.rb')].each { |file| require file }
 CARPETA_VISTAS = 'vistas'.freeze
 FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
 
+MSJ_DE_ERROR_CHAT_ID_INVALIDO = 'chat_id debe ser un número'.freeze
+MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
+
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
@@ -82,39 +85,55 @@ end
 
 post '/usuarios/:chat_id' do |chat_id|
   logger.debug("POST /usuarios/#{chat_id}: #{@params}")
-  usuario = sistema.crear_usuario(@params[:email], chat_id.to_i,
+  chat_id = pasar_a_entero(chat_id)
+  usuario = sistema.crear_usuario(@params[:email], chat_id,
                                   @params[:nombre], @params[:apellido])
-  status 201
+
+  status :created
   { id: usuario.id, email: usuario.email }.to_json
 end
 
 put '/usuarios/:chat_id' do |chat_id|
   logger.debug("PUT /usuarios/#{chat_id}: #{@params}")
-  chat = sistema.guardar_chat(chat_id.to_i, @params[:estado])
-  status 200
+  chat_id = pasar_a_entero(chat_id)
+  chat = sistema.guardar_chat(chat_id, @params[:estado].to_sym)
+
+  status :ok
   { chat_id: chat.chat_id, estado: chat.estado }.to_json
 end
 
 patch '/usuarios/:chat_id' do |chat_id|
   logger.debug("PATCH /usuarios/#{chat_id}: #{@params}")
-  sistema.registrar_usuario(chat_id.to_i, @params[:nombre], @params[:apellido],
+  chat_id = pasar_a_entero(chat_id)
+  sistema.registrar_usuario(chat_id, @params[:nombre], @params[:apellido],
                             @params[:email], @params[:estado])
-  status 200
-  {}.to_json
+
+  status :ok
 end
 
 get '/usuarios/:chat_id' do |chat_id|
-  chat_id = chat_id.to_i
-  chat = sistema.buscar_chat(chat_id)
-  halt 404, { error: 'usuario no encontrado' }.to_json if chat.nil?
-
+  chat_id = pasar_a_entero(chat_id)
   usuario = sistema.buscar_usuario(chat_id)
-  status 200
+  responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, :not_found) if usuario.nil?
+
+  status :ok
   {
-    chat_id: chat.chat_id,
-    estado: chat.estado,
-    nombre: usuario&.nombre,
-    apellido: usuario&.apellido,
-    email: usuario&.email
+    chat_id: usuario.chat.chat_id,
+    estado: usuario.chat.estado,
+    nombre: usuario.nombre,
+    apellido: usuario.apellido,
+    email: usuario.email
   }.to_json
+end
+
+helpers do
+  def pasar_a_entero(posible_entero)
+    Integer(posible_entero)
+  rescue TypeError, ArgumentError
+    responder_error(MSJ_DE_ERROR_CHAT_ID_INVALIDO, :bad_request)
+  end
+
+  def responder_error(mensaje, status)
+    halt status, { error: mensaje }.to_json
+  end
 end
