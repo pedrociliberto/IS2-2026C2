@@ -7,21 +7,21 @@ def intentar_registro(nombre, apellido, email)
 end
 
 Cuando('intento registrarme con el correo {string}') do |email|
-  @resultado_registro = registrar_usuario('Juan', 'Perez', email)
+  @resultado_registro = intentar_registro('Juan', 'Perez', email)
 end
 
 Cuando('intento registrarme con el nombre {string}') do |nombre|
-  @resultado_registro = registrar_usuario(nombre, 'Perez', 'juan.perez@gmail.com')
+  @resultado_registro = intentar_registro(nombre, 'Perez', 'juan.perez@gmail.com')
 end
 
 Cuando('intento registrarme con el apellido {string}') do |apellido|
-  @resultado_registro = registrar_usuario('Juan', apellido, 'juan.perez@gmail.com')
+  @resultado_registro = intentar_registro('Juan', apellido, 'juan.perez@gmail.com')
 end
 
 Cuando(
   'intento registrarme con nombre {string}, apellido {string} y correo {string}'
 ) do |nombre, apellido, email|
-  @resultado_registro = registrar_usuario(nombre, apellido, email)
+  @resultado_registro = intentar_registro(nombre, apellido, email)
 end
 
 Dado('que existe una cuenta registrada con el correo {string}') do |email|
