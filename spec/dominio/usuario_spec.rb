@@ -24,7 +24,7 @@ describe 'RepositorioUsuarios', :integration do
     expect(usuario.apellido).to eq('Perez')
   end
 
-  xit 'deberia fallar registro cuando el email no tiene arroba' do
+  it 'deberia fallar creación cuando el email no tiene arroba' do
     expect do
       Usuario.new('juan.perezgmail.com', chat, 'Juan', 'Perez')
     end.to raise_error('Formato de correo electrónico inválido')

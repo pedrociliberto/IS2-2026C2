@@ -11,9 +11,17 @@ class Usuario
   def initialize(email, chat, nombre, apellido)
     raise UsuarioSinChatError if chat.nil?
 
+    validar_campos(email, nombre, apellido)
+
     @email = email
     @chat = chat
     @nombre = nombre
     @apellido = apellido
+  end
+
+  private
+
+  def validar_campos(email, _nombre, _apellido)
+    raise 'Formato de correo electrónico inválido' unless email.include?('@')
   end
 end

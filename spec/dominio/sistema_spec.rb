@@ -50,7 +50,7 @@ describe 'SistemaFiuFlix' do
     expect(sistema.buscar_chat(123).estado).to eq(:registrando)
   end
 
-  xit 'deberia fallar registro cuando el email no tiene arroba' do
+  it 'deberia fallar registro cuando el email no tiene arroba' do
     sistema.guardar_chat(123, :registrando)
 
     expect do
