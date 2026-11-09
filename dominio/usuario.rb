@@ -22,6 +22,8 @@ class Usuario
   private
 
   def validar_campos(email, _nombre, _apellido)
-    raise 'Formato de correo electrónico inválido' unless email.include?('@')
+    return if email.include?('@') && email.include?('.com')
+
+    raise 'Formato de correo electrónico inválido'
   end
 end

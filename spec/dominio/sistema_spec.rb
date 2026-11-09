@@ -57,4 +57,12 @@ describe 'SistemaFiuFlix' do
       sistema.registrar_usuario(123, 'Juan', 'Perez', 'juan.perezgmail.com', :disponible)
     end.to raise_error('Formato de correo electrónico inválido')
   end
+
+  it 'deberia fallar registro cuando el email no tiene dominio' do
+    sistema.guardar_chat(123, :registrando)
+
+    expect do
+      sistema.registrar_usuario(123, 'Juan', 'Perez', 'juan.perez@', :disponible)
+    end.to raise_error('Formato de correo electrónico inválido')
+  end
 end

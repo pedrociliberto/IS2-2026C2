@@ -14,7 +14,7 @@ Característica: Validación de datos en el registro
       Cuando intento registrarme con el correo "juan.perezgmail.com"
       Entonces veo un mensaje de error indicando que el formato del correo electrónico es inválido
       Y se me solicita ingresar los datos nuevamente
-    @wip
+
     Escenario: VR2 - Rechazo de registro con correo electrónico sin dominio
       Cuando intento registrarme con el correo "juan.perez@"
       Entonces veo un mensaje de error indicando que el formato del correo electrónico es inválido

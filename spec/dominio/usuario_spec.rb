@@ -29,4 +29,10 @@ describe 'RepositorioUsuarios', :integration do
       Usuario.new('juan.perezgmail.com', chat, 'Juan', 'Perez')
     end.to raise_error('Formato de correo electrónico inválido')
   end
+
+  it 'deberia fallar creación cuando el email no tiene dominio' do
+    expect do
+      Usuario.new('juan.perez@', chat, 'Juan', 'Perez')
+    end.to raise_error('Formato de correo electrónico inválido')
+  end
 end
