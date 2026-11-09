@@ -1,8 +1,4 @@
-class UsuarioSinChatError < StandardError
-  def initialize
-    super('Un usuario no puede existir sin un chat')
-  end
-end
+require_relative 'errores/errores_usuario'
 
 class Usuario
   attr_reader :email, :chat, :nombre, :apellido, :updated_on, :created_on
@@ -24,6 +20,6 @@ class Usuario
   private
 
   def validar_campos(email, _nombre, _apellido)
-    raise 'Formato de correo electrónico inválido' unless email =~ EMAIL_VALIDO_REGEX
+    raise MailFormatoInvalidoError unless email =~ EMAIL_VALIDO_REGEX
   end
 end
