@@ -84,3 +84,34 @@ post '/usuarios/:chat_id' do |chat_id|
   status 201
   { id: usuario.id, email: usuario.email }.to_json
 end
+
+put '/usuarios/:chat_id' do |chat_id|
+  logger.debug("PUT /usuarios/#{chat_id}: #{@params}")
+  chat = sistema.guardar_chat(chat_id.to_i, @params[:estado])
+  status 200
+  { chat_id: chat.chat_id, estado: chat.estado }.to_json
+end
+
+patch '/usuarios/:chat_id' do |chat_id|
+  logger.debug("PATCH /usuarios/#{chat_id}: #{@params}")
+  sistema.registrar_usuario(chat_id.to_i, @params[:nombre], @params[:apellido],
+                            @params[:email], @params[:estado])
+  status 200
+  {}.to_json
+end
+
+get '/usuarios/:chat_id' do |chat_id|
+  chat_id = chat_id.to_i
+  chat = sistema.buscar_chat(chat_id)
+  halt 404, { error: 'usuario no encontrado' }.to_json if chat.nil?
+
+  usuario = sistema.buscar_usuario(chat_id)
+  status 200
+  {
+    chat_id: chat.chat_id,
+    estado: chat.estado,
+    nombre: usuario&.nombre,
+    apellido: usuario&.apellido,
+    email: usuario&.email
+  }.to_json
+end

@@ -2,9 +2,11 @@ CHAT_ID = 123
 
 def registrar_usuario(nombre, apellido, email)
   headers = { 'Content-Type' => 'application/json' }
-  Faraday.put("/usuarios/#{CHAT_ID}", { estado: 'registrando' }.to_json, headers)
+  respuesta_put = Faraday.put("/usuarios/#{CHAT_ID}", { estado: 'registrando' }.to_json, headers)
+  expect(respuesta_put.status).to eq(200)
   @response = Faraday.patch("/usuarios/#{CHAT_ID}",
                             { nombre:, apellido:, email:, estado: 'disponible' }.to_json, headers)
+  expect(@response.status).to eq(200)
 end
 
 Dado('que no soy un usuario registrado') do
