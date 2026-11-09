@@ -12,6 +12,11 @@ describe 'RepositorioUsuarios', :integration do
     expect(juan.chat).to eq(chat)
   end
 
+  it 'no deberia poder crearse sin chat' do
+    expect { Usuario.new('juan@test.com', nil, 'Juan', 'Perez') }
+      .to raise_error(UsuarioSinChatError)
+  end
+
   it 'deberia crearse con nombre y apellido' do
     usuario = Usuario.new('juan@test.com', chat, 'Juan', 'Perez')
 

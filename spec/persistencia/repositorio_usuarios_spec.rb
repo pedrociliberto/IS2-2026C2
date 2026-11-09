@@ -44,6 +44,12 @@ describe 'RepositorioUsuarios', :integration do
     expect(usuario.apellido).to eq('Etcheverry')
   end
 
+  it 'deberia fallar al traer un usuario cuyo chat no existe' do
+    DB[:usuarios].insert(email: 'juan@test.com', chat_id: 999)
+
+    expect { repositorio.buscar_por_chat_id(999) }.to raise_error(UsuarioSinChatError)
+  end
+
   it 'deberia guardar el chat asociado al guardar el usuario' do
     repositorio.save(Usuario.new('juan@test.com', Chat.new(456), 'Juan', 'Perez'))
 
