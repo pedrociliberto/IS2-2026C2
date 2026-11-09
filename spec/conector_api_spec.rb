@@ -49,7 +49,7 @@ describe 'ConectorApi' do
   end
 
   it 'deberia devolver los datos de registro del usuario cuando existen en la api' do
-    stub_request(:get, "#{url_base}/usuarios/123/datos")
+    stub_request(:get, "#{url_base}/usuarios/123")
       .to_return(status: 200,
                  body: { nombre: 'Dalmiro', apellido: 'Correa', email: 'dal@test.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })

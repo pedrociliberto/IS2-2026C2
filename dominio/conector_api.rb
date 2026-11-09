@@ -17,7 +17,7 @@ class ConectorApi
   end
 
   def recuperar_datos_usuario(usuario)
-    respuesta = @cliente.get("usuarios/#{usuario.chat_id}/datos")
+    respuesta = @cliente.get("usuarios/#{usuario.chat_id}")
     return nil if respuesta.status == 404
 
     DatosRegistro.new(respuesta.body['nombre'], respuesta.body['apellido'], respuesta.body['email'])
