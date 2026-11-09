@@ -16,7 +16,7 @@ RSpec.configure do |config|
   end
 
   config.after :each do
-    RepositorioUsuarios.new.delete_all
+    RepositorioUsuarios.new(RepositorioChats.new).delete_all
     RepositorioChats.new.delete_all 
   end
 end

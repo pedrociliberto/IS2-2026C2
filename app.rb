@@ -18,7 +18,9 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioChats.new)
+  set :repositorio_chats, RepositorioChats.new
+  set :sistema, Sistema.new(RepositorioUsuarios.new(settings.repositorio_chats),
+                            settings.repositorio_chats)
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -80,7 +82,8 @@ end
 
 post '/usuarios/:chat_id' do |chat_id|
   logger.debug("POST /usuarios/#{chat_id}: #{@params}")
-  usuario = sistema.crear_usuario(@params[:email], chat_id)
+  usuario = sistema.crear_usuario(@params[:email], chat_id.to_i,
+                                  @params[:nombre], @params[:apellido])
   status 201
   { id: usuario.id, email: usuario.email }.to_json
 end

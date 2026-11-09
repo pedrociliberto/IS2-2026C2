@@ -16,6 +16,6 @@ class RepositorioUsuariosMock
   end
 
   def buscar_por_chat_id(chat_id)
-    @usuarios.find { |usuario| usuario.chat_id == chat_id }
+    @usuarios.find { |usuario| usuario.chat.chat_id == chat_id }
   end
 end

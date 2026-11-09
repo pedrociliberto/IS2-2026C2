@@ -10,7 +10,7 @@ describe 'Sistema' do
   let(:sistema) { Sistema.new(repositorio_usuarios, repositorio_chats) }
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do
-    usuario = sistema.crear_usuario('juan@test.com', 123)
+    usuario = sistema.crear_usuario('juan@test.com', 123, 'Juan', 'Perez')
 
     expect(sistema.buscar_usuario(123)).to eq(usuario)
   end

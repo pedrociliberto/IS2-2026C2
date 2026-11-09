@@ -15,12 +15,13 @@ class Sistema
   end
 
   def registrar_usuario(chat_id, nombre, apellido, email, estado)
-    @repositorio_usuarios.save(Usuario.new(email, chat_id, nombre, apellido))
-    guardar_chat(chat_id, estado)
+    chat = guardar_chat(chat_id, estado)
+    @repositorio_usuarios.save(Usuario.new(email, chat, nombre, apellido))
   end
 
-  def crear_usuario(email, chat_id)
-    usuario = Usuario.new(email, chat_id)
+  def crear_usuario(email, chat_id, nombre, apellido)
+    chat = buscar_chat(chat_id) || @repositorio_chats.save(Chat.new(chat_id))
+    usuario = Usuario.new(email, chat, nombre, apellido)
     @repositorio_usuarios.save(usuario)
     usuario
   end

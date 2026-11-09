@@ -1,10 +1,10 @@
 class Usuario
-  attr_reader :email, :chat_id, :nombre, :apellido, :updated_on, :created_on
+  attr_reader :email, :chat, :nombre, :apellido, :updated_on, :created_on
   attr_accessor :id
 
-  def initialize(email, chat_id, nombre = nil, apellido = nil)
+  def initialize(email, chat, nombre, apellido)
     @email = email
-    @chat_id = chat_id
+    @chat = chat
     @nombre = nombre
     @apellido = apellido
   end
