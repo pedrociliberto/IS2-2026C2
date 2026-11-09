@@ -18,6 +18,20 @@ class Usuario
     @apellido = apellido
   end
 
+  class << self
+    def crear_para(email, chat, nombre, apellido, _repositorio_usuarios)
+      # validar_unicidad_email(email, repositorio_usuarios)
+      new(email, chat, nombre, apellido)
+    end
+
+    private
+
+    def validar_unicidad_email(email, repositorio_usuarios)
+      ya_existe = repositorio_usuarios.buscar_por_email(email)
+      raise EmailYaRegistradoError if ya_existe
+    end
+  end
+
   private
 
   def validar_campos(email, nombre, apellido)

@@ -17,11 +17,13 @@ class SistemaFiuFlix
   def registrar_usuario(chat_id, nombre, apellido, email, estado)
     chat = recuperar_chat(chat_id)
     chat.actualizar_estado(estado)
-    guardar_usuario(Usuario.new(email, chat, nombre, apellido))
+    usuario = Usuario.crear_para(email, chat, nombre, apellido, @repositorio_usuarios)
+    guardar_usuario(usuario)
   end
 
   def crear_usuario(email, chat_id, nombre, apellido)
-    usuario = Usuario.new(email, recuperar_chat(chat_id), nombre, apellido)
+    usuario = Usuario.crear_para(email, recuperar_chat(chat_id), nombre, apellido,
+                                 @repositorio_usuarios)
     guardar_usuario(usuario)
     usuario
   end

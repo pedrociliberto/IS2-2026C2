@@ -27,3 +27,9 @@ class NombreApellidoConNumerosError < StandardError
     super('Ni el nombre ni el apellido pueden contener números')
   end
 end
+
+class EmailYaRegistradoError < StandardError
+  def initialize
+    super('El correo electrónico ya está registrado')
+  end
+end

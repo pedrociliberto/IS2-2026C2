@@ -21,6 +21,13 @@ class RepositorioUsuarios < AbstractRepository
     load_object(fila)
   end
 
+  def buscar_por_email(email)
+    fila = dataset.where(email: email).first
+    return nil if fila.nil?
+
+    load_object(fila)
+  end
+
   protected
 
   def load_object(a_hash)
