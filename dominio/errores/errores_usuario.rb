@@ -9,3 +9,9 @@ class MailFormatoInvalidoError < StandardError
     super('Formato de correo electrónico inválido')
   end
 end
+
+class NombreVacioError < StandardError
+  def initialize
+    super('El nombre debe ser una cadena válida')
+  end
+end

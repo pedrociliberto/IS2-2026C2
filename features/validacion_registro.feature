@@ -26,7 +26,7 @@ Característica: Validación de datos en el registro
       Y se me solicita ingresar los datos nuevamente
 
   Regla: Tanto el nombre como el apellido deben ser cadenas
-    @wip
+
     Escenario: VR4 - Rechazo de registro cuando el nombre está vacío
       Cuando intento registrarme con el nombre ""
       Entonces veo un mensaje de error indicando que el nombre debe ser una cadena válida
