@@ -71,4 +71,14 @@ describe 'RepositorioUsuarios', :integration do
       Usuario.new('juan.perez@gmail.com', chat, 'Juan', 'Perez2')
     end.to raise_error('Ni el nombre ni el apellido pueden contener números')
   end
+
+  it 'deberia fallar creación cuando el correo ya está registrado' do
+    repositorio_usuarios = double('RepositorioUsuarios')
+    allow(repositorio_usuarios)
+      .to receive(:buscar_por_email).with('juan.perez@gmail.com')
+      .and_return(Usuario.new('juan.perez@gmail.com', chat, 'Juan', 'Perez'))
+    expect do
+      Usuario.crear_para('juan.perez@gmail.com', chat, 'Juan', 'Perez', repositorio_usuarios)
+    end.to raise_error('El correo electrónico ya está registrado')
+  end
 end

@@ -19,8 +19,8 @@ class Usuario
   end
 
   class << self
-    def crear_para(email, chat, nombre, apellido, _repositorio_usuarios)
-      # validar_unicidad_email(email, repositorio_usuarios)
+    def crear_para(email, chat, nombre, apellido, repositorio_usuarios)
+      validar_unicidad_email(email, repositorio_usuarios)
       new(email, chat, nombre, apellido)
     end
 

@@ -65,7 +65,7 @@ Característica: Validación de datos en el registro
       Entonces veo una confirmación de registro exitoso
 
   Regla: Si el correo electrónico ya está registrado se debe rechazar el registro
-    @wip
+
     Escenario: VR10 - Rechazo de registro cuando el correo electrónico ya existe
       Dado que existe una cuenta registrada con el correo "juan.perez@gmail.com"
       Cuando intento registrarme con el correo "juan.perez@gmail.com"

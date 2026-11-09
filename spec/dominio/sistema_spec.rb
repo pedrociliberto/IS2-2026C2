@@ -114,7 +114,7 @@ describe 'SistemaFiuFlix' do
     end.to raise_error('Ni el nombre ni el apellido pueden contener números')
   end
 
-  xit 'deberia fallar registro cuando el correo electrónico ya está registrado' do
+  it 'deberia fallar registro cuando el correo electrónico ya está registrado' do
     sistema.guardar_chat(123, :registrando)
     sistema.registrar_usuario(123, 'Juan', 'Perez', 'juan.perez@gmail.com', :disponible)
     sistema.guardar_chat(456, :registrando)

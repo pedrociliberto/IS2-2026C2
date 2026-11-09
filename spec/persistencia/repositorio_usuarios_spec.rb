@@ -71,4 +71,12 @@ describe 'RepositorioUsuarios', :integration do
     expect(repositorio.buscar_por_chat_id(123)).to be_nil
     expect(repositorio_chats.buscar_por_chat_id(123)).not_to be_nil
   end
+
+  it 'deberia poder buscar un usuario por email' do
+    repositorio.save(Usuario.new('juan@test.com', chat, 'Juan', 'Perez'))
+
+    usuario = repositorio.buscar_por_email('juan@test.com')
+
+    expect(usuario.email).to eq('juan@test.com')
+  end
 end
