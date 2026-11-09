@@ -19,7 +19,7 @@ Característica: Validación de datos en el registro
       Cuando intento registrarme con el correo "juan.perez@"
       Entonces veo un mensaje de error indicando que el formato del correo electrónico es inválido
       Y se me solicita ingresar los datos nuevamente
-    @wip
+
     Escenario: VR3 - Rechazo de registro con correo electrónico sin nombre de usuario
       Cuando intento registrarme con el correo "@gmail.com"
       Entonces veo un mensaje de error indicando que el formato del correo electrónico es inválido
