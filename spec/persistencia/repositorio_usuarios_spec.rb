@@ -43,4 +43,26 @@ describe 'RepositorioUsuarios', :integration do
     expect(usuario.nombre).to eq('Franco')
     expect(usuario.apellido).to eq('Etcheverry')
   end
+
+  it 'deberia guardar el chat asociado al guardar el usuario' do
+    repositorio.save(Usuario.new('juan@test.com', Chat.new(456), 'Juan', 'Perez'))
+
+    expect(repositorio_chats.buscar_por_chat_id(456)).not_to be_nil
+    expect(repositorio.buscar_por_chat_id(456).chat.chat_id).to eq(456)
+  end
+
+  it 'deberia actualizar el estado del chat al guardar el usuario' do
+    chat.actualizar_estado('disponible')
+
+    repositorio.save(Usuario.new('juan@test.com', chat, 'Juan', 'Perez'))
+
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('disponible')
+  end
+
+  it 'deberia poder existir un chat sin usuario' do
+    chat
+
+    expect(repositorio.buscar_por_chat_id(123)).to be_nil
+    expect(repositorio_chats.buscar_por_chat_id(123)).not_to be_nil
+  end
 end

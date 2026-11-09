@@ -9,6 +9,11 @@ class RepositorioUsuarios < AbstractRepository
     @repositorio_chats = repositorio_chats
   end
 
+  def save(usuario)
+    @repositorio_chats.save(usuario.chat)
+    super
+  end
+
   def buscar_por_chat_id(chat_id)
     fila = dataset.where(chat_id: chat_id).first
     return nil if fila.nil?

@@ -1,9 +1,11 @@
 class RepositorioUsuariosMock
-  def initialize
+  def initialize(repositorio_chats)
+    @repositorio_chats = repositorio_chats
     @usuarios = []
   end
 
   def save(usuario)
+    @repositorio_chats.save(usuario.chat)
     if usuario.id.nil?
       usuario.id = @usuarios.size + 1
       @usuarios << usuario
