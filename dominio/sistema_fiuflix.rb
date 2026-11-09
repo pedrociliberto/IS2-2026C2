@@ -1,4 +1,4 @@
-class Sistema
+class SistemaFiuFlix
   def initialize(repositorio_usuarios, repositorio_chats)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_chats = repositorio_chats

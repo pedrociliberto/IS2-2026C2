@@ -1,13 +1,13 @@
 require_relative '../../dominio/usuario'
-require_relative '../../dominio/sistema'
+require_relative '../../dominio/sistema_fiuflix'
 require_relative '../doubles/repositorio_usuarios_mock'
 require_relative '../../dominio/chat'
 require_relative '../doubles/repositorio_chats_mock'
 
-describe 'Sistema' do
+describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
   let(:repositorio_usuarios) { RepositorioUsuariosMock.new(repositorio_chats) }
-  let(:sistema) { Sistema.new(repositorio_usuarios, repositorio_chats) }
+  let(:sistema) { SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats) }
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do
     usuario = sistema.crear_usuario('juan@test.com', 123, 'Juan', 'Perez')

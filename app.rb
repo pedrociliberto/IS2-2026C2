@@ -22,8 +22,8 @@ configure do
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :repositorio_chats, RepositorioChats.new
-  set :sistema, Sistema.new(RepositorioUsuarios.new(settings.repositorio_chats),
-                            settings.repositorio_chats)
+  set :sistema_fiuflix, SistemaFiuFlix.new(RepositorioUsuarios.new(settings.repositorio_chats),
+                                           settings.repositorio_chats)
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -42,8 +42,8 @@ before do
   end
 end
 
-def sistema
-  settings.sistema
+def sistema_fiuflix
+  settings.sistema_fiuflix
 end
 
 options '*' do
@@ -76,7 +76,7 @@ end
 
 get '/usuarios' do
   logger.debug("GET /usuarios: #{@params}")
-  usuarios = sistema.usuarios
+  usuarios = sistema_fiuflix.usuarios
   respuesta = []
   usuarios.map { |u| respuesta << { email: u.email, id: u.id } }
   status 200
@@ -86,8 +86,8 @@ end
 post '/usuarios/:chat_id' do |chat_id|
   logger.debug("POST /usuarios/#{chat_id}: #{@params}")
   chat_id = pasar_a_entero(chat_id)
-  usuario = sistema.crear_usuario(@params[:email], chat_id,
-                                  @params[:nombre], @params[:apellido])
+  usuario = sistema_fiuflix.crear_usuario(@params[:email], chat_id,
+                                          @params[:nombre], @params[:apellido])
 
   status :created
   { id: usuario.id, email: usuario.email }.to_json
@@ -96,7 +96,7 @@ end
 put '/usuarios/:chat_id' do |chat_id|
   logger.debug("PUT /usuarios/#{chat_id}: #{@params}")
   chat_id = pasar_a_entero(chat_id)
-  chat = sistema.guardar_chat(chat_id, @params[:estado].to_sym)
+  chat = sistema_fiuflix.guardar_chat(chat_id, @params[:estado].to_sym)
 
   status :ok
   { chat_id: chat.chat_id, estado: chat.estado }.to_json
@@ -105,15 +105,15 @@ end
 patch '/usuarios/:chat_id' do |chat_id|
   logger.debug("PATCH /usuarios/#{chat_id}: #{@params}")
   chat_id = pasar_a_entero(chat_id)
-  sistema.registrar_usuario(chat_id, @params[:nombre], @params[:apellido],
-                            @params[:email], @params[:estado])
+  sistema_fiuflix.registrar_usuario(chat_id, @params[:nombre], @params[:apellido],
+                                    @params[:email], @params[:estado])
 
   status :ok
 end
 
 get '/usuarios/:chat_id' do |chat_id|
   chat_id = pasar_a_entero(chat_id)
-  usuario = sistema.buscar_usuario(chat_id)
+  usuario = sistema_fiuflix.buscar_usuario(chat_id)
   responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, :not_found) if usuario.nil?
 
   status :ok
