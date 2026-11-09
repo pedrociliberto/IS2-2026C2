@@ -81,4 +81,12 @@ describe 'SistemaFiuFlix' do
       sistema.registrar_usuario(123, '', 'Perez', 'juan.perez@gmail.com', :disponible)
     end.to raise_error('El nombre debe ser una cadena válida')
   end
+
+  it 'deberia fallar registro cuando el apellido está vacío' do
+    sistema.guardar_chat(123, :registrando)
+
+    expect do
+      sistema.registrar_usuario(123, 'Juan', '', 'juan.perez@gmail.com', :disponible)
+    end.to raise_error('El apellido debe ser una cadena válida')
+  end
 end

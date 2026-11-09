@@ -19,8 +19,9 @@ class Usuario
 
   private
 
-  def validar_campos(email, nombre, _apellido)
+  def validar_campos(email, nombre, apellido)
     raise MailFormatoInvalidoError unless email =~ EMAIL_VALIDO_REGEX
     raise NombreVacioError if nombre.empty?
+    raise ApellidoVacioError if apellido.empty?
   end
 end

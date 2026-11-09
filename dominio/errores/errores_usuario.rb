@@ -15,3 +15,9 @@ class NombreVacioError < StandardError
     super('El nombre debe ser una cadena válida')
   end
 end
+
+class ApellidoVacioError < StandardError
+  def initialize
+    super('El apellido debe ser una cadena válida')
+  end
+end
