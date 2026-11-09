@@ -1,5 +1,5 @@
 Cuando(/^creo un usuario$/) do
-  request_body = { email: 'juan@test.com' }.to_json
+  request_body = { email: 'juan@test.com', nombre: 'Juan', apellido: 'Perez' }.to_json
   @response = Faraday.post('/usuarios/1', request_body, { 'Content-Type' => 'application/json' })
 end
 
@@ -23,7 +23,7 @@ Entonces(/^tengo un listado vacio$/) do
 end
 
 Dado('que existe un usuario con email {string}') do |email|
-  request_body = { email: }.to_json
+  request_body = { email:, nombre: 'Juan', apellido: 'Perez' }.to_json
   Faraday.post('/usuarios/1', request_body, { 'Content-Type' => 'application/json' })
 end
 
