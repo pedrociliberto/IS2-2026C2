@@ -65,4 +65,10 @@ describe 'RepositorioUsuarios', :integration do
       Usuario.new('juan.perez@gmail.com', chat, 'Juan123', 'Perez')
     end.to raise_error('Ni el nombre ni el apellido pueden contener números')
   end
+
+  it 'deberia fallar creación cuando el apellido contiene números' do
+    expect do
+      Usuario.new('juan.perez@gmail.com', chat, 'Juan', 'Perez2')
+    end.to raise_error('Ni el nombre ni el apellido pueden contener números')
+  end
 end

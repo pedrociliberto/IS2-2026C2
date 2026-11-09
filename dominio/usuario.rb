@@ -24,6 +24,8 @@ class Usuario
     raise MailFormatoInvalidoError unless email =~ EMAIL_VALIDO_REGEX
     raise NombreVacioError if nombre.strip.empty?
     raise ApellidoVacioError if apellido.strip.empty?
-    raise NombreApellidoConNumerosError unless nombre =~ NOMBRE_APELLIDO_VALIDO_REGEX
+    return if nombre =~ NOMBRE_APELLIDO_VALIDO_REGEX && apellido =~ NOMBRE_APELLIDO_VALIDO_REGEX
+
+    raise NombreApellidoConNumerosError
   end
 end

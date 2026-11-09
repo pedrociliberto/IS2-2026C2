@@ -105,4 +105,12 @@ describe 'SistemaFiuFlix' do
       sistema.registrar_usuario(123, 'Juan123', 'Perez', 'juan.perez@gmail.com', :disponible)
     end.to raise_error('Ni el nombre ni el apellido pueden contener números')
   end
+
+  it 'deberia fallar registro cuando el apellido contiene números' do
+    sistema.guardar_chat(123, :registrando)
+
+    expect do
+      sistema.registrar_usuario(123, 'Juan', 'Perez2', 'juan.perez@gmail.com', :disponible)
+    end.to raise_error('Ni el nombre ni el apellido pueden contener números')
+  end
 end

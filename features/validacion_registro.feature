@@ -48,7 +48,7 @@ Característica: Validación de datos en el registro
       Cuando intento registrarme con el nombre "Juan123"
       Entonces veo un mensaje de error indicando que ni el nombre ni el apellido pueden contener números
       Y se me solicita ingresar los datos nuevamente
-    @wip
+
     Escenario: VR8 - Rechazo de registro cuando el apellido contiene números
       Cuando intento registrarme con el apellido "Perez2"
       Entonces veo un mensaje de error indicando que ni el nombre ni el apellido pueden contener números
