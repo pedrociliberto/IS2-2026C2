@@ -72,7 +72,7 @@ Característica: Validación de datos en el registro
       Entonces veo un mensaje de error indicando que el correo electrónico ya se encuentra registrado
       Y se me solicita ingresar los datos nuevamente
 
-    @wip
+
     Escenario: VR11 - Rechazo de registro con correo electrónico ya registrado en diferente combinación de mayúsculas y minúsculas
       Dado que existe una cuenta registrada con el correo "juan.perez@gmail.com"
       Cuando intento registrarme con el correo "JUAN.PEREZ@GMAIL.COM"

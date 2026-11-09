@@ -81,4 +81,15 @@ describe 'RepositorioUsuarios', :integration do
       Usuario.crear_para('juan.perez@gmail.com', chat, 'Juan', 'Perez', repositorio_usuarios)
     end.to raise_error('El correo electrónico ya está registrado')
   end
+
+  it 'deberia fallar creación cuando el correo ya está registrado ' \
+   'en diferente combinación de mayúsculas y minúsculas' do
+    repositorio_usuarios = double('RepositorioUsuarios')
+    allow(repositorio_usuarios)
+      .to receive(:buscar_por_email).with('juan.perez@gmail.com')
+      .and_return(Usuario.new('juan.perez@gmail.com', chat, 'Juan', 'Perez'))
+    expect do
+      Usuario.crear_para('JUAN.PEREZ@GMAIL.COM', chat, 'Juan', 'Perez', repositorio_usuarios)
+    end.to raise_error('El correo electrónico ya está registrado')
+  end
 end

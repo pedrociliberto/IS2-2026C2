@@ -27,6 +27,7 @@ class Usuario
     private
 
     def validar_unicidad_email(email, repositorio_usuarios)
+      email = email.downcase
       ya_existe = repositorio_usuarios.buscar_por_email(email)
       raise EmailYaRegistradoError if ya_existe
     end
