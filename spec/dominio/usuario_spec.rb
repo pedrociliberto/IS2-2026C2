@@ -53,4 +53,10 @@ describe 'RepositorioUsuarios', :integration do
       Usuario.new('juan.perez@gmail.com', chat, 'Juan', '')
     end.to raise_error('El apellido debe ser una cadena válida')
   end
+
+  it 'deberia fallar creación cuando el nombre está compuesto únicamente por espacios en blanco' do
+    expect do
+      Usuario.new('juan.perez@gmail.com', chat, '   ', 'Perez')
+    end.to raise_error('El nombre debe ser una cadena válida')
+  end
 end

@@ -36,7 +36,7 @@ Característica: Validación de datos en el registro
       Cuando intento registrarme con el apellido ""
       Entonces veo un mensaje de error indicando que el apellido debe ser una cadena válida
       Y se me solicita ingresar los datos nuevamente
-    @wip
+
     Escenario: VR6 - Rechazo de registro cuando el nombre contiene únicamente espacios en blanco
       Cuando intento registrarme con el nombre "   "
       Entonces veo un mensaje de error indicando que el nombre debe ser una cadena válida
