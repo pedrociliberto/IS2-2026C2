@@ -13,4 +13,8 @@ class GeneradorMensajes
   def self.generar_mensaje_confirmacion_registro
     '¡Has sido registrado exitosamente! 😃'
   end
+
+  def self.generar_mensaje_saludo(nombre)
+    "¡Hola #{nombre}! ¿En qué puedo ayudarte? 😃"
+  end
 end

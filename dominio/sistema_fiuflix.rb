@@ -44,8 +44,8 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_confirmacion_registro
   end
 
-  def procesar_mensaje_segun_intencion(_usuario, _mensaje)
-    '¡Hola Juan! ¿En qué puedo ayudarte? 😃'
-    # GeneradorMensajes.generar_mensaje_saludo(usuario, mensaje)
+  def procesar_mensaje_segun_intencion(usuario, _mensaje)
+    datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
+    GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
   end
 end

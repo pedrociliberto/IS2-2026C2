@@ -17,4 +17,8 @@ describe 'GeneradorMensajes' do
   it 'deberia generar mensaje de confirmacion de registro' do
     expect(GeneradorMensajes.generar_mensaje_confirmacion_registro).to eq('¡Has sido registrado exitosamente! 😃')
   end
+
+  it 'deberia generar mensaje de saludo' do
+    expect(GeneradorMensajes.generar_mensaje_saludo('Juan')).to eq('¡Hola Juan! ¿En qué puedo ayudarte? 😃')
+  end
 end
