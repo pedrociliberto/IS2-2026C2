@@ -9,7 +9,7 @@ describe 'ConectorApi' do
   let(:conector_api) { ConectorApi.new(url_base) }
 
   it 'deberia devolver nil cuando el usuario no existe en la api' do
-    stub = stub_request(:get, "#{url_base}/usuarios/123").to_return(status: 404)
+    stub = stub_request(:get, "#{url_base}/usuarios/123/chat").to_return(status: 404)
 
     resultado = conector_api.recuperar_usuario_con_chat_id(123)
 
@@ -18,7 +18,7 @@ describe 'ConectorApi' do
   end
 
   it 'deberia devolver el usuario con su estado cuando existe en la api' do
-    stub_request(:get, "#{url_base}/usuarios/123")
+    stub_request(:get, "#{url_base}/usuarios/123/chat")
       .to_return(status: 200,
                  body: { chat_id: 123, estado: 'registrando' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })

@@ -3,7 +3,7 @@ require "#{File.dirname(__FILE__)}/../lib/version"
 require "#{File.dirname(__FILE__)}/tv/series"
 require "#{File.dirname(__FILE__)}/../dominio/sistema_fiuflix"
 require "#{File.dirname(__FILE__)}/../dominio/proveedor_ia"
-require "#{File.dirname(__FILE__)}/../spec/doubles/conector_api_mock"
+require "#{File.dirname(__FILE__)}/../dominio/conector_api"
 
 class Routes
   include Routing
@@ -12,7 +12,7 @@ class Routes
     attr_accessor :sistema_fiuflix
   end
 
-  @sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIA.new)
+  @sistema_fiuflix = SistemaFiuFlix.new(ConectorApi.new, ProveedorIA.new)
 
   on_message '/start' do |bot, message|
     bot.api.send_message(chat_id: message.chat.id, text: "Hola, #{message.from.first_name}")
