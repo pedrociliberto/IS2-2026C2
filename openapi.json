@@ -3,15 +3,15 @@
     "servers": [
         {
             "url": "http://0.0.0.0:3000",
-            "description": ""
+            "description": "Desarrollo local"
         },
         {
-            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-test",
-            "description": ""
+            "url": "https://api.9521.com.ar/nogoya-test",
+            "description": "Ambiente de test"
         },
         {
-            "url": "https://api.9521.com.ar/NOMBRE_EQUIPO-prod",
-            "description": ""
+            "url": "https://api.9521.com.ar/nogoya-prod",
+            "description": "Ambiente de producción"
         }
     ],
     "info": {
@@ -29,59 +29,233 @@
             "description": "Operaciones sobre las usuarios"
         }
     ],
-    "paths": {
-        "/usuarios": {
-            "post": {
-                "summary": "Crear nuevo usuario",
-                "description": "Crear nuevo usuario",
-                "parameters": [],
-                "operationId": "Crear usuario",
+        "paths": {
+        "/version": {
+            "get": {
+                "summary": "Obtener versión del servicio",
+                "tags": ["sistema"],
                 "responses": {
-                    "201": {
-                        "description": "Creación exitosa",
+                    "200": {
+                        "description": "Versión y equipo",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/Response201CrearUsuario"
+                                    "type": "object",
+                                    "properties": {
+                                        "version": { "type": "string", "example": "0.0.8" },
+                                        "equipo": { "type": "string", "example": "nogoya" }
+                                    }
                                 }
                             }
                         }
                     }
-                },
-                "tags": [
-                    "usuarios"
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/RequestCrearUsuario"
+                }
+            }
+        },
+        "/reset": {
+            "post": {
+                "summary": "Resetear base de datos (solo local/test)",
+                "description": "Elimina todos los datos de chats y usuarios. Solo habilitado en entornos locales o de test.",
+                "tags": ["sistema"],
+                "responses": {
+                    "200": {
+                        "description": "Base de datos reseteada con éxito"
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
+        "/usuarios": {
+            "get": {
+                "summary": "Obtener todos los usuarios",
+                "tags": ["usuarios"],
+                "responses": {
+                    "200": {
+                        "description": "Listado de usuarios",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": { "type": "integer", "example": 1 },
+                                            "email": { "type": "string", "example": "juan.perez@mail.com" }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/usuarios/{chat_id}": {
+            "parameters": [
+                {
+                    "name": "chat_id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID del chat de Telegram",
+                    "schema": { "type": "integer", "example": 8849573741 }
+                }
+            ],
+            "get": {
+                "summary": "Obtener usuario por chat_id",
+                "tags": ["usuarios"],
+                "responses": {
+                    "200": {
+                        "description": "Datos del usuario encontrados",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "chat_id": { "type": "integer", "example": 8849573741 },
+                                        "estado": { "type": "string", "example": "disponible" },
+                                        "nombre": { "type": "string", "example": "Juan" },
+                                        "apellido": { "type": "string", "example": "Perez" },
+                                        "email": { "type": "string", "example": "juan.perez@mail.com" }
+                                    }
+                                }
                             }
                         }
                     },
-                    "required": true
+                    "400": { "description": "chat_id debe ser un número" },
+                    "404": { "description": "Usuario no encontrado" }
                 }
             },
-            "get": {
-                "summary": "Obtener todos los usuarios",
-                "description": "Obtener todos los usuarios",
-                "parameters": [],
-                "operationId": "Obtener todos los usuarios",
-                "responses": {
-                    "200": {
-                        "description": "Todos traídos exitosamente",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Response200TodosUsuarios"
-                                }
+            "post": {
+                "summary": "Crear nuevo usuario",
+                "tags": ["usuarios"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": { "type": "string", "example": "juan.perez@mail.com" },
+                                    "nombre": { "type": "string", "example": "Juan" },
+                                    "apellido": { "type": "string", "example": "Perez" }
+                                },
+                                "required": ["email", "nombre", "apellido"]
                             }
                         }
                     }
                 },
-                "tags": [
-                    "usuarios"
-                ]
+                "responses": {
+                    "201": {
+                        "description": "Usuario creado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": { "type": "integer", "example": 1 },
+                                        "email": { "type": "string", "example": "juan.perez@mail.com" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": { "description": "chat_id debe ser un número" }
+                }
+            },
+            "put": {
+                "summary": "Guardar o actualizar estado del chat",
+                "tags": ["usuarios"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "estado": { "type": "string", "example": "registrando" }
+                                },
+                                "required": ["estado"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Estado del chat actualizado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "chat_id": { "type": "integer", "example": 8849573741 },
+                                        "estado": { "type": "string", "example": "registrando" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": { "description": "chat_id debe ser un número" }
+                }
+            },
+            "patch": {
+                "summary": "Registrar datos de usuario y estado de chat",
+                "tags": ["usuarios"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": { "type": "string", "example": "Juan" },
+                                    "apellido": { "type": "string", "example": "Perez" },
+                                    "email": { "type": "string", "example": "juan.perez@mail.com" },
+                                    "estado": { "type": "string", "example": "disponible" }
+                                },
+                                "required": ["nombre", "apellido", "email", "estado"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": { "description": "Registro exitoso" },
+                    "400": { "description": "chat_id debe ser un número" }
+                }
+            }
+        },
+        "/usuarios/{chat_id}/chat": {
+            "parameters": [
+                {
+                    "name": "chat_id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID del chat de Telegram",
+                    "schema": { "type": "integer", "example": 8849573741 }
+                }
+            ],
+            "get": {
+                "summary": "Obtener estado del chat",
+                "tags": ["usuarios"],
+                "responses": {
+                    "200": {
+                        "description": "Chat encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "chat_id": { "type": "integer", "example": 8849573741 },
+                                        "estado": { "type": "string", "example": "registrando" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": { "description": "chat_id debe ser un número" },
+                    "404": { "description": "Chat no encontrado" }
+                }
             }
         }
     },

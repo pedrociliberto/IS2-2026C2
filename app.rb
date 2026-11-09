@@ -23,9 +23,11 @@ configure do
   set :logger, customer_logger
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
+  set :test_features, ENV['TEST_FEATURES'] == 'true'
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :repositorio_chats, RepositorioChats.new
-  set :sistema_fiuflix, SistemaFiuFlix.new(RepositorioUsuarios.new(settings.repositorio_chats),
+  set :repositorio_usuarios, RepositorioUsuarios.new(settings.repositorio_chats)
+  set :sistema_fiuflix, SistemaFiuFlix.new(settings.repositorio_usuarios,
                                            settings.repositorio_chats)
   customer_logger.info('Iniciando sistema...')
 end
@@ -74,7 +76,15 @@ get '/swagger' do
 end
 
 post '/reset' do
-  status 200
+  unless settings.test_features
+    status :forbidden
+    return
+  end
+
+  settings.repositorio_chats.delete_all
+  settings.repositorio_usuarios.delete_all
+
+  status :ok
 end
 
 get '/usuarios' do
