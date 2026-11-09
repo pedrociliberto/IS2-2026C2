@@ -5,12 +5,12 @@ describe 'Chat' do
     chat = Chat.new(123)
 
     expect(chat.chat_id).to eq(123)
-    expect(chat.estado).to eq('registrando')
+    expect(chat.estado).to eq(:registrando)
   end
 
   it 'deberia poder actualizar su estado' do
     chat = Chat.new(123)
-    chat.actualizar_estado('disponible')
-    expect(chat.estado).to eq('disponible')
+    chat.actualizar_estado(:disponible)
+    expect(chat.estado).to eq(:disponible)
   end
 end

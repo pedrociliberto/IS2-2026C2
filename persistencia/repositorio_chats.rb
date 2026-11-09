@@ -15,7 +15,7 @@ class RepositorioChats < AbstractRepository
 
   def load_object(a_hash)
     chat = Chat.new(a_hash[:chat_id])
-    chat.actualizar_estado(a_hash[:estado])
+    chat.actualizar_estado(a_hash[:estado].to_sym)
     chat.id = a_hash[:id]
     chat
   end
@@ -23,7 +23,7 @@ class RepositorioChats < AbstractRepository
   def changeset(chat)
     {
       chat_id: chat.chat_id,
-      estado: chat.estado
+      estado: chat.estado.to_s
     }
   end
 end

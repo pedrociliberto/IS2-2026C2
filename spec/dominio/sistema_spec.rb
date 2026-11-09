@@ -22,31 +22,31 @@ describe 'Sistema' do
   end
 
   it 'deberia guardar un chat nuevo con su estado' do
-    sistema.guardar_chat(123, 'registrando')
-    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('registrando')
+    sistema.guardar_chat(123, :registrando)
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:registrando)
   end
 
   it 'deberia actualizar el estado de un chat existente' do
-    sistema.guardar_chat(123, 'registrando')
+    sistema.guardar_chat(123, :registrando)
 
-    sistema.guardar_chat(123, 'disponible')
+    sistema.guardar_chat(123, :disponible)
 
-    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('disponible')
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:disponible)
   end
 
   it 'deberia registrar al usuario y actualizar el estado del chat' do
-    sistema.guardar_chat(123, 'registrando')
+    sistema.guardar_chat(123, :registrando)
 
-    sistema.registrar_usuario(123, 'Tobias', 'Fontana', 'test@test.com', 'disponible')
+    sistema.registrar_usuario(123, 'Tobias', 'Fontana', 'test@test.com', :disponible)
 
     usuario = repositorio_usuarios.buscar_por_chat_id(123)
     expect(usuario).to have_attributes(nombre: 'Tobias', apellido: 'Fontana',
                                        email: 'test@test.com')
-    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('disponible')
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:disponible)
   end
 
   it 'deberia buscar un chat por su chat_id' do
-    sistema.guardar_chat(123, 'registrando')
-    expect(sistema.buscar_chat(123).estado).to eq('registrando')
+    sistema.guardar_chat(123, :registrando)
+    expect(sistema.buscar_chat(123).estado).to eq(:registrando)
   end
 end

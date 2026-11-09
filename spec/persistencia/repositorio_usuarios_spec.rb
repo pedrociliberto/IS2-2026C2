@@ -58,11 +58,11 @@ describe 'RepositorioUsuarios', :integration do
   end
 
   it 'deberia actualizar el estado del chat al guardar el usuario' do
-    chat.actualizar_estado('disponible')
+    chat.actualizar_estado(:disponible)
 
     repositorio.save(Usuario.new('juan@test.com', chat, 'Juan', 'Perez'))
 
-    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq('disponible')
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:disponible)
   end
 
   it 'deberia poder existir un chat sin usuario' do

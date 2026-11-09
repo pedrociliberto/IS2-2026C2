@@ -5,7 +5,7 @@ class Sistema
   end
 
   def guardar_chat(chat_id, estado)
-    chat = chat_existente_o_nuevo(chat_id)
+    chat = recuperar_chat(chat_id)
     chat.actualizar_estado(estado)
     @repositorio_chats.save(chat)
   end
@@ -15,14 +15,14 @@ class Sistema
   end
 
   def registrar_usuario(chat_id, nombre, apellido, email, estado)
-    chat = chat_existente_o_nuevo(chat_id)
+    chat = recuperar_chat(chat_id)
     chat.actualizar_estado(estado)
-    @repositorio_usuarios.save(Usuario.new(email, chat, nombre, apellido))
+    guardar_usuario(Usuario.new(email, chat, nombre, apellido))
   end
 
   def crear_usuario(email, chat_id, nombre, apellido)
-    usuario = Usuario.new(email, chat_existente_o_nuevo(chat_id), nombre, apellido)
-    @repositorio_usuarios.save(usuario)
+    usuario = Usuario.new(email, recuperar_chat(chat_id), nombre, apellido)
+    guardar_usuario(usuario)
     usuario
   end
 
@@ -36,7 +36,11 @@ class Sistema
 
   private
 
-  def chat_existente_o_nuevo(chat_id)
+  def recuperar_chat(chat_id)
     buscar_chat(chat_id) || Chat.new(chat_id)
+  end
+
+  def guardar_usuario(usuario)
+    @repositorio_usuarios.save(usuario)
   end
 end
