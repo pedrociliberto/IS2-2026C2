@@ -176,6 +176,8 @@ post '/series/episodios' do
 
   status STATUS_CREATED
   { id: serie.identificador }.to_json
+rescue ContenidoInvalidoError => e
+  responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
 post '/miniseries/episodios' do

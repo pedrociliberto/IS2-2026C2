@@ -42,7 +42,7 @@ Característica: Alta de contenido
       Entonces el episodio "EP101" se registra exitosamente
       Y la serie "SER001" pasa a tener las temporadas 1 y 3
 
-    @wip
+
     Escenario: AC6 - Rechazo de un episodio con identificador ya registrado
       Dado que la serie "SER001" tiene registrado el episodio "EP001"
       Cuando Netflix carga el episodio "EP001" de la serie "SER001"
