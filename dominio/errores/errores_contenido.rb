@@ -18,3 +18,9 @@ class SerieNoCoincideError < ContenidoInvalidoError
     super('Los datos de la serie no coinciden con los registrados')
   end
 end
+
+class PeliculaYaRegistradaError < ContenidoInvalidoError
+  def initialize
+    super('La película ya está registrada')
+  end
+end

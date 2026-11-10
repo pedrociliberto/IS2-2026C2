@@ -8,6 +8,7 @@ require_relative '../doubles/repositorio_contenidos_mock'
 require_relative '../../dominio/serie'
 require_relative '../../dominio/miniserie'
 require_relative '../../dominio/episodio'
+require_relative '../../dominio/errores/errores_contenido'
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
@@ -196,5 +197,13 @@ describe 'SistemaFiuFlix' do
 
     expect { sistema.cargar_episodio(serie_distinta, Episodio.new('EP002', 2, 'Otro', 1)) }
       .to raise_error(SerieNoCoincideError)
+  end
+
+  xit 'deberia rechazar una película con un identificador ya registrado' do
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    expect do
+      sistema.cargar_pelicula('PELI001', 'Otra película', 'Drama', 2020)
+    end.to raise_error(PeliculaYaRegistradaError, 'La película ya está registrada')
   end
 end
