@@ -192,6 +192,18 @@ describe 'SistemaFiuFlix' do
     )
   end
 
+  it 'deberia conservar el resumen de una serie registrada al cargarle otro episodio' do
+    conector_catalogo.agregar_resumen('tt1196946', 'Un mentalista ayuda a la policía')
+    con_id_externo = DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008, 'tt1196946')
+    sistema.cargar_episodio_de_serie(con_id_externo, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP002', 2, 'Red Hair', 1))
+
+    expect(repositorio_contenidos.buscar_por_identificador('SER001')).to have_attributes(
+      id_externo: 'tt1196946', resumen: 'Un mentalista ayuda a la policía'
+    )
+  end
+
   it 'deberia cargar un episodio de una miniserie sin temporada' do
     datos_miniserie = DatosContenido.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
 
