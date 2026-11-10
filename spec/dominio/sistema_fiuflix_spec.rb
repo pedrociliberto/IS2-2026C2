@@ -206,7 +206,7 @@ describe 'SistemaFiuFlix' do
     end.to raise_error(PeliculaYaRegistradaError, 'La película ya está registrada')
   end
 
-  xit 'deberia rechazar un episodio cuyo identificador pertenece a otro contenido' do
+  it 'deberia rechazar un episodio cuyo identificador pertenece a otro contenido' do
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
     expect do

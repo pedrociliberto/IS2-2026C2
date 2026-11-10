@@ -74,7 +74,6 @@ Característica: Alta de contenido
       Entonces la carga es rechazada
       Y el episodio no se registra
 
-    @wip
     Escenario: AC11 - Rechazo de un episodio cuyo identificador pertenece a otro contenido
       Dado que existe una película registrada con identificador "ABC123"
       Cuando Netflix carga el episodio "ABC123" de la serie "SER001"

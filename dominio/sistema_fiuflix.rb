@@ -46,8 +46,9 @@ class SistemaFiuFlix
   def cargar_episodio_de_serie(datos_serie, datos_episodio)
     serie = Serie.obtener_para(datos_serie.identificador, datos_serie.titulo,
                                datos_serie.genero, datos_serie.anio, @repositorio_contenidos)
-    episodio = Episodio.new(datos_episodio.identificador, datos_episodio.numero,
-                            datos_episodio.nombre, datos_episodio.temporada)
+    episodio = Episodio.crear_para(datos_episodio.identificador, datos_episodio.numero,
+                                   datos_episodio.nombre, datos_episodio.temporada,
+                                   @repositorio_contenidos)
     cargar_episodio(serie, episodio)
   end
 
@@ -55,8 +56,8 @@ class SistemaFiuFlix
     miniserie = Miniserie.obtener_para(datos_miniserie.identificador, datos_miniserie.titulo,
                                        datos_miniserie.genero, datos_miniserie.anio,
                                        @repositorio_contenidos)
-    episodio = Episodio.new(datos_episodio.identificador, datos_episodio.numero,
-                            datos_episodio.nombre)
+    episodio = Episodio.crear_para(datos_episodio.identificador, datos_episodio.numero,
+                                   datos_episodio.nombre, nil, @repositorio_contenidos)
     cargar_episodio(miniserie, episodio)
   end
 
