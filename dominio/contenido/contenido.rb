@@ -20,6 +20,13 @@ class Contenido
     titulo == otro.titulo && genero == otro.genero
   end
 
+  def completar_con_catalogo(id_externo, conector_catalogo)
+    return unless @id_externo.nil?
+
+    @id_externo = id_externo
+    @resumen = conector_catalogo.resumen_de(id_externo)
+  end
+
   private
 
   def validar_campos(identificador, titulo, genero, anio)

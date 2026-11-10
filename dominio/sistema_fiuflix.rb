@@ -48,7 +48,7 @@ class SistemaFiuFlix
   def cargar_episodio_de_serie(datos_serie, datos_episodio)
     serie = Serie.obtener_para(datos_serie.identificador, datos_serie.titulo,
                                datos_serie.genero, datos_serie.anio, @repositorio_contenidos)
-    completar_con_catalogo(serie, datos_serie.id_externo) if serie.id_externo.nil?
+    serie.completar_con_catalogo(datos_serie.id_externo, @conector_catalogo)
     episodio = Episodio.crear_para(datos_episodio.identificador, datos_episodio.numero,
                                    datos_episodio.nombre, datos_episodio.temporada,
                                    @repositorio_contenidos)
@@ -66,16 +66,11 @@ class SistemaFiuFlix
 
   def cargar_pelicula(identificador, titulo, genero, anio, id_externo = nil)
     pelicula = Pelicula.crear_para(identificador, titulo, genero, anio, @repositorio_contenidos)
-    completar_con_catalogo(pelicula, id_externo)
+    pelicula.completar_con_catalogo(id_externo, @conector_catalogo)
     guardar_contenido(pelicula)
   end
 
   private
-
-  def completar_con_catalogo(contenido, id_externo)
-    contenido.id_externo = id_externo
-    contenido.resumen = @conector_catalogo.resumen_de(id_externo)
-  end
 
   def cargar_episodio(contenido, episodio)
     contenido.agregar_episodio(episodio)
