@@ -10,7 +10,8 @@ class ConectorApi
   ERRORES_API = {
     'Formato de correo electrónico inválido' => EmailInvalidoError,
     'El nombre debe ser una cadena válida' => NombreApellidoVacioError,
-    'El apellido debe ser una cadena válida' => NombreApellidoVacioError
+    'El apellido debe ser una cadena válida' => NombreApellidoVacioError,
+    'Ni el nombre ni el apellido pueden contener números' => NombreApellidoConNumerosError
   }.freeze
 
   def initialize(url_base = URL_BASE_API)

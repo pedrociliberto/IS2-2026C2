@@ -136,6 +136,20 @@ describe 'BotClient' do
     procesar_mensaje_de_registro(token)
     when_i_send_text(token, 'juanperez@gmail.com  Perez')
     then_i_get_text(token, 'Tanto el nombre como el apellido deben ser cadenas de texto 😁, ¡Ingresá los datos correctamente para poder finalizar el registro!')
+
+    app = BotClient.new(token)
+    app.run_once
+  end
+
+  it 'deberia responder con error cuando el nombre o apellido contiene números' do
+    token = 'fake_token'
+
+    procesar_mensaje_de_registro(token)
+    when_i_send_text(token, 'juanperez@gmail.com Juan1 Pérez')
+    then_i_get_text(token, 'Ni el nombre ni el apellido pueden contener números 😔, ¡Ingresá los datos correctamente para poder finalizar el registro!')
+
+    app = BotClient.new(token)
+    app.run_once
   end
 
   it 'should get a /say_hi message and respond with Hola Emilio' do

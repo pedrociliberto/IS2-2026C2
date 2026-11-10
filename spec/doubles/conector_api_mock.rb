@@ -26,14 +26,27 @@ class ConectorApiMock
   private
 
   def validar_datos_registro(datos_registro)
-    raise EmailInvalidoError, 'Formato de correo electrónico inválido' unless datos_registro.email =~ EMAIL_VALIDO_REGEX
-    if nombre_o_apellido_vacio?(datos_registro)
-      raise NombreApellidoVacioError,
-            'debe ser una cadena válida'
-    end
+    validar_email(datos_registro.email)
+    validar_presencia_nombre_apellido(datos_registro.nombre, datos_registro.apellido)
+    validar_sin_numeros(datos_registro.nombre, datos_registro.apellido)
   end
 
-  def nombre_o_apellido_vacio?(datos_registro)
-    datos_registro.nombre.nil? || datos_registro.nombre.strip.empty? || datos_registro.apellido.nil? || datos_registro.apellido.strip.empty?
+  def validar_email(email)
+    return if email.to_s.match?(EMAIL_VALIDO_REGEX)
+
+    raise EmailInvalidoError, 'Formato de correo electrónico inválido'
+  end
+
+  def validar_presencia_nombre_apellido(nombre, apellido)
+    return unless nombre.to_s.strip.empty? || apellido.to_s.strip.empty?
+
+    raise NombreApellidoVacioError, 'debe ser una cadena válida'
+  end
+
+  def validar_sin_numeros(nombre, apellido)
+    return unless nombre.to_s.match?(/\d/) || apellido.to_s.match?(/\d/)
+
+    raise NombreApellidoConNumerosError,
+          'Ni el nombre ni el apellido pueden contener números'
   end
 end
