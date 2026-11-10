@@ -22,4 +22,13 @@ describe 'ConectorCatalogo' do
 
     expect(conector.resumen_de('tt9999999')).to be_nil
   end
+
+  it 'no deberia devolver resumen si OMDb no tiene la sinopsis del contenido' do
+    stub_request(:get, ConectorCatalogo::URL_BASE)
+      .with(query: { i: 'tt0000001', apikey: 'clave' })
+      .to_return(headers: { 'Content-Type' => 'application/json' },
+                 body: { Title: 'Película Inédita', Plot: 'N/A', Response: 'True' }.to_json)
+
+    expect(conector.resumen_de('tt0000001')).to be_nil
+  end
 end

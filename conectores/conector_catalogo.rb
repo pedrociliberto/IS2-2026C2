@@ -2,6 +2,7 @@ require 'faraday'
 
 class ConectorCatalogo
   URL_BASE = 'https://www.omdbapi.com'.freeze
+  SIN_DATO = 'N/A'.freeze
 
   def initialize(api_key)
     @api_key = api_key
@@ -10,7 +11,8 @@ class ConectorCatalogo
 
   def resumen_de(id_externo)
     respuesta = @cliente.get('/', { i: id_externo, apikey: @api_key })
-    respuesta.body['Plot']
+    resumen = respuesta.body['Plot']
+    resumen unless resumen == SIN_DATO
   end
 
   private
