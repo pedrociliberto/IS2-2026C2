@@ -35,13 +35,11 @@ Característica: Alta de contenido
       Entonces el episodio "EP002" se agrega a la temporada 1 de la serie
       Y la serie "SER001" sigue registrada una única vez
 
-
     Escenario: AC5 - Alta de un episodio de una temporada aún no registrada
       Dado que existe la serie "SER001" con episodios solo de la temporada 3
       Cuando Netflix carga el episodio "EP101" número 1 de la temporada 1 de la serie "SER001"
       Entonces el episodio "EP101" se registra exitosamente
       Y la serie "SER001" pasa a tener las temporadas 1 y 3
-
 
     Escenario: AC6 - Rechazo de un episodio con identificador ya registrado
       Dado que la serie "SER001" tiene registrado el episodio "EP001"
@@ -49,14 +47,12 @@ Característica: Alta de contenido
       Entonces la carga es rechazada
       Y el episodio "EP001" sigue registrado una única vez
 
-
     Escenario: AC7 - Rechazo de un episodio que repite número y temporada de otro episodio de la serie
       Dado que la serie "SER001" tiene registrado el episodio "EP001" número 1 de la temporada 1
       Cuando Netflix carga el episodio "EP999" número 1 de la temporada 1 de la serie "SER001"
       Entonces la carga es rechazada
       Y la temporada 1 de la serie "SER001" sigue teniendo un único episodio número 1
 
-    @wip
     Escenario: AC8 - Rechazo de un episodio cuya serie no coincide con la registrada
       Dado que existe la serie "SER001" con título "El Mentalista" y género "Policial"
       Cuando Netflix carga el episodio "EP002" de la serie "SER001", título "Dark" y género "Ciencia ficción"
