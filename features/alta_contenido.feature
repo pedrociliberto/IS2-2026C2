@@ -179,7 +179,6 @@ Característica: Alta de contenido
       Entonces la serie queda registrada con el resumen obtenido de OMDb
       Y el episodio muestra el resumen de la serie completa
 
-    @wip
     Escenario: AC21 - El contenido se registra aunque OMDb no tenga su resumen
       Dado que OMDb no tiene información para el identificador "tt9999999"
       Cuando Netflix carga la película "Película Inédita" con identificador de OMDb "tt9999999"
