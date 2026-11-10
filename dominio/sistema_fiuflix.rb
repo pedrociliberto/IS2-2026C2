@@ -46,6 +46,8 @@ class SistemaFiuFlix
   end
 
   def cargar_episodio(contenido, episodio)
+    existente = @repositorio_contenidos.buscar_por_identificador(contenido.identificador)
+    contenido = existente || contenido
     contenido.agregar_episodio(episodio)
     @repositorio_contenidos.save(contenido)
   end

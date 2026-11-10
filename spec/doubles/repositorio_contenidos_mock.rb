@@ -4,7 +4,7 @@ class RepositorioContenidosMock
   end
 
   def save(contenido)
-    @contenidos << contenido
+    @contenidos << contenido unless @contenidos.include?(contenido)
     contenido
   end
 

@@ -176,4 +176,16 @@ describe 'SistemaFiuFlix' do
     expect(miniserie_cargada).to be_a(Miniserie)
     expect(miniserie_cargada.episodios).to eq([episodio])
   end
+
+  it 'deberia agregar un episodio a una serie ya registrada sin duplicarla' do
+    primer_episodio = Episodio.new('EP001', 1, 'Pilot', 1)
+    segundo_episodio = Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1)
+    sistema.cargar_episodio(Serie.new('SER001', 'El Mentalista', 'Policial', 2008), primer_episodio)
+
+    sistema.cargar_episodio(Serie.new('SER001', 'El Mentalista', 'Policial', 2008),
+                            segundo_episodio)
+
+    serie_cargada = sistema.buscar_contenido('SER001')
+    expect(serie_cargada.episodios).to eq([primer_episodio, segundo_episodio])
+  end
 end
