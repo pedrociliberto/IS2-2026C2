@@ -1,0 +1,304 @@
+require 'erb'
+
+HEADERS_JSON = { 'Content-Type' => 'application/json' }.freeze
+
+PELICULA_POR_DEFECTO = {
+  id_pelicula: 'PELI001', titulo: 'Inception', genero: 'Ciencia ficción', anio: 2010
+}.freeze
+
+SERIE_POR_DEFECTO = {
+  id_serie: 'SER001', id_episodio: 'EP001', titulo_serie: 'El Mentalista', genero: 'Policial',
+  temporada: 1, numero_episodio: 1, nombre_capitulo: 'Episodio', anio_episodio: 2008
+}.freeze
+
+MINISERIE_POR_DEFECTO = {
+  id_serie: 'MINI001', id_episodio: 'MEP001', titulo_serie: 'Gambito de Dama', genero: 'Drama',
+  numero_episodio: 1, nombre_capitulo: 'Episodio', anio_episodio: 2020
+}.freeze
+
+CAMPOS_PELICULA = {
+  'identificador' => :id_pelicula, 'título' => :titulo, 'género' => :genero, 'año' => :anio
+}.freeze
+
+CAMPOS_EPISODIO = {
+  'identificador de serie' => :id_serie, 'identificador' => :id_episodio,
+  'título' => :titulo_serie, 'género' => :genero, 'año' => :anio_episodio,
+  'temporada' => :temporada, 'número' => :numero_episodio, 'nombre' => :nombre_capitulo
+}.freeze
+
+def cargar_pelicula(datos, sin: nil)
+  @pelicula = PELICULA_POR_DEFECTO.merge(datos)
+  @id_contenido = @pelicula[:id_pelicula]
+  @response = Faraday.post('/peliculas', @pelicula.except(sin).to_json, HEADERS_JSON)
+end
+
+def cargar_episodio(ruta, por_defecto, datos, sin)
+  episodio = por_defecto.merge(datos)
+  @id_serie = @id_contenido = episodio[:id_serie]
+  @id_episodio = episodio[:id_episodio]
+  @response = Faraday.post(ruta, episodio.except(sin).to_json, HEADERS_JSON)
+end
+
+def cargar_episodio_de_serie(datos, sin: nil)
+  cargar_episodio('/series/episodios', SERIE_POR_DEFECTO, datos, sin)
+end
+
+def cargar_episodio_de_miniserie(datos, sin: nil)
+  cargar_episodio('/miniseries/episodios', MINISERIE_POR_DEFECTO, datos, sin)
+end
+
+def registrar_episodio_de_serie(datos)
+  cargar_episodio_de_serie(datos)
+  expect(@response.status).to eq(201)
+end
+
+def ruta_contenido(id)
+  "/contenidos/#{ERB::Util.url_encode(id)}"
+end
+
+def obtener_contenido(id)
+  respuesta = Faraday.get(ruta_contenido(id))
+  expect(respuesta.status).to eq(200)
+  JSON.parse(respuesta.body)
+end
+
+def contar_contenidos_con_id(id)
+  respuesta = Faraday.get('/contenidos')
+  expect(respuesta.status).to eq(200)
+  JSON.parse(respuesta.body).count { |contenido| contenido['id'] == id }
+end
+
+def episodios_de(id_serie)
+  obtener_contenido(id_serie)['episodios']
+end
+
+def buscar_episodio(id_serie, id_episodio)
+  episodios_de(id_serie).find { |episodio| episodio['id_episodio'] == id_episodio }
+end
+
+Dado('que no existe contenido registrado con identificador {string}') do |id|
+  expect(Faraday.get(ruta_contenido(id)).status).to eq(404)
+end
+
+Dado('que existe una película registrada con identificador {string}') do |id|
+  cargar_pelicula(id_pelicula: id)
+  expect(@response.status).to eq(201)
+end
+
+Dado(
+  'que existe la serie {string} con el episodio {string} número {int} de la temporada {int}'
+) do |id_serie, id_episodio, numero, temporada|
+  registrar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero, temporada:)
+end
+
+Dado(
+  'que la serie {string} tiene registrado el episodio {string} número {int} de la temporada {int}'
+) do |id_serie, id_episodio, numero, temporada|
+  registrar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero, temporada:)
+end
+
+Dado('que la serie {string} tiene registrado el episodio {string}') do |id_serie, id_episodio|
+  registrar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: 1, temporada: 1)
+end
+
+Dado(
+  'que existe la serie {string} con episodios solo de la temporada {int}'
+) do |id_serie, temporada|
+  registrar_episodio_de_serie(id_serie:, id_episodio: 'EP301', numero_episodio: 1, temporada:)
+  registrar_episodio_de_serie(id_serie:, id_episodio: 'EP302', numero_episodio: 2, temporada:)
+end
+
+Dado(
+  'que existe la serie {string} con título {string} y género {string}'
+) do |id_serie, titulo, genero|
+  registrar_episodio_de_serie(id_serie:, id_episodio: 'EP001', numero_episodio: 1, temporada: 1,
+                              titulo_serie: titulo, genero:)
+end
+
+Cuando(
+  'Netflix carga una película con identificador {string}, título {string}, ' \
+  'género {string} y año {int}'
+) do |id, titulo, genero, anio|
+  cargar_pelicula(id_pelicula: id, titulo:, genero:, anio:)
+end
+
+Cuando(
+  'Netflix carga una película con identificador {string} y título {string}'
+) do |id, titulo|
+  cargar_pelicula(id_pelicula: id, titulo:)
+end
+
+Cuando('Netflix carga una película con identificador {string}') do |id|
+  cargar_pelicula(id_pelicula: id)
+end
+
+Cuando(/^Netflix carga una película sin (identificador|título|género|año)$/) do |campo|
+  cargar_pelicula({}, sin: CAMPOS_PELICULA.fetch(campo))
+end
+
+Cuando(/^Netflix carga una (película|serie) con año "([^"]*)"$/) do |tipo, anio|
+  if tipo == 'película'
+    cargar_pelicula(anio:)
+  else
+    cargar_episodio_de_serie(anio_episodio: anio)
+  end
+end
+
+# rubocop:disable Metrics/ParameterLists
+Cuando(
+  'Netflix carga el episodio {string} número {int} {string} de la temporada {int} de la serie ' \
+  '{string}, título {string}, género {string} y año {int}'
+) do |id_episodio, numero, nombre, temporada, id_serie, titulo, genero, anio|
+  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero,
+                           nombre_capitulo: nombre, temporada:, titulo_serie: titulo,
+                           genero:, anio_episodio: anio)
+end
+# rubocop:enable Metrics/ParameterLists
+
+Cuando(
+  'Netflix carga el episodio {string} número {int} {string} de la temporada {int} ' \
+  'de la serie {string}'
+) do |id_episodio, numero, nombre, temporada, id_serie|
+  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero,
+                           nombre_capitulo: nombre, temporada:)
+end
+
+Cuando(
+  'Netflix carga el episodio {string} número {int} de la temporada {int} de la serie {string}'
+) do |id_episodio, numero, temporada, id_serie|
+  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero, temporada:)
+end
+
+Cuando('Netflix carga el episodio {string} de la serie {string}') do |id_episodio, id_serie|
+  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: 2, temporada: 1)
+end
+
+Cuando(
+  'Netflix carga el episodio {string} de la serie {string}, título {string} y género {string}'
+) do |id_episodio, id_serie, titulo, genero|
+  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: 2, temporada: 1,
+                           titulo_serie: titulo, genero:)
+end
+
+Cuando('Netflix carga un episodio de la serie {string}') do |id_serie|
+  cargar_episodio_de_serie(id_serie:)
+end
+
+Cuando(
+  /^Netflix carga un episodio de la (serie|miniserie) "([^"]*)" sin (.+)$/
+) do |tipo, id_serie, campo|
+  clave = CAMPOS_EPISODIO.fetch(campo)
+  if tipo == 'serie'
+    cargar_episodio_de_serie({ id_serie: }, sin: clave)
+  else
+    cargar_episodio_de_miniserie({ id_serie: }, sin: clave)
+  end
+end
+
+# rubocop:disable Metrics/ParameterLists
+Cuando(
+  'Netflix carga el episodio {string} número {int} {string} de la miniserie {string}, ' \
+  'título {string}, género {string} y año {int}'
+) do |id_episodio, numero, nombre, id_serie, titulo, genero, anio|
+  cargar_episodio_de_miniserie(id_serie:, id_episodio:, numero_episodio: numero,
+                               nombre_capitulo: nombre, titulo_serie: titulo, genero:,
+                               anio_episodio: anio)
+end
+# rubocop:enable Metrics/ParameterLists
+
+Entonces('la película se registra exitosamente en el catálogo') do
+  expect(@response.status).to eq(201)
+  pelicula = obtener_contenido(@pelicula[:id_pelicula])
+  expect(pelicula).to include('tipo' => 'pelicula', 'titulo' => @pelicula[:titulo],
+                              'genero' => @pelicula[:genero], 'anio' => @pelicula[:anio])
+end
+
+Entonces('la serie {string} se registra en el catálogo') do |id_serie|
+  expect(@response.status).to eq(201)
+  expect(obtener_contenido(id_serie)['tipo']).to eq('serie')
+end
+
+Entonces('la miniserie {string} se registra en el catálogo') do |id_serie|
+  expect(@response.status).to eq(201)
+  expect(obtener_contenido(id_serie)['tipo']).to eq('miniserie')
+end
+
+Entonces(
+  'el episodio {string} queda asociado a la temporada {int} de la serie'
+) do |id_episodio, temporada|
+  episodio = buscar_episodio(@id_serie, id_episodio)
+  expect(episodio).not_to be_nil
+  expect(episodio['temporada']).to eq(temporada)
+end
+
+Entonces('el episodio {string} queda asociado a la miniserie') do |id_episodio|
+  episodio = buscar_episodio(@id_serie, id_episodio)
+  expect(episodio).not_to be_nil
+  expect(episodio['temporada']).to be_nil
+end
+
+Entonces(
+  'el episodio {string} se agrega a la temporada {int} de la serie'
+) do |id_episodio, temporada|
+  expect(@response.status).to eq(201)
+  step %(el episodio "#{id_episodio}" queda asociado a la temporada #{temporada} de la serie)
+end
+
+Entonces('el episodio {string} se registra exitosamente') do |id_episodio|
+  expect(@response.status).to eq(201)
+  expect(buscar_episodio(@id_serie, id_episodio)).not_to be_nil
+end
+
+Entonces('la serie {string} sigue registrada una única vez') do |id_serie|
+  expect(contar_contenidos_con_id(id_serie)).to eq(1)
+end
+
+Entonces(
+  'la serie {string} pasa a tener las temporadas {int} y {int}'
+) do |id_serie, temporada1, temporada2|
+  expect(obtener_contenido(id_serie)['temporadas']).to eq([temporada1, temporada2])
+end
+
+Entonces('la carga es rechazada') do
+  expect(@response.status).to eq(400)
+  expect(JSON.parse(@response.body)['error']).not_to be_nil
+end
+
+Entonces('el episodio {string} sigue registrado una única vez') do |id_episodio|
+  repeticiones = episodios_de(@id_serie).count do |episodio|
+    episodio['id_episodio'] == id_episodio
+  end
+  expect(repeticiones).to eq(1)
+end
+
+Entonces(
+  'la temporada {int} de la serie {string} sigue teniendo un único episodio número {int}'
+) do |temporada, id_serie, numero|
+  repeticiones = episodios_de(id_serie).count do |episodio|
+    episodio['temporada'] == temporada && episodio['numero_episodio'] == numero
+  end
+  expect(repeticiones).to eq(1)
+end
+
+Entonces(
+  'la serie {string} conserva su título {string} y su género {string}'
+) do |id_serie, titulo, genero|
+  expect(obtener_contenido(id_serie)).to include('titulo' => titulo, 'genero' => genero)
+end
+
+Entonces('la película {string} sigue registrada una única vez') do |id|
+  expect(contar_contenidos_con_id(id)).to eq(1)
+  expect(obtener_contenido(id)['titulo']).to eq(PELICULA_POR_DEFECTO[:titulo])
+end
+
+Entonces(/^(?:la película|el contenido) no se registra$/) do
+  expect(Faraday.get(ruta_contenido(@id_contenido)).status).to eq(404)
+end
+
+Entonces('el episodio no se registra') do
+  respuesta = Faraday.get(ruta_contenido(@id_serie))
+  next if respuesta.status == 404
+
+  episodios = JSON.parse(respuesta.body)['episodios'] || []
+  expect(episodios.map { |episodio| episodio['id_episodio'] }).not_to include(@id_episodio)
+end
