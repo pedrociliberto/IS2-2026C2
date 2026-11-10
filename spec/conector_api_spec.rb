@@ -74,4 +74,18 @@ describe 'ConectorApi' do
       conector_api.registrar_datos_usuario(usuario, datos)
     end.to raise_error(EmailInvalidoError)
   end
+
+  it 'deberia lanzar NombreApellidoVacioError cuando la api devuelve un error de nombre o apellido vacio' do
+    stub_request(:patch, "#{url_base}/usuarios/123")
+      .to_return(status: 400,
+                 body: { error: 'El nombre debe ser una cadena válida' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    usuario = Usuario.new(123, :disponible)
+    datos = DatosRegistro.new('', 'Correa', 'dal@test.com')
+
+    expect do
+      conector_api.registrar_datos_usuario(usuario, datos)
+    end.to raise_error(NombreApellidoVacioError)
+  end
 end

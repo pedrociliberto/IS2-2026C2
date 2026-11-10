@@ -22,6 +22,12 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_error_registro_email_invalido).to eq('El correo electrónico ingresado es inválido 😔, ¡Ingresá los datos correctamente para poder finalizar el registro!')
   end
 
+  it 'deberia generar mensaje de error de registro por nombre o apellido vacio' do
+    expect(GeneradorMensajes.generar_mensaje_error_registro_nombre_apellido_vacio)
+      .to eq('Tanto el nombre como el apellido deben ser cadenas de texto 😁, ' \
+             '¡Ingresá los datos correctamente para poder finalizar el registro!')
+  end
+
   it 'deberia generar mensaje de saludo' do
     expect(GeneradorMensajes.generar_mensaje_saludo('Juan')).to eq('¡Hola Juan! ¿En qué puedo ayudarte? 😃')
   end
