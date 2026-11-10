@@ -32,4 +32,12 @@ describe 'Serie' do
 
     expect(serie.temporadas).to eq([1, 3])
   end
+
+  it 'deberia rechazar un episodio con identificador ya registrado' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(Episodio.new('EP001', 1, 'Pilot', 1))
+
+    expect { serie.agregar_episodio(Episodio.new('EP001', 2, 'Otro', 1)) }
+      .to raise_error(EpisodioYaRegistradoError)
+  end
 end
