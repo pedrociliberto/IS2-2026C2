@@ -49,7 +49,7 @@ Característica: Alta de contenido
       Entonces la carga es rechazada
       Y el episodio "EP001" sigue registrado una única vez
 
-    @wip
+
     Escenario: AC7 - Rechazo de un episodio que repite número y temporada de otro episodio de la serie
       Dado que la serie "SER001" tiene registrado el episodio "EP001" número 1 de la temporada 1
       Cuando Netflix carga el episodio "EP999" número 1 de la temporada 1 de la serie "SER001"
