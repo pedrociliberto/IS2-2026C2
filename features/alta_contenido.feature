@@ -92,7 +92,6 @@ Característica: Alta de contenido
         | PELI#001      |
         | PELI_001      |
 
-    @wip
     Esquema del escenario: AC13 - Rechazo de un episodio con identificador de serie o de episodio inválido
       Cuando Netflix carga el episodio "<id_episodio>" de la serie "<id_serie>"
       Entonces la carga es rechazada

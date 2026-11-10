@@ -25,4 +25,12 @@ describe 'Episodio' do
       Episodio.crear_para('PELI001', 1, 'Pilot', 1, repositorio_contenidos)
     end.to raise_error(EpisodioYaRegistradoError)
   end
+
+  it 'deberia levantar un error al crearse si su identificador no es válido' do
+    repositorio_contenidos = RepositorioContenidosMock.new
+
+    expect do
+      Episodio.crear_para('EP#001', 1, 'Pilot', 1, repositorio_contenidos)
+    end.to raise_error(IdentificadorInvalidoError)
+  end
 end

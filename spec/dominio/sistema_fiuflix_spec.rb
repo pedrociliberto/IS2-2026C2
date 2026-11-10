@@ -219,4 +219,18 @@ describe 'SistemaFiuFlix' do
       sistema.cargar_pelicula('PELI-001', 'Inception', 'Ciencia ficción', 2010)
     end.to raise_error(IdentificadorInvalidoError)
   end
+
+  it 'deberia rechazar un episodio con identificador de episodio inválido' do
+    expect do
+      sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP-001', 1, 'Pilot', 1))
+    end.to raise_error(IdentificadorInvalidoError)
+  end
+
+  it 'deberia rechazar un episodio con identificador de serie inválido' do
+    serie_invalida = DatosContenido.new('SER-001', 'El Mentalista', 'Policial', 2008)
+
+    expect do
+      sistema.cargar_episodio_de_serie(serie_invalida, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    end.to raise_error(IdentificadorInvalidoError)
+  end
 end

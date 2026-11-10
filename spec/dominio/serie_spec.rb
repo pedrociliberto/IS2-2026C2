@@ -78,4 +78,10 @@ describe 'Serie' do
       Serie.obtener_para('SER001', 'Dark', 'Ciencia ficción', 2008, repositorio_contenidos)
     end.to raise_error(SerieNoCoincideError)
   end
+
+  it 'deberia rechazar crear una serie con identificador inválido' do
+    expect do
+      Serie.new('SER-001', 'El Mentalista', 'Policial', 2008)
+    end.to raise_error(IdentificadorInvalidoError)
+  end
 end
