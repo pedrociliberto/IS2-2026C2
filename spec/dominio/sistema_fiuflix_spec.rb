@@ -11,14 +11,17 @@ require_relative '../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../../dominio/errores/errores_contenido'
 require_relative '../../dominio/contenido/datos_contenido'
 require_relative '../../dominio/contenido/contenido_episodico/datos_episodio'
+require_relative '../doubles/conector_catalogo_mock'
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
   let(:repositorio_usuarios) { RepositorioUsuariosMock.new(repositorio_chats) }
   let(:repositorio_contenidos) { RepositorioContenidosMock.new }
+  let(:conector_catalogo) { ConectorCatalogoMock.new }
   let(:datos_serie) { DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008) }
   let(:sistema) do
-    SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats, repositorio_contenidos)
+    SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats, repositorio_contenidos,
+                       conector_catalogo)
   end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do
@@ -150,6 +153,16 @@ describe 'SistemaFiuFlix' do
 
     expect(repositorio_contenidos.buscar_por_identificador('PELI001')).to have_attributes(
       identificador: 'PELI001', titulo: 'Inception', genero: 'Ciencia ficción', anio: 2010
+    )
+  end
+
+  it 'deberia cargar una película con el resumen del catálogo' do
+    conector_catalogo.agregar_resumen('tt1375666', 'Un ladrón que roba secretos')
+
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010, 'tt1375666')
+
+    expect(repositorio_contenidos.buscar_por_identificador('PELI001')).to have_attributes(
+      id_externo: 'tt1375666', resumen: 'Un ladrón que roba secretos'
     )
   end
 

@@ -1,10 +1,12 @@
 require_relative 'errores/errores_contenido'
 
 class SistemaFiuFlix
-  def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos)
+  def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos,
+                 conector_catalogo)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_chats = repositorio_chats
     @repositorio_contenidos = repositorio_contenidos
+    @conector_catalogo = conector_catalogo
   end
 
   def guardar_chat(chat_id, estado)
@@ -61,12 +63,18 @@ class SistemaFiuFlix
     cargar_episodio(miniserie, episodio)
   end
 
-  def cargar_pelicula(identificador, titulo, genero, anio)
+  def cargar_pelicula(identificador, titulo, genero, anio, id_externo = nil)
     pelicula = Pelicula.crear_para(identificador, titulo, genero, anio, @repositorio_contenidos)
+    completar_con_catalogo(pelicula, id_externo)
     guardar_contenido(pelicula)
   end
 
   private
+
+  def completar_con_catalogo(contenido, id_externo)
+    contenido.id_externo = id_externo
+    contenido.resumen = @conector_catalogo.resumen_de(id_externo)
+  end
 
   def cargar_episodio(contenido, episodio)
     contenido.agregar_episodio(episodio)

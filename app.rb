@@ -6,6 +6,7 @@ require_relative './config/configuration'
 require_relative './lib/version'
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '**', '*.rb')].each { |file| require file }
+Dir[File.join(__dir__, 'conectores', '**', '*.rb')].each { |file| require file }
 
 CARPETA_VISTAS = 'vistas'.freeze
 FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
@@ -32,9 +33,11 @@ configure do
   set :repositorio_usuarios, RepositorioUsuarios.new(settings.repositorio_chats)
   set :repositorio_episodios, RepositorioEpisodios.new
   set :repositorio_contenidos, RepositorioContenidos.new(settings.repositorio_episodios)
+  set :conector_catalogo, ConectorCatalogo.new(ENV['OMDB_API_KEY'])
   set :sistema_fiuflix, SistemaFiuFlix.new(settings.repositorio_usuarios,
                                            settings.repositorio_chats,
-                                           settings.repositorio_contenidos)
+                                           settings.repositorio_contenidos,
+                                           settings.conector_catalogo)
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -189,7 +192,7 @@ post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   procesar_lote do |item|
     sistema_fiuflix.cargar_pelicula(item[:id_pelicula], item[:titulo],
-                                    item[:genero], item[:anio])
+                                    item[:genero], item[:anio], item[:id_omdb])
   end
 end
 
