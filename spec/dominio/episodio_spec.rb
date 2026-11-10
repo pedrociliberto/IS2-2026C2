@@ -1,4 +1,4 @@
-require_relative '../../dominio/episodio'
+require_relative '../../dominio/contenido/contenido_episodico/episodio'
 
 describe 'Episodio' do
   it 'deberia crearse con su identificador, número, nombre y temporada' do

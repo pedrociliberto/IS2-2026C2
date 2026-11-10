@@ -1,5 +1,5 @@
-require_relative './contenido'
-require_relative './errores/errores_contenido'
+require_relative '../contenido'
+require_relative '../../errores/errores_contenido'
 
 class ContenidoEpisodico < Contenido
   attr_reader :episodios

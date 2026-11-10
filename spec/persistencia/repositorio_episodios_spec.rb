@@ -1,6 +1,6 @@
 require 'integration_helper'
-require_relative '../../dominio/serie'
-require_relative '../../dominio/episodio'
+require_relative '../../dominio/contenido/contenido_episodico/serie'
+require_relative '../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_episodios'
 

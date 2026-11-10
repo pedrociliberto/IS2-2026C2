@@ -1,4 +1,4 @@
-require_relative '../../dominio/pelicula'
+require_relative '../../dominio/contenido/pelicula'
 require_relative '../../dominio/errores/errores_contenido'
 require_relative '../doubles/repositorio_contenidos_mock'
 

@@ -1,5 +1,5 @@
-require_relative '../../dominio/miniserie'
-require_relative '../../dominio/episodio'
+require_relative '../../dominio/contenido/contenido_episodico/miniserie'
+require_relative '../../dominio/contenido/contenido_episodico/episodio'
 
 describe 'Miniserie' do
   it 'deberia crearse con su identificador, título, género y año' do

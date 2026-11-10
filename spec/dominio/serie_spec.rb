@@ -1,5 +1,5 @@
-require_relative '../../dominio/serie'
-require_relative '../../dominio/episodio'
+require_relative '../../dominio/contenido/contenido_episodico/serie'
+require_relative '../../dominio/contenido/contenido_episodico/episodio'
 
 describe 'Serie' do
   it 'deberia crearse con su identificador, título, género y año' do

@@ -1,3 +1,5 @@
+require_relative 'errores/errores_contenido'
+
 class SistemaFiuFlix
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos)
     @repositorio_usuarios = repositorio_usuarios
@@ -43,16 +45,16 @@ class SistemaFiuFlix
 
   def cargar_pelicula(identificador, titulo, genero, anio)
     pelicula = Pelicula.crear_para(identificador, titulo, genero, anio, @repositorio_contenidos)
-    @repositorio_contenidos.save(pelicula)
+    guardar_contenido(pelicula)
   end
 
   def cargar_episodio(contenido, episodio)
-    existente = @repositorio_contenidos.buscar_por_identificador(contenido.identificador)
+    existente = buscar_contenido(contenido.identificador)
     raise SerieNoCoincideError if existente && !existente.coincide_con?(contenido)
 
     contenido = existente || contenido
     contenido.agregar_episodio(episodio)
-    @repositorio_contenidos.save(contenido)
+    guardar_contenido(contenido)
   end
 
   private
@@ -63,5 +65,9 @@ class SistemaFiuFlix
 
   def guardar_usuario(usuario)
     @repositorio_usuarios.save(usuario)
+  end
+
+  def guardar_contenido(contenido)
+    @repositorio_contenidos.save(contenido)
   end
 end

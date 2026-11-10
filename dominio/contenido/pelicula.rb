@@ -1,4 +1,5 @@
 require_relative './contenido'
+require_relative '../errores/errores_contenido'
 
 class Pelicula < Contenido
   TIPO = 'pelicula'.freeze
