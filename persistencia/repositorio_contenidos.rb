@@ -37,7 +37,8 @@ class RepositorioContenidos < AbstractRepository
   end
 
   def guardar_episodios(serie)
-    serie.episodios.each { |episodio| @repositorio_episodios.guardar(episodio, serie) }
+    episodios_nuevos = serie.episodios.select { |episodio| episodio.id.nil? }
+    episodios_nuevos.each { |episodio| @repositorio_episodios.guardar(episodio, serie) }
   end
 
   def cargar_episodios(serie)

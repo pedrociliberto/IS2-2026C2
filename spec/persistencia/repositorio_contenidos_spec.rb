@@ -47,4 +47,17 @@ describe 'RepositorioContenidos', :integration do
     serie_recuperada = repositorio.buscar_por_identificador('SER001')
     expect(serie_recuperada.episodios.map(&:identificador)).to eq(['EP003'])
   end
+
+  it 'no deberia duplicar los episodios ya guardados al volver a guardar la serie' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(Episodio.new('EP001', 1, 'Pilot', 1))
+    repositorio.save(serie)
+    serie_recuperada = repositorio.buscar_por_identificador('SER001')
+    serie_recuperada.agregar_episodio(Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1))
+
+    repositorio.save(serie_recuperada)
+
+    episodios = repositorio.buscar_por_identificador('SER001').episodios
+    expect(episodios.map(&:identificador)).to eq(%w[EP001 EP002])
+  end
 end
