@@ -1,0 +1,33 @@
+require 'integration_helper'
+require_relative '../../dominio/serie'
+require_relative '../../dominio/episodio'
+require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_episodios'
+
+describe 'RepositorioEpisodios', :integration do
+  let(:repositorio_episodios) { RepositorioEpisodios.new }
+  let(:repositorio_contenidos) { RepositorioContenidos.new }
+
+  it 'deberia guardar los episodios de un contenido y recuperarlos' do
+    serie = repositorio_contenidos.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
+    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1), serie)
+
+    episodios = repositorio_episodios.episodios_de(serie)
+
+    expect(episodios.size).to eq(1)
+    expect(episodios.first).to be_a(Episodio)
+    expect(episodios.first).to have_attributes(identificador: 'EP003', numero: 3,
+                                               nombre: 'Red Tide', temporada: 1)
+  end
+
+  it 'deberia recuperar solo los episodios de ese contenido' do
+    mentalista = repositorio_contenidos.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
+    dark = repositorio_contenidos.save(Serie.new('SER002', 'Dark', 'Ciencia ficción', 2017))
+    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1), mentalista)
+    repositorio_episodios.guardar(Episodio.new('DK001', 1, 'Secretos', 1), dark)
+
+    episodios = repositorio_episodios.episodios_de(mentalista)
+
+    expect(episodios.map(&:identificador)).to eq(['EP003'])
+  end
+end
