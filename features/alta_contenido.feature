@@ -35,7 +35,7 @@ Característica: Alta de contenido
       Entonces el episodio "EP002" se agrega a la temporada 1 de la serie
       Y la serie "SER001" sigue registrada una única vez
 
-    @wip
+
     Escenario: AC5 - Alta de un episodio de una temporada aún no registrada
       Dado que existe la serie "SER001" con episodios solo de la temporada 3
       Cuando Netflix carga el episodio "EP101" número 1 de la temporada 1 de la serie "SER001"

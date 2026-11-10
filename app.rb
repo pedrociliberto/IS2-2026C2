@@ -209,6 +209,7 @@ get '/contenidos/:identificador' do |identificador|
         nombre_capitulo: episodio.nombre, temporada: episodio.temporada }
     end
   end
+  respuesta[:temporadas] = contenido.temporadas if contenido.is_a?(Serie)
 
   status :ok
   respuesta.to_json
