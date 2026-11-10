@@ -1,6 +1,7 @@
 require 'integration_helper'
 require_relative '../../dominio/pelicula'
 require_relative '../../dominio/serie'
+require_relative '../../dominio/miniserie'
 require_relative '../../dominio/episodio'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_episodios'
@@ -27,6 +28,16 @@ describe 'RepositorioContenidos', :integration do
     expect(serie).to be_a(Serie)
     expect(serie).to have_attributes(identificador: 'SER001', titulo: 'El Mentalista',
                                      genero: 'Policial', anio: 2008)
+  end
+
+  it 'deberia guardar una miniserie y recuperarla por su identificador' do
+    repositorio.save(Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020))
+
+    miniserie = repositorio.buscar_por_identificador('MINI001')
+
+    expect(miniserie).to be_a(Miniserie)
+    expect(miniserie).to have_attributes(identificador: 'MINI001', titulo: 'Gambito de Dama',
+                                         genero: 'Drama', anio: 2020)
   end
 
   it 'deberia recuperar una serie con sus episodios' do

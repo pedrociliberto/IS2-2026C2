@@ -33,7 +33,7 @@ class RepositorioContenidos < AbstractRepository
   end
 
   def clase_segun_tipo(tipo)
-    { Pelicula::TIPO => Pelicula, Serie::TIPO => Serie }.fetch(tipo)
+    { Pelicula::TIPO => Pelicula, Serie::TIPO => Serie, Miniserie::TIPO => Miniserie }.fetch(tipo)
   end
 
   def guardar_episodios(serie)
