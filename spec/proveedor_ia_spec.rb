@@ -2,18 +2,32 @@ require 'spec_helper'
 require "#{File.dirname(__FILE__)}/../dominio/proveedor_ia"
 
 def stub_request_obtener_datos_registro_exito(base_url, modelo, api_key)
-  json_respuesta_ia = {
+  respuesta_ia = {
+    'es_intento_de_registro' => true,
     'nombre' => 'Juan',
     'apellido' => 'Pérez',
     'email' => 'juan.perez@example.com'
-  }.to_json
+  }
+  stub_request_gemini(base_url, modelo, api_key, respuesta_ia)
+end
 
+def stub_request_obtener_datos_registro_no_reconocidos(base_url, modelo, api_key)
+  respuesta_ia = {
+    'es_intento_de_registro' => false,
+    'nombre' => nil,
+    'apellido' => nil,
+    'email' => nil
+  }
+  stub_request_gemini(base_url, modelo, api_key, respuesta_ia)
+end
+
+def stub_request_gemini(base_url, modelo, api_key, respuesta_ia)
   gemini_response_body = {
     'candidates' => [
       {
         'content' => {
           'parts' => [
-            { 'text' => json_respuesta_ia }
+            { 'text' => respuesta_ia.to_json }
           ]
         }
       }
@@ -55,5 +69,14 @@ describe 'ProveedorIA' do
     expect(datos.nombre).to eq('Juan')
     expect(datos.apellido).to eq('Pérez')
     expect(datos.email).to eq('juan.perez@example.com')
+  end
+
+  it 'deberia lanzar error cuando el mensaje no es un intento de registro' do
+    stub_request_obtener_datos_registro_no_reconocidos(base_url, modelo, api_key)
+
+    proveedor_ia = ProveedorIA.new(base_url)
+    mensaje = '¿Qué películas tienen?'
+
+    expect { proveedor_ia.parsear_datos_registro(mensaje) }.to raise_error(DatosRegistroNoReconocidosError)
   end
 end

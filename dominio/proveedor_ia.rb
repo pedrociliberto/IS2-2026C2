@@ -2,6 +2,7 @@ require 'faraday'
 require 'json'
 require 'semantic_logger'
 require_relative 'datos_registro'
+require_relative 'errores/errores_ia'
 
 class ProveedorIA
   include SemanticLogger::Loggable
@@ -20,30 +21,49 @@ class ProveedorIA
 
   def parsear_datos_registro(mensaje)
     logger.info('Consultando IA para parsear datos de registro...')
-    # TODO: agregar manejo de errores y validaciones para US6 en la instrucción y schema
 
-    instruccion = <<~INSTRUCCION
-      Eres un extractor de datos de registro para la plataforma FiuFlix.
-      Tu tarea es analizar el mensaje del usuario y extraer:
-      - nombre
-      - apellido
-      - email
-    INSTRUCCION
-
-    schema = {
-      type: 'OBJECT',
-      properties: {
-        nombre: { type: 'STRING' },
-        apellido: { type: 'STRING' },
-        email: { type: 'STRING' }
-      }
-    }
-
-    resultado = consultar_modelo(mensaje, instruccion, schema)
+    resultado = consultar_modelo(mensaje, instruccion_registro, schema_registro)
     validar_y_construir_datos_registro(resultado)
   end
 
   private
+
+  def instruccion_registro
+    <<~INSTRUCCION
+      Eres un extractor de datos de registro para la plataforma FiuFlix.
+      El usuario debe enviar su nombre, apellido y email para registrarse.
+
+      Primero decide si el mensaje es un intento de registro:
+      - es_intento_de_registro = true si el usuario intenta enviar sus datos personales,
+        aunque falten datos o tengan errores de formato (por ejemplo "Juan juan@").
+      - es_intento_de_registro = false si el mensaje no tiene relación con enviar sus datos
+        (saludos, preguntas, pedidos de películas, texto sin sentido, etc.).
+
+      Luego extrae:
+      - nombre
+      - apellido
+      - email
+
+      Reglas:
+      - Extrae los datos tal cual aparecen en el mensaje, sin corregirlos ni validarlos.
+      - Si un dato no aparece en el mensaje, devuelve null. Nunca inventes datos.
+      - Si es_intento_de_registro es false, devuelve null en nombre, apellido y email.
+    INSTRUCCION
+  end
+
+  def schema_registro
+    {
+      type: 'OBJECT',
+      properties: {
+        es_intento_de_registro: { type: 'BOOLEAN' },
+        nombre: { type: 'STRING', nullable: true },
+        apellido: { type: 'STRING', nullable: true },
+        email: { type: 'STRING', nullable: true }
+      },
+      required: %w[es_intento_de_registro nombre apellido email],
+      propertyOrdering: %w[es_intento_de_registro nombre apellido email]
+    }
+  end
 
   def consultar_modelo(prompt, system_instruction, schema)
     payload = {
@@ -85,7 +105,7 @@ class ProveedorIA
   end
 
   def validar_y_construir_datos_registro(resultado)
-    # TODO: Revisar resultados para US6
+    raise DatosRegistroNoReconocidosError unless resultado['es_intento_de_registro']
 
     nombre = resultado['nombre']&.strip
     apellido = resultado['apellido']&.strip
