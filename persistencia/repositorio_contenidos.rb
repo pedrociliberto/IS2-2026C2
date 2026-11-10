@@ -4,6 +4,11 @@ class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
   self.model_class = 'Pelicula'
 
+  def initialize(repositorio_episodios)
+    super()
+    @repositorio_episodios = repositorio_episodios
+  end
+
   def buscar_por_identificador(identificador)
     fila = dataset.where(identificador:).first
     return nil if fila.nil?
@@ -17,11 +22,16 @@ class RepositorioContenidos < AbstractRepository
     clase = clase_segun_tipo(fila[:tipo])
     contenido = clase.new(fila[:identificador], fila[:titulo], fila[:genero], fila[:anio])
     contenido.id = fila[:id]
+    cargar_episodios(contenido) if contenido.is_a?(Serie)
     contenido
   end
 
   def clase_segun_tipo(tipo)
     { Pelicula::TIPO => Pelicula, Serie::TIPO => Serie }.fetch(tipo)
+  end
+
+  def cargar_episodios(serie)
+    @repositorio_episodios.episodios_de(serie).each { |episodio| serie.agregar_episodio(episodio) }
   end
 
   def changeset(contenido)

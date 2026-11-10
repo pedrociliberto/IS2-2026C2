@@ -6,7 +6,7 @@ require_relative '../../persistencia/repositorio_episodios'
 
 describe 'RepositorioEpisodios', :integration do
   let(:repositorio_episodios) { RepositorioEpisodios.new }
-  let(:repositorio_contenidos) { RepositorioContenidos.new }
+  let(:repositorio_contenidos) { RepositorioContenidos.new(repositorio_episodios) }
 
   it 'deberia guardar los episodios de un contenido y recuperarlos' do
     serie = repositorio_contenidos.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))

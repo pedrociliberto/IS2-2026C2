@@ -1,11 +1,15 @@
 require 'integration_helper'
 require_relative '../../dominio/pelicula'
 require_relative '../../dominio/serie'
+require_relative '../../dominio/episodio'
 require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_episodios'
 
 describe 'RepositorioContenidos', :integration do
+  let(:repositorio_episodios) { RepositorioEpisodios.new }
+  let(:repositorio) { RepositorioContenidos.new(repositorio_episodios) }
+
   it 'deberia guardar una película y recuperarla por su identificador' do
-    repositorio = RepositorioContenidos.new
     repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
 
     pelicula = repositorio.buscar_por_identificador('PELI001')
@@ -16,7 +20,6 @@ describe 'RepositorioContenidos', :integration do
   end
 
   it 'deberia guardar una serie y recuperarla por su identificador' do
-    repositorio = RepositorioContenidos.new
     repositorio.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
 
     serie = repositorio.buscar_por_identificador('SER001')
@@ -24,5 +27,14 @@ describe 'RepositorioContenidos', :integration do
     expect(serie).to be_a(Serie)
     expect(serie).to have_attributes(identificador: 'SER001', titulo: 'El Mentalista',
                                      genero: 'Policial', anio: 2008)
+  end
+
+  it 'deberia recuperar una serie con sus episodios' do
+    serie = repositorio.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
+    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1), serie)
+
+    serie_recuperada = repositorio.buscar_por_identificador('SER001')
+
+    expect(serie_recuperada.episodios.map(&:identificador)).to eq(['EP003'])
   end
 end
