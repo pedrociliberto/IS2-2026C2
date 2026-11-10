@@ -21,6 +21,16 @@ def stub_request_obtener_datos_registro_no_reconocidos(base_url, modelo, api_key
   stub_request_gemini(base_url, modelo, api_key, respuesta_ia)
 end
 
+def stub_request_obtener_datos_registro_incompletos(base_url, modelo, api_key)
+  respuesta_ia = {
+    'es_intento_de_registro' => true,
+    'nombre' => 'Juan',
+    'apellido' => nil,
+    'email' => nil
+  }
+  stub_request_gemini(base_url, modelo, api_key, respuesta_ia)
+end
+
 def stub_request_gemini(base_url, modelo, api_key, respuesta_ia)
   gemini_response_body = {
     'candidates' => [
@@ -78,5 +88,18 @@ describe 'ProveedorIA' do
     mensaje = '¿Qué películas tienen?'
 
     expect { proveedor_ia.parsear_datos_registro(mensaje) }.to raise_error(DatosRegistroNoReconocidosError)
+  end
+
+  it 'deberia devolver datos incompletos cuando el mensaje es un intento de registro' do
+    stub_request_obtener_datos_registro_incompletos(base_url, modelo, api_key)
+
+    proveedor_ia = ProveedorIA.new(base_url)
+    mensaje = 'Soy Juan'
+
+    datos = proveedor_ia.parsear_datos_registro(mensaje)
+
+    expect(datos.nombre).to eq('Juan')
+    expect(datos.apellido).to be_nil
+    expect(datos.email).to be_nil
   end
 end
