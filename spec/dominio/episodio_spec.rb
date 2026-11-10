@@ -1,4 +1,7 @@
 require_relative '../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../dominio/contenido/pelicula'
+require_relative '../../dominio/errores/errores_contenido'
+require_relative '../doubles/repositorio_contenidos_mock'
 
 describe 'Episodio' do
   it 'deberia crearse con su identificador, número, nombre y temporada' do
@@ -12,5 +15,14 @@ describe 'Episodio' do
     episodio = Episodio.new('MEP004', 4, 'Medio juego')
 
     expect(episodio.temporada).to be_nil
+  end
+
+  it 'deberia levantar un error al crearse si su identificador ya está en uso' do
+    repositorio_contenidos = RepositorioContenidosMock.new
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+
+    expect do
+      Episodio.crear_para('PELI001', 1, 'Pilot', 1, repositorio_contenidos)
+    end.to raise_error(EpisodioYaRegistradoError)
   end
 end
