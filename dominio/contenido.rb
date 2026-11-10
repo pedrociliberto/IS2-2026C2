@@ -12,4 +12,8 @@ class Contenido
   def tipo
     self.class::TIPO
   end
+
+  def coincide_con?(otro)
+    titulo == otro.titulo && genero == otro.genero
+  end
 end

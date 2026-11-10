@@ -188,4 +188,13 @@ describe 'SistemaFiuFlix' do
     serie_cargada = sistema.buscar_contenido('SER001')
     expect(serie_cargada.episodios).to eq([primer_episodio, segundo_episodio])
   end
+
+  it 'deberia rechazar un episodio cuya serie no coincide con la registrada' do
+    sistema.cargar_episodio(Serie.new('SER001', 'El Mentalista', 'Policial', 2008),
+                            Episodio.new('EP001', 1, 'Pilot', 1))
+    serie_distinta = Serie.new('SER001', 'Dark', 'Ciencia ficción', 2008)
+
+    expect { sistema.cargar_episodio(serie_distinta, Episodio.new('EP002', 2, 'Otro', 1)) }
+      .to raise_error(SerieNoCoincideError)
+  end
 end

@@ -12,3 +12,9 @@ class EpisodioRepetidoError < ContenidoInvalidoError
     super('Ya existe un episodio con ese número en esa temporada')
   end
 end
+
+class SerieNoCoincideError < ContenidoInvalidoError
+  def initialize
+    super('Los datos de la serie no coinciden con los registrados')
+  end
+end
