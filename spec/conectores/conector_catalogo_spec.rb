@@ -13,4 +13,13 @@ describe 'ConectorCatalogo' do
 
     expect(conector.resumen_de('tt1375666')).to eq('Un ladrón que roba secretos')
   end
+
+  it 'no deberia devolver resumen si OMDb no conoce el identificador' do
+    stub_request(:get, ConectorCatalogo::URL_BASE)
+      .with(query: { i: 'tt9999999', apikey: 'clave' })
+      .to_return(headers: { 'Content-Type' => 'application/json' },
+                 body: { Response: 'False', Error: 'Incorrect IMDb ID.' }.to_json)
+
+    expect(conector.resumen_de('tt9999999')).to be_nil
+  end
 end
