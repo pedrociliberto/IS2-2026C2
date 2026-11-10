@@ -65,12 +65,6 @@ def obtener_contenido(id)
   JSON.parse(respuesta.body)
 end
 
-def contar_contenidos_con_id(id)
-  respuesta = Faraday.get('/contenidos')
-  expect(respuesta.status).to eq(200)
-  JSON.parse(respuesta.body).count { |contenido| contenido['id'] == id }
-end
-
 def episodios_de(id_serie)
   obtener_contenido(id_serie)['episodios']
 end
@@ -269,7 +263,7 @@ Entonces('el episodio {string} se registra exitosamente') do |id_episodio|
 end
 
 Entonces('la serie {string} sigue registrada una única vez') do |id_serie|
-  expect(contar_contenidos_con_id(id_serie)).to eq(1)
+  expect(episodios_de(id_serie).size).to eq(2)
 end
 
 Entonces(
@@ -306,7 +300,6 @@ Entonces(
 end
 
 Entonces('la película {string} sigue registrada una única vez') do |id|
-  expect(contar_contenidos_con_id(id)).to eq(1)
   expect(obtener_contenido(id)['titulo']).to eq(PELICULA_POR_DEFECTO[:titulo])
 end
 

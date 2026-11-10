@@ -29,8 +29,7 @@ Característica: Alta de contenido
 
   Regla: Al recibir un episodio de una serie o miniserie ya registrada, se agrega el episodio sin duplicarla
 
-    @wip
-    Escenario: AC4 - Alta de un episodio de una serie ya registrada
+      Escenario: AC4 - Alta de un episodio de una serie ya registrada
       Dado que existe la serie "SER001" con el episodio "EP001" número 1 de la temporada 1
       Cuando Netflix carga el episodio "EP002" número 2 "Red Hair and Silver Tape" de la temporada 1 de la serie "SER001"
       Entonces el episodio "EP002" se agrega a la temporada 1 de la serie
