@@ -3,6 +3,7 @@ require 'spec_helper'
 require_relative '../config/configuration'
 require_relative '../persistencia/repositorio_usuarios'
 require_relative '../persistencia/repositorio_chats'
+require_relative '../persistencia/repositorio_contenidos'
 
 ENV['APP_MODE'] = 'test'
 RSpec.configure do |config|
@@ -17,6 +18,7 @@ RSpec.configure do |config|
 
   config.after :each do
     RepositorioUsuarios.new(RepositorioChats.new).delete_all
-    RepositorioChats.new.delete_all 
+    RepositorioChats.new.delete_all
+    RepositorioContenidos.new.delete_all 
   end
 end

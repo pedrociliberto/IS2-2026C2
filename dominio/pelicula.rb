@@ -1,5 +1,6 @@
 class Pelicula
-  attr_reader :identificador, :titulo, :genero, :anio
+  attr_reader :identificador, :titulo, :genero, :anio, :updated_on, :created_on
+  attr_accessor :id
 
   def initialize(identificador, titulo, genero, anio)
     @identificador = identificador
