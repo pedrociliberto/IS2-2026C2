@@ -15,7 +15,6 @@ Característica: Alta de contenido
 
   Regla: Al recibir un episodio de una serie o miniserie no registrada, se registra la serie o miniserie junto con el episodio
 
-    @wip
     Escenario: AC2 - Alta de una serie a partir de cualquier episodio recibido
       Dado que no existe contenido registrado con identificador "SER001"
       Cuando Netflix carga el episodio "EP003" número 3 "Red Tide" de la temporada 1 de la serie "SER001", título "El Mentalista", género "Policial" y año 2008

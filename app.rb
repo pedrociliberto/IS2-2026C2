@@ -166,18 +166,40 @@ post '/peliculas' do
   { id: pelicula.identificador }.to_json
 end
 
+post '/series/episodios' do
+  logger.debug("POST /series/episodios: #{@params}")
+  serie = Serie.new(@params[:id_serie], @params[:titulo_serie], @params[:genero],
+                    @params[:anio_episodio])
+  episodio = Episodio.new(@params[:id_episodio], @params[:numero_episodio],
+                          @params[:nombre_capitulo], @params[:temporada])
+  sistema_fiuflix.cargar_episodio_de_serie(serie, episodio)
+
+  status STATUS_CREATED
+  { id: serie.identificador }.to_json
+end
+
+# TODO: Ver que se hace con respecto a este endpoint porque la realidad es que
+# al final no se va a usar
 get '/contenidos/:identificador' do |identificador|
   contenido = sistema_fiuflix.buscar_contenido(identificador)
   responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
 
-  status :ok
-  {
+  respuesta = {
     id: contenido.identificador,
     tipo: contenido.tipo,
     titulo: contenido.titulo,
     genero: contenido.genero,
     anio: contenido.anio
-  }.to_json
+  }
+  if contenido.is_a?(Serie)
+    respuesta[:episodios] = contenido.episodios.map do |episodio|
+      { id_episodio: episodio.identificador, numero_episodio: episodio.numero,
+        nombre_capitulo: episodio.nombre, temporada: episodio.temporada }
+    end
+  end
+
+  status :ok
+  respuesta.to_json
 end
 
 helpers do
