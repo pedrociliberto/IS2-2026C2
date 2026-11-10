@@ -6,7 +6,8 @@ class SistemaFiuFlix
   METODOS_ERROR = {
     EmailInvalidoError => :generar_mensaje_error_registro_email_invalido,
     NombreApellidoVacioError => :generar_mensaje_error_registro_nombre_apellido_vacio,
-    NombreApellidoConNumerosError => :generar_mensaje_error_registro_nombre_apellido_con_numeros
+    NombreApellidoConNumerosError => :generar_mensaje_error_registro_nombre_apellido_con_numeros,
+    EmailYaRegistradoError => :generar_mensaje_error_registro_email_ya_registrado
   }.freeze
 
   def initialize(conector_api, proveedor_ia)

@@ -78,6 +78,41 @@ def then_i_get_keyboard_message(token, message_text)
     .to_return(status: 200, body: body.to_json, headers: {})
 end
 
+def when_i_send_text_from_chat(token, message_text, chat_id)
+  body = {
+    "ok": true,
+    "result": [{
+      "update_id": 693_981_719,
+      "message": {
+        "message_id": 15,
+        "from": { "id": chat_id, "is_bot": false, "first_name": 'Otro', "last_name": 'Usuario' },
+        "chat": { "id": chat_id, "first_name": 'Otro', "last_name": 'Usuario', "type": 'private' },
+        "date": 1_557_782_998,
+        "text": message_text
+      }
+    }]
+  }
+
+  stub_request(:any, "https://api.telegram.org/bot#{token}/getUpdates")
+    .to_return(body: body.to_json, status: 200, headers: { 'Content-Length' => '3' })
+end
+
+def then_i_get_text_for_chat(token, message_text, chat_id)
+  body = {
+    "ok": true,
+    "result": {
+      "message_id": 16,
+      "date": 1_557_782_999,
+      "chat": { "id": chat_id, "type": 'private' },
+      "text": message_text
+    }
+  }
+
+  stub_request(:post, "https://api.telegram.org/bot#{token}/sendMessage")
+    .with(body: { 'chat_id' => chat_id.to_s, 'text' => message_text })
+    .to_return(status: 200, body: body.to_json, headers: {})
+end
+
 def procesar_mensaje_de_registro(token)
   when_i_send_text(token, 'Hola, buenas tardes')
   then_i_get_text(token, "¡Bienvenido a FiuFlix! 🎬🍿\nPara continuar, tenés que registrarte en la plataforma. Ingresá los siguientes datos:\n- Correo electrónico\n- Nombre\n- Apellido\nEjemplo: \"usuario@ejemplo.com Nombre Apellido\"")
@@ -150,6 +185,32 @@ describe 'BotClient' do
 
     app = BotClient.new(token)
     app.run_once
+  end
+
+  def primer_usuario_puede_registrarse(token)
+    procesar_mensaje_de_registro(token)
+    when_i_send_text(token, 'juanperez@gmail.com Juan Perez')
+    then_i_get_text(token, '¡Has sido registrado exitosamente! 😃')
+    BotClient.new(token).run_once
+  end
+
+  def segundo_usuario_no_puede_registrarse(token, segundo_chat_id)
+    when_i_send_text_from_chat(token, 'Hola', segundo_chat_id)
+    then_i_get_text_for_chat(token, GeneradorMensajes.generar_mensaje_bienvenida.strip, segundo_chat_id)
+    BotClient.new(token).run_once
+
+    when_i_send_text_from_chat(token, 'juanperez@gmail.com Pedro Gomez', segundo_chat_id)
+    mensaje_esperado = 'El correo electrónico ingresado ya fue utilizado 😳, ' \
+                       '¡Ingresá los datos correctamente para poder finalizar el registro!'
+    then_i_get_text_for_chat(token, mensaje_esperado, segundo_chat_id)
+    BotClient.new(token).run_once
+  end
+
+  it 'deberia responder con error cuando el email ya esta registrado' do
+    token = 'fake_token'
+    segundo_chat_id = 999_999_999
+    primer_usuario_puede_registrarse(token)
+    segundo_usuario_no_puede_registrarse(token, segundo_chat_id)
   end
 
   it 'should get a /say_hi message and respond with Hola Emilio' do

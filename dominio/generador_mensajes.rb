@@ -26,6 +26,10 @@ class GeneradorMensajes
     'Ni el nombre ni el apellido pueden contener números 😔, ¡Ingresá los datos correctamente para poder finalizar el registro!'
   end
 
+  def self.generar_mensaje_error_registro_email_ya_registrado
+    'El correo electrónico ingresado ya fue utilizado 😳, ¡Ingresá los datos correctamente para poder finalizar el registro!'
+  end
+
   def self.generar_mensaje_saludo(nombre)
     "¡Hola #{nombre}! ¿En qué puedo ayudarte? 😃"
   end

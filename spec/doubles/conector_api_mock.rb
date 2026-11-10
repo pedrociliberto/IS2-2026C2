@@ -19,16 +19,17 @@ class ConectorApiMock
   end
 
   def registrar_datos_usuario(usuario, datos_registro)
-    validar_datos_registro(datos_registro)
+    validar_datos_registro(usuario, datos_registro)
     @datos_usuario[usuario.chat_id] = datos_registro
   end
 
   private
 
-  def validar_datos_registro(datos_registro)
+  def validar_datos_registro(usuario, datos_registro)
     validar_email(datos_registro.email)
     validar_presencia_nombre_apellido(datos_registro.nombre, datos_registro.apellido)
     validar_sin_numeros(datos_registro.nombre, datos_registro.apellido)
+    validar_email_unico(usuario, datos_registro.email)
   end
 
   def validar_email(email)
@@ -48,5 +49,17 @@ class ConectorApiMock
 
     raise NombreApellidoConNumerosError,
           'Ni el nombre ni el apellido pueden contener números'
+  end
+
+  def validar_email_unico(usuario_actual, email)
+    email_normalizado = email.to_s.strip.downcase
+
+    email_duplicado = @datos_usuario.any? do |chat_id, datos|
+      chat_id != usuario_actual.chat_id && datos.email.to_s.strip.downcase == email_normalizado
+    end
+
+    return unless email_duplicado
+
+    raise EmailYaRegistradoError, 'El correo electrónico ya está registrado'
   end
 end
