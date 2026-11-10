@@ -22,6 +22,8 @@ class SistemaFiuFlix
     return procesar_mensaje_de_bienvenida(chat_id) if es_primer_mensaje?(usuario)
 
     procesar_mensaje_de(usuario, mensaje)
+  rescue ApiDesconectadaError
+    GeneradorMensajes.generar_mensaje_error_inesperado
   end
 
   private
