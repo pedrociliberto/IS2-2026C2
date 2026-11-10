@@ -174,7 +174,7 @@ post '/series/episodios' do
 
   status STATUS_CREATED
   { id: @params[:id_serie] }.to_json
-rescue ContenidoInvalidoError => e
+rescue StandardError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
@@ -184,6 +184,8 @@ post '/miniseries/episodios' do
 
   status STATUS_CREATED
   { id: @params[:id_serie] }.to_json
+rescue StandardError => e
+  responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
 # TODO: Ver que se hace con respecto a este endpoint porque la realidad es que

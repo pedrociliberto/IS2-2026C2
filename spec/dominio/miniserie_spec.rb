@@ -29,4 +29,10 @@ describe 'Miniserie' do
       Miniserie.new('MINI-001', 'Gambito de Dama', 'Drama', 2020)
     end.to raise_error(IdentificadorInvalidoError)
   end
+
+  it 'deberia rechazar crear una miniserie con datos obligatorios faltantes' do
+    expect do
+      Miniserie.new('MINI002', '', 'Drama', 2020)
+    end.to raise_error(DatosObligatoriosFaltantesError)
+  end
 end

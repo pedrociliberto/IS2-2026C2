@@ -117,7 +117,6 @@ Característica: Alta de contenido
         | género        |
         | año           |
 
-    @wip
     Esquema del escenario: AC15 - Rechazo de un episodio con datos obligatorios faltantes
       Cuando Netflix carga un episodio de la <tipo> "<id>" sin <campo>
       Entonces la carga es rechazada

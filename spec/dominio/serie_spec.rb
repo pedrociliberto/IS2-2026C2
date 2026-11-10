@@ -84,4 +84,10 @@ describe 'Serie' do
       Serie.new('SER-001', 'El Mentalista', 'Policial', 2008)
     end.to raise_error(IdentificadorInvalidoError)
   end
+
+  it 'deberia rechazar crear una serie sin campos obligatorios' do
+    expect do
+      Serie.new('SER002', '', 'Policial', 2008)
+    end.to raise_error(DatosObligatoriosFaltantesError)
+  end
 end

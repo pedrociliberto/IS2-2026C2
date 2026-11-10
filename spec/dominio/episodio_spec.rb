@@ -33,4 +33,12 @@ describe 'Episodio' do
       Episodio.crear_para('EP#001', 1, 'Pilot', 1, repositorio_contenidos)
     end.to raise_error(IdentificadorInvalidoError)
   end
+
+  it 'deberia levantar un error al crearse si le faltan campos obligatorios' do
+    repositorio_contenidos = RepositorioContenidosMock.new
+
+    expect do
+      Episodio.crear_para('EP002', 2, '', 1, repositorio_contenidos)
+    end.to raise_error(DatosObligatoriosFaltantesError)
+  end
 end

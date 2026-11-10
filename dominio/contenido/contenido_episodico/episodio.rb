@@ -14,7 +14,7 @@ class Episodio
   end
 
   def initialize(identificador, numero, nombre, temporada = nil)
-    validar_identificador(identificador)
+    validar_campos(identificador, numero, nombre)
     @identificador = identificador
     @numero = numero
     @nombre = nombre
@@ -23,9 +23,20 @@ class Episodio
 
   private
 
+  def validar_campos(identificador, numero, nombre)
+    validar_datos_obligatorios(numero, nombre)
+    validar_identificador(identificador)
+  end
+
   def validar_identificador(identificador)
     return if identificador =~ IDENTIFICADOR_VALIDO_REGEX
 
     raise IdentificadorInvalidoError
+  end
+
+  def validar_datos_obligatorios(numero, nombre)
+    return unless numero.nil? || nombre.nil? || nombre.strip.empty?
+
+    raise DatosObligatoriosFaltantesError
   end
 end

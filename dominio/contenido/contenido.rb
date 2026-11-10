@@ -23,8 +23,8 @@ class Contenido
   private
 
   def validar_campos(identificador, titulo, genero, anio)
-    validar_identificador(identificador)
     validar_datos_obligatorios(titulo, genero, anio)
+    validar_identificador(identificador)
   end
 
   def validar_identificador(identificador)

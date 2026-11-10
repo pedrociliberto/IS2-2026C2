@@ -256,4 +256,14 @@ describe 'SistemaFiuFlix' do
       sistema.cargar_pelicula('PELI004', 'Inception', 'Ciencia ficción', nil)
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
+
+  it 'deberia rechazar un episodio con datos obligatorios faltantes' do
+    expect do
+      sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP005', nil, 'Pilot', 1))
+    end.to raise_error(DatosObligatoriosFaltantesError)
+
+    expect do
+      sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP006', 6, '', 1))
+    end.to raise_error(DatosObligatoriosFaltantesError)
+  end
 end
