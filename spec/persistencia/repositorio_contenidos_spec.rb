@@ -37,4 +37,14 @@ describe 'RepositorioContenidos', :integration do
 
     expect(serie_recuperada.episodios.map(&:identificador)).to eq(['EP003'])
   end
+
+  it 'deberia guardar una serie con sus episodios' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1))
+
+    repositorio.save(serie)
+
+    serie_recuperada = repositorio.buscar_por_identificador('SER001')
+    expect(serie_recuperada.episodios.map(&:identificador)).to eq(['EP003'])
+  end
 end

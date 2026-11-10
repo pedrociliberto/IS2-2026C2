@@ -9,6 +9,12 @@ class RepositorioContenidos < AbstractRepository
     @repositorio_episodios = repositorio_episodios
   end
 
+  def save(contenido)
+    super
+    guardar_episodios(contenido) if contenido.is_a?(Serie)
+    contenido
+  end
+
   def buscar_por_identificador(identificador)
     fila = dataset.where(identificador:).first
     return nil if fila.nil?
@@ -28,6 +34,10 @@ class RepositorioContenidos < AbstractRepository
 
   def clase_segun_tipo(tipo)
     { Pelicula::TIPO => Pelicula, Serie::TIPO => Serie }.fetch(tipo)
+  end
+
+  def guardar_episodios(serie)
+    serie.episodios.each { |episodio| @repositorio_episodios.guardar(episodio, serie) }
   end
 
   def cargar_episodios(serie)
