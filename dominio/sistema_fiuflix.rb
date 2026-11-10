@@ -45,6 +45,11 @@ class SistemaFiuFlix
     @repositorio_contenidos.save(Pelicula.new(identificador, titulo, genero, anio))
   end
 
+  def cargar_episodio_de_serie(serie, episodio)
+    serie.agregar_episodio(episodio)
+    @repositorio_contenidos.save(serie)
+  end
+
   private
 
   def recuperar_chat(chat_id)

@@ -5,6 +5,8 @@ require_relative '../../dominio/chat'
 require_relative '../doubles/repositorio_chats_mock'
 require_relative '../../dominio/pelicula'
 require_relative '../doubles/repositorio_contenidos_mock'
+require_relative '../../dominio/serie'
+require_relative '../../dominio/episodio'
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
@@ -150,5 +152,16 @@ describe 'SistemaFiuFlix' do
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
     expect(sistema.buscar_contenido('PELI001')).to have_attributes(identificador: 'PELI001')
+  end
+
+  it 'deberia cargar un episodio de una serie no registrada' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
+
+    sistema.cargar_episodio_de_serie(serie, episodio)
+
+    serie_cargada = sistema.buscar_contenido('SER001')
+    expect(serie_cargada).to be_a(Serie)
+    expect(serie_cargada.episodios).to eq([episodio])
   end
 end
