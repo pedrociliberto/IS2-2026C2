@@ -1,0 +1,10 @@
+require_relative '../../dominio/episodio'
+
+describe 'Episodio' do
+  it 'deberia crearse con su identificador, número, nombre y temporada' do
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
+
+    expect(episodio).to have_attributes(identificador: 'EP003', numero: 3,
+                                        nombre: 'Red Tide', temporada: 1)
+  end
+end
