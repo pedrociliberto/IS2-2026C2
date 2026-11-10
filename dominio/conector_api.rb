@@ -15,6 +15,8 @@ class ConectorApi
     'El correo electrónico ya está registrado' => EmailYaRegistradoError
   }.freeze
 
+  MSJ_ERROR_CONEXION_API = 'La API no responde o está desconectada'.freeze
+
   def initialize(url_base = URL_BASE_API)
     @cliente = Faraday.new(url: url_base) do |f|
       f.request :json
@@ -25,7 +27,7 @@ class ConectorApi
 
   def recuperar_usuario_con_chat_id(chat_id)
     logger.info("Recuperando usuario con chat_id: #{chat_id}")
-    respuesta = @cliente.get("usuarios/#{chat_id}/chat")
+    respuesta = request(:get, "usuarios/#{chat_id}/chat")
     return nil if respuesta.status != OK_STATUS
 
     Usuario.new(respuesta.body['chat_id'], respuesta.body['estado'].to_sym)
@@ -33,7 +35,7 @@ class ConectorApi
 
   def recuperar_datos_usuario(usuario)
     logger.info("Recuperando datos del usuario con chat_id: #{usuario.chat_id}")
-    respuesta = @cliente.get("usuarios/#{usuario.chat_id}")
+    respuesta = request(:get, "usuarios/#{usuario.chat_id}")
     return nil if respuesta.status != OK_STATUS
 
     DatosRegistro.new(respuesta.body['nombre'], respuesta.body['apellido'], respuesta.body['email'])
@@ -41,17 +43,17 @@ class ConectorApi
 
   def guardar_usuario(usuario)
     logger.info("Guardando usuario con chat_id: #{usuario.chat_id} y estado: #{usuario.estado}")
-    @cliente.put("usuarios/#{usuario.chat_id}", { estado: usuario.estado.to_s })
+    request(:put, "usuarios/#{usuario.chat_id}", { estado: usuario.estado.to_s })
   end
 
   def registrar_datos_usuario(usuario, datos_registro)
     logger.info("Registrando datos del usuario con chat_id: #{usuario.chat_id}")
-    respuesta = @cliente.patch("usuarios/#{usuario.chat_id}", {
-                                 nombre: datos_registro.nombre,
-                                 apellido: datos_registro.apellido,
-                                 email: datos_registro.email,
-                                 estado: usuario.estado.to_s
-                               })
+    respuesta = request(:patch, "usuarios/#{usuario.chat_id}", {
+                          nombre: datos_registro.nombre,
+                          apellido: datos_registro.apellido,
+                          email: datos_registro.email,
+                          estado: usuario.estado.to_s
+                        })
     return if respuesta.status == OK_STATUS
 
     manejar_error_api(respuesta.body['error'])
@@ -62,5 +64,12 @@ class ConectorApi
   def manejar_error_api(mensaje_error)
     error_clase = ERRORES_API[mensaje_error]
     raise error_clase, mensaje_error
+  end
+
+  def request(method, url, body = nil)
+    @cliente.send(method, url, body)
+  rescue Faraday::ConnectionFailed, Faraday::TimeoutError
+    logger.error('Error al conectar con la API.')
+    raise ApiDesconectadaError, MSJ_ERROR_CONEXION_API
   end
 end

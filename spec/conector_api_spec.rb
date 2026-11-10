@@ -3,6 +3,7 @@ require 'web_mock'
 require_relative '../dominio/conector_api'
 require_relative '../dominio/usuario'
 require_relative '../dominio/datos_registro'
+require_relative '../dominio/errores/errores_api'
 
 describe 'ConectorApi' do
   let(:url_base) { 'http://fake_url.com' }
@@ -115,5 +116,13 @@ describe 'ConectorApi' do
     expect do
       conector_api.registrar_datos_usuario(usuario, datos)
     end.to raise_error(EmailYaRegistradoError)
+  end
+
+  it 'deberia lanzar ApiDesconectadaError cuando la API no responde' do
+    stub_request(:get, "#{url_base}/usuarios/123/chat").to_raise(Faraday::ConnectionFailed.new('Connection refused'))
+
+    expect do
+      conector_api.recuperar_usuario_con_chat_id(123)
+    end.to raise_error(ApiDesconectadaError)
   end
 end
