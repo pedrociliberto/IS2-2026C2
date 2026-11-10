@@ -198,6 +198,19 @@ describe 'BotClient' do
     app.run_once
   end
 
+  it 'deberia permitir registrarse luego de un mensaje que no es de registro' do
+    token = 'fake_token'
+
+    procesar_mensaje_de_registro(token)
+    when_i_send_text(token, '¿Qué películas tienen?')
+    then_i_get_text(token, GeneradorMensajes.generar_mensaje_error_registro_datos_no_reconocidos)
+    BotClient.new(token).run_once
+
+    when_i_send_text(token, 'juanperez@gmail.com Juan Pérez')
+    then_i_get_text(token, '¡Has sido registrado exitosamente! 😃')
+    BotClient.new(token).run_once
+  end
+
   def primer_usuario_puede_registrarse(token)
     procesar_mensaje_de_registro(token)
     when_i_send_text(token, 'juanperez@gmail.com Juan Perez')
