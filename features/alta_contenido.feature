@@ -67,7 +67,7 @@ Característica: Alta de contenido
       Entonces la carga es rechazada
       Y la película "PELI001" sigue registrada una única vez
 
-    @wip
+
     Escenario: AC10 - Rechazo de un episodio cuya serie tiene el identificador de otro tipo de contenido
       Dado que existe una película registrada con identificador "ABC123"
       Cuando Netflix carga un episodio de la serie "ABC123"
