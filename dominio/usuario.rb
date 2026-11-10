@@ -27,6 +27,8 @@ class Usuario
     private
 
     def validar_unicidad_email(email, repositorio_usuarios)
+      return if email.nil?
+
       email = email.downcase
       raise EmailYaRegistradoError if repositorio_usuarios.buscar_por_email(email)
     end
@@ -41,16 +43,16 @@ class Usuario
   end
 
   def validar_email(email)
-    raise MailFormatoInvalidoError unless email =~ EMAIL_VALIDO_REGEX
+    raise MailFormatoInvalidoError unless email && email =~ EMAIL_VALIDO_REGEX
   end
 
   def validar_nombre(nombre)
-    raise NombreVacioError if nombre.strip.empty?
+    raise NombreVacioError if nombre.nil? || nombre.strip.empty?
     raise NombreApellidoConNumerosError unless nombre =~ NOMBRE_APELLIDO_VALIDO_REGEX
   end
 
   def validar_apellido(apellido)
-    raise ApellidoVacioError if apellido.strip.empty?
+    raise ApellidoVacioError if apellido.nil? || apellido.strip.empty?
     raise NombreApellidoConNumerosError unless apellido =~ NOMBRE_APELLIDO_VALIDO_REGEX
   end
 end
