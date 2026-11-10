@@ -178,6 +178,18 @@ post '/series/episodios' do
   { id: serie.identificador }.to_json
 end
 
+post '/miniseries/episodios' do
+  logger.debug("POST /miniseries/episodios: #{@params}")
+  miniserie = Miniserie.new(@params[:id_serie], @params[:titulo_serie], @params[:genero],
+                            @params[:anio_episodio])
+  episodio = Episodio.new(@params[:id_episodio], @params[:numero_episodio],
+                          @params[:nombre_capitulo])
+  sistema_fiuflix.cargar_episodio(miniserie, episodio)
+
+  status STATUS_CREATED
+  { id: miniserie.identificador }.to_json
+end
+
 # TODO: Ver que se hace con respecto a este endpoint porque la realidad es que
 # al final no se va a usar
 get '/contenidos/:identificador' do |identificador|
@@ -191,7 +203,7 @@ get '/contenidos/:identificador' do |identificador|
     genero: contenido.genero,
     anio: contenido.anio
   }
-  if contenido.is_a?(Serie)
+  if contenido.is_a?(ContenidoEpisodico)
     respuesta[:episodios] = contenido.episodios.map do |episodio|
       { id_episodio: episodio.identificador, numero_episodio: episodio.numero,
         nombre_capitulo: episodio.nombre, temporada: episodio.temporada }

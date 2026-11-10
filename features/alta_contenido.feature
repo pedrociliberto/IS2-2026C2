@@ -21,7 +21,6 @@ Característica: Alta de contenido
       Entonces la serie "SER001" se registra en el catálogo
       Y el episodio "EP003" queda asociado a la temporada 1 de la serie
 
-    @wip
     Escenario: AC3 - Alta de una miniserie a partir de cualquier episodio recibido
       Dado que no existe contenido registrado con identificador "MINI001"
       Cuando Netflix carga el episodio "MEP004" número 4 "Medio juego" de la miniserie "MINI001", título "Gambito de Dama", género "Drama" y año 2020
