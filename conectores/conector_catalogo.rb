@@ -1,0 +1,25 @@
+require 'faraday'
+
+class ConectorCatalogo
+  URL_BASE = 'https://www.omdbapi.com'.freeze
+
+  def initialize(api_key)
+    @api_key = api_key
+    @cliente = crear_cliente
+  end
+
+  def resumen_de(id_externo)
+    respuesta = @cliente.get('/', { i: id_externo, apikey: @api_key })
+    respuesta.body['Plot']
+  end
+
+  private
+
+  def crear_cliente
+    Faraday.new(url: URL_BASE) do |f|
+      f.request :json
+      f.response :json
+      f.adapter Faraday.default_adapter
+    end
+  end
+end

@@ -1,0 +1,16 @@
+require 'webmock/rspec'
+require_relative '../../conectores/conector_catalogo'
+
+describe 'ConectorCatalogo' do
+  let(:conector) { ConectorCatalogo.new('clave') }
+
+  it 'deberia obtener el resumen de un contenido por su identificador externo' do
+    stub_request(:get, ConectorCatalogo::URL_BASE)
+      .with(query: { i: 'tt1375666', apikey: 'clave' })
+      .to_return(headers: { 'Content-Type' => 'application/json' },
+                 body: { Title: 'Inception', Plot: 'Un ladrón que roba secretos',
+                         Response: 'True' }.to_json)
+
+    expect(conector.resumen_de('tt1375666')).to eq('Un ladrón que roba secretos')
+  end
+end

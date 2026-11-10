@@ -1,5 +1,6 @@
 source 'https://rubygems.org'
 
+gem 'faraday'
 gem 'pg'
 gem 'puma'
 gem 'rackup'
@@ -13,7 +14,6 @@ gem 'thin'
 group :development, :test do
   gem 'cucumber'
   gem 'debug', '>= 1.0.0'
-  gem 'faraday'
   gem 'racc'
   gem 'rack-test', require: 'rack/test'
   gem 'rspec'
@@ -22,4 +22,5 @@ group :development, :test do
   gem 'rubocop', '1.74.0', require: false
   gem 'rubocop-rspec', '3.5.0', require: false
   gem 'simplecov'
+  gem 'webmock'
 end
