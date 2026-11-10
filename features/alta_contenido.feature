@@ -61,7 +61,6 @@ Característica: Alta de contenido
 
   Regla: Todo contenido tiene un identificador único y alfanumérico asignado por Netflix
 
-    @wip
     Escenario: AC9 - Rechazo de una película con identificador ya registrado
       Dado que existe una película registrada con identificador "PELI001"
       Cuando Netflix carga una película con identificador "PELI001" y título "Otra película"
