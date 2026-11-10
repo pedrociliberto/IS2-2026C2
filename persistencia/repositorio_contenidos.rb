@@ -14,9 +14,14 @@ class RepositorioContenidos < AbstractRepository
   protected
 
   def load_object(fila)
-    pelicula = Pelicula.new(fila[:identificador], fila[:titulo], fila[:genero], fila[:anio])
-    pelicula.id = fila[:id]
-    pelicula
+    clase = clase_segun_tipo(fila[:tipo])
+    contenido = clase.new(fila[:identificador], fila[:titulo], fila[:genero], fila[:anio])
+    contenido.id = fila[:id]
+    contenido
+  end
+
+  def clase_segun_tipo(tipo)
+    { Pelicula::TIPO => Pelicula, Serie::TIPO => Serie }.fetch(tipo)
   end
 
   def changeset(contenido)

@@ -1,7 +1,8 @@
 class Serie
   TIPO = 'serie'.freeze
 
-  attr_reader :identificador, :titulo, :genero, :anio, :episodios
+  attr_reader :identificador, :titulo, :genero, :anio, :episodios, :updated_on, :created_on
+  attr_accessor :id
 
   def initialize(identificador, titulo, genero, anio)
     @identificador = identificador
