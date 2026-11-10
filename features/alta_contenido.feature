@@ -154,7 +154,6 @@ Característica: Alta de contenido
       Entonces la carga es rechazada
       Y el episodio no se registra
 
-    @wip
     Esquema del escenario: AC18 - Rechazo de un episodio sin número o sin nombre
       Cuando Netflix carga un episodio de la <tipo> "<id>" sin <campo>
       Entonces la carga es rechazada
