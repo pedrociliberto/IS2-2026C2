@@ -63,6 +63,22 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(2, mensaje)).to eq(respuesta_esperada)
   end
 
+  it 'deberia pedir que se registre cuando el mensaje no es de registro luego de la bienvenida' do
+    sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
+    mensaje = '¿Qué películas tienen?'
+    respuesta_esperada = '¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! ' \
+                         'Ingresá tu correo electrónico, nombre y apellido. Ejemplo: "usuario@ejemplo.com Nombre Apellido"'
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+  end
+
+  it 'deberia permitir registrarse luego de un mensaje que no es de registro' do
+    sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
+    sistema_fiuflix.manejar_mensaje(1, '¿Qué películas tienen?')
+    mensaje = 'usuario@ejemplo.com Juan Pérez'
+    respuesta_esperada = '¡Has sido registrado exitosamente! 😃'
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+  end
+
   it 'deberia responder con un mensaje de saludo cuando el usuario ya esta registrado y envia un mensaje saludando' do
     procesar_registro
     mensaje = 'Hola, ¿cómo estás?'
