@@ -66,8 +66,11 @@ describe 'SistemaFiuFlix' do
   it 'deberia pedir que se registre cuando el mensaje no es de registro luego de la bienvenida' do
     sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
     mensaje = '¿Qué películas tienen?'
-    respuesta_esperada = '¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! ' \
-                         'Ingresá tu correo electrónico, nombre y apellido. Ejemplo: "usuario@ejemplo.com Nombre Apellido"'
+    respuesta_esperada = <<~TEXT
+      ¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! 🎬🍿
+      Ingresá tu correo electrónico, nombre y apellido.
+      Ejemplo: "usuario@ejemplo.com Nombre Apellido"
+    TEXT
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
   end
 

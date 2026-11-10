@@ -41,9 +41,11 @@ describe 'GeneradorMensajes' do
   end
 
   it 'deberia generar mensaje de error de registro por datos no reconocidos' do
-    expect(GeneradorMensajes.generar_mensaje_error_registro_datos_no_reconocidos)
-      .to eq('¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! ' \
-             'Ingresá tu correo electrónico, nombre y apellido. Ejemplo: "usuario@ejemplo.com Nombre Apellido"')
+    expect(GeneradorMensajes.generar_mensaje_error_registro_datos_no_reconocidos).to eq(<<~TEXT)
+      ¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! 🎬🍿
+      Ingresá tu correo electrónico, nombre y apellido.
+      Ejemplo: "usuario@ejemplo.com Nombre Apellido"
+    TEXT
   end
 
   it 'deberia generar mensaje de error inesperado' do

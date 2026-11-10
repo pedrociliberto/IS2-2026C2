@@ -192,7 +192,7 @@ describe 'BotClient' do
 
     procesar_mensaje_de_registro(token)
     when_i_send_text(token, '¿Qué películas tienen?')
-    then_i_get_text(token, '¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! Ingresá tu correo electrónico, nombre y apellido. Ejemplo: "usuario@ejemplo.com Nombre Apellido"')
+    then_i_get_text(token, "¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! 🎬🍿\nIngresá tu correo electrónico, nombre y apellido.\nEjemplo: \"usuario@ejemplo.com Nombre Apellido\"")
 
     app = BotClient.new(token)
     app.run_once
@@ -203,7 +203,7 @@ describe 'BotClient' do
 
     procesar_mensaje_de_registro(token)
     when_i_send_text(token, '¿Qué películas tienen?')
-    then_i_get_text(token, GeneradorMensajes.generar_mensaje_error_registro_datos_no_reconocidos)
+    then_i_get_text(token, GeneradorMensajes.generar_mensaje_error_registro_datos_no_reconocidos.strip)
     BotClient.new(token).run_once
 
     when_i_send_text(token, 'juanperez@gmail.com Juan Pérez')

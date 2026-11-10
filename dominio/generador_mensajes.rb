@@ -31,7 +31,11 @@ class GeneradorMensajes
   end
 
   def self.generar_mensaje_error_registro_datos_no_reconocidos
-    '¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! Ingresá tu correo electrónico, nombre y apellido. Ejemplo: "usuario@ejemplo.com Nombre Apellido"'
+    <<~TEXT
+      ¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! 🎬🍿
+      Ingresá tu correo electrónico, nombre y apellido.
+      Ejemplo: "usuario@ejemplo.com Nombre Apellido"
+    TEXT
   end
 
   def self.generar_mensaje_error_inesperado
