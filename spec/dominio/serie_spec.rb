@@ -40,4 +40,12 @@ describe 'Serie' do
     expect { serie.agregar_episodio(Episodio.new('EP001', 2, 'Otro', 1)) }
       .to raise_error(EpisodioYaRegistradoError)
   end
+
+  it 'deberia rechazar un episodio con mismo número y temporada que otro' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(Episodio.new('EP001', 1, 'Pilot', 1))
+
+    expect { serie.agregar_episodio(Episodio.new('EP999', 1, 'Otro', 1)) }
+      .to raise_error(EpisodioRepetidoError)
+  end
 end
