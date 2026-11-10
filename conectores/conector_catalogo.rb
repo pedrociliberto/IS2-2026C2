@@ -13,6 +13,8 @@ class ConectorCatalogo
     respuesta = @cliente.get('/', { i: id_externo, apikey: @api_key })
     resumen = respuesta.body['Plot']
     resumen unless resumen == SIN_DATO
+  rescue Faraday::Error
+    nil
   end
 
   private

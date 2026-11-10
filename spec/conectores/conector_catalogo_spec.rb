@@ -31,4 +31,12 @@ describe 'ConectorCatalogo' do
 
     expect(conector.resumen_de('tt0000001')).to be_nil
   end
+
+  it 'no deberia devolver resumen si OMDb no responde' do
+    stub_request(:get, ConectorCatalogo::URL_BASE)
+      .with(query: { i: 'tt1375666', apikey: 'clave' })
+      .to_timeout
+
+    expect(conector.resumen_de('tt1375666')).to be_nil
+  end
 end
