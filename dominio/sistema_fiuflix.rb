@@ -1,7 +1,8 @@
 class SistemaFiuFlix
-  def initialize(repositorio_usuarios, repositorio_chats)
+  def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_chats = repositorio_chats
+    @repositorio_contenidos = repositorio_contenidos
   end
 
   def guardar_chat(chat_id, estado)
@@ -34,6 +35,10 @@ class SistemaFiuFlix
 
   def usuarios
     @repositorio_usuarios.all
+  end
+
+  def cargar_pelicula(identificador, titulo, genero, anio)
+    @repositorio_contenidos.save(Pelicula.new(identificador, titulo, genero, anio))
   end
 
   private

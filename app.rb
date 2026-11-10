@@ -27,8 +27,10 @@ configure do
   set :views, File.join(__dir__, CARPETA_VISTAS)
   set :repositorio_chats, RepositorioChats.new
   set :repositorio_usuarios, RepositorioUsuarios.new(settings.repositorio_chats)
+  set :repositorio_contenidos, RepositorioContenidos.new
   set :sistema_fiuflix, SistemaFiuFlix.new(settings.repositorio_usuarios,
-                                           settings.repositorio_chats)
+                                           settings.repositorio_chats,
+                                           settings.repositorio_contenidos)
   customer_logger.info('Iniciando sistema...')
 end
 

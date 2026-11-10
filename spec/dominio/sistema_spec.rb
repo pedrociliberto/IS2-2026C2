@@ -3,11 +3,16 @@ require_relative '../../dominio/sistema_fiuflix'
 require_relative '../doubles/repositorio_usuarios_mock'
 require_relative '../../dominio/chat'
 require_relative '../doubles/repositorio_chats_mock'
+require_relative '../../dominio/pelicula'
+require_relative '../doubles/repositorio_contenidos_mock'
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
   let(:repositorio_usuarios) { RepositorioUsuariosMock.new(repositorio_chats) }
-  let(:sistema) { SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats) }
+  let(:repositorio_contenidos) { RepositorioContenidosMock.new }
+  let(:sistema) do
+    SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats, repositorio_contenidos)
+  end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do
     usuario = sistema.crear_usuario('juan@test.com', 123, 'Juan', 'Perez')
@@ -131,5 +136,13 @@ describe 'SistemaFiuFlix' do
     expect do
       sistema.registrar_usuario(456, 'Juan', 'Perez', 'JUAN.PEREZ@GMAIL.COM', :disponible)
     end.to raise_error('El correo electrónico ya está registrado')
+  end
+
+  it 'deberia cargar una película' do
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    expect(repositorio_contenidos.buscar_por_identificador('PELI001')).to have_attributes(
+      identificador: 'PELI001', titulo: 'Inception', genero: 'Ciencia ficción', anio: 2010
+    )
   end
 end
