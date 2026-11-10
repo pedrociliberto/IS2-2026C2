@@ -34,6 +34,12 @@ describe 'GeneradorMensajes' do
              '¡Ingresá los datos correctamente para poder finalizar el registro!')
   end
 
+  it 'deberia generar mensaje de error de registro por email ya registrado' do
+    expect(GeneradorMensajes.generar_mensaje_error_registro_email_ya_registrado)
+      .to eq('El correo electrónico ingresado ya fue utilizado 😳, ' \
+             '¡Ingresá los datos correctamente para poder finalizar el registro!')
+  end
+
   it 'deberia generar mensaje de saludo' do
     expect(GeneradorMensajes.generar_mensaje_saludo('Juan')).to eq('¡Hola Juan! ¿En qué puedo ayudarte? 😃')
   end
