@@ -1,4 +1,6 @@
 require_relative '../../dominio/pelicula'
+require_relative '../../dominio/errores/errores_contenido'
+require_relative '../doubles/repositorio_contenidos_mock'
 
 describe 'Pelicula' do
   it 'deberia crearse con su identificador, título, género y año' do
@@ -12,5 +14,14 @@ describe 'Pelicula' do
     pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
     expect(pelicula.tipo).to eq('pelicula')
+  end
+
+  it 'deberia levantar un error al intentar crearse si ya existe otra con el mismo identificador' do
+    repositorio_contenidos = RepositorioContenidosMock.new
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+    expect do
+      Pelicula.crear_para('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                          repositorio_contenidos)
+    end.to raise_error(PeliculaYaRegistradaError)
   end
 end

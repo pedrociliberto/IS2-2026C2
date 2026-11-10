@@ -2,4 +2,12 @@ require_relative './contenido'
 
 class Pelicula < Contenido
   TIPO = 'pelicula'.freeze
+
+  def self.crear_para(identificador, titulo, genero, anio, repositorio_contenidos)
+    if repositorio_contenidos.buscar_por_identificador(identificador)
+      raise PeliculaYaRegistradaError
+    end
+
+    new(identificador, titulo, genero, anio)
+  end
 end
