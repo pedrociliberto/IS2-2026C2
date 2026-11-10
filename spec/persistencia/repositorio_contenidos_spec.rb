@@ -71,4 +71,14 @@ describe 'RepositorioContenidos', :integration do
     episodios = repositorio.buscar_por_identificador('SER001').episodios
     expect(episodios.map(&:identificador)).to eq(%w[EP001 EP002])
   end
+
+  it 'deberia guardar una miniserie con sus episodios' do
+    miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
+    miniserie.agregar_episodio(Episodio.new('MEP004', 4, 'Medio juego'))
+
+    repositorio.save(miniserie)
+
+    miniserie_recuperada = repositorio.buscar_por_identificador('MINI001')
+    expect(miniserie_recuperada.episodios.map(&:identificador)).to eq(['MEP004'])
+  end
 end

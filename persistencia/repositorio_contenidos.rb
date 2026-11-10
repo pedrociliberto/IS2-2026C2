@@ -11,7 +11,7 @@ class RepositorioContenidos < AbstractRepository
 
   def save(contenido)
     super
-    guardar_episodios(contenido) if contenido.is_a?(Serie)
+    guardar_episodios(contenido) if contenido.is_a?(ContenidoEpisodico)
     contenido
   end
 
@@ -28,7 +28,7 @@ class RepositorioContenidos < AbstractRepository
     clase = clase_segun_tipo(fila[:tipo])
     contenido = clase.new(fila[:identificador], fila[:titulo], fila[:genero], fila[:anio])
     contenido.id = fila[:id]
-    cargar_episodios(contenido) if contenido.is_a?(Serie)
+    cargar_episodios(contenido) if contenido.is_a?(ContenidoEpisodico)
     contenido
   end
 
