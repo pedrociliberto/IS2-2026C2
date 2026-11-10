@@ -28,6 +28,12 @@ describe 'GeneradorMensajes' do
              '¡Ingresá los datos correctamente para poder finalizar el registro!')
   end
 
+  it 'deberia generar mensaje de error de registro por nombre o apellido con numeros' do
+    expect(GeneradorMensajes.generar_mensaje_error_registro_nombre_apellido_con_numeros)
+      .to eq('Ni el nombre ni el apellido pueden contener números 😔, ' \
+             '¡Ingresá los datos correctamente para poder finalizar el registro!')
+  end
+
   it 'deberia generar mensaje de saludo' do
     expect(GeneradorMensajes.generar_mensaje_saludo('Juan')).to eq('¡Hola Juan! ¿En qué puedo ayudarte? 😃')
   end

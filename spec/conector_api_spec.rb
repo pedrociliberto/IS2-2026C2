@@ -88,4 +88,18 @@ describe 'ConectorApi' do
       conector_api.registrar_datos_usuario(usuario, datos)
     end.to raise_error(NombreApellidoVacioError)
   end
+
+  it 'deberia lanzar NombreApellidoConNumerosError cuando la api devuelve un error de nombre o apellido con numeros' do
+    stub_request(:patch, "#{url_base}/usuarios/123")
+      .to_return(status: 400,
+                 body: { error: 'Ni el nombre ni el apellido pueden contener números' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    usuario = Usuario.new(123, :disponible)
+    datos = DatosRegistro.new('Dalmiro1', 'Correa', 'dal@test.com')
+
+    expect do
+      conector_api.registrar_datos_usuario(usuario, datos)
+    end.to raise_error(NombreApellidoConNumerosError)
+  end
 end
