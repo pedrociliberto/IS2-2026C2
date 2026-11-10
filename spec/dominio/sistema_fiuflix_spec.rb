@@ -206,4 +206,13 @@ describe 'SistemaFiuFlix' do
       sistema.cargar_pelicula('PELI001', 'Otra película', 'Drama', 2020)
     end.to raise_error(PeliculaYaRegistradaError, 'La película ya está registrada')
   end
+
+  xit 'deberia rechazar un episodio cuyo identificador pertenece a otro contenido' do
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    expect do
+      sistema.cargar_episodio(Serie.new('SER001', 'El Mentalista', 'Policial', 2008),
+                              Episodio.new('PELI001', 1, 'Pilot', 1))
+    end.to raise_error(EpisodioYaRegistradoError)
+  end
 end
