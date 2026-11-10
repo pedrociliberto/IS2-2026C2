@@ -21,6 +21,10 @@ class Episodio
     @temporada = temporada
   end
 
+  def validar_temporada_requerida!
+    raise DatosObligatoriosFaltantesError if temporada.nil?
+  end
+
   private
 
   def validar_campos(identificador, numero, nombre)

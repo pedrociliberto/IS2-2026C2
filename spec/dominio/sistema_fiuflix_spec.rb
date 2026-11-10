@@ -280,4 +280,10 @@ describe 'SistemaFiuFlix' do
       sistema.cargar_pelicula('PELI007', 'Inception', 'Ciencia ficción', '20.10')
     end.to raise_error(AnioInvalidoError)
   end
+
+  it 'deberia rechazar un episodio de serie sin temporada' do
+    expect do
+      sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP007', 7, 'Pilot', nil))
+    end.to raise_error(DatosObligatoriosFaltantesError)
+  end
 end

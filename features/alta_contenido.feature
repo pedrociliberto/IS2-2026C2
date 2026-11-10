@@ -149,7 +149,6 @@ Característica: Alta de contenido
 
   Regla: El episodio de una serie trae número, temporada y nombre; el de una miniserie trae número y nombre
 
-    @wip
     Escenario: AC17 - Rechazo de un episodio de serie sin temporada
       Cuando Netflix carga un episodio de la serie "SER001" sin temporada
       Entonces la carga es rechazada

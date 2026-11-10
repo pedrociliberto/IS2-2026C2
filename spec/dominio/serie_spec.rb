@@ -96,4 +96,12 @@ describe 'Serie' do
       Serie.new('SER003', 'El Mentalista', 'Policial', 'dos mil ocho')
     end.to raise_error(AnioInvalidoError)
   end
+
+  it 'deberia levantar un error al agregar un episodio de serie sin temporada' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    episodio_sin_temporada = Episodio.new('EP001', 1, 'Pilot', nil)
+    expect do
+      serie.agregar_episodio(episodio_sin_temporada)
+    end.to raise_error(DatosObligatoriosFaltantesError)
+  end
 end
