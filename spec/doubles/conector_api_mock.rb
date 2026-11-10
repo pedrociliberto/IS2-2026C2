@@ -1,4 +1,6 @@
 class ConectorApiMock
+  EMAIL_VALIDO_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
+
   def initialize
     @usuarios = {}
     @datos_usuario = {}
@@ -17,6 +19,13 @@ class ConectorApiMock
   end
 
   def registrar_datos_usuario(usuario, datos_registro)
+    validar_datos_registro(datos_registro)
     @datos_usuario[usuario.chat_id] = datos_registro
+  end
+
+  private
+
+  def validar_datos_registro(datos_registro)
+    raise EmailInvalidoError, 'Formato de correo electrónico inválido' unless datos_registro.email =~ EMAIL_VALIDO_REGEX
   end
 end

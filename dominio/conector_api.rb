@@ -38,11 +38,15 @@ class ConectorApi
 
   def registrar_datos_usuario(usuario, datos_registro)
     logger.info("Registrando datos del usuario con chat_id: #{usuario.chat_id}")
-    @cliente.patch("usuarios/#{usuario.chat_id}", {
-                     nombre: datos_registro.nombre,
-                     apellido: datos_registro.apellido,
-                     email: datos_registro.email,
-                     estado: usuario.estado.to_s
-                   })
+    respuesta = @cliente.patch("usuarios/#{usuario.chat_id}", {
+                                 nombre: datos_registro.nombre,
+                                 apellido: datos_registro.apellido,
+                                 email: datos_registro.email,
+                                 estado: usuario.estado.to_s
+                               })
+    return if respuesta.status == OK_STATUS
+
+    mensaje_error = respuesta.body['error']
+    raise EmailInvalidoError if mensaje_error.include?('Formato de correo electrónico inválido')
   end
 end

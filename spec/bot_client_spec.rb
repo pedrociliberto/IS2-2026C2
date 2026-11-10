@@ -119,6 +119,17 @@ describe 'BotClient' do
     app.run_once
   end
 
+  it 'deberia responder con error cuando el email tiene formato inválido' do
+    token = 'fake_token'
+
+    procesar_mensaje_de_registro(token)
+    when_i_send_text(token, 'correo_invalido Juan Pérez')
+    then_i_get_text(token, 'El correo electrónico ingresado es inválido 😔, ¡Ingresá los datos correctamente para poder finalizar el registro!')
+
+    app = BotClient.new(token)
+    app.run_once
+  end
+
   it 'should get a /say_hi message and respond with Hola Emilio' do
     token = 'fake_token'
 

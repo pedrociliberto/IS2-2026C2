@@ -33,6 +33,13 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
   end
 
+  it 'deberia responder con error cuando el email tiene formato inválido luego de la bienvenida' do
+    sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
+    mensaje = 'correo_invalido Juan Pérez'
+    respuesta_esperada = 'El correo electrónico ingresado es inválido 😔, ¡Ingresá los datos correctamente para poder finalizar el registro!'
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+  end
+
   it 'deberia responder con un mensaje de saludo cuando el usuario ya esta registrado y envia un mensaje saludando' do
     procesar_registro
     mensaje = 'Hola, ¿cómo estás?'
