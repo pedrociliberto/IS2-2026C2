@@ -13,6 +13,7 @@ FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
 MSJ_DE_ERROR_CHAT_ID_INVALIDO = 'chat_id debe ser un número'.freeze
 MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
 MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO = 'contenido no encontrado'.freeze
+MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE = 'No se pudo procesar el lote completo de contenidos'.freeze
 
 STATUS_CREATED = 201
 STATUS_BAD_REQUEST = 400
@@ -157,35 +158,53 @@ get '/usuarios/:chat_id/chat' do |chat_id|
   { chat_id: chat.chat_id, estado: chat.estado }.to_json
 end
 
+def procesar_lote
+  total_esperado = @params[:total]
+  items = @params[:contenidos] || []
+  errores = []
+  exitosos = 0
+
+  items.each do |item|
+    yield item
+    exitosos += 1
+  rescue StandardError => e
+    errores << e.message
+  end
+
+  if errores.empty? && exitosos == total_esperado
+    status STATUS_CREATED
+    { procesados: exitosos, total: total_esperado }.to_json
+  else
+    status STATUS_BAD_REQUEST
+    {
+      error: errores.first || MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE,
+      errores: errores,
+      procesados: exitosos,
+      total: total_esperado
+    }.to_json
+  end
+end
+
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
-  pelicula = sistema_fiuflix.cargar_pelicula(@params[:id_pelicula], @params[:titulo],
-                                             @params[:genero], @params[:anio])
-
-  status STATUS_CREATED
-  { id: pelicula.identificador }.to_json
-rescue StandardError => e
-  responder_error(e.message, STATUS_BAD_REQUEST)
+  procesar_lote do |item|
+    sistema_fiuflix.cargar_pelicula(item[:id_pelicula], item[:titulo],
+                                    item[:genero], item[:anio])
+  end
 end
 
 post '/series/episodios' do
   logger.debug("POST /series/episodios: #{@params}")
-  sistema_fiuflix.cargar_episodio_de_serie(datos_contenido, datos_episodio)
-
-  status STATUS_CREATED
-  { id: @params[:id_serie] }.to_json
-rescue StandardError => e
-  responder_error(e.message, STATUS_BAD_REQUEST)
+  procesar_lote do |item|
+    sistema_fiuflix.cargar_episodio_de_serie(datos_contenido(item), datos_episodio(item))
+  end
 end
 
 post '/miniseries/episodios' do
   logger.debug("POST /miniseries/episodios: #{@params}")
-  sistema_fiuflix.cargar_episodio_de_miniserie(datos_contenido, datos_episodio)
-
-  status STATUS_CREATED
-  { id: @params[:id_serie] }.to_json
-rescue StandardError => e
-  responder_error(e.message, STATUS_BAD_REQUEST)
+  procesar_lote do |item|
+    sistema_fiuflix.cargar_episodio_de_miniserie(datos_contenido(item), datos_episodio(item))
+  end
 end
 
 # TODO: Ver que se hace con respecto a este endpoint porque la realidad es que
@@ -224,13 +243,13 @@ helpers do
     halt status, { error: mensaje }.to_json
   end
 
-  def datos_contenido
-    DatosContenido.new(@params[:id_serie], @params[:titulo_serie], @params[:genero],
-                       @params[:anio_episodio])
+  def datos_contenido(item)
+    DatosContenido.new(item[:id_serie], item[:titulo_serie], item[:genero],
+                       item[:anio_episodio])
   end
 
-  def datos_episodio
-    DatosEpisodio.new(@params[:id_episodio], @params[:numero_episodio],
-                      @params[:nombre_capitulo], @params[:temporada])
+  def datos_episodio(item)
+    DatosEpisodio.new(item[:id_episodio], item[:numero_episodio],
+                      item[:nombre_capitulo], item[:temporada])
   end
 end

@@ -189,7 +189,6 @@ Característica: Alta de contenido
 
   Regla: Si no se registran todos los contenidos de una carga, se informa el error
 
-    @wip
     Escenario: AC22 - Carga múltiple con contenidos inválidos
       Cuando Netflix indica que va a cargar 3 episodios de la serie "SER001" y envía 2 episodios válidos y 1 sin nombre
       Entonces la carga responde con error

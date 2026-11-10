@@ -29,7 +29,11 @@ CAMPOS_EPISODIO = {
 def enviar_pelicula(pelicula)
   @pelicula = pelicula
   @id_contenido = pelicula[:id_pelicula]
-  @response = Faraday.post('/peliculas', pelicula.to_json, HEADERS_JSON)
+  payload = {
+    total: 1,
+    contenidos: [pelicula]
+  }
+  @response = Faraday.post('/peliculas', payload.to_json, HEADERS_JSON)
 end
 
 def cargar_pelicula(id, titulo, genero, anio)
@@ -39,7 +43,11 @@ end
 def cargar_episodio(ruta, episodio)
   @id_serie = @id_contenido = episodio[:id_serie]
   @id_episodio = episodio[:id_episodio]
-  @response = Faraday.post(ruta, episodio.to_json, HEADERS_JSON)
+  payload = {
+    total: 1,
+    contenidos: [episodio]
+  }
+  @response = Faraday.post(ruta, payload.to_json, HEADERS_JSON)
 end
 
 def cargar_episodio_de_serie(episodio)
@@ -217,8 +225,29 @@ Cuando(
                                          anio_episodio: anio)
   cargar_episodio_de_miniserie(episodio)
 end
-# rubocop:enable Metrics/ParameterLists
 
+Cuando(
+  'Netflix indica que va a cargar {int} episodios de la serie {string} ' \
+  'y envía {int} episodios válidos y {int} sin nombre'
+) do |total, id_serie, validos, invalidos|
+  @id_serie = id_serie
+  lote = []
+  validos.times do |i|
+    lote << SERIE_POR_DEFECTO.merge(id_serie:, id_episodio: "EP00#{i + 1}", numero_episodio: i + 1,
+                                    nombre_capitulo: "Episodio #{i + 1}")
+  end
+  invalidos.times do |i|
+    lote << SERIE_POR_DEFECTO.merge(id_serie:, id_episodio: "EP00#{validos + i + 1}",
+                                    numero_episodio: validos + i + 1, nombre_capitulo: nil)
+  end
+  payload = {
+    total: total,
+    contenidos: lote
+  }
+  @response = Faraday.post('/series/episodios', payload.to_json, HEADERS_JSON)
+end
+
+# rubocop:enable Metrics/ParameterLists
 Entonces('la película se registra exitosamente en el catálogo') do
   expect(@response.status).to eq(201)
   pelicula = obtener_contenido(@pelicula[:id_pelicula])
@@ -313,4 +342,19 @@ Entonces('el episodio no se registra') do
 
   episodios = JSON.parse(respuesta.body)['episodios'] || []
   expect(episodios.map { |episodio| episodio['id_episodio'] }).not_to include(@id_episodio)
+end
+
+Entonces('la carga responde con error') do
+  expect(@response.status).to eq(400)
+  expect(JSON.parse(@response.body)['error']).not_to be_nil
+end
+
+Entonces('los {int} episodios válidos quedan registrados en la serie') do |validos|
+  expect(episodios_de(@id_serie).size).to eq(validos)
+end
+
+Entonces('se informa que se registraron {int} de {int} contenidos') do |procesados, total|
+  cuerpo = JSON.parse(@response.body)
+  expect(cuerpo['procesados']).to eq(procesados)
+  expect(cuerpo['total']).to eq(total)
 end
