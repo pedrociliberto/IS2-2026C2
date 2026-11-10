@@ -1,6 +1,6 @@
 class Contenido
   attr_reader :identificador, :titulo, :genero, :anio, :updated_on, :created_on
-  attr_accessor :id
+  attr_accessor :id, :id_externo, :resumen
 
   IDENTIFICADOR_VALIDO_REGEX = /\A[A-Za-z0-9]+\z/
 

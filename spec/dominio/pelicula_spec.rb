@@ -16,6 +16,16 @@ describe 'Pelicula' do
     expect(pelicula.tipo).to eq('pelicula')
   end
 
+  it 'deberia poder registrar su identificador externo y su resumen' do
+    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    resumen = 'Un ladrón que roba secretos a través de los sueños'
+
+    pelicula.id_externo = 'tt1375666'
+    pelicula.resumen = resumen
+
+    expect(pelicula).to have_attributes(id_externo: 'tt1375666', resumen:)
+  end
+
   it 'deberia levantar un error al intentar crearse si ya existe otra con el mismo identificador' do
     repositorio_contenidos = RepositorioContenidosMock.new
     repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
