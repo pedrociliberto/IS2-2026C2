@@ -5,7 +5,7 @@ class Contenido
   IDENTIFICADOR_VALIDO_REGEX = /\A[A-Za-z0-9]+\z/
 
   def initialize(identificador, titulo, genero, anio)
-    validar_identificador(identificador)
+    validar_campos(identificador, titulo, genero, anio)
     @identificador = identificador
     @titulo = titulo
     @genero = genero
@@ -22,9 +22,20 @@ class Contenido
 
   private
 
+  def validar_campos(identificador, titulo, genero, anio)
+    validar_identificador(identificador)
+    validar_datos_obligatorios(titulo, genero, anio)
+  end
+
   def validar_identificador(identificador)
     return if identificador =~ IDENTIFICADOR_VALIDO_REGEX
 
     raise IdentificadorInvalidoError
+  end
+
+  def validar_datos_obligatorios(titulo, genero, anio)
+    if titulo.nil? || titulo.strip.empty? || genero.nil? || genero.strip.empty? || anio.nil?
+      raise DatosObligatoriosFaltantesError
+    end
   end
 end

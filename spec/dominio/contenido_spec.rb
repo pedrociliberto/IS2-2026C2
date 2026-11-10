@@ -15,4 +15,10 @@ describe 'Contenido' do
       Contenido.new('CONT-001', 'Inception', 'Ciencia ficción', 2010)
     end.to raise_error(IdentificadorInvalidoError)
   end
+
+  it 'deberia levantar un error al intentar crearse sin campos obligatorios' do
+    expect do
+      Contenido.new('CONT002', '', 'Ciencia ficción', 2010)
+    end.to raise_error(DatosObligatoriosFaltantesError)
+  end
 end

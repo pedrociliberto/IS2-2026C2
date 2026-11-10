@@ -30,3 +30,9 @@ class IdentificadorInvalidoError < ContenidoInvalidoError
     super('El identificador no es válido')
   end
 end
+
+class DatosObligatoriosFaltantesError < ContenidoInvalidoError
+  def initialize
+    super('Faltan datos obligatorios para crear el contenido')
+  end
+end

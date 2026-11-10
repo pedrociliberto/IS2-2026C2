@@ -32,4 +32,10 @@ describe 'Pelicula' do
                           repositorio_contenidos)
     end.to raise_error(IdentificadorInvalidoError)
   end
+
+  it 'deberia levantar un error al intentar crearse sin campos obligatorios' do
+    expect do
+      Pelicula.crear_para('PELI002', '', 'Ciencia ficción', 2010, RepositorioContenidosMock.new)
+    end.to raise_error(DatosObligatoriosFaltantesError)
+  end
 end

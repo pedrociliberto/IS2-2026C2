@@ -105,7 +105,6 @@ Característica: Alta de contenido
 
   Regla: Todo contenido debe tener identificador, título, género y año
 
-    @wip
     Esquema del escenario: AC14 - Rechazo de una película con datos obligatorios faltantes
       Cuando Netflix carga una película sin <campo>
       Entonces la carga es rechazada

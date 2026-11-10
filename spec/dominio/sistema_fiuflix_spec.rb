@@ -242,4 +242,18 @@ describe 'SistemaFiuFlix' do
                                            DatosEpisodio.new('MEP001', 1, 'Pilot', 1))
     end.to raise_error(IdentificadorInvalidoError)
   end
+
+  it 'deberia rechazar una película con datos obligatorios faltantes' do
+    expect do
+      sistema.cargar_pelicula('PELI002', '', 'Ciencia ficción', 2010)
+    end.to raise_error(DatosObligatoriosFaltantesError)
+
+    expect do
+      sistema.cargar_pelicula('PELI003', 'Inception', '', 2010)
+    end.to raise_error(DatosObligatoriosFaltantesError)
+
+    expect do
+      sistema.cargar_pelicula('PELI004', 'Inception', 'Ciencia ficción', nil)
+    end.to raise_error(DatosObligatoriosFaltantesError)
+  end
 end
