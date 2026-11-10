@@ -23,4 +23,13 @@ describe 'Serie' do
 
     expect(serie.episodios).to eq([episodio])
   end
+
+  it 'deberia conocer sus temporadas ordenadas y sin repetir' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(Episodio.new('EP301', 1, 'Uno', 3))
+    serie.agregar_episodio(Episodio.new('EP302', 2, 'Dos', 3))
+    serie.agregar_episodio(Episodio.new('EP101', 1, 'Pilot', 1))
+
+    expect(serie.temporadas).to eq([1, 3])
+  end
 end
