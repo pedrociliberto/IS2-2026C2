@@ -26,29 +26,32 @@ CAMPOS_EPISODIO = {
   'temporada' => :temporada, 'número' => :numero_episodio, 'nombre' => :nombre_capitulo
 }.freeze
 
-def cargar_pelicula(datos, sin: nil)
-  @pelicula = PELICULA_POR_DEFECTO.merge(datos)
-  @id_contenido = @pelicula[:id_pelicula]
-  @response = Faraday.post('/peliculas', @pelicula.except(sin).to_json, HEADERS_JSON)
+def enviar_pelicula(pelicula)
+  @pelicula = pelicula
+  @id_contenido = pelicula[:id_pelicula]
+  @response = Faraday.post('/peliculas', pelicula.to_json, HEADERS_JSON)
 end
 
-def cargar_episodio(ruta, por_defecto, datos, sin)
-  episodio = por_defecto.merge(datos)
+def cargar_pelicula(id, titulo, genero, anio)
+  enviar_pelicula({ id_pelicula: id, titulo:, genero:, anio: })
+end
+
+def cargar_episodio(ruta, episodio)
   @id_serie = @id_contenido = episodio[:id_serie]
   @id_episodio = episodio[:id_episodio]
-  @response = Faraday.post(ruta, episodio.except(sin).to_json, HEADERS_JSON)
+  @response = Faraday.post(ruta, episodio.to_json, HEADERS_JSON)
 end
 
-def cargar_episodio_de_serie(datos, sin: nil)
-  cargar_episodio('/series/episodios', SERIE_POR_DEFECTO, datos, sin)
+def cargar_episodio_de_serie(episodio)
+  cargar_episodio('/series/episodios', episodio)
 end
 
-def cargar_episodio_de_miniserie(datos, sin: nil)
-  cargar_episodio('/miniseries/episodios', MINISERIE_POR_DEFECTO, datos, sin)
+def cargar_episodio_de_miniserie(episodio)
+  cargar_episodio('/miniseries/episodios', episodio)
 end
 
-def registrar_episodio_de_serie(datos)
-  cargar_episodio_de_serie(datos)
+def registrar_episodio_de_serie(episodio)
+  cargar_episodio_de_serie(episodio)
   expect(@response.status).to eq(201)
 end
 
@@ -81,66 +84,75 @@ Dado('que no existe contenido registrado con identificador {string}') do |id|
 end
 
 Dado('que existe una película registrada con identificador {string}') do |id|
-  cargar_pelicula(id_pelicula: id)
+  cargar_pelicula(id, 'Inception', 'Ciencia ficción', 2010)
   expect(@response.status).to eq(201)
 end
 
 Dado(
   'que existe la serie {string} con el episodio {string} número {int} de la temporada {int}'
 ) do |id_serie, id_episodio, numero, temporada|
-  registrar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero, temporada:)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio:, numero_episodio: numero, temporada:)
+  registrar_episodio_de_serie(episodio)
 end
 
 Dado(
   'que la serie {string} tiene registrado el episodio {string} número {int} de la temporada {int}'
 ) do |id_serie, id_episodio, numero, temporada|
-  registrar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero, temporada:)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio:, numero_episodio: numero, temporada:)
+  registrar_episodio_de_serie(episodio)
 end
 
 Dado('que la serie {string} tiene registrado el episodio {string}') do |id_serie, id_episodio|
-  registrar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: 1, temporada: 1)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio:, numero_episodio: 1, temporada: 1)
+  registrar_episodio_de_serie(episodio)
 end
 
 Dado(
   'que existe la serie {string} con episodios solo de la temporada {int}'
 ) do |id_serie, temporada|
-  registrar_episodio_de_serie(id_serie:, id_episodio: 'EP301', numero_episodio: 1, temporada:)
-  registrar_episodio_de_serie(id_serie:, id_episodio: 'EP302', numero_episodio: 2, temporada:)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio: 'EP301', numero_episodio: 1,
+                                     temporada:)
+  registrar_episodio_de_serie(episodio)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio: 'EP302', numero_episodio: 2,
+                                     temporada:)
+  registrar_episodio_de_serie(episodio)
 end
 
 Dado(
   'que existe la serie {string} con título {string} y género {string}'
 ) do |id_serie, titulo, genero|
-  registrar_episodio_de_serie(id_serie:, id_episodio: 'EP001', numero_episodio: 1, temporada: 1,
-                              titulo_serie: titulo, genero:)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio: 'EP001', numero_episodio: 1,
+                                     temporada: 1, titulo_serie: titulo, genero:)
+  registrar_episodio_de_serie(episodio)
 end
 
 Cuando(
   'Netflix carga una película con identificador {string}, título {string}, ' \
   'género {string} y año {int}'
 ) do |id, titulo, genero, anio|
-  cargar_pelicula(id_pelicula: id, titulo:, genero:, anio:)
+  cargar_pelicula(id, titulo, genero, anio)
 end
 
 Cuando(
   'Netflix carga una película con identificador {string} y título {string}'
 ) do |id, titulo|
-  cargar_pelicula(id_pelicula: id, titulo:)
+  cargar_pelicula(id, titulo, 'Ciencia ficción', 2010)
 end
 
 Cuando('Netflix carga una película con identificador {string}') do |id|
-  cargar_pelicula(id_pelicula: id)
+  cargar_pelicula(id, 'Inception', 'Ciencia ficción', 2010)
 end
 
 Cuando(/^Netflix carga una película sin (identificador|título|género|año)$/) do |campo|
-  cargar_pelicula({}, sin: CAMPOS_PELICULA.fetch(campo))
+  enviar_pelicula(PELICULA_POR_DEFECTO.except(CAMPOS_PELICULA.fetch(campo)))
 end
 
 Cuando(/^Netflix carga una (película|serie) con año "([^"]*)"$/) do |tipo, anio|
   if tipo == 'película'
-    cargar_pelicula(anio:)
+    cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', anio)
   else
-    cargar_episodio_de_serie(anio_episodio: anio)
+    episodio = SERIE_POR_DEFECTO.merge(anio_episodio: anio)
+    cargar_episodio_de_serie(episodio)
   end
 end
 
@@ -149,9 +161,10 @@ Cuando(
   'Netflix carga el episodio {string} número {int} {string} de la temporada {int} de la serie ' \
   '{string}, título {string}, género {string} y año {int}'
 ) do |id_episodio, numero, nombre, temporada, id_serie, titulo, genero, anio|
-  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero,
-                           nombre_capitulo: nombre, temporada:, titulo_serie: titulo,
-                           genero:, anio_episodio: anio)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio:, numero_episodio: numero,
+                                     nombre_capitulo: nombre, temporada:, titulo_serie: titulo,
+                                     genero:, anio_episodio: anio)
+  cargar_episodio_de_serie(episodio)
 end
 # rubocop:enable Metrics/ParameterLists
 
@@ -159,29 +172,34 @@ Cuando(
   'Netflix carga el episodio {string} número {int} {string} de la temporada {int} ' \
   'de la serie {string}'
 ) do |id_episodio, numero, nombre, temporada, id_serie|
-  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero,
-                           nombre_capitulo: nombre, temporada:)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio:, numero_episodio: numero,
+                                     nombre_capitulo: nombre, temporada:)
+  cargar_episodio_de_serie(episodio)
 end
 
 Cuando(
   'Netflix carga el episodio {string} número {int} de la temporada {int} de la serie {string}'
 ) do |id_episodio, numero, temporada, id_serie|
-  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: numero, temporada:)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio:, numero_episodio: numero, temporada:)
+  cargar_episodio_de_serie(episodio)
 end
 
 Cuando('Netflix carga el episodio {string} de la serie {string}') do |id_episodio, id_serie|
-  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: 2, temporada: 1)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio:, numero_episodio: 2, temporada: 1)
+  cargar_episodio_de_serie(episodio)
 end
 
 Cuando(
   'Netflix carga el episodio {string} de la serie {string}, título {string} y género {string}'
 ) do |id_episodio, id_serie, titulo, genero|
-  cargar_episodio_de_serie(id_serie:, id_episodio:, numero_episodio: 2, temporada: 1,
-                           titulo_serie: titulo, genero:)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio:, numero_episodio: 2, temporada: 1,
+                                     titulo_serie: titulo, genero:)
+  cargar_episodio_de_serie(episodio)
 end
 
 Cuando('Netflix carga un episodio de la serie {string}') do |id_serie|
-  cargar_episodio_de_serie(id_serie:)
+  episodio = SERIE_POR_DEFECTO.merge(id_serie:)
+  cargar_episodio_de_serie(episodio)
 end
 
 Cuando(
@@ -189,9 +207,9 @@ Cuando(
 ) do |tipo, id_serie, campo|
   clave = CAMPOS_EPISODIO.fetch(campo)
   if tipo == 'serie'
-    cargar_episodio_de_serie({ id_serie: }, sin: clave)
+    cargar_episodio_de_serie(SERIE_POR_DEFECTO.merge(id_serie:).except(clave))
   else
-    cargar_episodio_de_miniserie({ id_serie: }, sin: clave)
+    cargar_episodio_de_miniserie(MINISERIE_POR_DEFECTO.merge(id_serie:).except(clave))
   end
 end
 
@@ -200,9 +218,10 @@ Cuando(
   'Netflix carga el episodio {string} número {int} {string} de la miniserie {string}, ' \
   'título {string}, género {string} y año {int}'
 ) do |id_episodio, numero, nombre, id_serie, titulo, genero, anio|
-  cargar_episodio_de_miniserie(id_serie:, id_episodio:, numero_episodio: numero,
-                               nombre_capitulo: nombre, titulo_serie: titulo, genero:,
-                               anio_episodio: anio)
+  episodio = MINISERIE_POR_DEFECTO.merge(id_serie:, id_episodio:, numero_episodio: numero,
+                                         nombre_capitulo: nombre, titulo_serie: titulo, genero:,
+                                         anio_episodio: anio)
+  cargar_episodio_de_miniserie(episodio)
 end
 # rubocop:enable Metrics/ParameterLists
 

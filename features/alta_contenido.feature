@@ -7,7 +7,7 @@ Característica: Alta de contenido
 
   Regla: Se pueden dar de alta películas
 
-    @wip
+    
     Escenario: AC1 - Alta exitosa de una película
       Dado que no existe contenido registrado con identificador "PELI001"
       Cuando Netflix carga una película con identificador "PELI001", título "Inception", género "Ciencia ficción" y año 2010

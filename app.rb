@@ -12,7 +12,9 @@ FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
 
 MSJ_DE_ERROR_CHAT_ID_INVALIDO = 'chat_id debe ser un número'.freeze
 MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
+MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO = 'contenido no encontrado'.freeze
 
+STATUS_CREATED = 201
 STATUS_BAD_REQUEST = 400
 STATUS_NOT_FOUND = 404
 
@@ -85,6 +87,7 @@ post '/reset' do
 
   settings.repositorio_chats.delete_all
   settings.repositorio_usuarios.delete_all
+  settings.repositorio_contenidos.delete_all
 
   status :ok
 end
@@ -151,6 +154,29 @@ get '/usuarios/:chat_id/chat' do |chat_id|
 
   status :ok
   { chat_id: chat.chat_id, estado: chat.estado }.to_json
+end
+
+post '/peliculas' do
+  logger.debug("POST /peliculas: #{@params}")
+  pelicula = sistema_fiuflix.cargar_pelicula(@params[:id_pelicula], @params[:titulo],
+                                             @params[:genero], @params[:anio])
+
+  status STATUS_CREATED
+  { id: pelicula.identificador }.to_json
+end
+
+get '/contenidos/:identificador' do |identificador|
+  contenido = sistema_fiuflix.buscar_contenido(identificador)
+  responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
+
+  status :ok
+  {
+    id: contenido.identificador,
+    tipo: contenido.tipo,
+    titulo: contenido.titulo,
+    genero: contenido.genero,
+    anio: contenido.anio
+  }.to_json
 end
 
 helpers do
