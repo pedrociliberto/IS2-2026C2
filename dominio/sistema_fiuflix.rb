@@ -43,10 +43,28 @@ class SistemaFiuFlix
     @repositorio_contenidos.buscar_por_identificador(identificador)
   end
 
+  def cargar_episodio_de_serie(datos_serie, datos_episodio)
+    serie = Serie.new(datos_serie.identificador, datos_serie.titulo, datos_serie.genero,
+                      datos_serie.anio)
+    episodio = Episodio.new(datos_episodio.identificador, datos_episodio.numero,
+                            datos_episodio.nombre, datos_episodio.temporada)
+    cargar_episodio(serie, episodio)
+  end
+
+  def cargar_episodio_de_miniserie(datos_miniserie, datos_episodio)
+    miniserie = Miniserie.new(datos_miniserie.identificador, datos_miniserie.titulo,
+                              datos_miniserie.genero, datos_miniserie.anio)
+    episodio = Episodio.new(datos_episodio.identificador, datos_episodio.numero,
+                            datos_episodio.nombre)
+    cargar_episodio(miniserie, episodio)
+  end
+
   def cargar_pelicula(identificador, titulo, genero, anio)
     pelicula = Pelicula.crear_para(identificador, titulo, genero, anio, @repositorio_contenidos)
     guardar_contenido(pelicula)
   end
+
+  private
 
   def cargar_episodio(contenido, episodio)
     existente = buscar_contenido(contenido.identificador)
@@ -56,8 +74,6 @@ class SistemaFiuFlix
     contenido.agregar_episodio(episodio)
     guardar_contenido(contenido)
   end
-
-  private
 
   def recuperar_chat(chat_id)
     buscar_chat(chat_id) || Chat.new(chat_id)

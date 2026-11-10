@@ -170,28 +170,20 @@ end
 
 post '/series/episodios' do
   logger.debug("POST /series/episodios: #{@params}")
-  serie = Serie.new(@params[:id_serie], @params[:titulo_serie], @params[:genero],
-                    @params[:anio_episodio])
-  episodio = Episodio.new(@params[:id_episodio], @params[:numero_episodio],
-                          @params[:nombre_capitulo], @params[:temporada])
-  sistema_fiuflix.cargar_episodio(serie, episodio)
+  sistema_fiuflix.cargar_episodio_de_serie(datos_contenido, datos_episodio)
 
   status STATUS_CREATED
-  { id: serie.identificador }.to_json
+  { id: @params[:id_serie] }.to_json
 rescue ContenidoInvalidoError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
 post '/miniseries/episodios' do
   logger.debug("POST /miniseries/episodios: #{@params}")
-  miniserie = Miniserie.new(@params[:id_serie], @params[:titulo_serie], @params[:genero],
-                            @params[:anio_episodio])
-  episodio = Episodio.new(@params[:id_episodio], @params[:numero_episodio],
-                          @params[:nombre_capitulo])
-  sistema_fiuflix.cargar_episodio(miniserie, episodio)
+  sistema_fiuflix.cargar_episodio_de_miniserie(datos_contenido, datos_episodio)
 
   status STATUS_CREATED
-  { id: miniserie.identificador }.to_json
+  { id: @params[:id_serie] }.to_json
 end
 
 # TODO: Ver que se hace con respecto a este endpoint porque la realidad es que
@@ -228,5 +220,15 @@ helpers do
 
   def responder_error(mensaje, status)
     halt status, { error: mensaje }.to_json
+  end
+
+  def datos_contenido
+    DatosContenido.new(@params[:id_serie], @params[:titulo_serie], @params[:genero],
+                       @params[:anio_episodio])
+  end
+
+  def datos_episodio
+    DatosEpisodio.new(@params[:id_episodio], @params[:numero_episodio],
+                      @params[:nombre_capitulo], @params[:temporada])
   end
 end

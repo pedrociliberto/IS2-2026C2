@@ -9,11 +9,14 @@ require_relative '../../dominio/contenido/contenido_episodico/serie'
 require_relative '../../dominio/contenido/contenido_episodico/miniserie'
 require_relative '../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../../dominio/errores/errores_contenido'
+require_relative '../../dominio/contenido/datos_contenido'
+require_relative '../../dominio/contenido/contenido_episodico/datos_episodio'
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
   let(:repositorio_usuarios) { RepositorioUsuariosMock.new(repositorio_chats) }
   let(:repositorio_contenidos) { RepositorioContenidosMock.new }
+  let(:datos_serie) { DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008) }
   let(:sistema) do
     SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats, repositorio_contenidos)
   end
@@ -157,46 +160,42 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia cargar un episodio de una serie no registrada' do
-    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
-    episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
-
-    sistema.cargar_episodio(serie, episodio)
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP003', 3, 'Red Tide', 1))
 
     serie_cargada = sistema.buscar_contenido('SER001')
     expect(serie_cargada).to be_a(Serie)
-    expect(serie_cargada.episodios).to eq([episodio])
+    expect(serie_cargada.episodios.first).to have_attributes(identificador: 'EP003', numero: 3,
+                                                             nombre: 'Red Tide', temporada: 1)
   end
 
-  it 'deberia cargar un episodio de una miniserie no registrada' do
-    miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
-    episodio = Episodio.new('MEP004', 4, 'Medio juego')
+  it 'deberia cargar un episodio de una miniserie sin temporada' do
+    datos_miniserie = DatosContenido.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
 
-    sistema.cargar_episodio(miniserie, episodio)
+    sistema.cargar_episodio_de_miniserie(datos_miniserie,
+                                         DatosEpisodio.new('MEP004', 4, 'Medio juego', 2))
 
     miniserie_cargada = sistema.buscar_contenido('MINI001')
     expect(miniserie_cargada).to be_a(Miniserie)
-    expect(miniserie_cargada.episodios).to eq([episodio])
+    expect(miniserie_cargada.episodios.first).to have_attributes(identificador: 'MEP004',
+                                                                 temporada: nil)
   end
 
   it 'deberia agregar un episodio a una serie ya registrada sin duplicarla' do
-    primer_episodio = Episodio.new('EP001', 1, 'Pilot', 1)
-    segundo_episodio = Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1)
-    sistema.cargar_episodio(Serie.new('SER001', 'El Mentalista', 'Policial', 2008), primer_episodio)
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
 
-    sistema.cargar_episodio(Serie.new('SER001', 'El Mentalista', 'Policial', 2008),
-                            segundo_episodio)
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP002', 2, 'Red Hair', 1))
 
     serie_cargada = sistema.buscar_contenido('SER001')
-    expect(serie_cargada.episodios).to eq([primer_episodio, segundo_episodio])
+    expect(serie_cargada.episodios.map(&:identificador)).to eq(%w[EP001 EP002])
   end
 
   it 'deberia rechazar un episodio cuya serie no coincide con la registrada' do
-    sistema.cargar_episodio(Serie.new('SER001', 'El Mentalista', 'Policial', 2008),
-                            Episodio.new('EP001', 1, 'Pilot', 1))
-    serie_distinta = Serie.new('SER001', 'Dark', 'Ciencia ficción', 2008)
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    serie_distinta = DatosContenido.new('SER001', 'Dark', 'Ciencia ficción', 2008)
 
-    expect { sistema.cargar_episodio(serie_distinta, Episodio.new('EP002', 2, 'Otro', 1)) }
-      .to raise_error(SerieNoCoincideError)
+    expect do
+      sistema.cargar_episodio_de_serie(serie_distinta, DatosEpisodio.new('EP002', 2, 'Otro', 1))
+    end.to raise_error(SerieNoCoincideError)
   end
 
   it 'deberia rechazar una película con un identificador ya registrado' do
@@ -211,8 +210,7 @@ describe 'SistemaFiuFlix' do
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
     expect do
-      sistema.cargar_episodio(Serie.new('SER001', 'El Mentalista', 'Policial', 2008),
-                              Episodio.new('PELI001', 1, 'Pilot', 1))
+      sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('PELI001', 1, 'Pilot', 1))
     end.to raise_error(EpisodioYaRegistradoError)
   end
 end
