@@ -42,7 +42,8 @@ class SistemaFiuFlix
   end
 
   def cargar_pelicula(identificador, titulo, genero, anio)
-    @repositorio_contenidos.save(Pelicula.new(identificador, titulo, genero, anio))
+    pelicula = Pelicula.crear_para(identificador, titulo, genero, anio, @repositorio_contenidos)
+    @repositorio_contenidos.save(pelicula)
   end
 
   def cargar_episodio(contenido, episodio)

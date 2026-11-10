@@ -199,7 +199,7 @@ describe 'SistemaFiuFlix' do
       .to raise_error(SerieNoCoincideError)
   end
 
-  xit 'deberia rechazar una película con un identificador ya registrado' do
+  it 'deberia rechazar una película con un identificador ya registrado' do
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
     expect do
