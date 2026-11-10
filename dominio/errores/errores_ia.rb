@@ -1,0 +1,1 @@
+class DatosRegistroNoReconocidosError < StandardError; end

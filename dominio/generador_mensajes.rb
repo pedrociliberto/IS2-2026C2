@@ -30,6 +30,10 @@ class GeneradorMensajes
     'El correo electrónico ingresado ya fue utilizado 😳, ¡Ingresá los datos correctamente para poder finalizar el registro!'
   end
 
+  def self.generar_mensaje_error_registro_datos_no_reconocidos
+    '¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! Ingresá tu correo electrónico, nombre y apellido. Ejemplo: "usuario@ejemplo.com Nombre Apellido"'
+  end
+
   def self.generar_mensaje_saludo(nombre)
     "¡Hola #{nombre}! ¿En qué puedo ayudarte? 😃"
   end

@@ -1,10 +1,14 @@
 require_relative '../../dominio/datos_registro'
+require_relative '../../dominio/errores/errores_ia'
 
 class ProveedorIAMock
   CANTIDAD_DATOS_REGISTRO = 3
   SEPARACION_DATOS_REGISTRO = ' '.freeze
+  MENSAJES_NO_REGISTRO = ['¿Qué películas tienen?'].freeze
 
   def parsear_datos_registro(mensaje)
+    raise DatosRegistroNoReconocidosError if MENSAJES_NO_REGISTRO.include?(mensaje.strip)
+
     mensaje.strip.split(SEPARACION_DATOS_REGISTRO, CANTIDAD_DATOS_REGISTRO).then do |email, nombre, apellido|
       DatosRegistro.new(nombre, apellido, email)
     end

@@ -1,13 +1,15 @@
 require_relative '../dominio/generador_mensajes'
 require_relative '../dominio/usuario'
 require_relative '../dominio/errores/errores_api'
+require_relative '../dominio/errores/errores_ia'
 
 class SistemaFiuFlix
   METODOS_ERROR = {
     EmailInvalidoError => :generar_mensaje_error_registro_email_invalido,
     NombreApellidoVacioError => :generar_mensaje_error_registro_nombre_apellido_vacio,
     NombreApellidoConNumerosError => :generar_mensaje_error_registro_nombre_apellido_con_numeros,
-    EmailYaRegistradoError => :generar_mensaje_error_registro_email_ya_registrado
+    EmailYaRegistradoError => :generar_mensaje_error_registro_email_ya_registrado,
+    DatosRegistroNoReconocidosError => :generar_mensaje_error_registro_datos_no_reconocidos
   }.freeze
 
   def initialize(conector_api, proveedor_ia)

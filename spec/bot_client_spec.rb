@@ -187,6 +187,17 @@ describe 'BotClient' do
     app.run_once
   end
 
+  it 'deberia pedir que repita los datos cuando el mensaje no es de registro' do
+    token = 'fake_token'
+
+    procesar_mensaje_de_registro(token)
+    when_i_send_text(token, '¿Qué películas tienen?')
+    then_i_get_text(token, '¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! Ingresá tu correo electrónico, nombre y apellido. Ejemplo: "usuario@ejemplo.com Nombre Apellido"')
+
+    app = BotClient.new(token)
+    app.run_once
+  end
+
   def primer_usuario_puede_registrarse(token)
     procesar_mensaje_de_registro(token)
     when_i_send_text(token, 'juanperez@gmail.com Juan Perez')
