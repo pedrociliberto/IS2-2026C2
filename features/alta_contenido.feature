@@ -168,7 +168,6 @@ Característica: Alta de contenido
 
   Regla: Al registrar contenido se obtiene su resumen desde OMDb usando el identificador de OMDb
 
-    @wip
     Escenario: AC19 - La película se registra con el resumen obtenido de OMDb
       Dado que OMDb tiene un resumen para el identificador "tt1375666"
       Cuando Netflix carga la película "Inception" con identificador de OMDb "tt1375666"

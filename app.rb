@@ -221,7 +221,8 @@ get '/contenidos/:identificador' do |identificador|
     tipo: contenido.tipo,
     titulo: contenido.titulo,
     genero: contenido.genero,
-    anio: contenido.anio
+    anio: contenido.anio,
+    resumen: contenido.resumen
   }
   if contenido.is_a?(ContenidoEpisodico)
     respuesta[:episodios] = contenido.episodios.map do |episodio|
