@@ -358,3 +358,49 @@ Entonces('se informa que se registraron {int} de {int} contenidos') do |procesad
   expect(cuerpo['procesados']).to eq(procesados)
   expect(cuerpo['total']).to eq(total)
 end
+
+def conector_catalogo
+  Sinatra::Application.settings.conector_catalogo
+end
+
+Dado('que OMDb tiene un resumen para el identificador {string}') do |id_omdb|
+  @resumen_omdb = "Resumen de #{id_omdb}"
+  conector_catalogo.agregar_resumen(id_omdb, @resumen_omdb)
+end
+
+Dado('que OMDb no tiene información para el identificador {string}') do |_id_omdb|
+  # nada que hacer: el conector no conoce ese identificador
+end
+
+Cuando(
+  'Netflix carga la película {string} con identificador de OMDb {string}'
+) do |titulo, id_omdb|
+  enviar_pelicula(PELICULA_POR_DEFECTO.merge(titulo:, id_omdb:))
+end
+
+Cuando(
+  'Netflix carga el episodio {string} de la temporada {int} de la serie {string} ' \
+  'con identificador de OMDb {string}'
+) do |id_episodio, temporada, titulo, id_omdb|
+  episodio = SERIE_POR_DEFECTO.merge(id_episodio:, temporada:, titulo_serie: titulo, id_omdb:)
+  cargar_episodio_de_serie(episodio)
+end
+
+Entonces('la película queda registrada con el resumen obtenido de OMDb') do
+  expect(@response.status).to eq(201)
+  expect(obtener_contenido(@pelicula[:id_pelicula])['resumen']).to eq(@resumen_omdb)
+end
+
+Entonces('la serie queda registrada con el resumen obtenido de OMDb') do
+  expect(@response.status).to eq(201)
+  expect(obtener_contenido(@id_serie)['resumen']).to eq(@resumen_omdb)
+end
+
+Entonces('el episodio muestra el resumen de la serie completa') do
+  expect(buscar_episodio(@id_serie, @id_episodio)['resumen']).to eq(@resumen_omdb)
+end
+
+Entonces('la película se registra exitosamente sin resumen') do
+  expect(@response.status).to eq(201)
+  expect(obtener_contenido(@pelicula[:id_pelicula])['resumen']).to be_nil
+end
