@@ -7,4 +7,10 @@ describe 'Episodio' do
     expect(episodio).to have_attributes(identificador: 'EP003', numero: 3,
                                         nombre: 'Red Tide', temporada: 1)
   end
+
+  it 'deberia poder crearse sin temporada para una miniserie' do
+    episodio = Episodio.new('MEP004', 4, 'Medio juego')
+
+    expect(episodio.temporada).to be_nil
+  end
 end
