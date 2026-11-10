@@ -22,6 +22,10 @@ class RepositorioContenidos < AbstractRepository
     load_object(fila)
   end
 
+  def identificador_en_uso?(identificador)
+    !dataset.where(identificador:).empty?
+  end
+
   protected
 
   def load_object(fila)

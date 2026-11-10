@@ -81,4 +81,10 @@ describe 'RepositorioContenidos', :integration do
     miniserie_recuperada = repositorio.buscar_por_identificador('MINI001')
     expect(miniserie_recuperada.episodios.map(&:identificador)).to eq(['MEP004'])
   end
+
+  it 'deberia indicar que un identificador está en uso si es de un contenido' do
+    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+
+    expect(repositorio.identificador_en_uso?('PELI001')).to be(true)
+  end
 end
