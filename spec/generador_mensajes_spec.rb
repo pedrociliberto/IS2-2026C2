@@ -46,6 +46,10 @@ describe 'GeneradorMensajes' do
              'Ingresá tu correo electrónico, nombre y apellido. Ejemplo: "usuario@ejemplo.com Nombre Apellido"')
   end
 
+  it 'deberia generar mensaje de error inesperado' do
+    expect(GeneradorMensajes.generar_mensaje_error_inesperado).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+  end
+
   it 'deberia generar mensaje de saludo' do
     expect(GeneradorMensajes.generar_mensaje_saludo('Juan')).to eq('¡Hola Juan! ¿En qué puedo ayudarte? 😃')
   end
