@@ -1,4 +1,5 @@
 require_relative '../../dominio/serie'
+require_relative '../../dominio/episodio'
 
 describe 'Serie' do
   it 'deberia crearse con su identificador, título, género y año' do
@@ -12,5 +13,14 @@ describe 'Serie' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
 
     expect(serie.tipo).to eq('serie')
+  end
+
+  it 'deberia agregar un episodio' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
+
+    serie.agregar_episodio(episodio)
+
+    expect(serie.episodios).to eq([episodio])
   end
 end
