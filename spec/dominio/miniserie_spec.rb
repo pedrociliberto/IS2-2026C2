@@ -1,4 +1,5 @@
 require_relative '../../dominio/miniserie'
+require_relative '../../dominio/episodio'
 
 describe 'Miniserie' do
   it 'deberia crearse con su identificador, título, género y año' do
@@ -12,5 +13,14 @@ describe 'Miniserie' do
     miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
 
     expect(miniserie.tipo).to eq('miniserie')
+  end
+
+  it 'deberia agregar un episodio' do
+    miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
+    episodio = Episodio.new('MEP004', 4, 'Medio juego')
+
+    miniserie.agregar_episodio(episodio)
+
+    expect(miniserie.episodios).to eq([episodio])
   end
 end
