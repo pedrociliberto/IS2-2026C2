@@ -54,7 +54,7 @@ class SistemaFiuFlix
     @conector_api.guardar_usuario(usuario)
     GeneradorMensajes.generar_mensaje_confirmacion_registro
   rescue StandardError => e
-    metodo_error = METODOS_ERROR[e.class]
+    metodo_error = METODOS_ERROR.fetch(e.class, :generar_mensaje_error_inesperado)
     GeneradorMensajes.send(metodo_error)
   end
 

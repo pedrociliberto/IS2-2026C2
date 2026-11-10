@@ -211,6 +211,19 @@ describe 'BotClient' do
     BotClient.new(token).run_once
   end
 
+  it 'deberia responder con un mensaje generico cuando ocurre un error inesperado' do
+    token = 'fake_token'
+    proveedor_ia = ProveedorIAMock.new
+    allow(proveedor_ia).to receive(:parsear_datos_registro).and_raise(ArgumentError)
+    Routes.sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new, proveedor_ia)
+
+    procesar_mensaje_de_registro(token)
+    when_i_send_text(token, 'juanperez@gmail.com Juan Pérez')
+    then_i_get_text(token, '¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+
+    BotClient.new(token).run_once
+  end
+
   def primer_usuario_puede_registrarse(token)
     procesar_mensaje_de_registro(token)
     when_i_send_text(token, 'juanperez@gmail.com Juan Perez')

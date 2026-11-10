@@ -34,6 +34,10 @@ class GeneradorMensajes
     '¡Para empezar a disfrutar de FiuFlix primero tenés que registrarte! Ingresá tu correo electrónico, nombre y apellido. Ejemplo: "usuario@ejemplo.com Nombre Apellido"'
   end
 
+  def self.generar_mensaje_error_inesperado
+    '¡Ups! Algo salió mal 😓, por favor intentá nuevamente.'
+  end
+
   def self.generar_mensaje_saludo(nombre)
     "¡Hola #{nombre}! ¿En qué puedo ayudarte? 😃"
   end
