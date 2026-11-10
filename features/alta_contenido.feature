@@ -173,7 +173,6 @@ Característica: Alta de contenido
       Cuando Netflix carga la película "Inception" con identificador de OMDb "tt1375666"
       Entonces la película queda registrada con el resumen obtenido de OMDb
 
-    @wip
     Escenario: AC20 - Los episodios muestran el resumen de la serie completa
       Dado que OMDb tiene un resumen para el identificador "tt1196946"
       Cuando Netflix carga el episodio "EP001" de la temporada 1 de la serie "El Mentalista" con identificador de OMDb "tt1196946"

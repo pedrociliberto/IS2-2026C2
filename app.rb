@@ -227,7 +227,8 @@ get '/contenidos/:identificador' do |identificador|
   if contenido.is_a?(ContenidoEpisodico)
     respuesta[:episodios] = contenido.episodios.map do |episodio|
       { id_episodio: episodio.identificador, numero_episodio: episodio.numero,
-        nombre_capitulo: episodio.nombre, temporada: episodio.temporada }
+        nombre_capitulo: episodio.nombre, temporada: episodio.temporada,
+        resumen: contenido.resumen }
     end
   end
   respuesta[:temporadas] = contenido.temporadas if contenido.is_a?(Serie)
@@ -249,7 +250,7 @@ helpers do
 
   def datos_contenido(item)
     DatosContenido.new(item[:id_serie], item[:titulo_serie], item[:genero],
-                       item[:anio_episodio])
+                       item[:anio_episodio], item[:id_omdb])
   end
 
   def datos_episodio(item)
