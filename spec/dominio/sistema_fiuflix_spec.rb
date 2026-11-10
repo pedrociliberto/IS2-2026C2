@@ -233,4 +233,13 @@ describe 'SistemaFiuFlix' do
       sistema.cargar_episodio_de_serie(serie_invalida, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
     end.to raise_error(IdentificadorInvalidoError)
   end
+
+  it 'deberia rechazar un episodio con identificador de miniserie inválido' do
+    miniserie_invalida = DatosContenido.new('MINI-001', 'Gambito de Dama', 'Drama', 2020)
+
+    expect do
+      sistema.cargar_episodio_de_miniserie(miniserie_invalida,
+                                           DatosEpisodio.new('MEP001', 1, 'Pilot', 1))
+    end.to raise_error(IdentificadorInvalidoError)
+  end
 end

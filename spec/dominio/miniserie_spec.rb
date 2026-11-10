@@ -23,4 +23,10 @@ describe 'Miniserie' do
 
     expect(miniserie.episodios).to eq([episodio])
   end
+
+  it 'deberia rechazar crear una miniserie con identificador inválido' do
+    expect do
+      Miniserie.new('MINI-001', 'Gambito de Dama', 'Drama', 2020)
+    end.to raise_error(IdentificadorInvalidoError)
+  end
 end
