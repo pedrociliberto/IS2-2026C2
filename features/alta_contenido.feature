@@ -80,7 +80,6 @@ Característica: Alta de contenido
       Entonces la carga es rechazada
       Y el episodio no se registra
 
-    @wip
     Esquema del escenario: AC12 - Rechazo de contenido con identificador inválido
       Cuando Netflix carga una película con identificador "<identificador>"
       Entonces la carga es rechazada

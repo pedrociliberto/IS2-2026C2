@@ -2,7 +2,10 @@ class Contenido
   attr_reader :identificador, :titulo, :genero, :anio, :updated_on, :created_on
   attr_accessor :id
 
+  IDENTIFICADOR_VALIDO_REGEX = /\A[A-Za-z0-9]+\z/
+
   def initialize(identificador, titulo, genero, anio)
+    validar_identificador(identificador)
     @identificador = identificador
     @titulo = titulo
     @genero = genero
@@ -15,5 +18,13 @@ class Contenido
 
   def coincide_con?(otro)
     titulo == otro.titulo && genero == otro.genero
+  end
+
+  private
+
+  def validar_identificador(identificador)
+    return if identificador =~ IDENTIFICADOR_VALIDO_REGEX
+
+    raise IdentificadorInvalidoError
   end
 end

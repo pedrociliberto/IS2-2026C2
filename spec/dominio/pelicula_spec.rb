@@ -24,4 +24,12 @@ describe 'Pelicula' do
                           repositorio_contenidos)
     end.to raise_error(PeliculaYaRegistradaError)
   end
+
+  it 'deberia levantar un error al intentar crearse si el identificador es inválido' do
+    repositorio_contenidos = RepositorioContenidosMock.new
+    expect do
+      Pelicula.crear_para('PELI-001', 'Inception', 'Ciencia ficción', 2010,
+                          repositorio_contenidos)
+    end.to raise_error(IdentificadorInvalidoError)
+  end
 end

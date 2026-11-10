@@ -24,3 +24,9 @@ class PeliculaYaRegistradaError < ContenidoInvalidoError
     super('La película ya está registrada')
   end
 end
+
+class IdentificadorInvalidoError < ContenidoInvalidoError
+  def initialize
+    super('El identificador no es válido')
+  end
+end

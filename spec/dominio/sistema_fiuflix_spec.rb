@@ -213,4 +213,10 @@ describe 'SistemaFiuFlix' do
       sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('PELI001', 1, 'Pilot', 1))
     end.to raise_error(EpisodioYaRegistradoError)
   end
+
+  it 'deberia rechazar un contenido con identificador inválido' do
+    expect do
+      sistema.cargar_pelicula('PELI-001', 'Inception', 'Ciencia ficción', 2010)
+    end.to raise_error(IdentificadorInvalidoError)
+  end
 end

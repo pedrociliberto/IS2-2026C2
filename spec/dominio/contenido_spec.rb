@@ -1,0 +1,18 @@
+require_relative '../../dominio/contenido/contenido'
+require_relative '../../dominio/errores/errores_contenido'
+require_relative '../doubles/repositorio_contenidos_mock'
+
+describe 'Contenido' do
+  it 'deberia crearse con su identificador, título, género y año' do
+    contenido = Contenido.new('CONT001', 'Inception', 'Ciencia ficción', 2010)
+
+    expect(contenido).to have_attributes(identificador: 'CONT001', titulo: 'Inception',
+                                         genero: 'Ciencia ficción', anio: 2010)
+  end
+
+  it 'deberia levantar un error al intentar crearse si el identificador es inválido' do
+    expect do
+      Contenido.new('CONT-001', 'Inception', 'Ciencia ficción', 2010)
+    end.to raise_error(IdentificadorInvalidoError)
+  end
+end

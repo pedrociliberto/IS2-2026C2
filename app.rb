@@ -164,7 +164,7 @@ post '/peliculas' do
 
   status STATUS_CREATED
   { id: pelicula.identificador }.to_json
-rescue PeliculaYaRegistradaError => e
+rescue StandardError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
