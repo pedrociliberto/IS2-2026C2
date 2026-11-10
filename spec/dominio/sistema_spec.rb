@@ -145,4 +145,10 @@ describe 'SistemaFiuFlix' do
       identificador: 'PELI001', titulo: 'Inception', genero: 'Ciencia ficción', anio: 2010
     )
   end
+
+  it 'deberia buscar un contenido por su identificador' do
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    expect(sistema.buscar_contenido('PELI001')).to have_attributes(identificador: 'PELI001')
+  end
 end

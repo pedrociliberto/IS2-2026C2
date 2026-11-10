@@ -37,6 +37,10 @@ class SistemaFiuFlix
     @repositorio_usuarios.all
   end
 
+  def buscar_contenido(identificador)
+    @repositorio_contenidos.buscar_por_identificador(identificador)
+  end
+
   def cargar_pelicula(identificador, titulo, genero, anio)
     @repositorio_contenidos.save(Pelicula.new(identificador, titulo, genero, anio))
   end
