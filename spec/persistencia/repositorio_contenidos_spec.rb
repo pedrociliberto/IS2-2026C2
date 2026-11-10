@@ -20,6 +20,18 @@ describe 'RepositorioContenidos', :integration do
                                         genero: 'Ciencia ficción', anio: 2010)
   end
 
+  it 'deberia guardar y recuperar el identificador externo y el resumen de un contenido' do
+    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    pelicula.id_externo = 'tt1375666'
+    pelicula.resumen = 'Un ladrón que roba secretos a través de los sueños'
+    repositorio.save(pelicula)
+
+    recuperada = repositorio.buscar_por_identificador('PELI001')
+
+    expect(recuperada).to have_attributes(id_externo: 'tt1375666',
+                                          resumen: pelicula.resumen)
+  end
+
   it 'deberia guardar una serie y recuperarla por su identificador' do
     repositorio.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
 

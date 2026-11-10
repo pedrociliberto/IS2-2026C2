@@ -32,6 +32,8 @@ class RepositorioContenidos < AbstractRepository
     clase = clase_segun_tipo(fila[:tipo])
     contenido = clase.new(fila[:identificador], fila[:titulo], fila[:genero], fila[:anio])
     contenido.id = fila[:id]
+    contenido.id_externo = fila[:id_externo]
+    contenido.resumen = fila[:resumen]
     cargar_episodios(contenido) if contenido.is_a?(ContenidoEpisodico)
     contenido
   end
@@ -55,7 +57,9 @@ class RepositorioContenidos < AbstractRepository
       tipo: contenido.tipo,
       titulo: contenido.titulo,
       genero: contenido.genero,
-      anio: contenido.anio
+      anio: contenido.anio,
+      id_externo: contenido.id_externo,
+      resumen: contenido.resumen
     }
   end
 end
