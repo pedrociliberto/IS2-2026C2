@@ -23,7 +23,7 @@ class RepositorioContenidos < AbstractRepository
   end
 
   def identificador_en_uso?(identificador)
-    !dataset.where(identificador:).empty?
+    !dataset.where(identificador:).empty? || @repositorio_episodios.existe?(identificador)
   end
 
   protected

@@ -87,4 +87,12 @@ describe 'RepositorioContenidos', :integration do
 
     expect(repositorio.identificador_en_uso?('PELI001')).to be(true)
   end
+
+  it 'deberia indicar que un identificador está en uso si es de un episodio' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1))
+    repositorio.save(serie)
+
+    expect(repositorio.identificador_en_uso?('EP003')).to be(true)
+  end
 end
