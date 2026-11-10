@@ -4,8 +4,6 @@ class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
   self.model_class = 'Pelicula'
 
-  TIPOS = { Pelicula => 'pelicula' }.freeze
-
   def buscar_por_identificador(identificador)
     fila = dataset.where(identificador:).first
     return nil if fila.nil?
@@ -24,7 +22,7 @@ class RepositorioContenidos < AbstractRepository
   def changeset(contenido)
     {
       identificador: contenido.identificador,
-      tipo: TIPOS.fetch(contenido.class),
+      tipo: contenido.tipo,
       titulo: contenido.titulo,
       genero: contenido.genero,
       anio: contenido.anio
