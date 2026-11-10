@@ -36,3 +36,9 @@ class DatosObligatoriosFaltantesError < ContenidoInvalidoError
     super('Faltan datos obligatorios para crear el contenido')
   end
 end
+
+class AnioInvalidoError < ContenidoInvalidoError
+  def initialize
+    super('El año no es válido')
+  end
+end

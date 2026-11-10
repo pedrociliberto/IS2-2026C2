@@ -38,4 +38,11 @@ describe 'Pelicula' do
       Pelicula.crear_para('PELI002', '', 'Ciencia ficción', 2010, RepositorioContenidosMock.new)
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
+
+  it 'deberia levantar un error al intentar crearse con año que no es un número' do
+    expect do
+      Pelicula.crear_para('PELI003', 'Inception', 'Ciencia ficción', 'dos mil diez',
+                          RepositorioContenidosMock.new)
+    end.to raise_error(AnioInvalidoError)
+  end
 end

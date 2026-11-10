@@ -35,4 +35,10 @@ describe 'Miniserie' do
       Miniserie.new('MINI002', '', 'Drama', 2020)
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
+
+  it 'deberia rechazar crear una miniserie con año que no es un número' do
+    expect do
+      Miniserie.new('MINI003', 'Gambito de Dama', 'Drama', 'dos mil veinte')
+    end.to raise_error(AnioInvalidoError)
+  end
 end

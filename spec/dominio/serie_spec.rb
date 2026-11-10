@@ -90,4 +90,10 @@ describe 'Serie' do
       Serie.new('SER002', '', 'Policial', 2008)
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
+
+  it 'deberia rechazar crear una serie con año que no es un número' do
+    expect do
+      Serie.new('SER003', 'El Mentalista', 'Policial', 'dos mil ocho')
+    end.to raise_error(AnioInvalidoError)
+  end
 end

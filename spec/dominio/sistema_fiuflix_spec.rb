@@ -266,4 +266,18 @@ describe 'SistemaFiuFlix' do
       sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP006', 6, '', 1))
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
+
+  it 'deberia rechazar un contenido con año que no es un número' do
+    expect do
+      sistema.cargar_pelicula('PELI005', 'Inception', 'Ciencia ficción', 'dos mil diez')
+    end.to raise_error(AnioInvalidoError)
+
+    expect do
+      sistema.cargar_pelicula('PELI006', 'Inception', 'Ciencia ficción', '2010a')
+    end.to raise_error(AnioInvalidoError)
+
+    expect do
+      sistema.cargar_pelicula('PELI007', 'Inception', 'Ciencia ficción', '20.10')
+    end.to raise_error(AnioInvalidoError)
+  end
 end

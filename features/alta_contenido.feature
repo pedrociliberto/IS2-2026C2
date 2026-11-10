@@ -135,7 +135,6 @@ Característica: Alta de contenido
         | miniserie | MINI001 | género                 |
         | miniserie | MINI001 | año                    |
 
-    @wip
     Esquema del escenario: AC16 - Rechazo de contenido con año que no es un número
       Cuando Netflix carga una <tipo> con año "<año>"
       Entonces la carga es rechazada

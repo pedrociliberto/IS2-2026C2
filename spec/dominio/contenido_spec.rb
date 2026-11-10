@@ -21,4 +21,10 @@ describe 'Contenido' do
       Contenido.new('CONT002', '', 'Ciencia ficción', 2010)
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
+
+  it 'deberia levantar un error al intentar crearse con año que no es un número' do
+    expect do
+      Contenido.new('CONT003', 'Inception', 'Ciencia ficción', 'dos mil diez')
+    end.to raise_error(AnioInvalidoError)
+  end
 end

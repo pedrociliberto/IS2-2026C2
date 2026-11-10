@@ -25,6 +25,7 @@ class Contenido
   def validar_campos(identificador, titulo, genero, anio)
     validar_datos_obligatorios(titulo, genero, anio)
     validar_identificador(identificador)
+    validar_anio(anio)
   end
 
   def validar_identificador(identificador)
@@ -37,5 +38,11 @@ class Contenido
     if titulo.nil? || titulo.strip.empty? || genero.nil? || genero.strip.empty? || anio.nil?
       raise DatosObligatoriosFaltantesError
     end
+  end
+
+  def validar_anio(anio)
+    return if anio.is_a?(Integer) && anio.positive?
+
+    raise AnioInvalidoError
   end
 end
