@@ -6,6 +6,7 @@ require_relative '../doubles/repositorio_chats_mock'
 require_relative '../../dominio/pelicula'
 require_relative '../doubles/repositorio_contenidos_mock'
 require_relative '../../dominio/serie'
+require_relative '../../dominio/miniserie'
 require_relative '../../dominio/episodio'
 
 describe 'SistemaFiuFlix' do
@@ -163,5 +164,16 @@ describe 'SistemaFiuFlix' do
     serie_cargada = sistema.buscar_contenido('SER001')
     expect(serie_cargada).to be_a(Serie)
     expect(serie_cargada.episodios).to eq([episodio])
+  end
+
+  it 'deberia cargar un episodio de una miniserie no registrada' do
+    miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
+    episodio = Episodio.new('MEP004', 4, 'Medio juego')
+
+    sistema.cargar_episodio_de_miniserie(miniserie, episodio)
+
+    miniserie_cargada = sistema.buscar_contenido('MINI001')
+    expect(miniserie_cargada).to be_a(Miniserie)
+    expect(miniserie_cargada.episodios).to eq([episodio])
   end
 end

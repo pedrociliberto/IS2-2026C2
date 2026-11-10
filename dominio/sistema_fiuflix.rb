@@ -50,6 +50,11 @@ class SistemaFiuFlix
     @repositorio_contenidos.save(serie)
   end
 
+  def cargar_episodio_de_miniserie(miniserie, episodio)
+    miniserie.agregar_episodio(episodio)
+    @repositorio_contenidos.save(miniserie)
+  end
+
   private
 
   def recuperar_chat(chat_id)
