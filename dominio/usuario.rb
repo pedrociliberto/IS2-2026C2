@@ -28,19 +28,29 @@ class Usuario
 
     def validar_unicidad_email(email, repositorio_usuarios)
       email = email.downcase
-      ya_existe = repositorio_usuarios.buscar_por_email(email)
-      raise EmailYaRegistradoError if ya_existe
+      raise EmailYaRegistradoError if repositorio_usuarios.buscar_por_email(email)
     end
   end
 
   private
 
   def validar_campos(email, nombre, apellido)
-    raise MailFormatoInvalidoError unless email =~ EMAIL_VALIDO_REGEX
-    raise NombreVacioError if nombre.strip.empty?
-    raise ApellidoVacioError if apellido.strip.empty?
-    return if nombre =~ NOMBRE_APELLIDO_VALIDO_REGEX && apellido =~ NOMBRE_APELLIDO_VALIDO_REGEX
+    validar_email(email)
+    validar_nombre(nombre)
+    validar_apellido(apellido)
+  end
 
-    raise NombreApellidoConNumerosError
+  def validar_email(email)
+    raise MailFormatoInvalidoError unless email =~ EMAIL_VALIDO_REGEX
+  end
+
+  def validar_nombre(nombre)
+    raise NombreVacioError if nombre.strip.empty?
+    raise NombreApellidoConNumerosError unless nombre =~ NOMBRE_APELLIDO_VALIDO_REGEX
+  end
+
+  def validar_apellido(apellido)
+    raise ApellidoVacioError if apellido.strip.empty?
+    raise NombreApellidoConNumerosError unless apellido =~ NOMBRE_APELLIDO_VALIDO_REGEX
   end
 end
