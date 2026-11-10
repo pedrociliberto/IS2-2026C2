@@ -30,4 +30,12 @@ describe 'RepositorioEpisodios', :integration do
 
     expect(episodios.map(&:identificador)).to eq(['EP003'])
   end
+
+  it 'deberia indicar si existe un episodio con un identificador' do
+    serie = repositorio_contenidos.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
+    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1), serie)
+
+    expect(repositorio_episodios.existe?('EP003')).to be(true)
+    expect(repositorio_episodios.existe?('EP999')).to be(false)
+  end
 end

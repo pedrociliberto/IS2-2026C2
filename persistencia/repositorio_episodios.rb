@@ -14,6 +14,10 @@ class RepositorioEpisodios < AbstractRepository
     load_collection(dataset.where(contenido_id: contenido.id).order(:temporada, :numero).all)
   end
 
+  def existe?(identificador)
+    !dataset.where(identificador:).empty?
+  end
+
   protected
 
   def load_object(fila)
