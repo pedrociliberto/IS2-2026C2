@@ -172,7 +172,7 @@ post '/series/episodios' do
                     @params[:anio_episodio])
   episodio = Episodio.new(@params[:id_episodio], @params[:numero_episodio],
                           @params[:nombre_capitulo], @params[:temporada])
-  sistema_fiuflix.cargar_episodio_de_serie(serie, episodio)
+  sistema_fiuflix.cargar_episodio(serie, episodio)
 
   status STATUS_CREATED
   { id: serie.identificador }.to_json

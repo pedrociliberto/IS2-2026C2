@@ -159,7 +159,7 @@ describe 'SistemaFiuFlix' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
     episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
 
-    sistema.cargar_episodio_de_serie(serie, episodio)
+    sistema.cargar_episodio(serie, episodio)
 
     serie_cargada = sistema.buscar_contenido('SER001')
     expect(serie_cargada).to be_a(Serie)
@@ -170,7 +170,7 @@ describe 'SistemaFiuFlix' do
     miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
     episodio = Episodio.new('MEP004', 4, 'Medio juego')
 
-    sistema.cargar_episodio_de_miniserie(miniserie, episodio)
+    sistema.cargar_episodio(miniserie, episodio)
 
     miniserie_cargada = sistema.buscar_contenido('MINI001')
     expect(miniserie_cargada).to be_a(Miniserie)

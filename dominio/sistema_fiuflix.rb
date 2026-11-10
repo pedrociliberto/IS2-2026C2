@@ -45,14 +45,9 @@ class SistemaFiuFlix
     @repositorio_contenidos.save(Pelicula.new(identificador, titulo, genero, anio))
   end
 
-  def cargar_episodio_de_serie(serie, episodio)
-    serie.agregar_episodio(episodio)
-    @repositorio_contenidos.save(serie)
-  end
-
-  def cargar_episodio_de_miniserie(miniserie, episodio)
-    miniserie.agregar_episodio(episodio)
-    @repositorio_contenidos.save(miniserie)
+  def cargar_episodio(contenido, episodio)
+    contenido.agregar_episodio(episodio)
+    @repositorio_contenidos.save(contenido)
   end
 
   private
