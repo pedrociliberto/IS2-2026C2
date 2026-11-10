@@ -44,16 +44,17 @@ class SistemaFiuFlix
   end
 
   def cargar_episodio_de_serie(datos_serie, datos_episodio)
-    serie = Serie.new(datos_serie.identificador, datos_serie.titulo, datos_serie.genero,
-                      datos_serie.anio)
+    serie = Serie.obtener_para(datos_serie.identificador, datos_serie.titulo,
+                               datos_serie.genero, datos_serie.anio, @repositorio_contenidos)
     episodio = Episodio.new(datos_episodio.identificador, datos_episodio.numero,
                             datos_episodio.nombre, datos_episodio.temporada)
     cargar_episodio(serie, episodio)
   end
 
   def cargar_episodio_de_miniserie(datos_miniserie, datos_episodio)
-    miniserie = Miniserie.new(datos_miniserie.identificador, datos_miniserie.titulo,
-                              datos_miniserie.genero, datos_miniserie.anio)
+    miniserie = Miniserie.obtener_para(datos_miniserie.identificador, datos_miniserie.titulo,
+                                       datos_miniserie.genero, datos_miniserie.anio,
+                                       @repositorio_contenidos)
     episodio = Episodio.new(datos_episodio.identificador, datos_episodio.numero,
                             datos_episodio.nombre)
     cargar_episodio(miniserie, episodio)
@@ -67,10 +68,6 @@ class SistemaFiuFlix
   private
 
   def cargar_episodio(contenido, episodio)
-    existente = buscar_contenido(contenido.identificador)
-    raise SerieNoCoincideError if existente && !existente.coincide_con?(contenido)
-
-    contenido = existente || contenido
     contenido.agregar_episodio(episodio)
     guardar_contenido(contenido)
   end

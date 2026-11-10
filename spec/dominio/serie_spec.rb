@@ -1,5 +1,7 @@
 require_relative '../../dominio/contenido/contenido_episodico/serie'
 require_relative '../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../dominio/errores/errores_contenido'
+require_relative '../doubles/repositorio_contenidos_mock'
 
 describe 'Serie' do
   it 'deberia crearse con su identificador, título, género y año' do
@@ -47,5 +49,33 @@ describe 'Serie' do
 
     expect { serie.agregar_episodio(Episodio.new('EP999', 1, 'Otro', 1)) }
       .to raise_error(EpisodioRepetidoError)
+  end
+
+  it 'deberia obtener una serie nueva si no está registrada' do
+    repositorio_contenidos = RepositorioContenidosMock.new
+
+    serie = Serie.obtener_para('SER001', 'El Mentalista', 'Policial', 2008, repositorio_contenidos)
+
+    expect(serie).to be_a(Serie)
+    expect(serie).to have_attributes(identificador: 'SER001', titulo: 'El Mentalista')
+  end
+
+  it 'deberia obtener la serie registrada si ya existe' do
+    repositorio_contenidos = RepositorioContenidosMock.new
+    registrada = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    repositorio_contenidos.save(registrada)
+
+    serie = Serie.obtener_para('SER001', 'El Mentalista', 'Policial', 2008, repositorio_contenidos)
+
+    expect(serie).to equal(registrada)
+  end
+
+  it 'deberia rechazar obtener una serie registrada con otro título o género' do
+    repositorio_contenidos = RepositorioContenidosMock.new
+    repositorio_contenidos.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
+
+    expect do
+      Serie.obtener_para('SER001', 'Dark', 'Ciencia ficción', 2008, repositorio_contenidos)
+    end.to raise_error(SerieNoCoincideError)
   end
 end
