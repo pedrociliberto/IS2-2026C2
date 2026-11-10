@@ -130,6 +130,14 @@ describe 'BotClient' do
     app.run_once
   end
 
+  it 'deberia responder con error cuando el nombre o apellido no se ingresan' do
+    token = 'fake_token'
+
+    procesar_mensaje_de_registro(token)
+    when_i_send_text(token, 'juanperez@gmail.com  Perez')
+    then_i_get_text(token, 'Tanto el nombre como el apellido deben ser cadenas de texto 😁, ¡Ingresá los datos correctamente para poder finalizar el registro!')
+  end
+
   it 'should get a /say_hi message and respond with Hola Emilio' do
     token = 'fake_token'
 

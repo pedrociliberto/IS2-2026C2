@@ -7,6 +7,12 @@ OK_STATUS = 200
 class ConectorApi
   include SemanticLogger::Loggable
 
+  ERRORES_API = {
+    'Formato de correo electrónico inválido' => EmailInvalidoError,
+    'El nombre debe ser una cadena válida' => NombreApellidoVacioError,
+    'El apellido debe ser una cadena válida' => NombreApellidoVacioError
+  }.freeze
+
   def initialize(url_base = URL_BASE_API)
     @cliente = Faraday.new(url: url_base) do |f|
       f.request :json
@@ -46,7 +52,13 @@ class ConectorApi
                                })
     return if respuesta.status == OK_STATUS
 
-    mensaje_error = respuesta.body['error']
-    raise EmailInvalidoError if mensaje_error.include?('Formato de correo electrónico inválido')
+    manejar_error_api(respuesta.body['error'])
+  end
+
+  private
+
+  def manejar_error_api(mensaje_error)
+    error_clase = ERRORES_API[mensaje_error]
+    raise error_clase, mensaje_error
   end
 end

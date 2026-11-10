@@ -3,6 +3,11 @@ require_relative '../dominio/usuario'
 require_relative '../dominio/errores/errores_api'
 
 class SistemaFiuFlix
+  METODOS_ERROR = {
+    EmailInvalidoError => :generar_mensaje_error_registro_email_invalido,
+    NombreApellidoVacioError => :generar_mensaje_error_registro_nombre_apellido_vacio
+  }.freeze
+
   def initialize(conector_api, proveedor_ia)
     @conector_api = conector_api
     @proveedor_ia = proveedor_ia
@@ -44,8 +49,9 @@ class SistemaFiuFlix
     usuario.actualizar_estado(:disponible)
     @conector_api.guardar_usuario(usuario)
     GeneradorMensajes.generar_mensaje_confirmacion_registro
-  rescue EmailInvalidoError
-    GeneradorMensajes.generar_mensaje_error_registro_email_invalido
+  rescue StandardError => e
+    metodo_error = METODOS_ERROR[e.class]
+    GeneradorMensajes.send(metodo_error)
   end
 
   def procesar_mensaje_segun_intencion(usuario, _mensaje)

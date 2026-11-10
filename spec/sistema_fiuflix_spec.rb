@@ -40,6 +40,13 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
   end
 
+  it 'deberia responder con error cuando el nombre o apellido no se ingresan luego de la bienvenida' do
+    sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
+    mensaje = 'usuario@ejemplo.com  Pérez'
+    respuesta_esperada = 'Tanto el nombre como el apellido deben ser cadenas de texto 😁, ¡Ingresá los datos correctamente para poder finalizar el registro!'
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+  end
+
   it 'deberia responder con un mensaje de saludo cuando el usuario ya esta registrado y envia un mensaje saludando' do
     procesar_registro
     mensaje = 'Hola, ¿cómo estás?'

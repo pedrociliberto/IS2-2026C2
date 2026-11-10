@@ -18,6 +18,10 @@ class GeneradorMensajes
     'El correo electrónico ingresado es inválido 😔, ¡Ingresá los datos correctamente para poder finalizar el registro!'
   end
 
+  def self.generar_mensaje_error_registro_nombre_apellido_vacio
+    'Tanto el nombre como el apellido deben ser cadenas de texto 😁, ¡Ingresá los datos correctamente para poder finalizar el registro!'
+  end
+
   def self.generar_mensaje_saludo(nombre)
     "¡Hola #{nombre}! ¿En qué puedo ayudarte? 😃"
   end
