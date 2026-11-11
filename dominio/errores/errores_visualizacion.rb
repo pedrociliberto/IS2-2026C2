@@ -21,3 +21,9 @@ class MailObligatorioError < StandardError
     super('El mail es obligatorio')
   end
 end
+
+class ContenidoObligatorioError < StandardError
+  def initialize
+    super('El identificador de contenido es obligatorio')
+  end
+end
