@@ -27,7 +27,8 @@ def usar_conector_catalogo_mock
   Sinatra::Application.set :sistema_fiuflix, SistemaFiuFlix.new(settings.repositorio_usuarios,
                                                                 settings.repositorio_chats,
                                                                 settings.repositorio_contenidos,
-                                                                conector)
+                                                                conector,
+                                                                settings.repositorio_visualizaciones)
 end
 
 Before do |_scenario|

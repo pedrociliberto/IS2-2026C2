@@ -12,16 +12,19 @@ require_relative '../../dominio/errores/errores_contenido'
 require_relative '../../dominio/contenido/datos_contenido'
 require_relative '../../dominio/contenido/contenido_episodico/datos_episodio'
 require_relative '../doubles/conector_catalogo_mock'
+require_relative '../../dominio/visualizacion'
+require_relative '../doubles/repositorio_visualizaciones_mock'
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
   let(:repositorio_usuarios) { RepositorioUsuariosMock.new(repositorio_chats) }
   let(:repositorio_contenidos) { RepositorioContenidosMock.new }
   let(:conector_catalogo) { ConectorCatalogoMock.new }
+  let(:repositorio_visualizaciones) { RepositorioVisualizacionesMock.new }
   let(:datos_serie) { DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008) }
   let(:sistema) do
     SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats, repositorio_contenidos,
-                       conector_catalogo)
+                       conector_catalogo, repositorio_visualizaciones)
   end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do
@@ -321,5 +324,15 @@ describe 'SistemaFiuFlix' do
     expect do
       sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP007', 7, 'Pilot', nil))
     end.to raise_error(DatosObligatoriosFaltantesError)
+  end
+
+  it 'deberia registrar la visualización de una película' do
+    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    vistos = repositorio_visualizaciones.buscar_por_usuario(usuario)
+    expect(vistos.map { |visualizacion| visualizacion.contenido.identificador }).to eq(['PELI001'])
   end
 end

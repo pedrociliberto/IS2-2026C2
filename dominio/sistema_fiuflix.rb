@@ -2,11 +2,18 @@ require_relative 'errores/errores_contenido'
 
 class SistemaFiuFlix
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos,
-                 conector_catalogo)
+                 conector_catalogo, repositorio_visualizaciones)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_chats = repositorio_chats
     @repositorio_contenidos = repositorio_contenidos
     @conector_catalogo = conector_catalogo
+    @repositorio_visualizaciones = repositorio_visualizaciones
+  end
+
+  def registrar_visualizacion(email, id_contenido)
+    visualizacion = Visualizacion.crear_para(email, id_contenido, @repositorio_usuarios,
+                                             @repositorio_contenidos)
+    @repositorio_visualizaciones.save(visualizacion)
   end
 
   def guardar_chat(chat_id, estado)
