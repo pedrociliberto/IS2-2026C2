@@ -7,6 +7,8 @@ class Visualizacion
   # TODO: Borrar, no es necesario el crear_a no ser que se
   # necesiten validaciones de unicidad en su propio repositorio.
   def self.crear_para(email, id_contenido, repositorio_usuarios, repositorio_contenidos)
+    validar_datos_obligatorios(email, id_contenido)
+
     usuario = repositorio_usuarios.buscar_por_email(email)
     raise UsuarioNoRegistradoError if usuario.nil?
 
@@ -19,6 +21,12 @@ class Visualizacion
 
     @usuario = usuario
     @contenido = contenido
+  end
+
+  class << self
+    def validar_datos_obligatorios(email, _id_contenido)
+      raise MailObligatorioError if email.nil? || email.empty?
+    end
   end
 
   private

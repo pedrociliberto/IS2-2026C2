@@ -60,7 +60,6 @@ Característica: US 2 - Registro de visualización de contenido por usuario
 
   Regla: El mail y el identificador de contenido son obligatorios
 
-    @wip
     Escenario: AC7 - Falla el registro si el mail viene vacío
       Cuando Netflix notifica que "" vio el contenido "PELI001"
       Entonces el registro falla indicando que el mail es obligatorio

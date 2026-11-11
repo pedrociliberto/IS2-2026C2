@@ -66,4 +66,14 @@ describe 'Visualizacion' do
     end.to raise_error(DebeSerEpisodioError,
                        'Se debe notificar un capítulo, no una serie o miniserie completa')
   end
+
+  it 'deberia rechazar crearse con mail vacio' do
+    repositorio_usuarios.save(usuario)
+    repositorio_contenidos.save(pelicula)
+
+    expect do
+      Visualizacion.crear_para('', 'PELI001',
+                               repositorio_usuarios, repositorio_contenidos)
+    end.to raise_error(MailObligatorioError, 'El mail es obligatorio')
+  end
 end
