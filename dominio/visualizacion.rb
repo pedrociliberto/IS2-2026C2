@@ -31,6 +31,7 @@ class Visualizacion
   end
 
   def validar_contenido(contenido)
+    # validar si es un episodio o pelicula
     raise ContenidoNoExisteError if contenido.nil?
   end
 end

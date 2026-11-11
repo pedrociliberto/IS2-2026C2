@@ -9,3 +9,9 @@ class ContenidoNoExisteError < ContenidoInvalidoError
     super('El contenido no existe')
   end
 end
+
+class DebeSerEpisodioError < ContenidoInvalidoError
+  def initialize
+    super('Debe ser un episodio de serie o miniserie')
+  end
+end

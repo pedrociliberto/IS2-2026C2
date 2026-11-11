@@ -58,4 +58,11 @@ describe 'Visualizacion' do
       Visualizacion.new(usuario, nil)
     end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
   end
+
+  xit 'deberia rechazar crearse con series/miniseries' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    expect do
+      Visualizacion.new(usuario, serie)
+    end.to raise_error(DebeSerEpisodioError, 'Debe ser un episodio de serie o miniserie')
+  end
 end

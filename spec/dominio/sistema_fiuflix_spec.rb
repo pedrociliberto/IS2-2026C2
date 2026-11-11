@@ -365,4 +365,12 @@ describe 'SistemaFiuFlix' do
       sistema.registrar_visualizacion('juan@mail.com', 'PELI999')
     end.to raise_error(ContenidoNoExisteError)
   end
+
+  xit 'deberia rechazar el registro de visualizacion si es una serie/miniserie completa' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    expect do
+      sistema.registrar_visualizacion('juan@mail.com', 'SER001')
+    end.to raise_error(DebeSerEpisodioError, 'Debe ser un episodio de serie o miniserie')
+  end
 end
