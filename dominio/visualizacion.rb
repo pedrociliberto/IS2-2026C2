@@ -4,6 +4,8 @@ class Visualizacion
   attr_reader :usuario, :contenido, :updated_on, :created_on
   attr_accessor :id
 
+  # TODO: Borrar, no es necesario el crear_a no ser que se
+  # necesiten validaciones de unicidad en su propio repositorio.
   def self.crear_para(email, id_contenido, repositorio_usuarios, repositorio_contenidos)
     usuario = repositorio_usuarios.buscar_por_email(email)
     raise UsuarioNoRegistradoError if usuario.nil?

@@ -16,7 +16,7 @@
     ],
     "info": {
         "description": "Swagger para la OpenAPI del servidor REST",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "title": "Servidor REST",
         "termsOfService": "",
         "contact": {
@@ -43,6 +43,10 @@
         {
             "name": "miniseries",
             "description": "Operaciones sobre miniseries"
+        },
+        {
+            "name": "visualizaciones",
+            "description": "Operaciones sobre visualizaciones"
         }
     ],
     "paths": {
@@ -729,6 +733,132 @@
                     }
                 }
             }
+        },
+        "/visualizaciones": {
+            "post": {
+                "summary": "Registrar visualización de contenido",
+                "tags": ["visualizaciones"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "juan@mail.com"
+                                    },
+                                    "id_contenido": {
+                                        "type": "string",
+                                        "example": "PELI001"
+                                    }
+                                },
+                                "required": ["email", "id_contenido"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Visualización registrada exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "email": {
+                                            "type": "string",
+                                            "example": "juan@mail.com"
+                                        },
+                                        "id_contenido": {
+                                            "type": "string",
+                                            "example": "PELI001"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Error en los datos (se debe notificar un capítulo, no una serie o miniserie completa)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Se debe notificar un capítulo, no una serie o miniserie completa"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado o contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "El usuario no está registrado"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "summary": "Obtener historial de visualizaciones",
+                "description": "Obtiene la lista de todas las visualizaciones registradas o filtradas por email de usuario (solo habilitado en entornos locales o de test).",
+                "tags": ["visualizaciones"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": false,
+                        "description": "Email del usuario para filtrar su historial",
+                        "schema": {
+                            "type": "string",
+                            "example": "juan@mail.com"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de visualizaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "email": {
+                                                "type": "string",
+                                                "example": "juan@mail.com"
+                                            },
+                                            "id_contenido": {
+                                                "type": "string",
+                                                "example": "PELI001"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -948,6 +1078,31 @@
                 "type": "object",
                 "properties": {
                     "error": { "type": "string", "example": "Mensaje de error" }
+                }
+            },
+            "RequestVisualizacion": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "id_contenido": { "type": "string", "example": "PELI001" }
+                },
+                "required": ["email", "id_contenido"]
+            },
+            "Response201Visualizacion": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "id_contenido": { "type": "string", "example": "PELI001" }
+                }
+            },
+            "Response200Visualizaciones": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "email": { "type": "string", "example": "juan@mail.com" },
+                        "id_contenido": { "type": "string", "example": "PELI001" }
+                    }
                 }
             }
         },
