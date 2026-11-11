@@ -16,7 +16,7 @@
     ],
     "info": {
         "description": "Swagger para la OpenAPI del servidor REST",
-        "version": "0.0.8",
+        "version": "0.2.0",
         "title": "Servidor REST",
         "termsOfService": "",
         "contact": {
@@ -25,11 +25,27 @@
     },
     "tags": [
         {
+            "name": "sistema",
+            "description": "Operaciones del sistema"
+        },
+        {
             "name": "usuarios",
             "description": "Operaciones sobre las usuarios"
+        },
+        {
+            "name": "peliculas",
+            "description": "Operaciones sobre películas"
+        },
+        {
+            "name": "series",
+            "description": "Operaciones sobre series"
+        },
+        {
+            "name": "miniseries",
+            "description": "Operaciones sobre miniseries"
         }
     ],
-        "paths": {
+    "paths": {
         "/version": {
             "get": {
                 "summary": "Obtener versión del servicio",
@@ -42,7 +58,7 @@
                                 "schema": {
                                     "type": "object",
                                     "properties": {
-                                        "version": { "type": "string", "example": "0.0.8" },
+                                        "version": { "type": "string", "example": "0.1.1" },
                                         "equipo": { "type": "string", "example": "nogoya" }
                                     }
                                 }
@@ -257,6 +273,462 @@
                     "404": { "description": "Chat no encontrado" }
                 }
             }
+        },
+        "/peliculas": {
+            "post": {
+                "summary": "Cargar lote de películas",
+                "tags": ["peliculas"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "total": { "type": "integer", "example": 1 },
+                                    "contenidos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id_pelicula": { "type": "string", "example": "PELI001" },
+                                                "titulo": { "type": "string", "example": "Inception" },
+                                                "genero": { "type": "string", "example": "Ciencia ficción" },
+                                                "anio": { "type": "integer", "example": 2010 },
+                                                "id_omdb": { "type": "string", "example": "tt1375666" }
+                                            },
+                                            "required": ["id_pelicula", "titulo", "genero", "anio"]
+                                        }
+                                    }
+                                },
+                                "required": ["total", "contenidos"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lote de películas procesado con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "procesados": { "type": "integer", "example": 1 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Error al procesar el lote de películas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "La película ya está registrada" },
+                                        "errores": {
+                                            "type": "array",
+                                            "items": { "type": "string" },
+                                            "example": ["La película ya está registrada"]
+                                        },
+                                        "procesados": { "type": "integer", "example": 0 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/peliculas/{identificador}": {
+            "parameters": [
+                {
+                    "name": "identificador",
+                    "in": "path",
+                    "required": true,
+                    "description": "Identificador de la película",
+                    "schema": { "type": "string", "example": "PELI001" }
+                }
+            ],
+            "get": {
+                "summary": "Obtener película por identificador",
+                "tags": ["peliculas"],
+                "responses": {
+                    "200": {
+                        "description": "Película encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": { "type": "string", "example": "PELI001" },
+                                        "tipo": { "type": "string", "example": "pelicula" },
+                                        "titulo": { "type": "string", "example": "Inception" },
+                                        "genero": { "type": "string", "example": "Ciencia ficción" },
+                                        "anio": { "type": "integer", "example": 2010 },
+                                        "resumen": { "type": "string", "nullable": true, "example": "A thief who steals corporate secrets..." }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "El tipo de contenido no coincide con la ruta utilizada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El tipo de contenido no coincide con la ruta utilizada" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    },
+                    "404": {
+                        "description": "Contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "contenido no encontrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/series/episodios": {
+            "post": {
+                "summary": "Cargar lote de episodios de series",
+                "tags": ["series"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "total": { "type": "integer", "example": 1 },
+                                    "contenidos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id_serie": { "type": "string", "example": "SER001" },
+                                                "id_episodio": { "type": "string", "example": "EP001" },
+                                                "titulo_serie": { "type": "string", "example": "El Mentalista" },
+                                                "genero": { "type": "string", "example": "Policial" },
+                                                "temporada": { "type": "integer", "example": 1 },
+                                                "numero_episodio": { "type": "integer", "example": 1 },
+                                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                                "anio_episodio": { "type": "integer", "example": 2008 },
+                                                "id_omdb": { "type": "string", "example": "tt1196946" }
+                                            },
+                                            "required": [
+                                                "id_serie",
+                                                "id_episodio",
+                                                "titulo_serie",
+                                                "genero",
+                                                "temporada",
+                                                "numero_episodio",
+                                                "nombre_capitulo",
+                                                "anio_episodio"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": ["total", "contenidos"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lote de episodios de serie procesado con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "procesados": { "type": "integer", "example": 1 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Error al procesar el lote de episodios",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El episodio ya está registrado" },
+                                        "errores": {
+                                            "type": "array",
+                                            "items": { "type": "string" },
+                                            "example": ["El episodio ya está registrado"]
+                                        },
+                                        "procesados": { "type": "integer", "example": 0 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/series/{identificador}": {
+            "parameters": [
+                {
+                    "name": "identificador",
+                    "in": "path",
+                    "required": true,
+                    "description": "Identificador de la serie",
+                    "schema": { "type": "string", "example": "SER001" }
+                }
+            ],
+            "get": {
+                "summary": "Obtener serie por identificador",
+                "tags": ["series"],
+                "responses": {
+                    "200": {
+                        "description": "Serie encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": { "type": "string", "example": "SER001" },
+                                        "tipo": { "type": "string", "example": "serie" },
+                                        "titulo": { "type": "string", "example": "El Mentalista" },
+                                        "genero": { "type": "string", "example": "Policial" },
+                                        "anio": { "type": "integer", "example": 2008 },
+                                        "resumen": { "type": "string", "nullable": true, "example": "Resumen de la serie" },
+                                        "temporadas": {
+                                            "type": "array",
+                                            "items": { "type": "integer" },
+                                            "example": [1]
+                                        },
+                                        "episodios": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id_episodio": { "type": "string", "example": "EP001" },
+                                                    "numero_episodio": { "type": "integer", "example": 1 },
+                                                    "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                                    "temporada": { "type": "integer", "example": 1 },
+                                                    "resumen": { "type": "string", "nullable": true, "example": "Resumen de la serie" }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "El tipo de contenido no coincide con la ruta utilizada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El tipo de contenido no coincide con la ruta utilizada" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    },
+                    "404": {
+                        "description": "Contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "contenido no encontrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/miniseries/episodios": {
+            "post": {
+                "summary": "Cargar lote de episodios de miniseries",
+                "tags": ["miniseries"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "total": { "type": "integer", "example": 1 },
+                                    "contenidos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id_serie": { "type": "string", "example": "MINI001" },
+                                                "id_episodio": { "type": "string", "example": "MEP001" },
+                                                "titulo_serie": { "type": "string", "example": "Gambito de Dama" },
+                                                "genero": { "type": "string", "example": "Drama" },
+                                                "numero_episodio": { "type": "integer", "example": 1 },
+                                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                                "anio_episodio": { "type": "integer", "example": 2020 },
+                                                "id_omdb": { "type": "string", "example": "tt10048342" }
+                                            },
+                                            "required": [
+                                                "id_serie",
+                                                "id_episodio",
+                                                "titulo_serie",
+                                                "genero",
+                                                "numero_episodio",
+                                                "nombre_capitulo",
+                                                "anio_episodio"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": ["total", "contenidos"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lote de episodios de miniserie procesado con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "procesados": { "type": "integer", "example": 1 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Error al procesar el lote de episodios",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El episodio ya está registrado" },
+                                        "errores": {
+                                            "type": "array",
+                                            "items": { "type": "string" },
+                                            "example": ["El episodio ya está registrado"]
+                                        },
+                                        "procesados": { "type": "integer", "example": 0 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/miniseries/{identificador}": {
+            "parameters": [
+                {
+                    "name": "identificador",
+                    "in": "path",
+                    "required": true,
+                    "description": "Identificador de la miniserie",
+                    "schema": { "type": "string", "example": "MINI001" }
+                }
+            ],
+            "get": {
+                "summary": "Obtener miniserie por identificador",
+                "tags": ["miniseries"],
+                "responses": {
+                    "200": {
+                        "description": "Miniserie encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": { "type": "string", "example": "MINI001" },
+                                        "tipo": { "type": "string", "example": "miniserie" },
+                                        "titulo": { "type": "string", "example": "Gambito de Dama" },
+                                        "genero": { "type": "string", "example": "Drama" },
+                                        "anio": { "type": "integer", "example": 2020 },
+                                        "resumen": { "type": "string", "nullable": true, "example": "Resumen de la miniserie" },
+                                        "episodios": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id_episodio": { "type": "string", "example": "MEP001" },
+                                                    "numero_episodio": { "type": "integer", "example": 1 },
+                                                    "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                                    "resumen": { "type": "string", "nullable": true, "example": "Resumen de la miniserie" }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "El tipo de contenido no coincide con la ruta utilizada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El tipo de contenido no coincide con la ruta utilizada" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    },
+                    "404": {
+                        "description": "Contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "contenido no encontrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -300,6 +772,182 @@
                             "example": "juan.perez@mail.com"
                         }
                     }
+                }
+            },
+            "RequestLotePeliculas": {
+                "type": "object",
+                "properties": {
+                    "total": { "type": "integer", "example": 1 },
+                    "contenidos": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_pelicula": { "type": "string", "example": "PELI001" },
+                                "titulo": { "type": "string", "example": "Inception" },
+                                "genero": { "type": "string", "example": "Ciencia ficción" },
+                                "anio": { "type": "integer", "example": 2010 },
+                                "id_omdb": { "type": "string", "example": "tt1375666" }
+                            },
+                            "required": ["id_pelicula", "titulo", "genero", "anio"]
+                        }
+                    }
+                },
+                "required": ["total", "contenidos"]
+            },
+            "RequestLoteSeriesEpisodios": {
+                "type": "object",
+                "properties": {
+                    "total": { "type": "integer", "example": 1 },
+                    "contenidos": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_serie": { "type": "string", "example": "SER001" },
+                                "id_episodio": { "type": "string", "example": "EP001" },
+                                "titulo_serie": { "type": "string", "example": "El Mentalista" },
+                                "genero": { "type": "string", "example": "Policial" },
+                                "temporada": { "type": "integer", "example": 1 },
+                                "numero_episodio": { "type": "integer", "example": 1 },
+                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                "anio_episodio": { "type": "integer", "example": 2008 },
+                                "id_omdb": { "type": "string", "example": "tt1196946" }
+                            },
+                            "required": [
+                                "id_serie",
+                                "id_episodio",
+                                "titulo_serie",
+                                "genero",
+                                "temporada",
+                                "numero_episodio",
+                                "nombre_capitulo",
+                                "anio_episodio"
+                            ]
+                        }
+                    }
+                },
+                "required": ["total", "contenidos"]
+            },
+            "RequestLoteMiniseriesEpisodios": {
+                "type": "object",
+                "properties": {
+                    "total": { "type": "integer", "example": 1 },
+                    "contenidos": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_serie": { "type": "string", "example": "MINI001" },
+                                "id_episodio": { "type": "string", "example": "MEP001" },
+                                "titulo_serie": { "type": "string", "example": "Gambito de Dama" },
+                                "genero": { "type": "string", "example": "Drama" },
+                                "numero_episodio": { "type": "integer", "example": 1 },
+                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                "anio_episodio": { "type": "integer", "example": 2020 },
+                                "id_omdb": { "type": "string", "example": "tt10048342" }
+                            },
+                            "required": [
+                                "id_serie",
+                                "id_episodio",
+                                "titulo_serie",
+                                "genero",
+                                "numero_episodio",
+                                "nombre_capitulo",
+                                "anio_episodio"
+                            ]
+                        }
+                    }
+                },
+                "required": ["total", "contenidos"]
+            },
+            "Response201LoteContenido": {
+                "type": "object",
+                "properties": {
+                    "procesados": { "type": "integer", "example": 1 },
+                    "total": { "type": "integer", "example": 1 }
+                }
+            },
+            "Response400LoteContenido": {
+                "type": "object",
+                "properties": {
+                    "error": { "type": "string", "example": "No se pudo procesar el lote completo de contenidos" },
+                    "errores": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "example": ["No se pudo procesar el lote completo de contenidos"]
+                    },
+                    "procesados": { "type": "integer", "example": 0 },
+                    "total": { "type": "integer", "example": 1 }
+                }
+            },
+            "Response200Pelicula": {
+                "type": "object",
+                "properties": {
+                    "id": { "type": "string", "example": "PELI001" },
+                    "tipo": { "type": "string", "example": "pelicula" },
+                    "titulo": { "type": "string", "example": "Inception" },
+                    "genero": { "type": "string", "example": "Ciencia ficción" },
+                    "anio": { "type": "integer", "example": 2010 },
+                    "resumen": { "type": "string", "nullable": true, "example": "A thief who steals corporate secrets..." }
+                }
+            },
+            "Response200Serie": {
+                "type": "object",
+                "properties": {
+                    "id": { "type": "string", "example": "SER001" },
+                    "tipo": { "type": "string", "example": "serie" },
+                    "titulo": { "type": "string", "example": "El Mentalista" },
+                    "genero": { "type": "string", "example": "Policial" },
+                    "anio": { "type": "integer", "example": 2008 },
+                    "resumen": { "type": "string", "nullable": true, "example": "Resumen de la serie" },
+                    "temporadas": {
+                        "type": "array",
+                        "items": { "type": "integer" },
+                        "example": [1]
+                    },
+                    "episodios": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_episodio": { "type": "string", "example": "EP001" },
+                                "numero_episodio": { "type": "integer", "example": 1 },
+                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                "temporada": { "type": "integer", "example": 1 },
+                                "resumen": { "type": "string", "nullable": true, "example": "Resumen de la serie" }
+                            }
+                        }
+                    }
+                }
+            },
+            "Response200Miniserie": {
+                "type": "object",
+                "properties": {
+                    "id": { "type": "string", "example": "MINI001" },
+                    "tipo": { "type": "string", "example": "miniserie" },
+                    "titulo": { "type": "string", "example": "Gambito de Dama" },
+                    "genero": { "type": "string", "example": "Drama" },
+                    "anio": { "type": "integer", "example": 2020 },
+                    "resumen": { "type": "string", "nullable": true, "example": "Resumen de la miniserie" },
+                    "episodios": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_episodio": { "type": "string", "example": "MEP001" },
+                                "numero_episodio": { "type": "integer", "example": 1 },
+                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                "resumen": { "type": "string", "nullable": true, "example": "Resumen de la miniserie" }
+                            }
+                        }
+                    }
+                }
+            },
+            "ResponseError": {
+                "type": "object",
+                "properties": {
+                    "error": { "type": "string", "example": "Mensaje de error" }
                 }
             }
         },
