@@ -278,6 +278,28 @@ get 'series/:identificador' do |identificador|
   }.to_json
 end
 
+get 'miniseries/:identificador' do |identificador|
+  logger.debug("GET /miniseries/#{identificador}: #{@params}")
+  validar_test_features
+
+  contenido = sistema_fiuflix.buscar_contenido(identificador)
+  responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
+
+  status :ok
+  {
+    id: contenido.identificador,
+    tipo: contenido.tipo,
+    titulo: contenido.titulo,
+    genero: contenido.genero,
+    anio: contenido.anio,
+    resumen: contenido.resumen,
+    episodios: contenido.episodios.map do |episodio|
+      { id_episodio: episodio.identificador, numero_episodio: episodio.numero,
+        nombre_capitulo: episodio.nombre, resumen: contenido.resumen }
+    end
+  }.to_json
+end
+
 helpers do
   def pasar_a_entero(posible_entero)
     Integer(posible_entero)
