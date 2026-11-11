@@ -51,4 +51,11 @@ describe 'Visualizacion' do
                                repositorio_usuarios, repositorio_contenidos)
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
+
+  it 'deberia rechazar crearse para un identificador de contenido que no existe' do
+    usuario = Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez')
+    expect do
+      Visualizacion.new(usuario, nil)
+    end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
+  end
 end

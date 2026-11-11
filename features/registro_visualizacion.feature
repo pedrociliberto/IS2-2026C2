@@ -38,7 +38,6 @@ Característica: US 2 - Registro de visualización de contenido por usuario
 
   Regla: El contenido notificado debe existir y ser una película o un capítulo
 
-    @wip
     Esquema del escenario: AC5 - Falla el registro si el contenido no existe
       Cuando Netflix notifica que "juan@mail.com" vio el contenido "<id_contenido>"
       Entonces el registro falla indicando que el contenido no existe

@@ -359,7 +359,7 @@ describe 'SistemaFiuFlix' do
       .to eq(['juan@mail.com', 'ana@mail.com'])
   end
 
-  xit 'deberia rechazar el registro de visualización si el contenido no existe' do
+  it 'deberia rechazar el registro de visualización si el contenido no existe' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     expect do
       sistema.registrar_visualizacion('juan@mail.com', 'PELI999')
