@@ -42,4 +42,13 @@ describe 'Visualizacion' do
 
     expect(visualizacion.contenido).to eq(episodio)
   end
+
+  it 'deberia rechazar crearse para un mail que no es de un usuario registrado' do
+    repositorio_contenidos.save(pelicula)
+
+    expect do
+      Visualizacion.crear_para('nuevo@mail.com', 'PELI001',
+                               repositorio_usuarios, repositorio_contenidos)
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
 end
