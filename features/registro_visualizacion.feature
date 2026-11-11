@@ -30,7 +30,6 @@ Característica: US 2 - Registro de visualización de contenido por usuario
 
   Regla: Solo se registran visualizaciones de usuarios registrados en el sistema, identificados por su mail
 
-    @wip
     Escenario: AC4 - Registro exitoso para un mail que no pertenece a un usuario del sistema
       Dado que "nuevo@mail.com" no está registrado como usuario del sistema
       Cuando Netflix notifica que "nuevo@mail.com" vio el contenido "PELI001"

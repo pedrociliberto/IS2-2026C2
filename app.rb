@@ -245,12 +245,18 @@ post '/visualizaciones' do
 
   status STATUS_CREATED
   { email: @params[:email], id_contenido: @params[:id_contenido] }.to_json
+rescue UsuarioNoRegistradoError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
 end
 
 get '/visualizaciones' do
   logger.debug("GET /visualizaciones: #{params}")
   validar_test_features
-  visualizaciones = sistema_fiuflix.visualizaciones_de(params[:email])
+  visualizaciones = if params[:email]
+                      sistema_fiuflix.visualizaciones_de(params[:email])
+                    else
+                      sistema_fiuflix.visualizaciones
+                    end
 
   status :ok
   visualizaciones.map do |visualizacion|
