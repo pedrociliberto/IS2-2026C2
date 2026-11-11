@@ -41,4 +41,10 @@ describe 'Episodio' do
       Episodio.crear_para('EP002', 2, '', 1, repositorio_contenidos)
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
+
+  it 'deberia ser individualmente visualizable' do
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
+
+    expect(episodio.es_individualmente_visualizable?).to be true
+  end
 end

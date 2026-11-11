@@ -21,6 +21,10 @@ class Episodio
     @temporada = temporada
   end
 
+  def es_individualmente_visualizable?
+    true
+  end
+
   def validar_temporada_requerida!
     raise DatosObligatoriosFaltantesError if temporada.nil?
   end

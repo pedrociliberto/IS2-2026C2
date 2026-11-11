@@ -31,7 +31,7 @@ class Visualizacion
   end
 
   def validar_contenido(contenido)
-    # raise DebeSerEpisodioError unless contenido.es_individualmente_visualizable?
     raise ContenidoNoExisteError if contenido.nil?
+    raise DebeSerEpisodioError unless contenido.es_individualmente_visualizable?
   end
 end
