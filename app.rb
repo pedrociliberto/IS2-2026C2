@@ -237,11 +237,7 @@ get '/contenidos/:identificador' do |identificador|
 end
 
 get 'peliculas/:identificador' do |identificador|
-  logger.debug("GET /peliculas/#{identificador}: #{@params}")
-  validar_test_features
-
-  contenido = sistema_fiuflix.buscar_contenido(identificador)
-  responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
+  contenido = procesar_obtencion_contenido(identificador, 'peliculas')
 
   status :ok
   {
@@ -255,11 +251,7 @@ get 'peliculas/:identificador' do |identificador|
 end
 
 get 'series/:identificador' do |identificador|
-  logger.debug("GET /series/#{identificador}: #{@params}")
-  validar_test_features
-
-  contenido = sistema_fiuflix.buscar_contenido(identificador)
-  responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
+  contenido = procesar_obtencion_contenido(identificador, 'series')
 
   status :ok
   {
@@ -279,11 +271,7 @@ get 'series/:identificador' do |identificador|
 end
 
 get 'miniseries/:identificador' do |identificador|
-  logger.debug("GET /miniseries/#{identificador}: #{@params}")
-  validar_test_features
-
-  contenido = sistema_fiuflix.buscar_contenido(identificador)
-  responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
+  contenido = procesar_obtencion_contenido(identificador, 'miniseries')
 
   status :ok
   {
@@ -300,7 +288,17 @@ get 'miniseries/:identificador' do |identificador|
   }.to_json
 end
 
+# rubocop:disable Metrics/BlockLength
 helpers do
+  def procesar_obtencion_contenido(identificador, tipo_contenido)
+    logger.debug("GET /#{tipo_contenido}/#{identificador}: #{@params}")
+    validar_test_features
+    contenido = sistema_fiuflix.buscar_contenido(identificador)
+    responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
+
+    contenido
+  end
+
   def pasar_a_entero(posible_entero)
     Integer(posible_entero)
   rescue TypeError, ArgumentError
@@ -327,3 +325,4 @@ helpers do
                       item[:nombre_capitulo], item[:temporada])
   end
 end
+# rubocop:enable Metrics/BlockLength
