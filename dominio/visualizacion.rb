@@ -24,8 +24,9 @@ class Visualizacion
   end
 
   class << self
-    def validar_datos_obligatorios(email, _id_contenido)
+    def validar_datos_obligatorios(email, id_contenido)
       raise MailObligatorioError if email.nil? || email.empty?
+      raise ContenidoObligatorioError if id_contenido.nil? || id_contenido.empty?
     end
   end
 

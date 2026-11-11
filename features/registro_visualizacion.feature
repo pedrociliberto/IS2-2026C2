@@ -65,7 +65,6 @@ Característica: US 2 - Registro de visualización de contenido por usuario
       Entonces el registro falla indicando que el mail es obligatorio
       Y no se registra ninguna visualización
 
-    @wip
     Escenario: AC8 - Falla el registro si el identificador de contenido viene vacío
       Cuando Netflix notifica que "juan@mail.com" vio el contenido ""
       Entonces el registro falla indicando que el identificador de contenido es obligatorio

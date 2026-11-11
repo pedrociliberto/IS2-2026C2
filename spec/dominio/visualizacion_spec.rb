@@ -76,4 +76,14 @@ describe 'Visualizacion' do
                                repositorio_usuarios, repositorio_contenidos)
     end.to raise_error(MailObligatorioError, 'El mail es obligatorio')
   end
+
+  it 'deberia rechazar crearse con identificador de contenido vacio' do
+    repositorio_usuarios.save(usuario)
+    repositorio_contenidos.save(pelicula)
+
+    expect do
+      Visualizacion.crear_para('juan@mail.com', '',
+                               repositorio_usuarios, repositorio_contenidos)
+    end.to raise_error(ContenidoObligatorioError, 'El identificador de contenido es obligatorio')
+  end
 end

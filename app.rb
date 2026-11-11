@@ -247,7 +247,7 @@ post '/visualizaciones' do
   { email: @params[:email], id_contenido: @params[:id_contenido] }.to_json
 rescue ContenidoNoExisteError, UsuarioNoRegistradoError => e
   responder_error(e.message, STATUS_NOT_FOUND)
-rescue DebeSerEpisodioError, MailObligatorioError => e
+rescue DebeSerEpisodioError, MailObligatorioError, ContenidoObligatorioError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
