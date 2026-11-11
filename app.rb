@@ -264,6 +264,8 @@ get '/visualizaciones' do
   visualizaciones.map do |visualizacion|
     { email: visualizacion.usuario.email, id_contenido: visualizacion.contenido.identificador }
   end.to_json
+rescue UsuarioNoRegistradoError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
 end
 
 helpers do
