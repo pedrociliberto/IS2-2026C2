@@ -117,4 +117,14 @@ describe 'RepositorioContenidos', :integration do
 
     expect(episodio).to have_attributes(identificador: 'EP003', numero: 3)
   end
+
+  it 'deberia buscar un contenido o un episodio por su identificador' do
+    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1))
+    repositorio.save(serie)
+
+    expect(repositorio.buscar_contenido_o_episodio('PELI001')).to be_a(Pelicula)
+    expect(repositorio.buscar_contenido_o_episodio('EP003')).to be_a(Episodio)
+  end
 end

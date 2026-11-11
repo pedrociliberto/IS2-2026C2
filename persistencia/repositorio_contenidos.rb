@@ -30,6 +30,10 @@ class RepositorioContenidos < AbstractRepository
     @repositorio_episodios.buscar_por_identificador(identificador)
   end
 
+  def buscar_contenido_o_episodio(identificador)
+    buscar_por_identificador(identificador) || buscar_episodio(identificador)
+  end
+
   protected
 
   def load_object(fila)
