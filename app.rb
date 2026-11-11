@@ -19,6 +19,7 @@ MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE = 'No se pudo procesar el lote completo d
 STATUS_CREATED = 201
 STATUS_BAD_REQUEST = 400
 STATUS_NOT_FOUND = 404
+STATUS_FORBIDDEN = 403
 
 configure do
   customer_logger = Configuration.logger
@@ -85,10 +86,8 @@ get '/swagger' do
 end
 
 post '/reset' do
-  unless settings.test_features
-    status :forbidden
-    return
-  end
+  logger.debug("POST /reset: #{@params}")
+  validar_test_features
 
   settings.repositorio_chats.delete_all
   settings.repositorio_usuarios.delete_all
@@ -237,11 +236,35 @@ get '/contenidos/:identificador' do |identificador|
   respuesta.to_json
 end
 
+get 'peliculas/:identificador' do |identificador|
+  logger.debug("GET /peliculas/#{identificador}: #{@params}")
+  validar_test_features
+
+  contenido = sistema_fiuflix.buscar_contenido(identificador)
+  responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
+
+  status :ok
+  {
+    id: contenido.identificador,
+    tipo: contenido.tipo,
+    titulo: contenido.titulo,
+    genero: contenido.genero,
+    anio: contenido.anio,
+    resumen: contenido.resumen
+  }.to_json
+end
+
 helpers do
   def pasar_a_entero(posible_entero)
     Integer(posible_entero)
   rescue TypeError, ArgumentError
     responder_error(MSJ_DE_ERROR_CHAT_ID_INVALIDO, STATUS_BAD_REQUEST)
+  end
+
+  def validar_test_features
+    return if settings.test_features
+
+    halt STATUS_FORBIDDEN
   end
 
   def responder_error(mensaje, status)
