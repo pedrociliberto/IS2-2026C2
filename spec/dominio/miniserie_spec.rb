@@ -41,4 +41,10 @@ describe 'Miniserie' do
       Miniserie.new('MINI003', 'Gambito de Dama', 'Drama', 'dos mil veinte')
     end.to raise_error(AnioInvalidoError)
   end
+
+  it 'no deberia ser individualmente visualizable' do
+    miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
+
+    expect(miniserie.es_individualmente_visualizable?).to be false
+  end
 end

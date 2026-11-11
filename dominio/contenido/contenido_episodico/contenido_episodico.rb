@@ -25,6 +25,10 @@ class ContenidoEpisodico < Contenido
     @episodios << episodio
   end
 
+  def es_individualmente_visualizable?
+    false
+  end
+
   private
 
   def tiene_episodio?(identificador)
