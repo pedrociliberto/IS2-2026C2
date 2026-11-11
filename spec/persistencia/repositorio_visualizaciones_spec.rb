@@ -4,6 +4,7 @@ require_relative '../../dominio/usuario'
 require_relative '../../dominio/contenido/pelicula'
 require_relative '../../dominio/contenido/contenido_episodico/serie'
 require_relative '../../dominio/contenido/contenido_episodico/miniserie'
+require_relative '../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../../dominio/visualizacion'
 require_relative '../../persistencia/repositorio_chats'
 require_relative '../../persistencia/repositorio_usuarios'
@@ -30,5 +31,18 @@ describe 'RepositorioVisualizaciones', :integration do
     expect(visualizaciones.size).to eq(1)
     expect(visualizaciones.first.usuario.email).to eq('juan@mail.com')
     expect(visualizaciones.first.contenido).to have_attributes(identificador: 'PELI001')
+  end
+
+  it 'deberia recuperar la visualización de un capítulo' do
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(episodio)
+    repositorio_contenidos.save(serie)
+    repositorio.save(Visualizacion.new(usuario, episodio))
+
+    visualizaciones = repositorio.buscar_por_usuario(usuario)
+
+    expect(visualizaciones.first.contenido).to be_a(Episodio)
+    expect(visualizaciones.first.contenido).to have_attributes(identificador: 'EP003')
   end
 end

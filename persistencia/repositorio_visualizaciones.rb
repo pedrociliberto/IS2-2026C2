@@ -18,7 +18,7 @@ class RepositorioVisualizaciones < AbstractRepository
 
   def load_object(fila)
     usuario = @repositorio_usuarios.find(fila[:usuario_id])
-    contenido = @repositorio_contenidos.buscar_por_identificador(fila[:id_contenido])
+    contenido = @repositorio_contenidos.buscar_contenido_o_episodio(fila[:id_contenido])
     visualizacion = Visualizacion.new(usuario, contenido)
     visualizacion.id = fila[:id]
     visualizacion
