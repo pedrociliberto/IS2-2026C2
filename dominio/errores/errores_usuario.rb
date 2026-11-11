@@ -33,3 +33,9 @@ class EmailYaRegistradoError < StandardError
     super('El correo electrónico ya está registrado')
   end
 end
+
+class UsuarioNoRegistradoError < StandardError
+  def initialize
+    super('El usuario no está registrado')
+  end
+end

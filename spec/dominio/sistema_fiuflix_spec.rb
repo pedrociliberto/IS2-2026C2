@@ -388,4 +388,11 @@ describe 'SistemaFiuFlix' do
       sistema.registrar_visualizacion('juan@mail.com', '')
     end.to raise_error(ContenidoObligatorioError, 'El identificador de contenido es obligatorio')
   end
+
+  it 'deberia rechazar el registro de visualizacion si el usuario no esta registrado' do
+    expect do
+      sistema.registrar_visualizacion('juan@mail.com',
+                                      'PELI001')
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
 end

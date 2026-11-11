@@ -20,6 +20,8 @@ class SistemaFiuFlix
 
   def visualizaciones_de(email)
     usuario = @repositorio_usuarios.buscar_por_email(email)
+    raise UsuarioNoRegistradoError unless usuario
+
     @repositorio_visualizaciones.buscar_por_usuario(usuario)
   end
 
