@@ -374,4 +374,11 @@ describe 'SistemaFiuFlix' do
     end.to raise_error(DebeSerEpisodioError,
                        'Se debe notificar un capítulo, no una serie o miniserie completa')
   end
+
+  xit 'deberia rechazar el registro de visualizacion si el mail esta vacio' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    expect do
+      sistema.registrar_visualizacion('', 'PELI001')
+    end.to raise_error(MailObligatorioError, 'El mail es obligatorio')
+  end
 end
