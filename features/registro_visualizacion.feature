@@ -18,7 +18,6 @@ Característica: US 2 - Registro de visualización de contenido por usuario
       Entonces la visualización se registra exitosamente
       Y el historial de "juan@mail.com" incluye el contenido "PELI001"
 
-    @wip
     Escenario: AC2 - Registro exitoso de visualización de un capítulo de una serie
       Cuando Netflix notifica que "juan@mail.com" vio el contenido "CAP001"
       Entonces la visualización se registra exitosamente
