@@ -345,4 +345,17 @@ describe 'SistemaFiuFlix' do
 
     expect(vistos.map { |visualizacion| visualizacion.contenido.identificador }).to eq(['PELI001'])
   end
+
+  it 'deberia devolver las visualizaciones de todos los usuarios' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.crear_usuario('ana@mail.com', 456, 'Ana', 'Gomez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('ana@mail.com', 'PELI001')
+
+    vistos = sistema.visualizaciones
+
+    expect(vistos.map { |visualizacion| visualizacion.usuario.email })
+      .to eq(['juan@mail.com', 'ana@mail.com'])
+  end
 end

@@ -21,6 +21,10 @@ class SistemaFiuFlix
     @repositorio_visualizaciones.buscar_por_usuario(usuario)
   end
 
+  def visualizaciones
+    @repositorio_visualizaciones.all
+  end
+
   def guardar_chat(chat_id, estado)
     chat = recuperar_chat(chat_id)
     chat.actualizar_estado(estado)
