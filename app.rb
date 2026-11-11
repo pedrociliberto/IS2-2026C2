@@ -15,6 +15,7 @@ MSJ_DE_ERROR_CHAT_ID_INVALIDO = 'chat_id debe ser un número'.freeze
 MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
 MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO = 'contenido no encontrado'.freeze
 MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE = 'No se pudo procesar el lote completo de contenidos'.freeze
+MSJ_DE_ERROR_TIPO_INCORRECTO = 'El tipo de contenido no coincide con la ruta utilizada'.freeze
 
 STATUS_CREATED = 201
 STATUS_BAD_REQUEST = 400
@@ -209,34 +210,7 @@ post '/miniseries/episodios' do
   end
 end
 
-# TODO: Ver que se hace con respecto a este endpoint porque la realidad es que
-# al final no se va a usar
-get '/contenidos/:identificador' do |identificador|
-  contenido = sistema_fiuflix.buscar_contenido(identificador)
-  responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
-
-  respuesta = {
-    id: contenido.identificador,
-    tipo: contenido.tipo,
-    titulo: contenido.titulo,
-    genero: contenido.genero,
-    anio: contenido.anio,
-    resumen: contenido.resumen
-  }
-  if contenido.is_a?(ContenidoEpisodico)
-    respuesta[:episodios] = contenido.episodios.map do |episodio|
-      { id_episodio: episodio.identificador, numero_episodio: episodio.numero,
-        nombre_capitulo: episodio.nombre, temporada: episodio.temporada,
-        resumen: contenido.resumen }
-    end
-  end
-  respuesta[:temporadas] = contenido.temporadas if contenido.is_a?(Serie)
-
-  status :ok
-  respuesta.to_json
-end
-
-get 'peliculas/:identificador' do |identificador|
+get '/peliculas/:identificador' do |identificador|
   contenido = procesar_obtencion_contenido(identificador, 'peliculas')
 
   status :ok
@@ -250,7 +224,7 @@ get 'peliculas/:identificador' do |identificador|
   }.to_json
 end
 
-get 'series/:identificador' do |identificador|
+get '/series/:identificador' do |identificador|
   contenido = procesar_obtencion_contenido(identificador, 'series')
 
   status :ok
@@ -270,7 +244,7 @@ get 'series/:identificador' do |identificador|
   }.to_json
 end
 
-get 'miniseries/:identificador' do |identificador|
+get '/miniseries/:identificador' do |identificador|
   contenido = procesar_obtencion_contenido(identificador, 'miniseries')
 
   status :ok
@@ -295,8 +269,15 @@ helpers do
     validar_test_features
     contenido = sistema_fiuflix.buscar_contenido(identificador)
     responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
-
+    unless coincide_tipo_contenido?(contenido, tipo_contenido)
+      responder_error(MSJ_DE_ERROR_TIPO_INCORRECTO,
+                      STATUS_BAD_REQUEST)
+    end
     contenido
+  end
+
+  def coincide_tipo_contenido?(contenido, tipo_contenido)
+    contenido.tipo == tipo_contenido.chomp('s')
   end
 
   def pasar_a_entero(posible_entero)

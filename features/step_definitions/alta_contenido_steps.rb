@@ -63,26 +63,54 @@ def registrar_episodio_de_serie(episodio)
   expect(@response.status).to eq(201)
 end
 
-def ruta_contenido(id)
-  "/contenidos/#{ERB::Util.url_encode(id)}"
+def ruta_pelicula(id)
+  "/peliculas/#{ERB::Util.url_encode(id)}"
 end
 
-def obtener_contenido(id)
-  respuesta = Faraday.get(ruta_contenido(id))
+def ruta_serie(id)
+  "/series/#{ERB::Util.url_encode(id)}"
+end
+
+def ruta_miniserie(id)
+  "/miniseries/#{ERB::Util.url_encode(id)}"
+end
+
+def obtener_contenido(ruta_contenido)
+  respuesta = Faraday.get(ruta_contenido)
   expect(respuesta.status).to eq(200)
   JSON.parse(respuesta.body)
 end
 
+def obtener_pelicula(id_pelicula)
+  obtener_contenido(ruta_pelicula(id_pelicula))
+end
+
+def obtener_serie(id_serie)
+  obtener_contenido(ruta_serie(id_serie))
+end
+
+def obtener_miniserie(id_miniserie)
+  obtener_contenido(ruta_miniserie(id_miniserie))
+end
+
 def episodios_de(id_serie)
-  obtener_contenido(id_serie)['episodios']
+  obtener_serie(id_serie)['episodios']
 end
 
 def buscar_episodio(id_serie, id_episodio)
   episodios_de(id_serie).find { |episodio| episodio['id_episodio'] == id_episodio }
 end
 
+def buscar_episodio_miniserie(id_serie, id_episodio)
+  obtener_miniserie(id_serie)['episodios'].find do |episodio|
+    episodio['id_episodio'] == id_episodio
+  end
+end
+
 Dado('que no existe contenido registrado con identificador {string}') do |id|
-  expect(Faraday.get(ruta_contenido(id)).status).to eq(404)
+  expect(Faraday.get(ruta_pelicula(id)).status).to eq(404)
+  expect(Faraday.get(ruta_serie(id)).status).to eq(404)
+  expect(Faraday.get(ruta_miniserie(id)).status).to eq(404)
 end
 
 Dado('que existe una película registrada con identificador {string}') do |id|
@@ -250,19 +278,19 @@ end
 # rubocop:enable Metrics/ParameterLists
 Entonces('la película se registra exitosamente en el catálogo') do
   expect(@response.status).to eq(201)
-  pelicula = obtener_contenido(@pelicula[:id_pelicula])
+  pelicula = obtener_pelicula(@pelicula[:id_pelicula])
   expect(pelicula).to include('tipo' => 'pelicula', 'titulo' => @pelicula[:titulo],
                               'genero' => @pelicula[:genero], 'anio' => @pelicula[:anio])
 end
 
 Entonces('la serie {string} se registra en el catálogo') do |id_serie|
   expect(@response.status).to eq(201)
-  expect(obtener_contenido(id_serie)['tipo']).to eq('serie')
+  expect(obtener_serie(id_serie)['tipo']).to eq('serie')
 end
 
 Entonces('la miniserie {string} se registra en el catálogo') do |id_serie|
   expect(@response.status).to eq(201)
-  expect(obtener_contenido(id_serie)['tipo']).to eq('miniserie')
+  expect(obtener_miniserie(id_serie)['tipo']).to eq('miniserie')
 end
 
 Entonces(
@@ -274,7 +302,7 @@ Entonces(
 end
 
 Entonces('el episodio {string} queda asociado a la miniserie') do |id_episodio|
-  episodio = buscar_episodio(@id_serie, id_episodio)
+  episodio = buscar_episodio_miniserie(@id_serie, id_episodio)
   expect(episodio).not_to be_nil
   expect(episodio['temporada']).to be_nil
 end
@@ -298,7 +326,7 @@ end
 Entonces(
   'la serie {string} pasa a tener las temporadas {int} y {int}'
 ) do |id_serie, temporada1, temporada2|
-  expect(obtener_contenido(id_serie)['temporadas']).to eq([temporada1, temporada2])
+  expect(obtener_serie(id_serie)['temporadas']).to eq([temporada1, temporada2])
 end
 
 Entonces('la carga es rechazada') do
@@ -325,20 +353,20 @@ end
 Entonces(
   'la serie {string} conserva su título {string} y su género {string}'
 ) do |id_serie, titulo, genero|
-  expect(obtener_contenido(id_serie)).to include('titulo' => titulo, 'genero' => genero)
+  expect(obtener_serie(id_serie)).to include('titulo' => titulo, 'genero' => genero)
 end
 
 Entonces('la película {string} sigue registrada una única vez') do |id|
-  expect(obtener_contenido(id)['titulo']).to eq(PELICULA_POR_DEFECTO[:titulo])
+  expect(obtener_pelicula(id)['titulo']).to eq(PELICULA_POR_DEFECTO[:titulo])
 end
 
 Entonces(/^(?:la película|el contenido) no se registra$/) do
-  expect(Faraday.get(ruta_contenido(@id_contenido)).status).to eq(404)
+  expect(Faraday.get(ruta_pelicula(@id_contenido)).status).to eq(404)
 end
 
 Entonces('el episodio no se registra') do
-  respuesta = Faraday.get(ruta_contenido(@id_serie))
-  next if respuesta.status == 404
+  respuesta = Faraday.get(ruta_serie(@id_serie))
+  next if [404, 400].include?(respuesta.status)
 
   episodios = JSON.parse(respuesta.body)['episodios'] || []
   expect(episodios.map { |episodio| episodio['id_episodio'] }).not_to include(@id_episodio)
@@ -388,12 +416,12 @@ end
 
 Entonces('la película queda registrada con el resumen obtenido de OMDb') do
   expect(@response.status).to eq(201)
-  expect(obtener_contenido(@pelicula[:id_pelicula])['resumen']).to eq(@resumen_omdb)
+  expect(obtener_pelicula(@pelicula[:id_pelicula])['resumen']).to eq(@resumen_omdb)
 end
 
 Entonces('la serie queda registrada con el resumen obtenido de OMDb') do
   expect(@response.status).to eq(201)
-  expect(obtener_contenido(@id_serie)['resumen']).to eq(@resumen_omdb)
+  expect(obtener_serie(@id_serie)['resumen']).to eq(@resumen_omdb)
 end
 
 Entonces('el episodio muestra el resumen de la serie completa') do
@@ -402,5 +430,5 @@ end
 
 Entonces('la película se registra exitosamente sin resumen') do
   expect(@response.status).to eq(201)
-  expect(obtener_contenido(@pelicula[:id_pelicula])['resumen']).to be_nil
+  expect(obtener_pelicula(@pelicula[:id_pelicula])['resumen']).to be_nil
 end
