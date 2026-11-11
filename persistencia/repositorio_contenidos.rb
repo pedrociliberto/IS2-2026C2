@@ -26,6 +26,10 @@ class RepositorioContenidos < AbstractRepository
     !dataset.where(identificador:).empty? || @repositorio_episodios.existe?(identificador)
   end
 
+  def buscar_episodio(identificador)
+    @repositorio_episodios.buscar_por_identificador(identificador)
+  end
+
   protected
 
   def load_object(fila)
