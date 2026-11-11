@@ -11,4 +11,8 @@ class Pelicula < Contenido
 
     new(identificador, titulo, genero, anio)
   end
+
+  def es_individualmente_visualizable?
+    true
+  end
 end

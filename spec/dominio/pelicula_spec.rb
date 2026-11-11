@@ -55,4 +55,10 @@ describe 'Pelicula' do
                           RepositorioContenidosMock.new)
     end.to raise_error(AnioInvalidoError)
   end
+
+  it 'deberia ser individualmente visualizable' do
+    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    expect(pelicula.es_individualmente_visualizable?).to be true
+  end
 end
