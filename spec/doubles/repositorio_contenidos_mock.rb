@@ -12,6 +12,10 @@ class RepositorioContenidosMock
     @contenidos.find { |contenido| contenido.identificador == identificador }
   end
 
+  def buscar_contenido_o_episodio(identificador)
+    buscar_por_identificador(identificador) || buscar_episodio(identificador)
+  end
+
   def identificador_en_uso?(identificador)
     @contenidos.any? do |contenido|
       contenido.identificador == identificador || tiene_episodio?(contenido, identificador)
@@ -19,6 +23,12 @@ class RepositorioContenidosMock
   end
 
   private
+
+  def buscar_episodio(identificador)
+    episodios = @contenidos.select { |contenido| contenido.respond_to?(:episodios) }
+                           .flat_map(&:episodios)
+    episodios.find { |episodio| episodio.identificador == identificador }
+  end
 
   def tiene_episodio?(contenido, identificador)
     contenido.respond_to?(:episodios) &&

@@ -2,6 +2,8 @@ require_relative '../../dominio/visualizacion'
 require_relative '../../dominio/usuario'
 require_relative '../../dominio/chat'
 require_relative '../../dominio/contenido/pelicula'
+require_relative '../../dominio/contenido/contenido_episodico/serie'
+require_relative '../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../doubles/repositorio_chats_mock'
 require_relative '../doubles/repositorio_usuarios_mock'
 require_relative '../doubles/repositorio_contenidos_mock'
@@ -9,6 +11,8 @@ require_relative '../doubles/repositorio_contenidos_mock'
 describe 'Visualizacion' do
   let(:usuario) { Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez') }
   let(:pelicula) { Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010) }
+  let(:repositorio_usuarios) { RepositorioUsuariosMock.new(RepositorioChatsMock.new) }
+  let(:repositorio_contenidos) { RepositorioContenidosMock.new }
 
   it 'deberia crearse con el usuario y el contenido que vio' do
     visualizacion = Visualizacion.new(usuario, pelicula)
@@ -17,8 +21,6 @@ describe 'Visualizacion' do
   end
 
   it 'deberia crearse para el mail de un usuario y el identificador de un contenido' do
-    repositorio_usuarios = RepositorioUsuariosMock.new(RepositorioChatsMock.new)
-    repositorio_contenidos = RepositorioContenidosMock.new
     repositorio_usuarios.save(usuario)
     repositorio_contenidos.save(pelicula)
 
@@ -26,5 +28,18 @@ describe 'Visualizacion' do
                                              repositorio_usuarios, repositorio_contenidos)
 
     expect(visualizacion).to have_attributes(usuario:, contenido: pelicula)
+  end
+
+  it 'deberia crearse para el identificador de un capítulo' do
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(episodio)
+    repositorio_usuarios.save(usuario)
+    repositorio_contenidos.save(serie)
+
+    visualizacion = Visualizacion.crear_para('juan@mail.com', 'EP003',
+                                             repositorio_usuarios, repositorio_contenidos)
+
+    expect(visualizacion.contenido).to eq(episodio)
   end
 end

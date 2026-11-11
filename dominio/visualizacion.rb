@@ -4,7 +4,7 @@ class Visualizacion
 
   def self.crear_para(email, id_contenido, repositorio_usuarios, repositorio_contenidos)
     usuario = repositorio_usuarios.buscar_por_email(email)
-    contenido = repositorio_contenidos.buscar_por_identificador(id_contenido)
+    contenido = repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
     new(usuario, contenido)
   end
 
