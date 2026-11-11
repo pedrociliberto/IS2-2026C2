@@ -99,6 +99,7 @@ end
 
 get '/usuarios' do
   logger.debug("GET /usuarios: #{@params}")
+  validar_test_features
   usuarios = sistema_fiuflix.usuarios
   respuesta = []
   usuarios.map { |u| respuesta << { email: u.email, id: u.id } }
