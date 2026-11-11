@@ -63,6 +63,7 @@ describe 'Visualizacion' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
     expect do
       Visualizacion.new(usuario, serie)
-    end.to raise_error(DebeSerEpisodioError, 'Debe ser un episodio de serie o miniserie')
+    end.to raise_error(DebeSerEpisodioError,
+                       'Se debe notificar un capítulo, no una serie o miniserie completa')
   end
 end

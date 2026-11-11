@@ -12,6 +12,6 @@ end
 
 class DebeSerEpisodioError < ContenidoInvalidoError
   def initialize
-    super('Debe ser un episodio de serie o miniserie')
+    super('Se debe notificar un capítulo, no una serie o miniserie completa')
   end
 end

@@ -48,7 +48,6 @@ Característica: US 2 - Registro de visualización de contenido por usuario
         | PELI999      |
         | CAP999       |
 
-    @wip
     Esquema del escenario: AC6 - Falla el registro si el contenido es una serie o miniserie completa
       Cuando Netflix notifica que "juan@mail.com" vio el contenido "<id_contenido>"
       Entonces el registro falla indicando que se debe notificar un capítulo

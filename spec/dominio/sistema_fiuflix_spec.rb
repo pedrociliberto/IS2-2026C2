@@ -371,6 +371,7 @@ describe 'SistemaFiuFlix' do
     sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
     expect do
       sistema.registrar_visualizacion('juan@mail.com', 'SER001')
-    end.to raise_error(DebeSerEpisodioError, 'Debe ser un episodio de serie o miniserie')
+    end.to raise_error(DebeSerEpisodioError,
+                       'Se debe notificar un capítulo, no una serie o miniserie completa')
   end
 end
