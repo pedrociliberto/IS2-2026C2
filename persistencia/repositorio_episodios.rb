@@ -18,6 +18,13 @@ class RepositorioEpisodios < AbstractRepository
     !dataset.where(identificador:).empty?
   end
 
+  def buscar_por_identificador(identificador)
+    fila = dataset.where(identificador:).first
+    return nil if fila.nil?
+
+    load_object(fila)
+  end
+
   protected
 
   def load_object(fila)
