@@ -13,7 +13,6 @@ Característica: US 2 - Registro de visualización de contenido por usuario
 
   Regla: Se registran visualizaciones de películas y de capítulos de series y miniseries, y pasan a formar parte del historial del usuario
 
-    @wip
     Escenario: AC1 - Registro exitoso de visualización de una película
       Cuando Netflix notifica que "juan@mail.com" vio el contenido "PELI001"
       Entonces la visualización se registra exitosamente

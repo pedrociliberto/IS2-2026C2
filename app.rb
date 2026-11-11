@@ -239,6 +239,25 @@ get '/miniseries/:identificador' do |identificador|
   }.to_json
 end
 
+post '/visualizaciones' do
+  logger.debug("POST /visualizaciones: #{@params}")
+  sistema_fiuflix.registrar_visualizacion(@params[:email], @params[:id_contenido])
+
+  status STATUS_CREATED
+  { email: @params[:email], id_contenido: @params[:id_contenido] }.to_json
+end
+
+get '/visualizaciones' do
+  logger.debug("GET /visualizaciones: #{params}")
+  validar_test_features
+  visualizaciones = sistema_fiuflix.visualizaciones_de(params[:email])
+
+  status :ok
+  visualizaciones.map do |visualizacion|
+    { email: visualizacion.usuario.email, id_contenido: visualizacion.contenido.identificador }
+  end.to_json
+end
+
 helpers do
   def procesar_lote
     total_esperado = @params[:total]
