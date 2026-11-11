@@ -358,4 +358,11 @@ describe 'SistemaFiuFlix' do
     expect(vistos.map { |visualizacion| visualizacion.usuario.email })
       .to eq(['juan@mail.com', 'ana@mail.com'])
   end
+
+  xit 'deberia rechazar el registro de visualización si el contenido no existe' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    expect do
+      sistema.registrar_visualizacion('juan@mail.com', 'PELI999')
+    end.to raise_error(ContenidoNoExisteError)
+  end
 end

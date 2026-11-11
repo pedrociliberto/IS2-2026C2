@@ -42,3 +42,9 @@ class AnioInvalidoError < ContenidoInvalidoError
     super('El año no es válido')
   end
 end
+
+class ContenidoNoExisteError < ContenidoInvalidoError
+  def initialize
+    super('El contenido no existe')
+  end
+end
