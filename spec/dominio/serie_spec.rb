@@ -104,4 +104,10 @@ describe 'Serie' do
       serie.agregar_episodio(episodio_sin_temporada)
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
+
+  it 'no deberia ser individualmente visualizable' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+
+    expect(serie.es_individualmente_visualizable?).to be false
+  end
 end

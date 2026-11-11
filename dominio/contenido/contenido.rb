@@ -3,6 +3,7 @@ class Contenido
   attr_accessor :id, :id_externo, :resumen
 
   IDENTIFICADOR_VALIDO_REGEX = /\A[A-Za-z0-9]+\z/
+  MSJ_RESPONSABILIDAD_DE_SUBCLASE = 'Debe ser implementado por las subclases'.freeze
 
   def initialize(identificador, titulo, genero, anio)
     validar_campos(identificador, titulo, genero, anio)
@@ -25,6 +26,10 @@ class Contenido
 
     @id_externo = id_externo
     @resumen = conector_catalogo.resumen_de(id_externo)
+  end
+
+  def es_individualmente_visualizable?
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end
 
   private

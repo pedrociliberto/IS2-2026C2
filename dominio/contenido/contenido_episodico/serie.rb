@@ -11,4 +11,8 @@ class Serie < ContenidoEpisodico
   def temporadas
     episodios.map(&:temporada).uniq.sort
   end
+
+  def es_individualmente_visualizable?
+    false
+  end
 end
