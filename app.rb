@@ -161,33 +161,6 @@ get '/usuarios/:chat_id/chat' do |chat_id|
   { chat_id: chat.chat_id, estado: chat.estado }.to_json
 end
 
-def procesar_lote
-  total_esperado = @params[:total]
-  items = @params[:contenidos] || []
-  errores = []
-  exitosos = 0
-
-  items.each do |item|
-    yield item
-    exitosos += 1
-  rescue StandardError => e
-    errores << e.message
-  end
-
-  if errores.empty? && exitosos == total_esperado
-    status STATUS_CREATED
-    { procesados: exitosos, total: total_esperado }.to_json
-  else
-    status STATUS_BAD_REQUEST
-    {
-      error: errores.first || MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE,
-      errores: errores,
-      procesados: exitosos,
-      total: total_esperado
-    }.to_json
-  end
-end
-
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   procesar_lote do |item|
@@ -262,8 +235,34 @@ get '/miniseries/:identificador' do |identificador|
   }.to_json
 end
 
-# rubocop:disable Metrics/BlockLength
 helpers do
+  def procesar_lote
+    total_esperado = @params[:total]
+    items = @params[:contenidos] || []
+    errores = []
+    exitosos = 0
+
+    items.each do |item|
+      yield item
+      exitosos += 1
+    rescue StandardError => e
+      errores << e.message
+    end
+
+    if errores.empty? && exitosos == total_esperado
+      status STATUS_CREATED
+      { procesados: exitosos, total: total_esperado }.to_json
+    else
+      status STATUS_BAD_REQUEST
+      {
+        error: errores.first || MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE,
+        errores: errores,
+        procesados: exitosos,
+        total: total_esperado
+      }.to_json
+    end
+  end
+
   def procesar_obtencion_contenido(identificador, tipo_contenido)
     logger.debug("GET /#{tipo_contenido}/#{identificador}: #{@params}")
     validar_test_features
@@ -306,4 +305,3 @@ helpers do
                       item[:nombre_capitulo], item[:temporada])
   end
 end
-# rubocop:enable Metrics/BlockLength

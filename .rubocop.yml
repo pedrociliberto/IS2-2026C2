@@ -6,7 +6,7 @@ AllCops:
 Metrics/MethodLength:
   Max: 30
 Metrics/BlockLength:
-  AllowedMethods: ['controllers', 'describe', 'context']
+  AllowedMethods: ['controllers', 'describe', 'context', 'helpers']
 Layout/LineLength:
   Max: 100
   AllowedPatterns: ['(When|Given|Then)', '(get|post|put)']
