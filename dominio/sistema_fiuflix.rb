@@ -1,4 +1,5 @@
 require_relative 'errores/errores_contenido'
+require_relative '../spec/doubles/conector_telegram_mock'
 
 class SistemaFiuFlix
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos,
@@ -8,6 +9,7 @@ class SistemaFiuFlix
     @repositorio_contenidos = repositorio_contenidos
     @conector_catalogo = conector_catalogo
     @repositorio_visualizaciones = repositorio_visualizaciones
+    @conector_telegram = ConectorTelegramMock.new
   end
 
   def registrar_visualizacion(email, id_contenido)
