@@ -4,24 +4,18 @@ require_relative '../../dominio/usuario'
 
 describe 'RepositorioUsuarios', :integration do
   let(:chat) { Chat.new(123) }
+  let(:usuario) { Usuario.new('juan.perez@gmail.com', chat, 'Juan', 'Perez') }
 
-  it 'se crea un usuario con chat y email' do
-    juan = Usuario.new('juan@test.com', chat, 'Juan', 'Perez')
-
-    expect(juan.email).to eq('juan@test.com')
-    expect(juan.chat).to eq(chat)
+  it 'se crea un usuario con nombre, apellido, chat y email' do
+    expect(usuario.nombre).to eq('Juan')
+    expect(usuario.apellido).to eq('Perez')
+    expect(usuario.email).to eq('juan.perez@gmail.com')
+    expect(usuario.chat).to eq(chat)
   end
 
   it 'no deberia poder crearse sin chat' do
     expect { Usuario.new('juan@test.com', nil, 'Juan', 'Perez') }
       .to raise_error(UsuarioSinChatError)
-  end
-
-  it 'deberia crearse con nombre y apellido' do
-    usuario = Usuario.new('juan@test.com', chat, 'Juan', 'Perez')
-
-    expect(usuario.nombre).to eq('Juan')
-    expect(usuario.apellido).to eq('Perez')
   end
 
   it 'deberia fallar creación cuando el email no tiene arroba' do
@@ -91,5 +85,10 @@ describe 'RepositorioUsuarios', :integration do
     expect do
       Usuario.crear_para('JUAN.PEREZ@GMAIL.COM', chat, 'Juan', 'Perez', repositorio_usuarios)
     end.to raise_error('El correo electrónico ya está registrado')
+  end
+
+  it 'deberia actualizar su estado' do
+    usuario.actualizar_estado(:calificando)
+    expect(usuario.estado).to eq(:calificando)
   end
 end

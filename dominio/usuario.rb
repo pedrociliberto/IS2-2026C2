@@ -18,6 +18,14 @@ class Usuario
     @apellido = apellido
   end
 
+  def actualizar_estado(nuevo_estado)
+    @chat.actualizar_estado(nuevo_estado)
+  end
+
+  def estado
+    @chat.estado
+  end
+
   class << self
     def crear_para(email, chat, nombre, apellido, repositorio_usuarios)
       validar_unicidad_email(email, repositorio_usuarios)

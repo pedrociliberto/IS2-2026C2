@@ -6,8 +6,8 @@ class SolicitudCalificacion
     @contenido = contenido
   end
 
-  def enviar_notificacion(conector)
+  def enviar_notificacion(_conector)
     # conector.enviar_solicitud_de_calificacion(@usuario)
-    # @usuario.cambiar_estado_a_calificando
+    @usuario.actualizar_estado(:calificando)
   end
 end
