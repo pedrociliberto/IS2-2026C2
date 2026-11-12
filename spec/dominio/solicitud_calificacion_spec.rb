@@ -11,4 +11,15 @@ describe 'SolicitudCalificacion' do
 
     expect(solicitud).to have_attributes(usuario:, contenido: pelicula)
   end
+
+  xit 'deberia enviar la notificacion de solicitud de calificacion' do
+    conector_mock = double('ConectorTelegram')
+    solicitud = SolicitudCalificacion.new(usuario, pelicula)
+
+    expect(conector_mock).to receive(:enviar_solicitud_de_calificacion).with(usuario)
+    expect(usuario).to receive(:cambiar_estado_a_calificando)
+
+    solicitud.enviar_notificacion(conector_mock)
+    expect(usuario.chat.estado).to eq(:calificando)
+  end
 end
