@@ -14,6 +14,10 @@ class SistemaFiuFlix
     usuario = @repositorio_usuarios.buscar_por_email(email)
     contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
     visualizacion = Visualizacion.new(usuario, contenido)
+    # solicitud_calificacion = SolicitudCalificacion.new(usuario, contenido)
+    # Lo siguiente, intermanete debe modificar el estado del usuario a :calificando:
+    # solicitud_calificacion.enviar_notificacion(@conector_telegram)
+    # @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
     @repositorio_visualizaciones.save(visualizacion)
   end
 
