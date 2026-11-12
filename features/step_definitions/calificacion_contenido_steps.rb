@@ -15,14 +15,19 @@ def calificar_contenido(email, id_contenido, puntaje)
 end
 
 def calificacion_de(email, id_contenido)
-  ruta = "/calificaciones?email=#{ERB::Util.url_encode(email)}&id_contenido=#{ERB::Util.url_encode(id_contenido)}"
+  email = ERB::Util.url_encode(email)
+  id_contenido = ERB::Util.url_encode(id_contenido)
+  ruta = "/calificaciones?email=#{email}&id_contenido=#{id_contenido}"
   respuesta = Faraday.get(ruta, nil, HEADERS_JSON)
   return nil unless respuesta.status == 200
 
   JSON.parse(respuesta.body)['puntaje']
 end
 
-Dado('que existe el capítulo {string} número {int} de la temporada {int} de la serie {string} con identificador {string}') do |id_capitulo, numero, temporada, titulo, id_serie|
+Dado(
+  'que existe el capítulo {string} número {int} de la temporada {int} ' \
+  'de la serie {string} con identificador {string}'
+) do |id_capitulo, numero, temporada, titulo, id_serie|
   episodio = SERIE_POR_DEFECTO.merge(id_serie:, id_episodio: id_capitulo,
                                      numero_episodio: numero, temporada:, titulo_serie: titulo)
   registrar_episodio_de_serie(episodio)
@@ -58,7 +63,8 @@ Entonces('se le solicita a {string} que califique el contenido {string}') do |em
   expect(cuerpo['pendiente_actual']).to eq(id_contenido)
 end
 
-Entonces('no se le solicita a {string} que califique el contenido {string}') do |email, id_contenido|
+Entonces('no se le solicita a {string} que califique ' \
+         'el contenido {string}') do |email, id_contenido|
   respuesta = Faraday.get("/usuarios/pendientes_calificacion?email=#{ERB::Util.url_encode(email)}", nil, HEADERS_JSON)
   if respuesta.status == 200
     cuerpo = JSON.parse(respuesta.body)

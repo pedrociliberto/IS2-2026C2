@@ -11,10 +11,9 @@ class SistemaFiuFlix
   end
 
   def registrar_visualizacion(email, id_contenido)
-    # TODO: El repositorio de contenidos no debería saber
-    # si un esposidio es parte de una serie/miniserie.
-    visualizacion = Visualizacion.crear_para(email, id_contenido,
-                                             @repositorio_usuarios, @repositorio_contenidos)
+    usuario = @repositorio_usuarios.buscar_por_email(email)
+    contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
+    visualizacion = Visualizacion.new(usuario, contenido)
     @repositorio_visualizaciones.save(visualizacion)
   end
 

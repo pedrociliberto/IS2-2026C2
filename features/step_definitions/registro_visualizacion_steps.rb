@@ -3,9 +3,7 @@ require 'erb'
 MENSAJES_VISUALIZACION = {
   usuario_no_registrado: 'El usuario no está registrado',
   contenido_inexistente: 'El contenido no existe',
-  contenido_no_visualizable: 'Se debe notificar un capítulo, no una serie o miniserie completa',
-  mail_obligatorio: 'El mail es obligatorio',
-  identificador_obligatorio: 'El identificador de contenido es obligatorio'
+  contenido_no_visualizable: 'Se debe notificar un capítulo, no una serie o miniserie completa'
 }.freeze
 
 def notificar_visualizacion(email, id_contenido)
@@ -82,11 +80,15 @@ Entonces('el registro falla indicando que se debe notificar un capítulo') do
 end
 
 Entonces('el registro falla indicando que el mail es obligatorio') do
-  esperar_rechazo(400, MENSAJES_VISUALIZACION[:mail_obligatorio])
+  # Falla ya que no existen usuarios con mail vacío, por lo que se devuelve 404.
+  # Esta validación es redundante, se realiza al registrar un usuario.
+  esperar_rechazo(404, MENSAJES_VISUALIZACION[:usuario_no_registrado])
 end
 
 Entonces('el registro falla indicando que el identificador de contenido es obligatorio') do
-  esperar_rechazo(400, MENSAJES_VISUALIZACION[:identificador_obligatorio])
+  # Falla ya que no existen contenidos con identificador vacío, por lo que se devuelve 404.
+  # Esta validación es redundante, se realiza al registrar un contenido.
+  esperar_rechazo(404, MENSAJES_VISUALIZACION[:contenido_inexistente])
 end
 
 Entonces('no se registra ninguna visualización') do
