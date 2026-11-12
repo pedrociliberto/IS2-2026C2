@@ -2,6 +2,7 @@ require 'faraday'
 require 'semantic_logger'
 
 URL_BASE_API = ENV['URL_BASE_API'].freeze
+API_KEY_API  = ENV['API_KEY_API'].freeze
 OK_STATUS = 200
 
 class ConectorApi
@@ -19,6 +20,7 @@ class ConectorApi
 
   def initialize(url_base = URL_BASE_API)
     @cliente = Faraday.new(url: url_base) do |f|
+      f.headers['X-API-KEY'] = API_KEY_API
       f.request :json
       f.response :json
       f.adapter Faraday.default_adapter
