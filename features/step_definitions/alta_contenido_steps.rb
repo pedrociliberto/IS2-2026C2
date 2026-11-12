@@ -1,6 +1,6 @@
 require 'erb'
 
-HEADERS_JSON = { 'Content-Type' => 'application/json' }.freeze
+HEADERS_JSON = { 'Content-Type' => 'application/json', 'X-API-KEY' => API_KEY_VALIDA }.freeze
 
 PELICULA_POR_DEFECTO = {
   id_pelicula: 'PELI001', titulo: 'Inception', genero: 'Ciencia ficción', anio: 2010

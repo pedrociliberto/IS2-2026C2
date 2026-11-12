@@ -54,6 +54,7 @@
             "get": {
                 "summary": "Obtener versión del servicio",
                 "tags": ["sistema"],
+                "security": [],
                 "responses": {
                     "200": {
                         "description": "Versión y equipo",
@@ -1107,9 +1108,20 @@
             }
         },
         "requestBodies": {},
-        "securitySchemes": {},
+        "securitySchemes": {
+            "ApiKeyAuth": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "X-API-KEY",
+                "description": "API Key para autenticación en la API"
+            }
+        },
         "links": {},
         "callbacks": {}
     },
-    "security": []
+    "security": [
+        {
+            "ApiKeyAuth": []
+        }
+    ]
 }

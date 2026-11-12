@@ -17,6 +17,10 @@ MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO = 'contenido no encontrado'.freeze
 MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE = 'No se pudo procesar el lote completo de contenidos'.freeze
 MSJ_DE_ERROR_TIPO_INCORRECTO = 'El tipo de contenido no coincide con la ruta utilizada'.freeze
 
+HEADER_API_KEY = 'HTTP_X_API_KEY'.freeze
+RUTAS_PUBLICAS = ['/swagger', '/openapi.json', '/version'].freeze
+API_KEY_VALIDA = ENV['API_KEY'].freeze
+
 STATUS_CREATED = 201
 STATUS_BAD_REQUEST = 400
 STATUS_NOT_FOUND = 404
@@ -49,11 +53,13 @@ end
 def habilitar_cors(response)
   response.headers['Access-Control-Allow-Origin'] = '*'
   response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, PATCH, DELETE, OPTIONS'
-  response.headers['Access-Control-Allow-Headers'] = 'Origin, Content-Type, Accept, Authorization'
+  response.headers['Access-Control-Allow-Headers'] =
+    'Origin, Content-Type, Accept, Authorization, X-API-KEY'
 end
 
 before do
   habilitar_cors(response)
+  validar_autorizacion
 
   if !request.body.nil? && request.body.size.positive?
     request.body.rewind
@@ -316,6 +322,21 @@ helpers do
     Integer(posible_entero)
   rescue TypeError, ArgumentError
     responder_error(MSJ_DE_ERROR_CHAT_ID_INVALIDO, STATUS_BAD_REQUEST)
+  end
+
+  def validar_autorizacion
+    return if settings.environment == :test
+    return if request.request_method == 'OPTIONS'
+
+    ruta = request.path_info.chomp('/')
+    return if RUTAS_PUBLICAS.include?(ruta.empty? ? '/' : ruta)
+    return if coincide_api_key?(request.env[HEADER_API_KEY])
+
+    halt STATUS_FORBIDDEN
+  end
+
+  def coincide_api_key?(api_key)
+    api_key == API_KEY_VALIDA
   end
 
   def validar_test_features
