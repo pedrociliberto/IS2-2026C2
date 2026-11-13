@@ -58,7 +58,7 @@ Característica: US 9 - Calificación de contenido visualizado
       Y la calificación de "juan@mail.com" para "CAP002" es 2
 
   Regla: Un contenido ya calificado se puede volver a calificar
-    @wip
+
     Escenario: CC6 - Se solicita calificar un contenido ya calificado al volver a verlo
       Dado que "juan@mail.com" vio el contenido "PELI001"
       Y calificó el contenido "PELI001" con 4
