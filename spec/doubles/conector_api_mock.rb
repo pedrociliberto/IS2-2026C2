@@ -1,6 +1,8 @@
 class ConectorApiMock
   EMAIL_VALIDO_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
+  attr_reader :calificaciones
+
   def initialize
     @usuarios = {}
     @datos_usuario = {}

@@ -109,4 +109,19 @@ describe 'SistemaFiuFlix' do
       sistema_fiuflix.manejar_mensaje(1, 'Hola, ¿cómo estás?')
     end.to raise_error(NoHayProcesamientoParaEstadoError)
   end
+
+  it 'deberia procesar la calificacion de un contenido y devolver el mensaje de confirmacion' do
+    procesar_registro
+    mensaje_yield = nil
+
+    respuesta = sistema_fiuflix.procesar_calificacion(1, 'calificar:PELI001:5') do |msg|
+      mensaje_yield = msg
+    end
+
+    esperado = GeneradorMensajes.generar_mensaje_confirmacion_calificacion(5)
+    expect(respuesta).to eq(esperado)
+    expect(mensaje_yield).to eq(esperado)
+    expect(sistema_fiuflix.instance_variable_get(:@conector_api).calificaciones)
+      .to include({ email: 'usuario@ejemplo.com', id_contenido: 'PELI001', puntaje: 5 })
+  end
 end
