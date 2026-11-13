@@ -10,6 +10,9 @@ services:
       - 3000
     volumes:
         - .:/app
+    env_file:
+        - path: .env
+          required: false
     environment:
         APP_MODE: "test"
         PORT: 3000
