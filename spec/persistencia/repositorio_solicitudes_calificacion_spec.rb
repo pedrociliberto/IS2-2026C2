@@ -46,4 +46,21 @@ describe 'RepositorioSolicitudesCalificacion', :integration do
   it 'deberia devolver una lista vacía si no hay usuario' do
     expect(repositorio.recuperar_por_usuario_en_orden_de_creacion(nil)).to eq([])
   end
+
+  it 'deberia recuperar la solicitud de un usuario para un contenido y poder eliminarla' do
+    repositorio.save(SolicitudCalificacion.new(usuario, pelicula))
+    repositorio.save(SolicitudCalificacion.new(usuario, otra_pelicula))
+
+    solicitud = repositorio.buscar_por_usuario_y_contenido(usuario, 'PELI001')
+    expect(solicitud.contenido.identificador).to eq('PELI001')
+
+    repositorio.destroy(solicitud)
+
+    solicitudes = repositorio.recuperar_por_usuario_en_orden_de_creacion(usuario)
+    expect(solicitudes.map { |pendiente| pendiente.contenido.identificador }).to eq(%w[PELI002])
+  end
+
+  it 'deberia devolver nil si el usuario no tiene solicitud para el contenido' do
+    expect(repositorio.buscar_por_usuario_y_contenido(usuario, 'PELI001')).to be_nil
+  end
 end

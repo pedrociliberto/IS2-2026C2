@@ -16,6 +16,13 @@ class RepositorioSolicitudesCalificacion < AbstractRepository
     load_collection(dataset.where(usuario_id: usuario.id).order(:id).all)
   end
 
+  def buscar_por_usuario_y_contenido(usuario, id_contenido)
+    fila = dataset.where(usuario_id: usuario.id, id_contenido:).first
+    return nil if fila.nil?
+
+    load_object(fila)
+  end
+
   protected
 
   def load_object(fila)
