@@ -122,8 +122,11 @@ def procesar_mensaje_de_registro(token)
 end
 
 describe 'BotClient' do
+  let(:conector_api) { ConectorApiMock.new }
+  let(:proveedor_ia) { ProveedorIAMock.new }
+
   before(:each) do
-    Routes.sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIAMock.new)
+    Routes.sistema_fiuflix = SistemaFiuFlix.new(conector_api, proveedor_ia)
   end
 
   it 'should get a /version message and respond with current version' do
@@ -302,6 +305,18 @@ describe 'BotClient' do
 
     app = BotClient.new(token)
 
+    app.run_once
+  end
+
+  it 'no deberia responder nada si el usuario está en estado calificando' do
+    token = 'fake_token'
+
+    conector_api.guardar_usuario(Usuario.new(141_733_544, :calificando))
+    when_i_send_text(token, 'Hola, buenas tardes')
+
+    expect(WebMock).not_to have_requested(:post, "https://api.telegram.org/bot#{token}/sendMessage")
+
+    app = BotClient.new(token)
     app.run_once
   end
 end

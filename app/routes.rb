@@ -4,9 +4,12 @@ require "#{File.dirname(__FILE__)}/tv/series"
 require "#{File.dirname(__FILE__)}/../dominio/sistema_fiuflix"
 require "#{File.dirname(__FILE__)}/../dominio/proveedor_ia"
 require "#{File.dirname(__FILE__)}/../dominio/conector_api"
+require "#{File.dirname(__FILE__)}/../dominio/errores/errores_sistema_fiuflix"
+require 'semantic_logger'
 
 class Routes
   include Routing
+  include SemanticLogger::Loggable
 
   class << self
     attr_accessor :sistema_fiuflix
@@ -65,5 +68,7 @@ class Routes
   default do |bot, message|
     respuesta = @sistema_fiuflix.manejar_mensaje(message.chat.id, message.text)
     bot.api.send_message(chat_id: message.chat.id, text: respuesta.strip)
+  rescue NoHayProcesamientoParaEstadoError
+    logger.info('No hay un procesamiento por parte del bot para el usuario en su estado actual.')
   end
 end
