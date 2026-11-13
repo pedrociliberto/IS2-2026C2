@@ -12,4 +12,12 @@ describe 'Calificacion' do
 
     expect(calificacion).to have_attributes(usuario:, contenido: pelicula, puntaje: 4)
   end
+
+  it 'deberia rechazar un puntaje fuera del rango del 1 al 5' do
+    [0, 6].each do |puntaje|
+      expect do
+        Calificacion.new(usuario, pelicula, puntaje)
+      end.to raise_error(PuntajeInvalidoError, 'La calificación debe ser un puntaje del 1 al 5')
+    end
+  end
 end
