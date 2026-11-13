@@ -286,7 +286,7 @@ post '/calificaciones' do
   status STATUS_CREATED
   { email: @params[:email], id_contenido: @params[:id_contenido],
     puntaje: @params[:puntaje] }.to_json
-rescue PuntajeInvalidoError => e
+rescue PuntajeInvalidoError, NoCalificableError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
 end
 

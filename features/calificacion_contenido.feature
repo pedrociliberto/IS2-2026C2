@@ -79,17 +79,17 @@ Característica: US 9 - Calificación de contenido visualizado
       Entonces no se le solicita a "juan@mail.com" que califique el contenido "PELI001"
 
   Regla: En series y miniseries se califica cada episodio/capítulo, no la serie ni la miniserie completa
-    @wip
+
     Esquema del escenario: CC7 - Error al intentar calificar una serie o miniserie por su identificador
-      Dado que "juan@mail.com" vio el contenido "<id_contenido>"
+      Dado que "juan@mail.com" vio el contenido "<id_capitulo>"
       Cuando "juan@mail.com" califica el contenido "<id_contenido>" con 5
       Entonces la calificación es rechazada
       Y la calificación no se registra
 
       Ejemplos:
-        | id_contenido |
-        | SERIE001     |
-        | MINI001      |
+        | id_capitulo | id_contenido |
+        | CAP001      | SERIE001     |
+        | CAP101      | MINI001      |
 
   Regla: Para calificar, el usuario y el contenido deben existir en el sistema
     @wip
