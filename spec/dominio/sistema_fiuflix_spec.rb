@@ -422,4 +422,18 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema.calificacion_de('juan@mail.com', 'PELI001').puntaje).to eq(4)
   end
+
+  it 'deberia rechazar la calificacion de un usuario no registrado' do
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    expect do
+      sistema.calificar('franco@gmail.com', 'PELI001', 5)
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
+
+  it 'deberia rechazar buscar la calificacion de un usuario no registrado' do
+    expect do
+      sistema.calificacion_de('jesus@mail.com', 'PELI001')
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
 end

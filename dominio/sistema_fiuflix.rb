@@ -26,12 +26,16 @@ class SistemaFiuFlix
 
   def calificar(email, id_contenido, puntaje)
     usuario = @repositorio_usuarios.buscar_por_email(email)
+    raise UsuarioNoRegistradoError if usuario.nil?
+
     contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
     @repositorio_calificaciones.save(Calificacion.new(usuario, contenido, puntaje))
   end
 
   def calificacion_de(email, id_contenido)
     usuario = @repositorio_usuarios.buscar_por_email(email)
+    raise UsuarioNoRegistradoError if usuario.nil?
+
     @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
   end
 
