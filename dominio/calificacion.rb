@@ -15,6 +15,11 @@ class Calificacion
     @puntaje = puntaje
   end
 
+  def cambiar_puntaje(puntaje)
+    validar_puntaje(puntaje)
+    @puntaje = puntaje
+  end
+
   private
 
   def validar_contenido(contenido)

@@ -29,7 +29,13 @@ class SistemaFiuFlix
     contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
     raise ContenidoNoExisteError if contenido.nil?
 
-    @repositorio_calificaciones.save(Calificacion.new(usuario, contenido, puntaje))
+    calificacion = @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
+    if calificacion.nil?
+      calificacion = Calificacion.new(usuario, contenido, puntaje)
+    else
+      calificacion.cambiar_puntaje(puntaje)
+    end
+    @repositorio_calificaciones.save(calificacion)
   end
 
   def calificacion_de(email, id_contenido)

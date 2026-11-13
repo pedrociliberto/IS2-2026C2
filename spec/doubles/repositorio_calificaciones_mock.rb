@@ -4,7 +4,7 @@ class RepositorioCalificacionesMock
   end
 
   def save(calificacion)
-    @calificaciones << calificacion
+    @calificaciones << calificacion unless @calificaciones.include?(calificacion)
     calificacion
   end
 

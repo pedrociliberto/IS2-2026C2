@@ -465,4 +465,14 @@ describe 'SistemaFiuFlix' do
 
     expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(2)
   end
+
+  it 'deberia reemplazar la calificacion anterior al volver a calificar un contenido' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.calificar('juan@mail.com', 'PELI001', 4)
+
+    sistema.calificar('juan@mail.com', 'PELI001', 2)
+
+    expect(sistema.calificacion_de('juan@mail.com', 'PELI001').puntaje).to eq(2)
+  end
 end
