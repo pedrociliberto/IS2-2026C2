@@ -38,6 +38,13 @@ class SistemaFiuFlix
     @repositorio_calificaciones.save(calificacion)
   end
 
+  def calificaciones_de(email)
+    usuario = @repositorio_usuarios.buscar_por_email(email)
+    raise UsuarioNoRegistradoError if usuario.nil?
+
+    @repositorio_calificaciones.buscar_por_usuario(usuario)
+  end
+
   def calificacion_de(email, id_contenido)
     usuario = @repositorio_usuarios.buscar_por_email(email)
     raise UsuarioNoRegistradoError if usuario.nil?

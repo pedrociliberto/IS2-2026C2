@@ -475,4 +475,15 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema.calificacion_de('juan@mail.com', 'PELI001').puntaje).to eq(2)
   end
+
+  it 'deberia devolver una unica calificacion por contenido al volver a calificarlo' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.calificar('juan@mail.com', 'PELI001', 4)
+
+    sistema.calificar('juan@mail.com', 'PELI001', 2)
+
+    calificaciones = sistema.calificaciones_de('juan@mail.com')
+    expect(calificaciones.map(&:puntaje)).to eq([2])
+  end
 end
