@@ -288,7 +288,7 @@ post '/calificaciones' do
     puntaje: @params[:puntaje] }.to_json
 rescue PuntajeInvalidoError, NoCalificableError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
-rescue UsuarioNoRegistradoError => e
+rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 
@@ -301,7 +301,7 @@ get '/calificaciones' do
   status :ok
   { email: calificacion.usuario.email, id_contenido: calificacion.contenido.identificador,
     puntaje: calificacion.puntaje }.to_json
-rescue UsuarioNoRegistradoError => e
+rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 

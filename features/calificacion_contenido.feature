@@ -98,7 +98,7 @@ Característica: US 9 - Calificación de contenido visualizado
       Cuando "jesus@mail.com" califica el contenido "PELI001" con 5
       Entonces la calificación es rechazada
       Y la calificación no se registra
-    @wip
+
     Escenario: CC9 - Error al intentar calificar un contenido inexistente
       Dado que no existe contenido registrado con identificador "CONT999"
       Cuando "juan@mail.com" califica el contenido "CONT999" con 5
