@@ -56,7 +56,7 @@ Característica: US 9 - Calificación de contenido visualizado
         | puntaje |
         | 0       |
         | 6       |
-    @wip
+
     Esquema del escenario: CC5 - Error al intentar calificar con un valor que no es un número
       Dado que "juan@mail.com" vio el contenido "PELI001"
       Cuando "juan@mail.com" califica el contenido "PELI001" con "<puntaje>"
