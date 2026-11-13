@@ -49,7 +49,8 @@ configure do
                                            settings.repositorio_contenidos,
                                            settings.conector_catalogo,
                                            settings.repositorio_visualizaciones,
-                                           settings.conector_telegram)
+                                           settings.conector_telegram,
+                                           nil)
   customer_logger.info('Iniciando sistema...')
 end
 

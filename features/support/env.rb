@@ -32,7 +32,8 @@ def usar_conectores_mock
                                                                 settings.repositorio_contenidos,
                                                                 conector_catalogo,
                                                                 settings.repositorio_visualizaciones,
-                                                                conector_telegram)
+                                                                conector_telegram,
+                                                                nil)
 end
 
 Before do |_scenario|

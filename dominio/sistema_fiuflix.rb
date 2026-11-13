@@ -4,7 +4,8 @@ require_relative '../spec/doubles/repositorio_solicitudes_calificacion_mock'
 
 class SistemaFiuFlix
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos, # rubocop:disable Metrics/ParameterLists
-                 conector_catalogo, repositorio_visualizaciones, conector_telegram)
+                 conector_catalogo, repositorio_visualizaciones, conector_telegram,
+                 repositorio_calificaciones)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_chats = repositorio_chats
     @repositorio_contenidos = repositorio_contenidos
@@ -12,6 +13,7 @@ class SistemaFiuFlix
     @repositorio_visualizaciones = repositorio_visualizaciones
     @repositorio_solicitudes_calificacion = RepositorioSolicitudesCalificacionMock.new
     @conector_telegram = conector_telegram
+    @repositorio_calificaciones = repositorio_calificaciones
   end
 
   def registrar_visualizacion(email, id_contenido)
@@ -20,6 +22,17 @@ class SistemaFiuFlix
     visualizacion = Visualizacion.new(usuario, contenido)
     enviar_solicitud_de_calificacion(usuario, contenido)
     @repositorio_visualizaciones.save(visualizacion)
+  end
+
+  def calificar(email, id_contenido, puntaje)
+    usuario = @repositorio_usuarios.buscar_por_email(email)
+    contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
+    @repositorio_calificaciones.save(Calificacion.new(usuario, contenido, puntaje))
+  end
+
+  def calificacion_de(email, id_contenido)
+    usuario = @repositorio_usuarios.buscar_por_email(email)
+    @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
   end
 
   def visualizaciones_de(email)
