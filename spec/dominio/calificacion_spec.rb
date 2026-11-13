@@ -2,6 +2,8 @@ require_relative '../../dominio/calificacion'
 require_relative '../../dominio/usuario'
 require_relative '../../dominio/chat'
 require_relative '../../dominio/contenido/pelicula'
+require_relative '../../dominio/contenido/contenido_episodico/serie'
+require_relative '../../dominio/contenido/contenido_episodico/miniserie'
 
 describe 'Calificacion' do
   let(:usuario) { Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez') }
@@ -25,5 +27,19 @@ describe 'Calificacion' do
     expect do
       Calificacion.new(usuario, pelicula, 4.5)
     end.to raise_error(PuntajeInvalidoError, 'La calificación debe ser un puntaje del 1 al 5')
+  end
+
+  it 'deberia rechazar calificar una serie completa' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    expect do
+      Calificacion.new(usuario, serie, 5)
+    end.to raise_error(NoCalificableError, 'Se debe calificar una película o episodio')
+  end
+
+  it 'deberia rechazar calificar una miniserie completa' do
+    miniserie = Miniserie.new('MINI001', 'Chernobyl', 'Drama', 2019)
+    expect do
+      Calificacion.new(usuario, miniserie, 5)
+    end.to raise_error(NoCalificableError, 'Se debe calificar una película o episodio')
   end
 end
