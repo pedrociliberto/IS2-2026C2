@@ -151,8 +151,12 @@ class SistemaFiuFlix
   end
 
   def enviar_solicitud_de_calificacion(usuario, contenido)
+    pendientes = @repositorio_solicitudes_calificacion
+                 .recuperar_por_usuario_en_orden_de_creacion(usuario)
     solicitud_calificacion = SolicitudCalificacion.new(usuario, contenido)
     @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
+    return unless pendientes.empty?
+
     solicitud_calificacion.enviar_notificacion(@conector_telegram)
     @repositorio_usuarios.save(usuario)
   end

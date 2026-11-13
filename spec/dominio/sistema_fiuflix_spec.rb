@@ -499,4 +499,20 @@ describe 'SistemaFiuFlix' do
                  .recuperar_por_usuario_en_orden_de_creacion(usuario)
     expect(pendientes).to be_empty
   end
+
+  it 'deberia guardar sin enviar la solicitud de calificacion si hay otra pendiente' do
+    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.cargar_pelicula('PELI002', 'Interstellar', 'Ciencia ficción', 2014)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI002')
+
+    expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(1)
+    expect(conector_telegram.solicitudes[usuario.email]['PELI002']).to eq(0)
+    pendientes = repositorio_solicitudes_calificacion
+                 .recuperar_por_usuario_en_orden_de_creacion(usuario)
+    expect(pendientes.map { |solicitud| solicitud.contenido.identificador })
+      .to eq(%w[PELI001 PELI002])
+  end
 end
