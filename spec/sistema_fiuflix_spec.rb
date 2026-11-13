@@ -124,4 +124,14 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.instance_variable_get(:@conector_api).calificaciones)
       .to include({ email: 'usuario@ejemplo.com', id_contenido: 'PELI001', puntaje: 5 })
   end
+
+  it 'deberia responder con error inesperado si la api esta desconectada al calificar' do
+    conector = ConectorApiMock.new
+    allow(conector).to receive(:recuperar_datos_usuario).and_raise(ApiDesconectadaError)
+    sistema = SistemaFiuFlix.new(conector, ProveedorIAMock.new)
+
+    respuesta = sistema.procesar_calificacion(1, 'calificar:PELI001:4')
+
+    expect(respuesta).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+  end
 end
