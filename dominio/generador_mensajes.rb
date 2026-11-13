@@ -14,6 +14,10 @@ class GeneradorMensajes
     '¡Has sido registrado exitosamente! 😃'
   end
 
+  def self.generar_mensaje_confirmacion_calificacion(puntaje)
+    "Gracias por tu calificación de #{puntaje} ⭐, ¡tu opinión es muy importante para nosotros!"
+  end
+
   def self.generar_mensaje_error_registro_email_invalido
     'El correo electrónico ingresado es inválido 😔, ¡Ingresá los datos correctamente para poder finalizar el registro!'
   end

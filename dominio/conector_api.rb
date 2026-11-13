@@ -4,6 +4,7 @@ require 'semantic_logger'
 URL_BASE_API = ENV['URL_BASE_API'].freeze
 API_KEY_API  = ENV['API_KEY_API'].freeze
 OK_STATUS = 200
+STATUS_CREATED = 201
 
 class ConectorApi
   include SemanticLogger::Loggable
@@ -57,6 +58,18 @@ class ConectorApi
                           estado: usuario.estado.to_s
                         })
     return if respuesta.status == OK_STATUS
+
+    manejar_error_api(respuesta.body['error'])
+  end
+
+  def calificar_contenido(email, id_contenido, puntaje)
+    logger.info("Calificando contenido con id: #{id_contenido} para el usuario con email: #{email} con puntaje: #{puntaje}")
+    respuesta = request(:post, 'calificaciones', {
+                          email: email,
+                          id_contenido: id_contenido,
+                          puntaje: puntaje
+                        })
+    return if respuesta.status == STATUS_CREATED
 
     manejar_error_api(respuesta.body['error'])
   end

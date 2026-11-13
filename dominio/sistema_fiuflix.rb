@@ -19,6 +19,8 @@ class SistemaFiuFlix
     # - si el estado es "disponible", se debería procesar la intención con lenguaje natural.
   }.freeze
 
+  SEPARADOR_CALLBACK_DATA = ':'.freeze
+
   def initialize(conector_api, proveedor_ia)
     @conector_api = conector_api
     @proveedor_ia = proveedor_ia
@@ -29,6 +31,18 @@ class SistemaFiuFlix
     return procesar_mensaje_de_bienvenida(chat_id) if es_primer_mensaje?(usuario)
 
     procesar_mensaje_de(usuario, mensaje)
+  rescue ApiDesconectadaError
+    GeneradorMensajes.generar_mensaje_error_inesperado
+  end
+
+  def procesar_calificacion(chat_id, callback_data)
+    usuario = Usuario.new(chat_id, :disponible)
+    datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
+    _, id_contenido, puntaje = callback_data.split(SEPARADOR_CALLBACK_DATA)
+
+    @conector_api.calificar_contenido(datos_usuario.email, id_contenido, puntaje.to_i)
+
+    GeneradorMensajes.generar_mensaje_confirmacion_calificacion(puntaje)
   rescue ApiDesconectadaError
     GeneradorMensajes.generar_mensaje_error_inesperado
   end
