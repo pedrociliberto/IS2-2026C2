@@ -119,6 +119,7 @@ class SistemaFiuFlix
     solicitud_calificacion = SolicitudCalificacion.new(usuario, contenido)
     @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
     solicitud_calificacion.enviar_notificacion(@conector_telegram)
+    @repositorio_usuarios.save(usuario)
   end
 
   def procesar_solicitud_de_calificacion_pendiente(usuario)
