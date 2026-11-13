@@ -12,6 +12,13 @@ class SistemaFiuFlix
     DatosRegistroNoReconocidosError => :generar_mensaje_error_registro_datos_no_reconocidos
   }.freeze
 
+  PROCESAMIENTOS_POR_ESTADO = {
+    registrando: :procesar_mensaje_de_registro,
+    disponible: :procesar_mensaje_segun_intencion
+    # TODO: Agregar más estados y sus correspondientes métodos de procesamiento
+    # - si el estado es "disponible", se debería procesar la intención con lenguaje natural.
+  }.freeze
+
   def initialize(conector_api, proveedor_ia)
     @conector_api = conector_api
     @proveedor_ia = proveedor_ia
@@ -33,15 +40,11 @@ class SistemaFiuFlix
   end
 
   def procesar_mensaje_de(usuario, mensaje)
-    procesamientos_por_estado = {
-      registrando: method(:procesar_mensaje_de_registro),
-      disponible: method(:procesar_mensaje_segun_intencion)
-      # TODO: Agregar más estados y sus correspondientes métodos de procesamiento
-      # - si el estado es "disponible", se debería procesar la intención con lenguaje natural.
-      # - si el estado es "calificando", se debería a procesar la calificación o mostrar nuevamente la solicitud de calificación.
-    }
+    metodo = PROCESAMIENTOS_POR_ESTADO.fetch(usuario.estado) do
+      raise NoHayProcesamientoParaEstadoError
+    end
 
-    procesamientos_por_estado[usuario.estado].call(usuario, mensaje)
+    send(metodo, usuario, mensaje)
   end
 
   def procesar_mensaje_de_bienvenida(chat_id)

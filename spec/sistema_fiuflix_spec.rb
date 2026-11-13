@@ -3,6 +3,7 @@ require 'spec_helper'
 require "#{File.dirname(__FILE__)}/../dominio/sistema_fiuflix"
 require "#{File.dirname(__FILE__)}/doubles/conector_api_mock"
 require "#{File.dirname(__FILE__)}/doubles/proveedor_ia_mock"
+require_relative '../dominio/errores/errores_sistema_fiuflix'
 
 describe 'SistemaFiuFlix' do
   let(:sistema_fiuflix) { SistemaFiuFlix.new(ConectorApiMock.new, ProveedorIAMock.new) }
@@ -97,5 +98,15 @@ describe 'SistemaFiuFlix' do
     mensaje = 'Hola, ¿cómo estás?'
     respuesta_esperada = '¡Hola Juan! ¿En qué puedo ayudarte? 😃'
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+  end
+
+  it 'deberia levantar un error cuando el estado del usuario no tiene un procesamiento definido' do
+    procesar_registro
+    usuario = sistema_fiuflix.instance_variable_get(:@conector_api).recuperar_usuario_con_chat_id(1)
+    usuario.actualizar_estado(:calificando)
+
+    expect do
+      sistema_fiuflix.manejar_mensaje(1, 'Hola, ¿cómo estás?')
+    end.to raise_error(NoHayProcesamientoParaEstadoError)
   end
 end
