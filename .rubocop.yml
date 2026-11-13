@@ -7,6 +7,8 @@ Metrics/MethodLength:
   Max: 30
 Metrics/BlockLength:
   AllowedMethods: ['controllers', 'describe', 'context', 'helpers']
+Metrics/ClassLength:
+  Max: 150
 Layout/LineLength:
   Max: 100
   AllowedPatterns: ['(When|Given|Then)', '(get|post|put)']

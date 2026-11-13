@@ -18,9 +18,7 @@ class SistemaFiuFlix
     usuario = @repositorio_usuarios.buscar_por_email(email)
     contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
     visualizacion = Visualizacion.new(usuario, contenido)
-    solicitud_calificacion = SolicitudCalificacion.new(usuario, contenido)
-    solicitud_calificacion.enviar_notificacion(@conector_telegram)
-    @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
+    enviar_solicitud_de_calificacion(usuario, contenido)
     @repositorio_visualizaciones.save(visualizacion)
   end
 
@@ -115,6 +113,12 @@ class SistemaFiuFlix
 
   def guardar_contenido(contenido)
     @repositorio_contenidos.save(contenido)
+  end
+
+  def enviar_solicitud_de_calificacion(usuario, contenido)
+    solicitud_calificacion = SolicitudCalificacion.new(usuario, contenido)
+    @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
+    solicitud_calificacion.enviar_notificacion(@conector_telegram)
   end
 
   def procesar_solicitud_de_calificacion_pendiente(usuario)

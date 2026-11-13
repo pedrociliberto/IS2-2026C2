@@ -47,4 +47,10 @@ describe 'Episodio' do
 
     expect(episodio.es_individualmente_visualizable?).to be true
   end
+
+  it 'deberia retornar el título completo del episodio' do
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
+
+    expect(episodio.titulo).to eq('Red Tide - Temporada 1 - Episodio 3')
+  end
 end

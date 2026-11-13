@@ -21,6 +21,10 @@ class Episodio
     @temporada = temporada
   end
 
+  def titulo
+    "#{@nombre} - Temporada #{@temporada} - Episodio #{@numero}"
+  end
+
   def es_individualmente_visualizable?
     true
   end
