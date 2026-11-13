@@ -1,0 +1,39 @@
+require 'integration_helper'
+require_relative '../../dominio/chat'
+require_relative '../../dominio/usuario'
+require_relative '../../dominio/contenido/pelicula'
+require_relative '../../dominio/contenido/contenido_episodico/serie'
+require_relative '../../dominio/contenido/contenido_episodico/miniserie'
+require_relative '../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../dominio/calificacion'
+require_relative '../../persistencia/repositorio_chats'
+require_relative '../../persistencia/repositorio_usuarios'
+require_relative '../../persistencia/repositorio_episodios'
+require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_calificaciones'
+
+describe 'RepositorioCalificaciones', :integration do
+  let(:repositorio_usuarios) { RepositorioUsuarios.new(RepositorioChats.new) }
+  let(:repositorio_contenidos) { RepositorioContenidos.new(RepositorioEpisodios.new) }
+  let(:repositorio) { RepositorioCalificaciones.new(repositorio_usuarios, repositorio_contenidos) }
+  let(:usuario) do
+    repositorio_usuarios.save(Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez'))
+  end
+  let(:pelicula) do
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+  end
+
+  it 'deberia guardar una calificación y recuperarla por usuario y contenido' do
+    repositorio.save(Calificacion.new(usuario, pelicula, 4))
+
+    calificacion = repositorio.buscar_por_usuario_y_contenido(usuario, 'PELI001')
+
+    expect(calificacion.puntaje).to eq(4)
+    expect(calificacion.usuario.email).to eq('juan@mail.com')
+    expect(calificacion.contenido).to have_attributes(identificador: 'PELI001')
+  end
+
+  it 'deberia devolver nil si el usuario no calificó el contenido' do
+    expect(repositorio.buscar_por_usuario_y_contenido(usuario, 'PELI001')).to be_nil
+  end
+end
