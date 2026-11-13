@@ -436,4 +436,20 @@ describe 'SistemaFiuFlix' do
       sistema.calificacion_de('jesus@mail.com', 'PELI001')
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
+
+  it 'deberia rechazar la calificacion de un contenido que no existe' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+
+    expect do
+      sistema.calificar('juan@mail.com', 'CONT999', 5)
+    end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
+  end
+
+  it 'deberia rechazar buscar la calificacion de un contenido que no existe' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+
+    expect do
+      sistema.calificacion_de('juan@mail.com', 'CONT999')
+    end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
+  end
 end
