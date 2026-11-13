@@ -12,11 +12,11 @@ class ConectorTelegram
     @cliente = crear_cliente(url_base)
   end
 
-  def enviar_solicitud_de_calificacion(usuario, contenido)
+  def enviar_solicitud_de_calificacion(usuario, contenido, opciones)
     texto = generar_mensaje_solicitud_de_calificacion(contenido.titulo)
     teclado = {
       inline_keyboard: [
-        (1..5).map do |puntaje|
+        opciones.map do |puntaje|
           {
             text: "#{puntaje} ⭐",
             callback_data: "calificar:#{contenido.identificador}:#{puntaje}"

@@ -22,4 +22,14 @@ describe 'SolicitudCalificacion' do
     solicitud.enviar_notificacion(conector_mock)
     expect(usuario.estado).to eq(:calificando)
   end
+
+  it 'deberia enviar las opciones de calificacion del 1 al 5 al notificar' do
+    conector = double('conector')
+    solicitud = SolicitudCalificacion.new(usuario, pelicula)
+
+    expect(conector).to receive(:enviar_solicitud_de_calificacion)
+      .with(usuario, pelicula, [1, 2, 3, 4, 5])
+
+    solicitud.enviar_notificacion(conector)
+  end
 end
