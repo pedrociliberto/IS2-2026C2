@@ -253,6 +253,17 @@ describe 'BotClient' do
     segundo_usuario_no_puede_registrarse(token, segundo_chat_id)
   end
 
+  it 'deberia procesar la calificacion al presionar un boton de puntaje' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    texto_solicitud = "¿Qué te pareció Inception 🎬?\nNos gustaría conocer tu opinión para poder ofrecerte una mejor experiencia 😊\n\n¡Elegí un puntaje del 1 al 5!"
+    when_i_send_keyboard_updates(token, texto_solicitud, 'calificar:PELI001:4')
+    then_i_get_text(token, GeneradorMensajes.generar_mensaje_confirmacion_calificacion(4).strip)
+
+    BotClient.new(token).run_once
+  end
+
   it 'should get a /say_hi message and respond with Hola Emilio' do
     token = 'fake_token'
 
