@@ -31,7 +31,7 @@ Característica: US 9 - Calificación de contenido visualizado
       Entonces se le solicita a "juan@mail.com" que califique el contenido "CAP001"
 
   Regla: La calificación es un puntaje del 1 al 5
-    @wip
+
     Escenario: CC3 - Las opciones de calificación son del 1 al 5
       Cuando Netflix notifica que "juan@mail.com" vio el contenido "PELI001"
       Entonces las opciones de calificación para "juan@mail.com" son 1, 2, 3, 4 y 5
