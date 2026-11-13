@@ -8,12 +8,12 @@ Característica: US 9 - Calificación de contenido visualizado
   Antecedentes:
     Dado que existe un usuario registrado en el sistema con mail "juan@mail.com"
     Y que existe la película "Inception" con identificador "PELI001"
-    Y que existe el capítulo "CAP001" de la temporada 1 de la serie "Breaking Bad" con identificador "SERIE001"
-    Y que existe el capítulo "CAP002" de la temporada 1 de la serie "Breaking Bad" con identificador "SERIE001"
+    Y que existe el capítulo "CAP001" número 1 de la temporada 1 de la serie "Breaking Bad" con identificador "SERIE001"
+    Y que existe el capítulo "CAP002" número 2 de la temporada 1 de la serie "Breaking Bad" con identificador "SERIE001"
     Y que existe el capítulo "CAP101" de la miniserie "Chernobyl" con identificador "MINI001"
 
   Regla: Al registrarse una visualización, se le pide al usuario que califique lo que vio
-    @wip
+
     Esquema del escenario: CC1 - Se solicita calificar una película o un capítulo al registrarse su visualización
       Cuando Netflix notifica que "juan@mail.com" vio el contenido "<id_contenido>"
       Entonces se le solicita a "juan@mail.com" que califique el contenido "<id_contenido>"

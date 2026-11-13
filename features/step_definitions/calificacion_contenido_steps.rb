@@ -57,19 +57,16 @@ Cuando('{string} califica el contenido {string} con {string}') do |email, id_con
 end
 
 Entonces('se le solicita a {string} que califique el contenido {string}') do |email, id_contenido|
-  respuesta = Faraday.get("/usuarios/pendientes_calificacion?email=#{ERB::Util.url_encode(email)}", nil, HEADERS_JSON)
-  expect(respuesta.status).to eq(200)
-  cuerpo = JSON.parse(respuesta.body)
-  expect(cuerpo['pendiente_actual']).to eq(id_contenido)
+  expect(@response.status).to eq(201)
+  conector = Sinatra::Application.settings.sistema_fiuflix.instance_variable_get(:@conector_telegram)
+  expect(conector.solicitudes).to include({ email:, id_contenido: })
 end
 
 Entonces('no se le solicita a {string} que califique ' \
          'el contenido {string}') do |email, id_contenido|
-  respuesta = Faraday.get("/usuarios/pendientes_calificacion?email=#{ERB::Util.url_encode(email)}", nil, HEADERS_JSON)
-  if respuesta.status == 200
-    cuerpo = JSON.parse(respuesta.body)
-    expect(cuerpo['pendiente_actual']).not_to eq(id_contenido)
-  end
+  expect(@response.status).to eq(201)
+  conector = Sinatra::Application.settings.sistema_fiuflix.instance_variable_get(:@conector_telegram)
+  expect(conector.solicitudes).not_to include({ email:, id_contenido: })
 end
 
 Entonces('la calificación se registra exitosamente') do
