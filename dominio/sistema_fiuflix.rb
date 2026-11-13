@@ -1,5 +1,6 @@
 require_relative 'errores/errores_contenido'
 require_relative '../spec/doubles/conector_telegram_mock'
+require_relative '../spec/doubles/repositorio_solicitudes_calificacion_mock'
 
 class SistemaFiuFlix
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos, # rubocop:disable Metrics/ParameterLists
@@ -9,6 +10,7 @@ class SistemaFiuFlix
     @repositorio_contenidos = repositorio_contenidos
     @conector_catalogo = conector_catalogo
     @repositorio_visualizaciones = repositorio_visualizaciones
+    @repositorio_solicitudes_calificacion = RepositorioSolicitudesCalificacionMock.new
     @conector_telegram = conector_telegram
   end
 
@@ -18,7 +20,7 @@ class SistemaFiuFlix
     visualizacion = Visualizacion.new(usuario, contenido)
     solicitud_calificacion = SolicitudCalificacion.new(usuario, contenido)
     solicitud_calificacion.enviar_notificacion(@conector_telegram)
-    # @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
+    @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
     @repositorio_visualizaciones.save(visualizacion)
   end
 
@@ -58,7 +60,9 @@ class SistemaFiuFlix
   end
 
   def buscar_usuario(chat_id)
-    @repositorio_usuarios.buscar_por_chat_id(chat_id)
+    usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id)
+    procesar_solicitudes_de_calificacion_pendientes(usuario) if usuario
+    usuario
   end
 
   def usuarios
@@ -111,5 +115,12 @@ class SistemaFiuFlix
 
   def guardar_contenido(contenido)
     @repositorio_contenidos.save(contenido)
+  end
+
+  def procesar_solicitudes_de_calificacion_pendientes(usuario)
+    solicitudes_pendientes = @repositorio_solicitudes_calificacion.recuperar_por_usuario(usuario)
+    solicitudes_pendientes.each do |solicitud|
+      solicitud.enviar_notificacion(@conector_telegram)
+    end
   end
 end
