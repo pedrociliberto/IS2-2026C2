@@ -40,7 +40,9 @@ class SistemaFiuFlix
   end
 
   def buscar_chat(chat_id)
-    @repositorio_chats.buscar_por_chat_id(chat_id)
+    chat = @repositorio_chats.buscar_por_chat_id(chat_id)
+    procesar_solicitud_de_calificacion_pendiente(chat_id)
+    chat
   end
 
   def registrar_usuario(chat_id, nombre, apellido, email, estado)
@@ -58,9 +60,7 @@ class SistemaFiuFlix
   end
 
   def buscar_usuario(chat_id)
-    usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id)
-    procesar_solicitud_de_calificacion_pendiente(usuario) if usuario
-    usuario
+    @repositorio_usuarios.buscar_por_chat_id(chat_id)
   end
 
   def usuarios
@@ -122,7 +122,8 @@ class SistemaFiuFlix
     @repositorio_usuarios.save(usuario)
   end
 
-  def procesar_solicitud_de_calificacion_pendiente(usuario)
+  def procesar_solicitud_de_calificacion_pendiente(chat_id)
+    usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id)
     solicitudes_pendientes = @repositorio_solicitudes_calificacion.recuperar_por_usuario(usuario)
     solicitudes_pendientes.first&.enviar_notificacion(@conector_telegram)
   end

@@ -405,7 +405,7 @@ describe 'SistemaFiuFlix' do
 
     expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(1)
 
-    sistema.buscar_usuario(123)
+    sistema.buscar_chat(123)
     expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(2)
   end
 end

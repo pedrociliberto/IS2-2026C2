@@ -8,6 +8,8 @@ class RepositorioSolicitudesCalificacionMock
   end
 
   def recuperar_por_usuario(usuario)
+    return [] if usuario.nil?
+
     @solicitudes[usuario.email]
   end
 end
