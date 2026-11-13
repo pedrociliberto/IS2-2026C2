@@ -16,6 +16,7 @@ require_relative '../../dominio/visualizacion'
 require_relative '../doubles/repositorio_visualizaciones_mock'
 require_relative '../doubles/conector_telegram_mock'
 require_relative '../doubles/repositorio_calificaciones_mock'
+require_relative '../doubles/repositorio_solicitudes_calificacion_mock'
 require_relative '../../dominio/calificacion'
 
 describe 'SistemaFiuFlix' do
@@ -27,10 +28,11 @@ describe 'SistemaFiuFlix' do
   let(:datos_serie) { DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008) }
   let(:conector_telegram) { ConectorTelegramMock.new }
   let(:repositorio_calificaciones) { RepositorioCalificacionesMock.new }
+  let(:repositorio_solicitudes_calificacion) { RepositorioSolicitudesCalificacionMock.new }
   let(:sistema) do
     SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats, repositorio_contenidos,
                        conector_catalogo, repositorio_visualizaciones, conector_telegram,
-                       repositorio_calificaciones)
+                       repositorio_calificaciones, repositorio_solicitudes_calificacion)
   end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do

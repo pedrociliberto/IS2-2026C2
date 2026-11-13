@@ -7,7 +7,7 @@ class RepositorioSolicitudesCalificacionMock
     @solicitudes[solicitud_calificacion.usuario.email] << solicitud_calificacion
   end
 
-  def recuperar_por_usuario(usuario)
+  def recuperar_por_usuario_en_orden_de_creacion(usuario)
     return [] if usuario.nil?
 
     @solicitudes[usuario.email]

@@ -37,6 +37,9 @@ configure do
   set :environment, ENV['APP_MODE'].to_sym
   set :test_features, ENV['TEST_FEATURES'] == 'true'
   set :views, File.join(__dir__, CARPETA_VISTAS)
+end
+
+configure do
   set :repositorio_chats, RepositorioChats.new
   set :repositorio_usuarios, RepositorioUsuarios.new(settings.repositorio_chats)
   set :repositorio_episodios, RepositorioEpisodios.new
@@ -47,12 +50,15 @@ configure do
   set :conector_telegram, ConectorTelegram.new
   set :repositorio_calificaciones, RepositorioCalificaciones.new(settings.repositorio_usuarios,
                                                                  settings.repositorio_contenidos)
+  set :repositorio_solicitudes_calificacion,
+      RepositorioSolicitudesCalificacion.new(settings.repositorio_usuarios,
+                                             settings.repositorio_contenidos)
   set :sistema_fiuflix, SistemaFiuFlix.new(
     settings.repositorio_usuarios, settings.repositorio_chats, settings.repositorio_contenidos,
     settings.conector_catalogo, settings.repositorio_visualizaciones, settings.conector_telegram,
-    settings.repositorio_calificaciones
+    settings.repositorio_calificaciones, settings.repositorio_solicitudes_calificacion
   )
-  customer_logger.info('Iniciando sistema...')
+  settings.logger.info('Iniciando sistema...')
 end
 
 def habilitar_cors(response)
