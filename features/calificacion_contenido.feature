@@ -71,7 +71,7 @@ Característica: US 9 - Calificación de contenido visualizado
         | 4.5       |
 
   Regla: Un contenido ya calificado no se vuelve a solicitar para calificar
-    @wip
+
     Escenario: CC6 - No se solicita calificar un contenido ya calificado al volver a verlo
       Dado que "juan@mail.com" vio el contenido "PELI001"
       Y calificó el contenido "PELI001" con 4

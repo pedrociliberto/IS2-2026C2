@@ -8,6 +8,8 @@ MENSAJES_VISUALIZACION = {
 
 def notificar_visualizacion(email, id_contenido)
   @email = email
+  conector_telegram = Sinatra::Application.settings.conector_telegram
+  @solicitudes_previas = conector_telegram.solicitudes[email][id_contenido]
   @response = Faraday.post('/visualizaciones', { email:, id_contenido: }.to_json, HEADERS_JSON)
 end
 

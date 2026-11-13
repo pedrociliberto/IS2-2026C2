@@ -65,8 +65,8 @@ end
 Entonces('no se le solicita a {string} que califique ' \
          'el contenido {string}') do |email, id_contenido|
   expect(@response.status).to eq(201)
-  conector = Sinatra::Application.settings.sistema_fiuflix.instance_variable_get(:@conector_telegram)
-  expect(conector.solicitudes[email][id_contenido]).to eq(0)
+  conector = Sinatra::Application.settings.conector_telegram
+  expect(conector.solicitudes[email][id_contenido]).to eq(@solicitudes_previas)
 end
 
 Entonces('la calificación se registra exitosamente') do
