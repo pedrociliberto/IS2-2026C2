@@ -36,6 +36,8 @@ class SistemaFiuFlix
       calificacion.cambiar_puntaje(puntaje)
     end
     @repositorio_calificaciones.save(calificacion)
+    eliminar_solicitud_de_calificacion(usuario, id_contenido)
+    calificacion
   end
 
   def calificaciones_de(email)
@@ -153,6 +155,12 @@ class SistemaFiuFlix
     @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
     solicitud_calificacion.enviar_notificacion(@conector_telegram)
     @repositorio_usuarios.save(usuario)
+  end
+
+  def eliminar_solicitud_de_calificacion(usuario, id_contenido)
+    solicitud = @repositorio_solicitudes_calificacion
+                .buscar_por_usuario_y_contenido(usuario, id_contenido)
+    @repositorio_solicitudes_calificacion.destroy(solicitud) unless solicitud.nil?
   end
 
   def procesar_solicitud_de_calificacion_pendiente(chat_id)

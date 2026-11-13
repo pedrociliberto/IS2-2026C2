@@ -18,6 +18,7 @@ require_relative '../doubles/conector_telegram_mock'
 require_relative '../doubles/repositorio_calificaciones_mock'
 require_relative '../doubles/repositorio_solicitudes_calificacion_mock'
 require_relative '../../dominio/calificacion'
+require_relative '../../dominio/solicitud_calificacion'
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
@@ -485,5 +486,17 @@ describe 'SistemaFiuFlix' do
 
     calificaciones = sistema.calificaciones_de('juan@mail.com')
     expect(calificaciones.map(&:puntaje)).to eq([2])
+  end
+
+  it 'deberia eliminar la solicitud de calificacion al calificar el contenido' do
+    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    sistema.calificar('juan@mail.com', 'PELI001', 4)
+
+    pendientes = repositorio_solicitudes_calificacion
+                 .recuperar_por_usuario_en_orden_de_creacion(usuario)
+    expect(pendientes).to be_empty
   end
 end

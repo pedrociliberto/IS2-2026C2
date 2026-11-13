@@ -12,4 +12,14 @@ class RepositorioSolicitudesCalificacionMock
 
     @solicitudes[usuario.email]
   end
+
+  def buscar_por_usuario_y_contenido(usuario, id_contenido)
+    @solicitudes[usuario.email].find do |solicitud|
+      solicitud.contenido.identificador == id_contenido
+    end
+  end
+
+  def destroy(solicitud_calificacion)
+    @solicitudes[solicitud_calificacion.usuario.email].delete(solicitud_calificacion)
+  end
 end
