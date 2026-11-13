@@ -61,7 +61,7 @@ class SistemaFiuFlix
 
   def buscar_usuario(chat_id)
     usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id)
-    procesar_solicitudes_de_calificacion_pendientes(usuario) if usuario
+    procesar_solicitud_de_calificacion_pendiente(usuario) if usuario
     usuario
   end
 
@@ -117,10 +117,8 @@ class SistemaFiuFlix
     @repositorio_contenidos.save(contenido)
   end
 
-  def procesar_solicitudes_de_calificacion_pendientes(usuario)
+  def procesar_solicitud_de_calificacion_pendiente(usuario)
     solicitudes_pendientes = @repositorio_solicitudes_calificacion.recuperar_por_usuario(usuario)
-    solicitudes_pendientes.each do |solicitud|
-      solicitud.enviar_notificacion(@conector_telegram)
-    end
+    solicitudes_pendientes.first&.enviar_notificacion(@conector_telegram)
   end
 end

@@ -1,6 +1,9 @@
 require 'faraday'
+require 'semantic_logger'
 
 class ConectorTelegram
+  include SemanticLogger::Loggable
+
   URL_BASE_API_TELEGRAM = ENV['URL_BASE_API_TELEGRAM']
   TELEGRAM_BOT_TOKEN = ENV['TELEGRAM_BOT_TOKEN']
 
@@ -42,6 +45,10 @@ class ConectorTelegram
     }
     payload[:reply_markup] = reply_markup if reply_markup
 
+    logger.info(
+      "Enviando mensaje de Telegram a usuario #{usuario.email} " \
+      "con chat_id #{usuario.chat.chat_id}"
+    )
     @cliente.post("/bot#{@token}/sendMessage", payload)
   rescue Faraday::Error
     nil
