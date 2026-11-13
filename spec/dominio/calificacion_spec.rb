@@ -20,4 +20,10 @@ describe 'Calificacion' do
       end.to raise_error(PuntajeInvalidoError, 'La calificación debe ser un puntaje del 1 al 5')
     end
   end
+
+  it 'deberia rechazar un puntaje que no es un número entero' do
+    expect do
+      Calificacion.new(usuario, pelicula, 4.5)
+    end.to raise_error(PuntajeInvalidoError, 'La calificación debe ser un puntaje del 1 al 5')
+  end
 end
