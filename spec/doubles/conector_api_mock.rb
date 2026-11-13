@@ -4,6 +4,7 @@ class ConectorApiMock
   def initialize
     @usuarios = {}
     @datos_usuario = {}
+    @calificaciones = []
   end
 
   def recuperar_usuario_con_chat_id(chat_id)
@@ -21,6 +22,10 @@ class ConectorApiMock
   def registrar_datos_usuario(usuario, datos_registro)
     validar_datos_registro(usuario, datos_registro)
     @datos_usuario[usuario.chat_id] = datos_registro
+  end
+
+  def calificar_contenido(email, id_contenido, puntaje)
+    @calificaciones << { email: email, id_contenido: id_contenido, puntaje: puntaje }
   end
 
   private

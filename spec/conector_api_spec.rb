@@ -125,4 +125,15 @@ describe 'ConectorApi' do
       conector_api.recuperar_usuario_con_chat_id(123)
     end.to raise_error(ApiDesconectadaError)
   end
+
+  it 'deberia enviar la calificacion del contenido a la api' do
+    body_esperado = { email: 'dal@test.com', id_contenido: 'PELI001', puntaje: 4 }
+    stub = stub_request(:post, "#{url_base}/calificaciones")
+           .with(body: body_esperado)
+           .to_return(status: 201)
+
+    conector_api.calificar_contenido('dal@test.com', 'PELI001', 4)
+
+    expect(stub).to have_been_requested
+  end
 end
