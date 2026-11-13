@@ -1,6 +1,6 @@
 require_relative 'errores/errores_contenido'
 
-class SistemaFiuFlix
+class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos, # rubocop:disable Metrics/ParameterLists
                  conector_catalogo, repositorio_visualizaciones, conector_telegram,
                  repositorio_calificaciones, repositorio_solicitudes_calificacion)
@@ -139,7 +139,7 @@ class SistemaFiuFlix
   end
 
   def recuperar_chat(chat_id)
-    buscar_chat(chat_id) || Chat.new(chat_id)
+    @repositorio_chats.buscar_por_chat_id(chat_id) || Chat.new(chat_id)
   end
 
   def guardar_usuario(usuario)
@@ -173,7 +173,11 @@ class SistemaFiuFlix
   def enviar_siguiente_solicitud_de_calificacion(usuario)
     siguiente = @repositorio_solicitudes_calificacion
                 .recuperar_por_usuario_en_orden_de_creacion(usuario).first
-    return if siguiente.nil?
+    if siguiente.nil?
+      usuario.actualizar_estado(:disponible)
+      @repositorio_usuarios.save(usuario)
+      return
+    end
 
     siguiente.enviar_notificacion(@conector_telegram)
     @repositorio_usuarios.save(siguiente.usuario)
