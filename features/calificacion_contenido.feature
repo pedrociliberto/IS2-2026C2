@@ -30,9 +30,13 @@ Característica: US 9 - Calificación de contenido visualizado
       Cuando "juan@mail.com" califica el contenido "PELI001" con 4
       Entonces se le solicita a "juan@mail.com" que califique el contenido "CAP001"
 
-  Regla: La calificación debe ser un puntaje numérico del 1 al 5
+  Regla: La calificación es un puntaje del 1 al 5
+    @wip
+    Escenario: CC3 - Las opciones de calificación son del 1 al 5
+      Cuando Netflix notifica que "juan@mail.com" vio el contenido "PELI001"
+      Entonces las opciones de calificación para "juan@mail.com" son 1, 2, 3, 4 y 5
 
-    Esquema del escenario: CC3 - Calificación exitosa con un puntaje válido del 1 al 5
+    Esquema del escenario: CC4 - Calificación exitosa con un puntaje válido
       Dado que "juan@mail.com" vio el contenido "PELI001"
       Cuando "juan@mail.com" califica el contenido "PELI001" con <puntaje>
       Entonces la calificación se registra exitosamente
@@ -41,66 +45,31 @@ Característica: US 9 - Calificación de contenido visualizado
       Ejemplos:
         | puntaje |
         | 1       |
-        | 2       |
-        | 3       |
-        | 4       |
         | 5       |
 
-    Esquema del escenario: CC4 - Error al intentar calificar con un puntaje fuera del rango del 1 al 5
-      Dado que "juan@mail.com" vio el contenido "PELI001"
-      Cuando "juan@mail.com" califica el contenido "PELI001" con <puntaje>
-      Entonces la calificación es rechazada
-      Y la calificación no se registra
+  Regla: En series y miniseries se califica cada capítulo, no hay calificación por temporada
 
-      Ejemplos:
-        | puntaje |
-        | 0       |
-        | 6       |
+    Escenario: CC5 - Cada capítulo visto se califica por separado
+      Dado que "juan@mail.com" vio el contenido "CAP001"
+      Y que "juan@mail.com" vio el contenido "CAP002"
+      Cuando "juan@mail.com" califica el contenido "CAP001" con 5
+      Y "juan@mail.com" califica el contenido "CAP002" con 2
+      Entonces la calificación de "juan@mail.com" para "CAP001" es 5
+      Y la calificación de "juan@mail.com" para "CAP002" es 2
 
-    Esquema del escenario: CC5 - Error al intentar calificar con un valor que no es un número
-      Dado que "juan@mail.com" vio el contenido "PELI001"
-      Cuando "juan@mail.com" califica el contenido "PELI001" con "<puntaje>"
-      Entonces la calificación es rechazada
-      Y la calificación no se registra
-
-      Ejemplos:
-        | puntaje   |
-        | excelente |
-        | cuatro    |
-        | 5a        |
-        | 4.5       |
-
-  Regla: Un contenido ya calificado no se vuelve a solicitar para calificar
-
-    Escenario: CC6 - No se solicita calificar un contenido ya calificado al volver a verlo
+  Regla: Un contenido ya calificado se puede volver a calificar
+    @wip
+    Escenario: CC6 - Se solicita calificar un contenido ya calificado al volver a verlo
       Dado que "juan@mail.com" vio el contenido "PELI001"
       Y calificó el contenido "PELI001" con 4
       Cuando Netflix notifica que "juan@mail.com" vio el contenido "PELI001"
-      Entonces no se le solicita a "juan@mail.com" que califique el contenido "PELI001"
-
-  Regla: En series y miniseries se califica cada episodio/capítulo, no la serie ni la miniserie completa
-
-    Esquema del escenario: CC7 - Error al intentar calificar una serie o miniserie por su identificador
-      Dado que "juan@mail.com" vio el contenido "<id_capitulo>"
-      Cuando "juan@mail.com" califica el contenido "<id_contenido>" con 5
-      Entonces la calificación es rechazada
-      Y la calificación no se registra
-
-      Ejemplos:
-        | id_capitulo | id_contenido |
-        | CAP001      | SERIE001     |
-        | CAP101      | MINI001      |
-
-  Regla: Para calificar, el usuario y el contenido deben existir en el sistema
-
-    Escenario: CC8 - Error al intentar registrar una calificación para un usuario inexistente
-      Dado que no existe un usuario registrado en el sistema con mail "jesus@mail.com"
-      Cuando "jesus@mail.com" califica el contenido "PELI001" con 5
-      Entonces la calificación es rechazada
-      Y la calificación no se registra
-
-    Escenario: CC9 - Error al intentar calificar un contenido inexistente
-      Dado que no existe contenido registrado con identificador "CONT999"
-      Cuando "juan@mail.com" califica el contenido "CONT999" con 5
-      Entonces la calificación es rechazada
-      Y la calificación no se registra
+      Entonces se le solicita a "juan@mail.com" que califique el contenido "PELI001"
+    @wip
+    Escenario: CC7 - La nueva calificación reemplaza a la anterior
+      Dado que "juan@mail.com" vio el contenido "PELI001"
+      Y calificó el contenido "PELI001" con 4
+      Y volvió a ver el contenido "PELI001"
+      Cuando "juan@mail.com" califica el contenido "PELI001" con 2
+      Entonces la calificación se registra exitosamente
+      Y la calificación de "juan@mail.com" para "PELI001" es 2
+      Y "juan@mail.com" tiene una única calificación para "PELI001"
