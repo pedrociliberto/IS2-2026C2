@@ -66,8 +66,12 @@ class Routes
   end
 
   on_response_pattern(/¡Elegí un puntaje del 1 al 5!/) do |bot, message|
-    respuesta = @sistema_fiuflix.procesar_calificacion(message.message.chat.id, message.data)
-    bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.strip)
+    enviado = false
+    respuesta = @sistema_fiuflix.procesar_calificacion(message.message.chat.id, message.data) do |texto|
+      bot.api.send_message(chat_id: message.message.chat.id, text: texto.strip)
+      enviado = true
+    end
+    bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.strip) unless enviado
   end
 
   default do |bot, message|

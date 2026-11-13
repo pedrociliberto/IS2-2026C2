@@ -40,9 +40,11 @@ class SistemaFiuFlix
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
     _, id_contenido, puntaje = callback_data.split(SEPARADOR_CALLBACK_DATA)
 
+    mensaje_confirmacion = GeneradorMensajes.generar_mensaje_confirmacion_calificacion(puntaje)
+    yield(mensaje_confirmacion) if block_given?
     @conector_api.calificar_contenido(datos_usuario.email, id_contenido, puntaje.to_i)
 
-    GeneradorMensajes.generar_mensaje_confirmacion_calificacion(puntaje)
+    mensaje_confirmacion
   rescue ApiDesconectadaError
     GeneradorMensajes.generar_mensaje_error_inesperado
   end
