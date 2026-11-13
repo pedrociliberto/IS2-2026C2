@@ -31,6 +31,7 @@ configure do
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
   DB.loggers << customer_logger
   set :logger, customer_logger
+  set :host_authorization, { permitted_hosts: [] }
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :test_features, ENV['TEST_FEATURES'] == 'true'
@@ -327,7 +328,7 @@ helpers do
   end
 
   def validar_autorizacion
-    return if settings.environment == :test
+    return if %i[development test].include?(settings.environment)
     return if request.request_method == 'OPTIONS'
 
     ruta = request.path_info.chomp('/')
