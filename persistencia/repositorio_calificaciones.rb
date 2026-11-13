@@ -10,6 +10,10 @@ class RepositorioCalificaciones < AbstractRepository
     @repositorio_contenidos = repositorio_contenidos
   end
 
+  def buscar_por_usuario(usuario)
+    load_collection(dataset.where(usuario_id: usuario.id).all)
+  end
+
   def buscar_por_usuario_y_contenido(usuario, id_contenido)
     fila = dataset.where(usuario_id: usuario.id, id_contenido:).first
     return nil if fila.nil?

@@ -36,4 +36,14 @@ describe 'RepositorioCalificaciones', :integration do
   it 'deberia devolver nil si el usuario no calificó el contenido' do
     expect(repositorio.buscar_por_usuario_y_contenido(usuario, 'PELI001')).to be_nil
   end
+
+  it 'deberia actualizar una calificación existente sin duplicarla' do
+    repositorio.save(Calificacion.new(usuario, pelicula, 4))
+    calificacion = repositorio.buscar_por_usuario_y_contenido(usuario, 'PELI001')
+    calificacion.cambiar_puntaje(2)
+
+    repositorio.save(calificacion)
+
+    expect(repositorio.buscar_por_usuario(usuario).map(&:puntaje)).to eq([2])
+  end
 end
