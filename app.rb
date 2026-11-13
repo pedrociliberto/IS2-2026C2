@@ -42,11 +42,13 @@ configure do
   set :conector_catalogo, ConectorCatalogo.new(ENV['OMDB_API_KEY'])
   set :repositorio_visualizaciones, RepositorioVisualizaciones.new(settings.repositorio_usuarios,
                                                                    settings.repositorio_contenidos)
+  set :conector_telegram, ConectorTelegram.new(ENV['TELEGRAM_BOT_TOKEN'], ENV['TELEGRAM_API_URL'])
   set :sistema_fiuflix, SistemaFiuFlix.new(settings.repositorio_usuarios,
                                            settings.repositorio_chats,
                                            settings.repositorio_contenidos,
                                            settings.conector_catalogo,
-                                           settings.repositorio_visualizaciones)
+                                           settings.repositorio_visualizaciones,
+                                           settings.conector_telegram)
   customer_logger.info('Iniciando sistema...')
 end
 

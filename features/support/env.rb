@@ -6,6 +6,7 @@ require 'rack/test'
 require 'rspec/expectations'
 require_relative '../../app.rb'
 require_relative '../../spec/doubles/conector_catalogo_mock'
+require_relative '../../spec/doubles/conector_telegram_mock'
 require 'faraday'
 
 DB = Configuration.db
@@ -20,19 +21,22 @@ def app
   Sinatra::Application
 end
 
-def usar_conector_catalogo_mock
+def usar_conectores_mock
   settings = Sinatra::Application.settings
-  conector = ConectorCatalogoMock.new
-  Sinatra::Application.set :conector_catalogo, conector
+  conector_catalogo = ConectorCatalogoMock.new
+  conector_telegram = ConectorTelegramMock.new
+  Sinatra::Application.set :conector_catalogo, conector_catalogo
+  Sinatra::Application.set :conector_telegram, conector_telegram
   Sinatra::Application.set :sistema_fiuflix, SistemaFiuFlix.new(settings.repositorio_usuarios,
                                                                 settings.repositorio_chats,
                                                                 settings.repositorio_contenidos,
-                                                                conector,
-                                                                settings.repositorio_visualizaciones)
+                                                                conector_catalogo,
+                                                                settings.repositorio_visualizaciones,
+                                                                conector_telegram)
 end
 
 Before do |_scenario|
-  usar_conector_catalogo_mock
+  usar_conectores_mock
   Faraday.post('/reset')
 end
 

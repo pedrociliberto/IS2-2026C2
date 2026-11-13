@@ -14,6 +14,7 @@ require_relative '../../dominio/contenido/contenido_episodico/datos_episodio'
 require_relative '../doubles/conector_catalogo_mock'
 require_relative '../../dominio/visualizacion'
 require_relative '../doubles/repositorio_visualizaciones_mock'
+require_relative '../doubles/conector_telegram_mock'
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
@@ -22,9 +23,10 @@ describe 'SistemaFiuFlix' do
   let(:conector_catalogo) { ConectorCatalogoMock.new }
   let(:repositorio_visualizaciones) { RepositorioVisualizacionesMock.new }
   let(:datos_serie) { DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008) }
+  let(:conector_telegram) { ConectorTelegramMock.new }
   let(:sistema) do
     SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats, repositorio_contenidos,
-                       conector_catalogo, repositorio_visualizaciones)
+                       conector_catalogo, repositorio_visualizaciones, conector_telegram)
   end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do
@@ -394,5 +396,16 @@ describe 'SistemaFiuFlix' do
       sistema.registrar_visualizacion('juan@mail.com',
                                       'PELI001')
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
+
+  xit 'deberia reenviar solicitudes de calificacion al buscar un usuario por chat_id' do
+    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(1)
+
+    sistema.buscar_usuario(123)
+    expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(2)
   end
 end
