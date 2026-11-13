@@ -31,7 +31,7 @@ Característica: US 9 - Calificación de contenido visualizado
       Entonces se le solicita a "juan@mail.com" que califique el contenido "CAP001"
 
   Regla: La calificación debe ser un puntaje numérico del 1 al 5
-    @wip
+
     Esquema del escenario: CC3 - Calificación exitosa con un puntaje válido del 1 al 5
       Dado que "juan@mail.com" vio el contenido "PELI001"
       Cuando "juan@mail.com" califica el contenido "PELI001" con <puntaje>

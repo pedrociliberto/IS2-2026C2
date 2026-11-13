@@ -15,6 +15,7 @@ MSJ_DE_ERROR_CHAT_ID_INVALIDO = 'chat_id debe ser un número'.freeze
 MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
 MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO = 'contenido no encontrado'.freeze
 MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE = 'No se pudo procesar el lote completo de contenidos'.freeze
+MSJ_DE_ERROR_CALIFICACION_NO_ENCONTRADA = 'calificación no encontrada'.freeze
 MSJ_DE_ERROR_TIPO_INCORRECTO = 'El tipo de contenido no coincide con la ruta utilizada'.freeze
 
 HEADER_API_KEY = 'HTTP_X_API_KEY'.freeze
@@ -44,13 +45,13 @@ configure do
   set :repositorio_visualizaciones, RepositorioVisualizaciones.new(settings.repositorio_usuarios,
                                                                    settings.repositorio_contenidos)
   set :conector_telegram, ConectorTelegram.new
-  set :sistema_fiuflix, SistemaFiuFlix.new(settings.repositorio_usuarios,
-                                           settings.repositorio_chats,
-                                           settings.repositorio_contenidos,
-                                           settings.conector_catalogo,
-                                           settings.repositorio_visualizaciones,
-                                           settings.conector_telegram,
-                                           nil)
+  set :repositorio_calificaciones, RepositorioCalificaciones.new(settings.repositorio_usuarios,
+                                                                 settings.repositorio_contenidos)
+  set :sistema_fiuflix, SistemaFiuFlix.new(
+    settings.repositorio_usuarios, settings.repositorio_chats, settings.repositorio_contenidos,
+    settings.conector_catalogo, settings.repositorio_visualizaciones, settings.conector_telegram,
+    settings.repositorio_calificaciones
+  )
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -276,6 +277,26 @@ get '/visualizaciones' do
   end.to_json
 rescue UsuarioNoRegistradoError => e
   responder_error(e.message, STATUS_NOT_FOUND)
+end
+
+post '/calificaciones' do
+  logger.debug("POST /calificaciones: #{@params}")
+  sistema_fiuflix.calificar(@params[:email], @params[:id_contenido], @params[:puntaje])
+
+  status STATUS_CREATED
+  { email: @params[:email], id_contenido: @params[:id_contenido],
+    puntaje: @params[:puntaje] }.to_json
+end
+
+get '/calificaciones' do
+  logger.debug("GET /calificaciones: #{params}")
+  validar_test_features
+  calificacion = sistema_fiuflix.calificacion_de(params[:email], params[:id_contenido])
+  responder_error(MSJ_DE_ERROR_CALIFICACION_NO_ENCONTRADA, STATUS_NOT_FOUND) if calificacion.nil?
+
+  status :ok
+  { email: calificacion.usuario.email, id_contenido: calificacion.contenido.identificador,
+    puntaje: calificacion.puntaje }.to_json
 end
 
 helpers do
