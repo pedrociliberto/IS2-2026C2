@@ -1,0 +1,58 @@
+require 'faraday'
+
+class ConectorTelegram
+  URL_BASE_API_TELEGRAM = ENV['URL_BASE_API_TELEGRAM']
+  TELEGRAM_BOT_TOKEN = ENV['TELEGRAM_BOT_TOKEN']
+
+  def initialize(token = TELEGRAM_BOT_TOKEN, url_base = URL_BASE_API_TELEGRAM)
+    @token = token
+    @cliente = crear_cliente(url_base)
+  end
+
+  def enviar_solicitud_de_calificacion(usuario, contenido)
+    texto = generar_mensaje_solicitud_de_calificacion(contenido.titulo)
+    teclado = {
+      inline_keyboard: [
+        (1..5).map do |puntaje|
+          {
+            text: "#{puntaje} ⭐",
+            callback_data: "calificar:#{contenido.identificador}:#{puntaje}"
+          }
+        end
+      ]
+    }
+
+    enviar_mensaje(usuario, texto, teclado)
+  end
+
+  private
+
+  def crear_cliente(url_base)
+    Faraday.new(url: url_base) do |f|
+      f.request :json
+      f.response :json
+      f.adapter Faraday.default_adapter
+    end
+  end
+
+  def enviar_mensaje(usuario, texto, reply_markup = nil)
+    payload = {
+      chat_id: usuario.chat.chat_id,
+      text: texto
+    }
+    payload[:reply_markup] = reply_markup if reply_markup
+
+    @cliente.post("/bot#{@token}/sendMessage", payload)
+  rescue Faraday::Error
+    nil
+  end
+
+  def generar_mensaje_solicitud_de_calificacion(titulo)
+    <<~TEXT
+      ¿Qué te pareció #{titulo} 🎬?
+      Nos gustaría conocer tu opinión para poder ofrecerte una mejor experiencia 😊
+
+      ¡Elegí un puntaje del 1 al 5!
+    TEXT
+  end
+end
