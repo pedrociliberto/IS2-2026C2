@@ -515,4 +515,16 @@ describe 'SistemaFiuFlix' do
     expect(pendientes.map { |solicitud| solicitud.contenido.identificador })
       .to eq(%w[PELI001 PELI002])
   end
+
+  it 'deberia enviar la siguiente solicitud de calificacion pendiente al calificar' do
+    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.cargar_pelicula('PELI002', 'Interstellar', 'Ciencia ficción', 2014)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI002')
+
+    sistema.calificar('juan@mail.com', 'PELI001', 4)
+
+    expect(conector_telegram.solicitudes[usuario.email]['PELI002']).to eq(1)
+  end
 end

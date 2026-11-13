@@ -164,7 +164,19 @@ class SistemaFiuFlix
   def eliminar_solicitud_de_calificacion(usuario, id_contenido)
     solicitud = @repositorio_solicitudes_calificacion
                 .buscar_por_usuario_y_contenido(usuario, id_contenido)
-    @repositorio_solicitudes_calificacion.destroy(solicitud) unless solicitud.nil?
+    return if solicitud.nil?
+
+    @repositorio_solicitudes_calificacion.destroy(solicitud)
+    enviar_siguiente_solicitud_de_calificacion(usuario)
+  end
+
+  def enviar_siguiente_solicitud_de_calificacion(usuario)
+    siguiente = @repositorio_solicitudes_calificacion
+                .recuperar_por_usuario_en_orden_de_creacion(usuario).first
+    return if siguiente.nil?
+
+    siguiente.enviar_notificacion(@conector_telegram)
+    @repositorio_usuarios.save(siguiente.usuario)
   end
 
   def procesar_solicitud_de_calificacion_pendiente(chat_id)
