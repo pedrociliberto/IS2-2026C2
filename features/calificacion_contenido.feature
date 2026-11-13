@@ -92,7 +92,7 @@ Característica: US 9 - Calificación de contenido visualizado
         | CAP101      | MINI001      |
 
   Regla: Para calificar, el usuario y el contenido deben existir en el sistema
-    @wip
+
     Escenario: CC8 - Error al intentar registrar una calificación para un usuario inexistente
       Dado que no existe un usuario registrado en el sistema con mail "jesus@mail.com"
       Cuando "jesus@mail.com" califica el contenido "PELI001" con 5
