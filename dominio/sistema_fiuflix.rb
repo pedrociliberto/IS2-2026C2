@@ -18,7 +18,7 @@ class SistemaFiuFlix
     usuario = @repositorio_usuarios.buscar_por_email(email)
     contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
     visualizacion = Visualizacion.new(usuario, contenido)
-    enviar_solicitud_de_calificacion(usuario, contenido)
+    enviar_solicitud_de_calificacion(usuario, contenido) unless ya_calificado?(usuario, contenido)
     @repositorio_visualizaciones.save(visualizacion)
   end
 
@@ -133,6 +133,11 @@ class SistemaFiuFlix
 
   def guardar_contenido(contenido)
     @repositorio_contenidos.save(contenido)
+  end
+
+  def ya_calificado?(usuario, contenido)
+    !@repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario,
+                                                                contenido.identificador).nil?
   end
 
   def enviar_solicitud_de_calificacion(usuario, contenido)

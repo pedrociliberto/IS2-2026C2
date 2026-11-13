@@ -454,4 +454,15 @@ describe 'SistemaFiuFlix' do
       sistema.calificacion_de('juan@mail.com', 'CONT999')
     end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
   end
+
+  it 'no deberia solicitar calificar un contenido ya calificado al volver a verlo' do
+    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.calificar('juan@mail.com', 'PELI001', 4)
+
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(1)
+  end
 end
