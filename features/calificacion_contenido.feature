@@ -64,7 +64,7 @@ Característica: US 9 - Calificación de contenido visualizado
       Y calificó el contenido "PELI001" con 4
       Cuando Netflix notifica que "juan@mail.com" vio el contenido "PELI001"
       Entonces se le solicita a "juan@mail.com" que califique el contenido "PELI001"
-    @wip
+
     Escenario: CC7 - La nueva calificación reemplaza a la anterior
       Dado que "juan@mail.com" vio el contenido "PELI001"
       Y calificó el contenido "PELI001" con 4

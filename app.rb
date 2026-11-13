@@ -301,6 +301,14 @@ end
 get '/calificaciones' do
   logger.debug("GET /calificaciones: #{params}")
   validar_test_features
+  if params[:id_contenido].nil?
+    status :ok
+    return sistema_fiuflix.calificaciones_de(params[:email]).map do |calificacion|
+      { email: calificacion.usuario.email, id_contenido: calificacion.contenido.identificador,
+        puntaje: calificacion.puntaje }
+    end.to_json
+  end
+
   calificacion = sistema_fiuflix.calificacion_de(params[:email], params[:id_contenido])
   responder_error(MSJ_DE_ERROR_CALIFICACION_NO_ENCONTRADA, STATUS_NOT_FOUND) if calificacion.nil?
 
