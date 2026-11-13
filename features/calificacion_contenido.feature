@@ -45,7 +45,7 @@ Característica: US 9 - Calificación de contenido visualizado
         | 3       |
         | 4       |
         | 5       |
-    @wip
+
     Esquema del escenario: CC4 - Error al intentar calificar con un puntaje fuera del rango del 1 al 5
       Dado que "juan@mail.com" vio el contenido "PELI001"
       Cuando "juan@mail.com" califica el contenido "PELI001" con <puntaje>
