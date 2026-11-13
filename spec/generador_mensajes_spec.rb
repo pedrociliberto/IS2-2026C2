@@ -55,4 +55,9 @@ describe 'GeneradorMensajes' do
   it 'deberia generar mensaje de saludo' do
     expect(GeneradorMensajes.generar_mensaje_saludo('Juan')).to eq('¡Hola Juan! ¿En qué puedo ayudarte? 😃')
   end
+
+  it 'deberia generar mensaje de confirmacion de calificacion con puntaje' do
+    expect(GeneradorMensajes.generar_mensaje_confirmacion_calificacion(4))
+      .to eq('Gracias por tu calificación de 4 ⭐, ¡tu opinión es muy importante para nosotros!')
+  end
 end
