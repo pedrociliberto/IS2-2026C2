@@ -23,7 +23,7 @@ Característica: US 9 - Calificación de contenido visualizado
         | PELI001      |
         | CAP001       |
         | CAP101       |
-    @wip
+
     Escenario: CC2 - Con varias visualizaciones pendientes se califican de a una, en orden
       Dado que "juan@mail.com" vio el contenido "PELI001"
       Y que "juan@mail.com" vio el contenido "CAP001"
