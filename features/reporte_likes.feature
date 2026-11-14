@@ -47,7 +47,7 @@ Característica: US 5 - Reporte histórico de likes por película, serie y minis
       Entonces el reporte indica 0 likes
 
   Regla: En una serie cuenta el promedio redondeado de los capítulos de las temporadas completamente calificadas
-    @wip
+  
     Escenario: RL5 - Una temporada incompleta no cuenta
       Dado que "juan@mail.com" calificó el capítulo "CAP001" de la temporada 1 con 5
       Cuando Netflix consulta el reporte de likes de "SERIE001"

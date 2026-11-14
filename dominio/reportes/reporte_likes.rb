@@ -8,6 +8,10 @@ class ReporteLikes
     new(pelicula, likes)
   end
 
+  def self.crear_para_serie(serie, _calificaciones)
+    new(serie, 0)
+  end
+
   def initialize(contenido, likes)
     @contenido = contenido
     @likes = likes

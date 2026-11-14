@@ -14,6 +14,6 @@ class Serie < ContenidoEpisodico
 
   def reportar_likes(_repositorio_calificaciones)
     # calificaciones = buscar_calificaciones_por_episodio(repositorio_calificaciones)
-    ReporteLikes.crear_para_serie(self, calificaciones)
+    ReporteLikes.crear_para_serie(self, nil)
   end
 end
