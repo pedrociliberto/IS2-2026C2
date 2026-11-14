@@ -36,9 +36,9 @@ class SistemaFiuFlix
   end
 
   def procesar_calificacion(chat_id, callback_data)
-    usuario = Usuario.new(chat_id, :disponible)
+    usuario = Usuario.new(chat_id, :calificando)
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
-    _, id_contenido, puntaje = callback_data.split(SEPARADOR_CALLBACK_DATA)
+    _, id_contenido, puntaje = parsear_callback(callback_data)
 
     mensaje_confirmacion = GeneradorMensajes.generar_mensaje_confirmacion_calificacion(puntaje)
     yield(mensaje_confirmacion) if block_given?
@@ -82,5 +82,9 @@ class SistemaFiuFlix
   def procesar_mensaje_segun_intencion(usuario, _mensaje)
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
     GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
+  end
+
+  def parsear_callback(callback_data)
+    callback_data.split(SEPARADOR_CALLBACK_DATA)
   end
 end
