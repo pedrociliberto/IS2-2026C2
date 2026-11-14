@@ -566,6 +566,16 @@ describe 'SistemaFiuFlix' do
     expect(conector_telegram.solicitudes[usuario.email]['PELI002']).to eq(1)
   end
 
+  it 'deberia actualizar el estado del usuario a disponible al calificar su ultima solicitud' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    sistema.calificar('juan@mail.com', 'PELI001', 4)
+
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:disponible)
+  end
+
   it 'deberia rechazar la calificacion de un contenido si no hay una solicitud pendiente' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
