@@ -47,6 +47,10 @@
         {
             "name": "visualizaciones",
             "description": "Operaciones sobre visualizaciones"
+        },
+        {
+            "name": "calificaciones",
+            "description": "Operaciones sobre calificaciones"
         }
     ],
     "paths": {
@@ -860,6 +864,97 @@
                     }
                 }
             }
+        },
+        "/calificaciones": {
+            "post": {
+                "summary": "Calificar un contenido visto",
+                "description": "Registra el puntaje (del 1 al 5) que un usuario le da a una película o a un capítulo. Si el usuario ya había calificado el contenido, la nueva calificación reemplaza a la anterior. Al calificar, se elimina la solicitud de calificación de ese contenido y se envía por Telegram la siguiente solicitud pendiente, si la hay.",
+                "tags": ["calificaciones"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": { "$ref": "#/components/schemas/RequestCalificacion" }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Calificación registrada exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseCalificacion" }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Puntaje inválido o contenido no calificable (una serie o miniserie completa)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "La calificación debe ser un puntaje del 1 al 5" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado o contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "summary": "Obtener calificaciones de un usuario",
+                "description": "Con email e id_contenido devuelve la calificación de ese usuario para ese contenido. Solo con email devuelve la lista de todas sus calificaciones (solo habilitado en entornos locales o de test).",
+                "tags": ["calificaciones"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    },
+                    {
+                        "name": "id_contenido",
+                        "in": "query",
+                        "required": false,
+                        "description": "Identificador de la película o capítulo. Si se omite, se devuelven todas las calificaciones del usuario",
+                        "schema": { "type": "string", "example": "PELI001" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Una calificación (con id_contenido) o la lista de calificaciones del usuario (sin id_contenido)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        { "$ref": "#/components/schemas/ResponseCalificacion" },
+                                        { "$ref": "#/components/schemas/Response200Calificaciones" }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    },
+                    "404": {
+                        "description": "Usuario no registrado, contenido no encontrado o calificación no encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "calificación no encontrada" }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1105,6 +1200,27 @@
                         "id_contenido": { "type": "string", "example": "PELI001" }
                     }
                 }
+            },
+            "RequestCalificacion": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "id_contenido": { "type": "string", "example": "PELI001" },
+                    "puntaje": { "type": "integer", "minimum": 1, "maximum": 5, "example": 4 }
+                },
+                "required": ["email", "id_contenido", "puntaje"]
+            },
+            "ResponseCalificacion": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "id_contenido": { "type": "string", "example": "PELI001" },
+                    "puntaje": { "type": "integer", "example": 4 }
+                }
+            },
+            "Response200Calificaciones": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/ResponseCalificacion" }
             }
         },
         "requestBodies": {},
