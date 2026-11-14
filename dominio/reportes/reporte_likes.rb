@@ -8,8 +8,11 @@ class ReporteLikes
     new(pelicula, likes)
   end
 
-  def self.crear_para_serie(serie, _calificaciones)
-    new(serie, 0)
+  def self.crear_para_serie(serie, calificaciones)
+    likes = calificaciones.group_by { |c| c.usuario.email }.count do |_email, califs_usuario|
+      dio_like_a_serie?(serie, califs_usuario)
+    end
+    new(serie, likes)
   end
 
   def initialize(contenido, likes)
@@ -32,4 +35,19 @@ class ReporteLikes
   def ==(other)
     @contenido == other.contenido && @likes == other.likes
   end
+
+  def self.dio_like_a_serie?(serie, calificaciones_usuario)
+    episodios_calificados = calificaciones_usuario.map(&:contenido)
+    temporadas_completas = serie.que_temporadas_complete_si_vi?(episodios_calificados)
+    validas = calificaciones_usuario.select do |calificacion|
+      temporadas_completas.include?(calificacion.contenido.temporada)
+    end
+    validas.any? && promedio_redondeado(validas) >= UMBRAL_MINIMO
+  end
+  private_class_method :dio_like_a_serie?
+
+  def self.promedio_redondeado(calificaciones)
+    (calificaciones.sum(&:puntaje).to_f / calificaciones.size).round
+  end
+  private_class_method :promedio_redondeado
 end

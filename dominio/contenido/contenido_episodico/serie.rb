@@ -12,16 +12,18 @@ class Serie < ContenidoEpisodico
     episodios.map(&:temporada).uniq.sort
   end
 
-  def reportar_likes(repositorio_calificaciones)
-    calificaciones = obtener_calificaciones_episodios(repositorio_calificaciones)
-    ReporteLikes.crear_para_serie(self, calificaciones)
+  def que_temporadas_complete_si_vi?(episodios_vistos)
+    ids_vistos = episodios_vistos.map(&:identificador)
+    temporadas.select do |temporada|
+      episodios.select { |episodio| episodio.temporada == temporada }
+               .all? { |episodio| ids_vistos.include?(episodio.identificador) }
+    end
   end
 
-  private
-
-  def obtener_calificaciones_episodios(repositorio_calificaciones)
-    episodios.flat_map do |episodio|
+  def reportar_likes(repositorio_calificaciones)
+    calificaciones = episodios.flat_map do |episodio|
       repositorio_calificaciones.buscar_por_contenido(episodio)
     end
+    ReporteLikes.crear_para_serie(self, calificaciones)
   end
 end

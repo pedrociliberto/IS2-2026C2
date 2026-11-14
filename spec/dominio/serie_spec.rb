@@ -111,7 +111,7 @@ describe 'Serie' do
     expect(serie.reportar_likes(repositorio_calificaciones)).to eq(reporte_esperado)
   end
 
-  xit 'deberia reportar likes en 1 si una temporada completa tiene promedio redondeado >= 4' do
+  it 'deberia reportar likes en 1 si una temporada completa tiene promedio redondeado >= 4' do
     serie.agregar_episodio(episodio1)
     serie.agregar_episodio(episodio2)
 
