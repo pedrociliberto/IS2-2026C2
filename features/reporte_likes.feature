@@ -28,20 +28,20 @@ Característica: US 5 - Reporte histórico de likes por película, serie y minis
         | 3       | 0     |
         | 2       | 0     |
         | 1       | 0     |
-    @wip
+    
     Escenario: RL2 - Se acumulan los likes de todos los usuarios
       Dado que "juan@mail.com" calificó el contenido "PELI001" con 5
       Y que "ana@mail.com" calificó el contenido "PELI001" con 4
       Y que "pedro@mail.com" calificó el contenido "PELI001" con 1
       Cuando Netflix consulta el reporte de likes de "PELI001"
       Entonces el reporte indica 2 likes
-    @wip
+    
     Escenario: RL3 - Al volver a calificar, cuenta solo la última calificación
       Dado que "juan@mail.com" calificó el contenido "PELI001" con 5
       Y que "juan@mail.com" calificó el contenido "PELI001" con 1
       Cuando Netflix consulta el reporte de likes de "PELI001"
       Entonces el reporte indica 0 likes
-    @wip
+    
     Escenario: RL4 - Un contenido sin calificaciones tiene 0 likes
       Cuando Netflix consulta el reporte de likes de "PELI001"
       Entonces el reporte indica 0 likes
