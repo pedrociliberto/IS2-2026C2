@@ -441,6 +441,15 @@ describe 'SistemaFiuFlix' do
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
 
+  it 'deberia rechazar reenviar la solicitud de calificacion si no hay solicitudes pendientes' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+
+    expect do
+      sistema.reenviar_solicitud_de_calificacion_pendiente(123)
+    end.to raise_error(SinSolicitudesCalificacionPendientesError,
+                       'El usuario no tiene solicitudes de calificación pendientes')
+  end
+
   it 'deberia registrar la calificacion de un contenido visto por el usuario' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)

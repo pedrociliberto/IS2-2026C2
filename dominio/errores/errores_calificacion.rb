@@ -15,3 +15,9 @@ class SolicitudCalificacionNoExisteError < StandardError
     super('No existe una solicitud de calificación para ese usuario y contenido')
   end
 end
+
+class SinSolicitudesCalificacionPendientesError < StandardError
+  def initialize
+    super('El usuario no tiene solicitudes de calificación pendientes')
+  end
+end
