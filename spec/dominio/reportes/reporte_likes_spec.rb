@@ -5,10 +5,20 @@ describe 'ReporteLikes' do
   let(:pelicula) { Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010) }
 
   it 'deberia ser igual a otro reporte de likes con el mismo contenido y calificaciones' do
-    calificacion = Calificacion.new(usuario, pelicula, 5)
-    reporte1 = ReporteLikes.new(pelicula, [calificacion])
-    reporte2 = ReporteLikes.new(pelicula, [calificacion])
+    reporte1 = ReporteLikes.new(pelicula, 1)
+    reporte2 = ReporteLikes.new(pelicula, 1)
 
     expect(reporte1).to eq(reporte2)
+  end
+
+  it 'deberia crear un reporte de likes para una película con las calificaciones dadas' do
+    calificacion1 = Calificacion.new(usuario, pelicula, 4)
+    calificacion2 = Calificacion.new(usuario, pelicula, 5)
+    calificaciones = [calificacion1, calificacion2]
+
+    reporte = ReporteLikes.crear_para_pelicula(pelicula, calificaciones)
+
+    expect(reporte.contenido).to eq(pelicula)
+    expect(reporte.likes).to eq(2)
   end
 end

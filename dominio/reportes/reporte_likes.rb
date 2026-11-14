@@ -1,9 +1,16 @@
 class ReporteLikes
   attr_reader :contenido, :likes
 
-  def initialize(contenido, _calificaciones)
+  UMBRAL_MINIMO = 4
+
+  def self.crear_para_pelicula(pelicula, calificaciones)
+    likes = calificaciones.count { |calificacion| calificacion.puntaje >= UMBRAL_MINIMO }
+    new(pelicula, likes)
+  end
+
+  def initialize(contenido, likes)
     @contenido = contenido
-    @likes = 0
+    @likes = likes
   end
 
   def ==(other)

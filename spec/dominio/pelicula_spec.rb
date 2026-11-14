@@ -63,14 +63,14 @@ describe 'Pelicula' do
     expect(pelicula.es_individualmente_visualizable?).to be true
   end
 
-  xit 'deberia poder reportar la cantidad de likes que tiene' do
+  it 'deberia poder reportar la cantidad de likes que tiene' do
     repositorio_calificaciones = RepositorioCalificacionesMock.new
     usuario = Usuario.new('juan@mail.com', 123, 'Juan', 'Perez')
     pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010)
     calificacion = Calificacion.new(usuario, pelicula, 5)
     repositorio_calificaciones.save(calificacion)
 
-    reporte_esperado = ReporteLikes.new(pelicula, [calificacion])
+    reporte_esperado = ReporteLikes.new(pelicula, 1)
     expect(pelicula.reportar_likes(repositorio_calificaciones)).to eq(reporte_esperado)
   end
 end

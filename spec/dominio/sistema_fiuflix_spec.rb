@@ -597,17 +597,14 @@ describe 'SistemaFiuFlix' do
                        'No existe una solicitud de calificación para ese usuario y contenido')
   end
 
-  xit 'deberia retornar un reporte de likes de un contenido con calificaciones' do
+  it 'deberia retornar un reporte de likes de un contenido con calificaciones' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
     sistema.calificar('juan@mail.com', 'PELI001', 4)
 
     reporte = sistema.armar_reporte_de_likes_para('PELI001')
-    calificaciones_esperadadas = [Calificacion.new(sistema.buscar_usuario(123),
-                                                   sistema.buscar_contenido('PELI001'), 4)]
-    reporte_esperado = ReporteLikes.new(sistema.buscar_contenido('PELI001'),
-                                        calificaciones_esperadadas)
+    reporte_esperado = ReporteLikes.new(sistema.buscar_contenido('PELI001'), 1)
     expect(reporte).to eq(reporte_esperado)
   end
 end
