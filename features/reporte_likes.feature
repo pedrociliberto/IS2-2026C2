@@ -95,18 +95,15 @@ Característica: US 5 - Reporte histórico de likes por película, serie y minis
       Entonces el reporte indica 0 likes
 
   Regla: El reporte incluye el identificador, el título y la cantidad de likes del contenido
-    @wip
     Escenario: RL13 - El reporte de una película incluye su identificador, título y likes
       Dado que "juan@mail.com" calificó el contenido "PELI001" con 5
       Cuando Netflix consulta el reporte de likes de "PELI001"
       Entonces el reporte incluye el identificador "PELI001", el título "Inception" y 1 likes
-    @wip
     Escenario: RL14 - El reporte de una serie incluye su identificador, título y likes
       Dado que "juan@mail.com" calificó el capítulo "CAP001" de la temporada 1 con 5
       Y que "juan@mail.com" calificó el capítulo "CAP002" de la temporada 1 con 5
       Cuando Netflix consulta el reporte de likes de "SERIE001"
       Entonces el reporte incluye el identificador "SERIE001", el título "Breaking Bad" y 1 likes
-    @wip
     Escenario: RL15 - El reporte de una miniserie incluye su identificador, título y likes
       Dado que "juan@mail.com" calificó los capítulos "CAP101", "CAP102" y "CAP103" con 5
       Cuando Netflix consulta el reporte de likes de "MINI001"
