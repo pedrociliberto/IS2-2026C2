@@ -332,7 +332,6 @@ end
 
 get '/reportes/likes' do
   logger.debug("GET /reportes/likes: #{params}")
-  validar_test_features
   status :ok
   if params[:id_contenido].nil?
     reportes = sistema_fiuflix.armar_reporte_de_likes
