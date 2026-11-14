@@ -340,6 +340,8 @@ get '/reportes/likes' do
     titulo: reporte.titulo_contenido, likes: reporte.likes }.to_json
 rescue ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
+rescue ReporteSoloDeObrasError => e
+  responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
 helpers do

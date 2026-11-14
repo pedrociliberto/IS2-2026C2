@@ -124,7 +124,6 @@ Característica: US 5 - Reporte histórico de likes por película, serie y minis
         | miniserie | MINI001       | Chernobyl    | 1     |
 
   Regla: El reporte es solo de películas, series y miniseries existentes
-    @wip
     Escenario: RL17 - Consultar el reporte de un capítulo falla
       Cuando Netflix consulta el reporte de likes de "CAP001"
       Entonces la consulta falla indicando que el reporte es solo de películas, series y miniseries
