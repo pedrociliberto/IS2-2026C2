@@ -42,3 +42,9 @@ class AnioInvalidoError < ContenidoInvalidoError
     super('El año no es válido')
   end
 end
+
+class ReporteSoloDeObrasError < StandardError
+  def initialize
+    super('El reporte es solo de películas, series y miniseries')
+  end
+end

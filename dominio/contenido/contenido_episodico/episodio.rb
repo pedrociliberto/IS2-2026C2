@@ -25,6 +25,10 @@ class Episodio
     "#{@nombre} - Temporada #{@temporada} - Episodio #{@numero}"
   end
 
+  def reportar_likes(_repositorio_calificaciones)
+    raise ReporteSoloDeObrasError
+  end
+
   def es_individualmente_visualizable?
     true
   end

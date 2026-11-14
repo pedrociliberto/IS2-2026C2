@@ -607,4 +607,13 @@ describe 'SistemaFiuFlix' do
     reporte_esperado = ReporteLikes.new(sistema.buscar_contenido('PELI001'), 1)
     expect(reporte).to eq(reporte_esperado)
   end
+
+  it 'deberia rechazar armar el reporte de likes de un capitulo' do
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+
+    expect do
+      sistema.armar_reporte_de_likes_para('EP001')
+    end.to raise_error(ReporteSoloDeObrasError,
+                       'El reporte es solo de películas, series y miniseries')
+  end
 end
