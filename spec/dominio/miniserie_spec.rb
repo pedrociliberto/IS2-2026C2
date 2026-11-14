@@ -1,7 +1,36 @@
 require_relative '../../dominio/contenido/contenido_episodico/miniserie'
 require_relative '../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../dominio/usuario'
+require_relative '../../dominio/chat'
+require_relative '../../dominio/calificacion'
+require_relative '../../dominio/reportes/reporte_likes'
+require_relative '../doubles/repositorio_calificaciones_mock'
 
 describe 'Miniserie' do
+  let(:repositorio_calificaciones) { RepositorioCalificacionesMock.new }
+  let(:usuario) { Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez') }
+  let(:miniserie_de_cinco_capitulos) do
+    miniserie = Miniserie.new('MINI001', 'Chernobyl', 'Drama', 2019)
+    (1..5).each do |numero|
+      miniserie.agregar_episodio(Episodio.new("CAP10#{numero}", numero, "Capítulo #{numero}"))
+    end
+    miniserie
+  end
+
+  def calificar(usuario, miniserie, cantidad_de_capitulos, puntaje)
+    miniserie.episodios.first(cantidad_de_capitulos).each do |episodio|
+      repositorio_calificaciones.save(Calificacion.new(usuario, episodio, puntaje))
+    end
+  end
+
+  it 'deberia reportar 1 like si se califico el 60% de los capitulos con promedio >= 4' do
+    calificar(usuario, miniserie_de_cinco_capitulos, 3, 4)
+
+    reporte_esperado = ReporteLikes.new(miniserie_de_cinco_capitulos, 1)
+    expect(miniserie_de_cinco_capitulos.reportar_likes(repositorio_calificaciones))
+      .to eq(reporte_esperado)
+  end
+
   it 'deberia crearse con su identificador, título, género y año' do
     miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
 

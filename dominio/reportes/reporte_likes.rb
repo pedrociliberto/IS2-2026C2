@@ -15,6 +15,13 @@ class ReporteLikes
     new(serie, likes)
   end
 
+  def self.crear_para_miniserie(miniserie, calificaciones)
+    likes = calificaciones.group_by { |c| c.usuario.email }.count do |_email, califs_usuario|
+      promedio_redondeado(califs_usuario) >= UMBRAL_MINIMO
+    end
+    new(miniserie, likes)
+  end
+
   def initialize(contenido, likes)
     @contenido = contenido
     @likes = likes
