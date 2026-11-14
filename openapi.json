@@ -51,6 +51,10 @@
         {
             "name": "calificaciones",
             "description": "Operaciones sobre calificaciones"
+        },
+        {
+            "name": "reportes",
+            "description": "Reportes para la plataforma"
         }
     ],
     "paths": {
@@ -1024,6 +1028,55 @@
                     }
                 }
             }
+        },
+        "/reportes/likes": {
+            "get": {
+                "summary": "Reporte histórico de likes",
+                "description": "Con id_contenido devuelve el reporte de likes de esa película, serie o miniserie. Sin id_contenido devuelve el reporte de todos los contenidos, ordenado por tipo: primero películas, luego series y finalmente miniseries. En una película, una calificación de 4 o 5 es un like. En una serie cuenta el promedio redondeado de los capítulos de las temporadas completamente calificadas por el usuario. En una miniserie cuenta el promedio redondeado si el usuario calificó al menos el 60% de los capítulos.",
+                "tags": ["reportes"],
+                "parameters": [
+                    {
+                        "name": "id_contenido",
+                        "in": "query",
+                        "required": false,
+                        "description": "Identificador de la película, serie o miniserie. Si se omite, se devuelve el reporte de todos los contenidos",
+                        "schema": { "type": "string", "example": "PELI001" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "El reporte del contenido (con id_contenido) o la lista de reportes de todos los contenidos (sin id_contenido)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        { "$ref": "#/components/schemas/ResponseReporteLikes" },
+                                        { "$ref": "#/components/schemas/Response200ReportesLikes" }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Se pidió el reporte de un capítulo",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El reporte es solo de películas, series y miniseries" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El contenido no existe" }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1290,6 +1343,19 @@
             "Response200Calificaciones": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/ResponseCalificacion" }
+            },
+            "ResponseReporteLikes": {
+                "type": "object",
+                "properties": {
+                    "tipo": { "type": "string", "enum": ["pelicula", "serie", "miniserie"], "example": "pelicula" },
+                    "identificador": { "type": "string", "example": "PELI001" },
+                    "titulo": { "type": "string", "example": "Inception" },
+                    "likes": { "type": "integer", "example": 2 }
+                }
+            },
+            "Response200ReportesLikes": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/ResponseReporteLikes" }
             }
         },
         "requestBodies": {},
