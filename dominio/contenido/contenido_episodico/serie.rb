@@ -11,4 +11,9 @@ class Serie < ContenidoEpisodico
   def temporadas
     episodios.map(&:temporada).uniq.sort
   end
+
+  def reportar_likes(_repositorio_calificaciones)
+    # calificaciones = buscar_calificaciones_por_episodio(repositorio_calificaciones)
+    ReporteLikes.crear_para_serie(self, calificaciones)
+  end
 end

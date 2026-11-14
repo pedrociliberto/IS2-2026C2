@@ -110,4 +110,19 @@ describe 'Serie' do
 
     expect(serie.es_individualmente_visualizable?).to be false
   end
+
+  xit 'deberia reportar likes en 0 si no está caficada por completo una temporada' do
+    repositorio_calificaciones = RepositorioCalificacionesMock.new
+    usuario = Usuario.new('juan@mail.com', 123, 'Juan', 'Perez')
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    episodio1 = Episodio.new('EP001', 1, 'Pilot', 1)
+    episodio2 = Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1)
+    serie.agregar_episodio(episodio1)
+    serie.agregar_episodio(episodio2)
+
+    repositorio_calificaciones.save(Calificacion.new(usuario, episodio1, 4))
+
+    reporte_esperado = ReporteLikes.new(serie, 0)
+    expect(serie.reportar_likes(repositorio_calificaciones)).to eq(reporte_esperado)
+  end
 end
