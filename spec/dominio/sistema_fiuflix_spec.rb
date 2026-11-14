@@ -426,6 +426,16 @@ describe 'SistemaFiuFlix' do
     expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(2)
   end
 
+  it 'deberia reenviar la solicitud de calificacion pendiente del usuario con el chat_id' do
+    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    sistema.reenviar_solicitud_de_calificacion_pendiente(123)
+
+    expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(2)
+  end
+
   it 'deberia registrar la calificacion de un contenido visto por el usuario' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)

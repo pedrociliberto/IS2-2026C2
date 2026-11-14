@@ -69,8 +69,15 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
 
   def buscar_chat(chat_id)
     chat = @repositorio_chats.buscar_por_chat_id(chat_id)
-    procesar_solicitud_de_calificacion_pendiente(chat_id)
+    reenviar_solicitud_de_calificacion_pendiente(chat_id)
     chat
+  end
+
+  def reenviar_solicitud_de_calificacion_pendiente(chat_id)
+    usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id)
+    solicitudes = @repositorio_solicitudes_calificacion
+                  .recuperar_por_usuario_en_orden_de_creacion(usuario)
+    solicitudes.first&.enviar_notificacion(@conector_telegram)
   end
 
   def registrar_usuario(chat_id, nombre, apellido, email, estado)
@@ -183,12 +190,5 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
   def actualizar_estado(usuario, estado)
     usuario.actualizar_estado(estado)
     @repositorio_usuarios.save(usuario)
-  end
-
-  def procesar_solicitud_de_calificacion_pendiente(chat_id)
-    usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id)
-    solicitudes = @repositorio_solicitudes_calificacion
-                  .recuperar_por_usuario_en_orden_de_creacion(usuario)
-    solicitudes.first&.enviar_notificacion(@conector_telegram)
   end
 end
