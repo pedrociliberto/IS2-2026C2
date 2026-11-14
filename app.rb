@@ -336,8 +336,8 @@ get '/reportes/likes' do
   reporte = sistema_fiuflix.armar_reporte_de_likes_para(params[:id_contenido])
 
   status :ok
-  { tipo: reporte.contenido.tipo, identificador: reporte.contenido.identificador,
-    titulo: reporte.contenido.titulo, likes: reporte.likes }.to_json
+  { tipo: reporte.tipo_contenido, identificador: reporte.identificador_contenido,
+    titulo: reporte.titulo_contenido, likes: reporte.likes }.to_json
 end
 
 helpers do
