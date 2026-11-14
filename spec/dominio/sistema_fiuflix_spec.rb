@@ -415,15 +415,14 @@ describe 'SistemaFiuFlix' do
     expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:calificando)
   end
 
-  it 'deberia reenviar solicitudes de calificacion al buscar un usuario por chat_id' do
+  it 'no deberia reenviar solicitudes de calificacion al buscar un chat' do
     usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
 
-    expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(1)
-
     sistema.buscar_chat(123)
-    expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(2)
+
+    expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(1)
   end
 
   it 'deberia reenviar la solicitud de calificacion pendiente del usuario con el chat_id' do

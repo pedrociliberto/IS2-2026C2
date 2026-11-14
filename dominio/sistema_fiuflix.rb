@@ -68,9 +68,7 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
   end
 
   def buscar_chat(chat_id)
-    chat = @repositorio_chats.buscar_por_chat_id(chat_id)
-    reenviar_solicitud_de_calificacion_pendiente(chat_id)
-    chat
+    @repositorio_chats.buscar_por_chat_id(chat_id)
   end
 
   def reenviar_solicitud_de_calificacion_pendiente(chat_id)
