@@ -19,6 +19,7 @@ require_relative '../doubles/repositorio_calificaciones_mock'
 require_relative '../doubles/repositorio_solicitudes_calificacion_mock'
 require_relative '../../dominio/calificacion'
 require_relative '../../dominio/solicitud_calificacion'
+require_relative '../../dominio/errores/errores_calificacion'
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
@@ -470,6 +471,8 @@ describe 'SistemaFiuFlix' do
   it 'deberia reemplazar la calificacion anterior al volver a calificar un contenido' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
     sistema.calificar('juan@mail.com', 'PELI001', 4)
 
     sistema.calificar('juan@mail.com', 'PELI001', 2)
@@ -480,6 +483,8 @@ describe 'SistemaFiuFlix' do
   it 'deberia devolver una unica calificacion por contenido al volver a calificarlo' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
     sistema.calificar('juan@mail.com', 'PELI001', 4)
 
     sistema.calificar('juan@mail.com', 'PELI001', 2)
@@ -526,5 +531,14 @@ describe 'SistemaFiuFlix' do
     sistema.calificar('juan@mail.com', 'PELI001', 4)
 
     expect(conector_telegram.solicitudes[usuario.email]['PELI002']).to eq(1)
+  end
+
+  it 'deberia rechazar la calificacion de un contenido si no hay una solicitud pendiente' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    expect do
+      sistema.calificar('juan@mail.com', 'PELI001', 4)
+    end.to raise_error(SolicitudCalificacionNoExisteError,
+                       'No existe una solicitud de calificación para ese usuario y contenido')
   end
 end

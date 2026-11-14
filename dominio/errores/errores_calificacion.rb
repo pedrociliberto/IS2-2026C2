@@ -9,3 +9,9 @@ class NoCalificableError < StandardError
     super('Se debe calificar una película o episodio')
   end
 end
+
+class SolicitudCalificacionNoExisteError < StandardError
+  def initialize
+    super('No existe una solicitud de calificación para ese usuario y contenido')
+  end
+end

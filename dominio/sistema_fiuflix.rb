@@ -1,4 +1,5 @@
 require_relative 'errores/errores_contenido'
+require_relative 'errores/errores_calificacion'
 
 class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_contenidos, # rubocop:disable Metrics/ParameterLists
@@ -29,6 +30,10 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
     contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
     raise ContenidoNoExisteError if contenido.nil?
 
+    solicitud = @repositorio_solicitudes_calificacion.buscar_por_usuario_y_contenido(usuario,
+                                                                                     id_contenido)
+    raise SolicitudCalificacionNoExisteError if solicitud.nil?
+
     calificacion = @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
     if calificacion.nil?
       calificacion = Calificacion.new(usuario, contenido, puntaje)
@@ -36,7 +41,7 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
       calificacion.cambiar_puntaje(puntaje)
     end
     @repositorio_calificaciones.save(calificacion)
-    eliminar_solicitud_de_calificacion(usuario, id_contenido)
+    eliminar_solicitud_de_calificacion(solicitud)
     calificacion
   end
 
@@ -161,13 +166,9 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
     @repositorio_usuarios.save(usuario)
   end
 
-  def eliminar_solicitud_de_calificacion(usuario, id_contenido)
-    solicitud = @repositorio_solicitudes_calificacion
-                .buscar_por_usuario_y_contenido(usuario, id_contenido)
-    return if solicitud.nil?
-
+  def eliminar_solicitud_de_calificacion(solicitud)
     @repositorio_solicitudes_calificacion.destroy(solicitud)
-    enviar_siguiente_solicitud_de_calificacion(usuario)
+    enviar_siguiente_solicitud_de_calificacion(solicitud.usuario)
   end
 
   def enviar_siguiente_solicitud_de_calificacion(usuario)
