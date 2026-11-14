@@ -46,4 +46,15 @@ describe 'RepositorioCalificaciones', :integration do
 
     expect(repositorio.buscar_por_usuario(usuario).map(&:puntaje)).to eq([2])
   end
+
+  it 'deberia devolver todas las calificaciones de un contenido' do
+    usuario2 = repositorio_usuarios.save(Usuario.new('ana@mail.com', Chat.new(456), 'Ana',
+                                                     'Garcia'))
+    repositorio.save(Calificacion.new(usuario, pelicula, 4))
+    repositorio.save(Calificacion.new(usuario2, pelicula, 5))
+
+    calificaciones = repositorio.buscar_por_contenido(pelicula)
+
+    expect(calificaciones.map(&:puntaje)).to match_array([4, 5])
+  end
 end
