@@ -12,6 +12,10 @@ class RepositorioContenidosMock
     @contenidos.find { |contenido| contenido.identificador == identificador }
   end
 
+  def all
+    @contenidos.dup
+  end
+
   def buscar_contenido_o_episodio(identificador)
     buscar_por_identificador(identificador) || buscar_episodio(identificador)
   end

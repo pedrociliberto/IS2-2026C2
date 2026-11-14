@@ -137,7 +137,18 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
     contenido.reportar_likes(@repositorio_calificaciones)
   end
 
+  def armar_reporte_de_likes
+    contenidos_por_tipo = @repositorio_contenidos.all.group_by(&:tipo)
+    orden_de_tipos_en_reporte
+      .flat_map { |tipo| contenidos_por_tipo.fetch(tipo, []) }
+      .map { |contenido| contenido.reportar_likes(@repositorio_calificaciones) }
+  end
+
   private
+
+  def orden_de_tipos_en_reporte
+    [Pelicula::TIPO, Serie::TIPO, Miniserie::TIPO]
+  end
 
   def cargar_episodio(contenido, episodio)
     contenido.agregar_episodio(episodio)

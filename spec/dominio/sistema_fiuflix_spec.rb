@@ -616,4 +616,16 @@ describe 'SistemaFiuFlix' do
     end.to raise_error(ReporteSoloDeObrasError,
                        'El reporte es solo de películas, series y miniseries')
   end
+
+  it 'deberia armar el reporte de likes de todos los contenidos ordenado por tipo' do
+    datos_miniserie = DatosContenido.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
+    sistema.cargar_episodio_de_miniserie(datos_miniserie,
+                                         DatosEpisodio.new('MEP001', 1, 'Aperturas', nil))
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    reportes = sistema.armar_reporte_de_likes
+
+    expect(reportes.map(&:identificador_contenido)).to eq(%w[PELI001 SER001 MINI001])
+  end
 end
