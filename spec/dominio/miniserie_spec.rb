@@ -39,6 +39,14 @@ describe 'Miniserie' do
       .to eq(reporte_esperado)
   end
 
+  it 'deberia reportar 0 likes si se califico el 60% de los capitulos con promedio menor a 4' do
+    calificar(usuario, miniserie_de_cinco_capitulos, 3, 3)
+
+    reporte_esperado = ReporteLikes.new(miniserie_de_cinco_capitulos, 0)
+    expect(miniserie_de_cinco_capitulos.reportar_likes(repositorio_calificaciones))
+      .to eq(reporte_esperado)
+  end
+
   it 'deberia crearse con su identificador, título, género y año' do
     miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
 
