@@ -182,6 +182,17 @@ get '/usuarios/:chat_id/chat' do |chat_id|
   { chat_id: chat.chat_id, estado: chat.estado }.to_json
 end
 
+post '/usuarios/:chat_id/solicitudes-calificacion/pendiente' do |chat_id|
+  logger.debug("POST /usuarios/#{chat_id}/solicitudes-calificacion/pendiente")
+  chat_id = pasar_a_entero(chat_id)
+  solicitud = sistema_fiuflix.reenviar_solicitud_de_calificacion_pendiente(chat_id)
+
+  status :ok
+  { chat_id:, id_contenido: solicitud.contenido.identificador }.to_json
+rescue UsuarioNoRegistradoError, SinSolicitudesCalificacionPendientesError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
+end
+
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   procesar_lote do |item|

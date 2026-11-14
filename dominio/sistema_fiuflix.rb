@@ -78,6 +78,7 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
     raise SinSolicitudesCalificacionPendientesError if solicitud.nil?
 
     solicitud.enviar_notificacion(@conector_telegram)
+    solicitud
   end
 
   def registrar_usuario(chat_id, nombre, apellido, email, estado)
