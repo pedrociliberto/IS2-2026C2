@@ -1,4 +1,5 @@
 require_relative './contenido_episodico'
+require_relative '../../reportes/reporte_likes'
 
 class Miniserie < ContenidoEpisodico
   TIPO = 'miniserie'.freeze

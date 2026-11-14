@@ -2,6 +2,9 @@ require_relative '../../dominio/contenido/contenido_episodico/serie'
 require_relative '../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../../dominio/errores/errores_contenido'
 require_relative '../doubles/repositorio_contenidos_mock'
+require_relative '../../dominio/usuario'
+require_relative '../../dominio/calificacion'
+require_relative '../doubles/repositorio_calificaciones_mock'
 
 describe 'Serie' do
   let(:repositorio_contenidos) { RepositorioContenidosMock.new }

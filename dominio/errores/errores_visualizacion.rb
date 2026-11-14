@@ -1,3 +1,5 @@
+require_relative 'errores_contenido'
+
 class UsuarioNoRegistradoError < StandardError
   def initialize
     super('El usuario no está registrado')
