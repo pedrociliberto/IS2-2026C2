@@ -72,7 +72,7 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
   end
 
   def reenviar_solicitud_de_calificacion_pendiente(chat_id)
-    usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id)
+    usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id) || raise(UsuarioNoRegistradoError)
     solicitudes = @repositorio_solicitudes_calificacion
                   .recuperar_por_usuario_en_orden_de_creacion(usuario)
     solicitudes.first&.enviar_notificacion(@conector_telegram)

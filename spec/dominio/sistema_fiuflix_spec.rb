@@ -435,6 +435,12 @@ describe 'SistemaFiuFlix' do
     expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(2)
   end
 
+  it 'deberia rechazar reenviar la solicitud de calificacion si el usuario no esta registrado' do
+    expect do
+      sistema.reenviar_solicitud_de_calificacion_pendiente(123)
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
+
   it 'deberia registrar la calificacion de un contenido visto por el usuario' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
