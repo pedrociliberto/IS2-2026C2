@@ -103,11 +103,22 @@ describe 'SistemaFiuFlix' do
   it 'deberia levantar un error cuando el estado del usuario no tiene un procesamiento definido' do
     procesar_registro
     usuario = sistema_fiuflix.instance_variable_get(:@conector_api).recuperar_usuario_con_chat_id(1)
-    usuario.actualizar_estado(:calificando)
+    usuario.actualizar_estado(:desconocido)
 
     expect do
       sistema_fiuflix.manejar_mensaje(1, 'Hola, ¿cómo estás?')
     end.to raise_error(NoHayProcesamientoParaEstadoError)
+  end
+
+  it 'deberia pedir reenviar la solicitud de calificacion pendiente cuando el usuario esta calificando' do
+    procesar_registro
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    conector_api.recuperar_usuario_con_chat_id(1).actualizar_estado(:calificando)
+
+    respuesta = sistema_fiuflix.manejar_mensaje(1, 'Hola, ¿cómo estás?')
+
+    expect(conector_api.reenvios_de_solicitud).to eq([1])
+    expect(respuesta).to be_nil
   end
 
   it 'deberia procesar la calificacion de un contenido y devolver el mensaje de confirmacion' do

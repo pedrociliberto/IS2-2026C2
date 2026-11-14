@@ -77,7 +77,7 @@ class Routes
 
   default do |bot, message|
     respuesta = @sistema_fiuflix.manejar_mensaje(message.chat.id, message.text)
-    bot.api.send_message(chat_id: message.chat.id, text: respuesta.strip)
+    bot.api.send_message(chat_id: message.chat.id, text: respuesta.strip) unless respuesta.nil?
   rescue NoHayProcesamientoParaEstadoError
     logger.info('No hay un procesamiento por parte del bot para el usuario en su estado actual.')
   end

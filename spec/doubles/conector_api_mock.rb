@@ -1,12 +1,13 @@
 class ConectorApiMock
   EMAIL_VALIDO_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
-  attr_reader :calificaciones
+  attr_reader :calificaciones, :reenvios_de_solicitud
 
   def initialize
     @usuarios = {}
     @datos_usuario = {}
     @calificaciones = []
+    @reenvios_de_solicitud = []
   end
 
   def recuperar_usuario_con_chat_id(chat_id)
@@ -28,6 +29,10 @@ class ConectorApiMock
 
   def calificar_contenido(email, id_contenido, puntaje)
     @calificaciones << { email: email, id_contenido: id_contenido, puntaje: puntaje }
+  end
+
+  def reenviar_solicitud_de_calificacion(chat_id)
+    @reenvios_de_solicitud << chat_id
   end
 
   private

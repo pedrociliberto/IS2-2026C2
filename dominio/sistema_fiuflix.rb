@@ -14,7 +14,8 @@ class SistemaFiuFlix
 
   PROCESAMIENTOS_POR_ESTADO = {
     registrando: :procesar_mensaje_de_registro,
-    disponible: :procesar_mensaje_segun_intencion
+    disponible: :procesar_mensaje_segun_intencion,
+    calificando: :procesar_mensaje_calificando
     # TODO: Agregar más estados y sus correspondientes métodos de procesamiento
     # - si el estado es "disponible", se debería procesar la intención con lenguaje natural.
   }.freeze
@@ -82,6 +83,11 @@ class SistemaFiuFlix
   def procesar_mensaje_segun_intencion(usuario, _mensaje)
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
     GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
+  end
+
+  def procesar_mensaje_calificando(usuario, _mensaje)
+    @conector_api.reenviar_solicitud_de_calificacion(usuario.chat_id)
+    nil
   end
 
   def parsear_callback(callback_data)
