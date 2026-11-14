@@ -2,6 +2,7 @@ class ReporteLikes
   attr_reader :contenido, :likes
 
   UMBRAL_MINIMO = 4
+  PORCENTAJE_MINIMO_CALIFICADO_MINISERIE = Rational(60, 100)
 
   def self.crear_para_pelicula(pelicula, calificaciones)
     likes = calificaciones.count { |calificacion| calificacion.puntaje >= UMBRAL_MINIMO }
@@ -17,7 +18,8 @@ class ReporteLikes
 
   def self.crear_para_miniserie(miniserie, calificaciones)
     likes = calificaciones.group_by { |c| c.usuario.email }.count do |_email, califs_usuario|
-      promedio_redondeado(califs_usuario) >= UMBRAL_MINIMO
+      califico_porcentaje_minimo?(miniserie, califs_usuario) &&
+        promedio_redondeado(califs_usuario) >= UMBRAL_MINIMO
     end
     new(miniserie, likes)
   end
@@ -52,6 +54,12 @@ class ReporteLikes
     validas.any? && promedio_redondeado(validas) >= UMBRAL_MINIMO
   end
   private_class_method :dio_like_a_serie?
+
+  def self.califico_porcentaje_minimo?(miniserie, calificaciones_usuario)
+    calificaciones_usuario.size >=
+      miniserie.episodios.size * PORCENTAJE_MINIMO_CALIFICADO_MINISERIE
+  end
+  private_class_method :califico_porcentaje_minimo?
 
   def self.promedio_redondeado(calificaciones)
     (calificaciones.sum(&:puntaje).to_f / calificaciones.size).round
