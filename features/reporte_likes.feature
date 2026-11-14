@@ -15,7 +15,7 @@ Característica: US 5 - Reporte histórico de likes por película, serie y minis
     Y que la miniserie "Chernobyl" con identificador "MINI001" tiene 5 capítulos, de "CAP101" a "CAP105"
 
   Regla: En una película, una calificación de 4 o 5 es un like
-    @wip
+
     Esquema del escenario: RL1 - Solo una calificación de 4 o 5 cuenta como like
       Dado que "juan@mail.com" calificó el contenido "PELI001" con <puntaje>
       Cuando Netflix consulta el reporte de likes de "PELI001"

@@ -17,7 +17,7 @@ class Pelicula < Contenido
   end
 
   def reportar_likes(repositorio_calificaciones)
-    calificaciones = repositorio_calificaciones.buscar_por_contenido(identificador)
+    calificaciones = repositorio_calificaciones.buscar_por_contenido(self)
     ReporteLikes.crear_para_pelicula(self, calificaciones)
   end
 end
