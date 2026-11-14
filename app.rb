@@ -305,7 +305,7 @@ post '/calificaciones' do
     puntaje: @params[:puntaje] }.to_json
 rescue PuntajeInvalidoError, NoCalificableError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
-rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
+rescue UsuarioNoRegistradoError, ContenidoNoExisteError, SolicitudCalificacionNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 

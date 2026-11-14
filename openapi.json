@@ -970,7 +970,7 @@
                         }
                     },
                     "404": {
-                        "description": "Usuario no registrado o contenido no encontrado",
+                        "description": "Usuario no registrado, contenido no encontrado o sin solicitud de calificación pendiente para ese contenido",
                         "content": {
                             "application/json": {
                                 "schema": { "$ref": "#/components/schemas/ResponseError" },
