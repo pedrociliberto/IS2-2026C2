@@ -8,8 +8,6 @@ class RepositorioSolicitudesCalificacionMock
   end
 
   def recuperar_por_usuario_en_orden_de_creacion(usuario)
-    return [] if usuario.nil?
-
     @solicitudes[usuario.email].dup
   end
 

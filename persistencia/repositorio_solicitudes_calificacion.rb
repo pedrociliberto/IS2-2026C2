@@ -11,8 +11,6 @@ class RepositorioSolicitudesCalificacion < AbstractRepository
   end
 
   def recuperar_por_usuario_en_orden_de_creacion(usuario)
-    return [] if usuario.nil?
-
     load_collection(dataset.where(usuario_id: usuario.id).order(:id).all)
   end
 
