@@ -81,17 +81,14 @@ Característica: US 5 - Reporte histórico de likes por película, serie y minis
       Entonces el reporte indica 0 likes
 
   Regla: En una miniserie cuenta el promedio redondeado si hay al menos el 60% de los capítulos calificados
-    @wip
     Escenario: RL10 - Con el 60% de los capítulos calificados cuenta
       Dado que "juan@mail.com" calificó los capítulos "CAP101", "CAP102" y "CAP103" con 4
       Cuando Netflix consulta el reporte de likes de "MINI001"
       Entonces el reporte indica 1 likes
-    @wip
     Escenario: RL11 - Con menos del 60% de los capítulos calificados no cuenta
       Dado que "juan@mail.com" calificó los capítulos "CAP101" y "CAP102" con 5
       Cuando Netflix consulta el reporte de likes de "MINI001"
       Entonces el reporte indica 0 likes
-    @wip
     Escenario: RL12 - Con el 60% de los capítulos calificados pero promedio menor a 4 no logra like
       Dado que "juan@mail.com" calificó los capítulos "CAP101", "CAP102" y "CAP103" con 3
       Cuando Netflix consulta el reporte de likes de "MINI001"
