@@ -12,6 +12,5 @@ class SolicitudCalificacion
   def enviar_notificacion(conector)
     conector.enviar_solicitud_de_calificacion(@usuario, @contenido,
                                               Calificacion::PUNTAJES_VALIDOS.to_a)
-    @usuario.actualizar_estado(:calificando)
   end
 end

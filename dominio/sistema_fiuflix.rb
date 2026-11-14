@@ -159,8 +159,7 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
     @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
     return unless pendientes.empty?
 
-    solicitud_calificacion.enviar_notificacion(@conector_telegram)
-    @repositorio_usuarios.save(usuario)
+    enviar_solicitud(solicitud_calificacion)
   end
 
   def eliminar_solicitud_de_calificacion(solicitud)
@@ -171,14 +170,19 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
   def enviar_siguiente_solicitud_de_calificacion(usuario)
     siguiente = @repositorio_solicitudes_calificacion
                 .recuperar_por_usuario_en_orden_de_creacion(usuario).first
-    if siguiente.nil?
-      usuario.actualizar_estado(:disponible)
-      @repositorio_usuarios.save(usuario)
-      return
-    end
+    return actualizar_estado(usuario, :disponible) if siguiente.nil?
 
-    siguiente.enviar_notificacion(@conector_telegram)
-    @repositorio_usuarios.save(siguiente.usuario)
+    enviar_solicitud(siguiente)
+  end
+
+  def enviar_solicitud(solicitud)
+    solicitud.enviar_notificacion(@conector_telegram)
+    actualizar_estado(solicitud.usuario, :calificando)
+  end
+
+  def actualizar_estado(usuario, estado)
+    usuario.actualizar_estado(estado)
+    @repositorio_usuarios.save(usuario)
   end
 
   def procesar_solicitud_de_calificacion_pendiente(chat_id)

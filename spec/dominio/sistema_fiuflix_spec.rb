@@ -406,6 +406,15 @@ describe 'SistemaFiuFlix' do
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
 
+  it 'deberia actualizar el estado del usuario a calificando al enviarle una solicitud' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:calificando)
+  end
+
   it 'deberia reenviar solicitudes de calificacion al buscar un usuario por chat_id' do
     usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
