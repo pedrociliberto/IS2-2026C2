@@ -24,12 +24,8 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
   end
 
   def calificar(email, id_contenido, puntaje)
-    usuario = @repositorio_usuarios.buscar_por_email(email)
-    raise UsuarioNoRegistradoError if usuario.nil?
-
-    contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
-    raise ContenidoNoExisteError if contenido.nil?
-
+    usuario = recuperar_usuario(email)
+    contenido = recuperar_contenido(id_contenido)
     solicitud = @repositorio_solicitudes_calificacion.buscar_por_usuario_y_contenido(usuario,
                                                                                      id_contenido)
     raise SolicitudCalificacionNoExisteError if solicitud.nil?
@@ -46,26 +42,18 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
   end
 
   def calificaciones_de(email)
-    usuario = @repositorio_usuarios.buscar_por_email(email)
-    raise UsuarioNoRegistradoError if usuario.nil?
-
+    usuario = recuperar_usuario(email)
     @repositorio_calificaciones.buscar_por_usuario(usuario)
   end
 
   def calificacion_de(email, id_contenido)
-    usuario = @repositorio_usuarios.buscar_por_email(email)
-    raise UsuarioNoRegistradoError if usuario.nil?
-
-    contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
-    raise ContenidoNoExisteError if contenido.nil?
-
+    usuario = recuperar_usuario(email)
+    recuperar_contenido(id_contenido)
     @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
   end
 
   def visualizaciones_de(email)
-    usuario = @repositorio_usuarios.buscar_por_email(email)
-    raise UsuarioNoRegistradoError unless usuario
-
+    usuario = recuperar_usuario(email)
     @repositorio_visualizaciones.buscar_por_usuario(usuario)
   end
 
@@ -145,6 +133,15 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
 
   def recuperar_chat(chat_id)
     @repositorio_chats.buscar_por_chat_id(chat_id) || Chat.new(chat_id)
+  end
+
+  def recuperar_usuario(email)
+    @repositorio_usuarios.buscar_por_email(email) || raise(UsuarioNoRegistradoError)
+  end
+
+  def recuperar_contenido(identificador)
+    @repositorio_contenidos.buscar_contenido_o_episodio(identificador) ||
+      raise(ContenidoNoExisteError)
   end
 
   def guardar_usuario(usuario)
