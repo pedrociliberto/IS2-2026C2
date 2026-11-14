@@ -283,6 +283,75 @@
                 }
             }
         },
+        "/usuarios/{chat_id}/solicitudes-calificacion/pendiente": {
+            "parameters": [
+                {
+                    "name": "chat_id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID del chat de Telegram",
+                    "schema": {
+                        "type": "integer",
+                        "example": 8849573741
+                    }
+                }
+            ],
+            "post": {
+                "summary": "Reenviar la solicitud de calificación pendiente",
+                "description": "Reenvía por Telegram la solicitud de calificación pendiente más antigua del usuario asociado al chat. No modifica las solicitudes ni el estado del usuario.",
+                "tags": [
+                    "calificaciones"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Solicitud reenviada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "chat_id": {
+                                            "type": "integer",
+                                            "example": 8849573741
+                                        },
+                                        "id_contenido": {
+                                            "type": "string",
+                                            "example": "PELI001"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "chat_id debe ser un número",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseError"
+                                },
+                                "example": {
+                                    "error": "chat_id debe ser un número"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado o sin solicitudes de calificación pendientes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseError"
+                                },
+                                "example": {
+                                    "error": "El usuario no tiene solicitudes de calificación pendientes"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/peliculas": {
             "post": {
                 "summary": "Cargar lote de películas",
