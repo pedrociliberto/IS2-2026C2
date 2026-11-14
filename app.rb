@@ -333,11 +333,13 @@ end
 get '/reportes/likes' do
   logger.debug("GET /reportes/likes: #{params}")
   validar_test_features
-  reporte = sistema_fiuflix.armar_reporte_de_likes_para(params[:id_contenido])
-
   status :ok
-  { tipo: reporte.tipo_contenido, identificador: reporte.identificador_contenido,
-    titulo: reporte.titulo_contenido, likes: reporte.likes }.to_json
+  if params[:id_contenido].nil?
+    reportes = sistema_fiuflix.armar_reporte_de_likes
+    return reportes.map { |reporte| datos_reporte_likes(reporte) }.to_json
+  end
+
+  datos_reporte_likes(sistema_fiuflix.armar_reporte_de_likes_para(params[:id_contenido])).to_json
 rescue ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 rescue ReporteSoloDeObrasError => e
@@ -345,6 +347,11 @@ rescue ReporteSoloDeObrasError => e
 end
 
 helpers do
+  def datos_reporte_likes(reporte)
+    { tipo: reporte.tipo_contenido, identificador: reporte.identificador_contenido,
+      titulo: reporte.titulo_contenido, likes: reporte.likes }
+  end
+
   def procesar_lote
     total_esperado = @params[:total]
     items = @params[:contenidos] || []

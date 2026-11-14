@@ -110,7 +110,6 @@ Característica: US 5 - Reporte histórico de likes por película, serie y minis
       Entonces el reporte incluye el identificador "MINI001", el título "Chernobyl" y 1 likes
 
   Regla: Si no se indica un contenido, se devuelve el reporte completo ordenado por tipo
-    @wip
     Escenario: RL16 - El reporte sin indicar contenido muestra primero películas, luego series y finalmente miniseries
       Dado que "juan@mail.com" calificó el contenido "PELI001" con 5
       Y que "juan@mail.com" calificó el capítulo "CAP001" de la temporada 1 con 4
@@ -119,7 +118,7 @@ Característica: US 5 - Reporte histórico de likes por película, serie y minis
       Cuando Netflix consulta el reporte de likes sin indicar contenido
       Entonces el reporte completo muestra en orden:
         | tipo      | identificador | título       | likes |
-        | película  | PELI001       | Inception    | 1     |
+        | pelicula  | PELI001       | Inception    | 1     |
         | serie     | SERIE001      | Breaking Bad | 1     |
         | miniserie | MINI001       | Chernobyl    | 1     |
 
