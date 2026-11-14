@@ -74,6 +74,11 @@ class ConectorApi
     manejar_error_api(respuesta.body['error'])
   end
 
+  def reenviar_solicitud_de_calificacion(chat_id)
+    logger.info("Reenviando solicitud de calificacion pendiente al usuario con chat_id: #{chat_id}")
+    request(:post, "usuarios/#{chat_id}/solicitudes-calificacion/pendiente")
+  end
+
   private
 
   def manejar_error_api(mensaje_error)

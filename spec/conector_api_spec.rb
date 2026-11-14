@@ -136,4 +136,13 @@ describe 'ConectorApi' do
 
     expect(stub).to have_been_requested
   end
+
+  it 'deberia pedirle a la api que reenvie la solicitud de calificacion pendiente del usuario' do
+    stub = stub_request(:post, "#{url_base}/usuarios/123/solicitudes-calificacion/pendiente")
+           .to_return(status: 200)
+
+    conector_api.reenviar_solicitud_de_calificacion(123)
+
+    expect(stub).to have_been_requested
+  end
 end
