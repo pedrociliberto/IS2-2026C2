@@ -13,6 +13,10 @@ class ReporteLikes
     @likes = likes
   end
 
+  def tipo_contenido
+    @contenido.tipo
+  end
+
   def ==(other)
     @contenido == other.contenido && @likes == other.likes
   end

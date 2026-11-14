@@ -21,4 +21,9 @@ describe 'ReporteLikes' do
     expect(reporte.contenido).to eq(pelicula)
     expect(reporte.likes).to eq(2)
   end
+
+  it 'deberia conocer el tipo de contenido que reporta' do
+    reporte = ReporteLikes.new(pelicula, 1)
+    expect(reporte.tipo_contenido).to eq('pelicula')
+  end
 end
