@@ -260,6 +260,8 @@ describe 'BotClient' do
     texto_solicitud = "¿Qué te pareció Inception 🎬?\nNos gustaría conocer tu opinión para poder ofrecerte una mejor experiencia 😊\n\n¡Elegí un puntaje del 1 al 5!"
     when_i_send_keyboard_updates(token, texto_solicitud, 'calificar:PELI001:4')
     then_i_get_text(token, GeneradorMensajes.generar_mensaje_confirmacion_calificacion(4).strip)
+    stub_request(:post, "https://api.telegram.org/bot#{token}/editMessageReplyMarkup")
+      .to_return(status: 200, body: { ok: true, result: true }.to_json, headers: {})
 
     BotClient.new(token).run_once
   end

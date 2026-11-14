@@ -72,6 +72,7 @@ class Routes
       enviado = true
     end
     bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.strip) unless enviado
+    bot.api.edit_message_reply_markup(chat_id: message.message.chat.id, message_id: message.message.message_id, reply_markup: nil)
   end
 
   default do |bot, message|
