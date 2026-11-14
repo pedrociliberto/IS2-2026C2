@@ -128,7 +128,6 @@ Característica: US 5 - Reporte histórico de likes por película, serie y minis
     Escenario: RL17 - Consultar el reporte de un capítulo falla
       Cuando Netflix consulta el reporte de likes de "CAP001"
       Entonces la consulta falla indicando que el reporte es solo de películas, series y miniseries
-    @wip
     Escenario: RL18 - Consultar un contenido inexistente falla
       Cuando Netflix consulta el reporte de likes de "PELI999"
       Entonces la consulta falla indicando que el contenido no existe

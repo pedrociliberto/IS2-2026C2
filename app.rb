@@ -338,6 +338,8 @@ get '/reportes/likes' do
   status :ok
   { tipo: reporte.tipo_contenido, identificador: reporte.identificador_contenido,
     titulo: reporte.titulo_contenido, likes: reporte.likes }.to_json
+rescue ContenidoNoExisteError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
 end
 
 helpers do
