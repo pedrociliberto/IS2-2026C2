@@ -330,6 +330,16 @@ rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 
+get '/reportes/likes' do
+  logger.debug("GET /reportes/likes: #{params}")
+  validar_test_features
+  reporte = sistema_fiuflix.armar_reporte_de_likes_para(params[:id_contenido])
+
+  status :ok
+  { tipo: reporte.contenido.tipo, identificador: reporte.contenido.identificador,
+    titulo: reporte.contenido.titulo, likes: reporte.likes }.to_json
+end
+
 helpers do
   def procesar_lote
     total_esperado = @params[:total]
