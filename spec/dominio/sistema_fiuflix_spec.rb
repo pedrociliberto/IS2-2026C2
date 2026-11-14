@@ -576,6 +576,18 @@ describe 'SistemaFiuFlix' do
     expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:disponible)
   end
 
+  it 'deberia mantener al usuario calificando si le quedan solicitudes pendientes' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    sistema.cargar_pelicula('PELI002', 'Interstellar', 'Ciencia ficción', 2014)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI002')
+
+    sistema.calificar('juan@mail.com', 'PELI001', 4)
+
+    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:calificando)
+  end
+
   it 'deberia rechazar la calificacion de un contenido si no hay una solicitud pendiente' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
