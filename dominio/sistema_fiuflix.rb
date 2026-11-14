@@ -132,6 +132,11 @@ class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
     guardar_contenido(pelicula)
   end
 
+  def armar_reporte_de_likes_para(id_contenido)
+    contenido = recuperar_contenido(id_contenido)
+    contenido.reportar_likes(@repositorio_calificaciones)
+  end
+
   private
 
   def cargar_episodio(contenido, episodio)

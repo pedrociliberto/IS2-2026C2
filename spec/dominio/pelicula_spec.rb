@@ -1,6 +1,7 @@
 require_relative '../../dominio/contenido/pelicula'
 require_relative '../../dominio/errores/errores_contenido'
 require_relative '../doubles/repositorio_contenidos_mock'
+require_relative '../../dominio/reportes/reporte_likes'
 
 describe 'Pelicula' do
   it 'deberia crearse con su identificador, título, género y año' do
@@ -60,5 +61,16 @@ describe 'Pelicula' do
     pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
     expect(pelicula.es_individualmente_visualizable?).to be true
+  end
+
+  xit 'deberia poder reportar la cantidad de likes que tiene' do
+    repositorio_calificaciones = RepositorioCalificacionesMock.new
+    usuario = Usuario.new('juan@mail.com', 123, 'Juan', 'Perez')
+    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    calificacion = Calificacion.new(usuario, pelicula, 5)
+    repositorio_calificaciones.save(calificacion)
+
+    reporte_esperado = ReporteLikes.new(pelicula, [calificacion])
+    expect(pelicula.reportar_likes(repositorio_calificaciones)).to eq(reporte_esperado)
   end
 end

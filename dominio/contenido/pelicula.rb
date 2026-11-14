@@ -15,4 +15,9 @@ class Pelicula < Contenido
   def es_individualmente_visualizable?
     true
   end
+
+  def reportar_likes(repositorio_calificaciones)
+    calificaciones = repositorio_calificaciones.buscar_por_contenido(identificador)
+    ReporteLikes.new(self, calificaciones)
+  end
 end

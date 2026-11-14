@@ -12,6 +12,10 @@ class RepositorioCalificacionesMock
     @calificaciones.select { |calificacion| calificacion.usuario == usuario }
   end
 
+  def buscar_por_contenido(id_contenido)
+    @calificaciones.select { |calificacion| calificacion.contenido.identificador == id_contenido }
+  end
+
   def buscar_por_usuario_y_contenido(usuario, id_contenido)
     @calificaciones.find do |calificacion|
       calificacion.usuario == usuario && calificacion.contenido.identificador == id_contenido

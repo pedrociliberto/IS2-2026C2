@@ -32,6 +32,10 @@ class Contenido
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end
 
+  def reportar_likes(repositorio_calificaciones)
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
+  end
+
   private
 
   def validar_campos(identificador, titulo, genero, anio)
