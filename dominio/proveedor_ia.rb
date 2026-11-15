@@ -11,6 +11,9 @@ class ProveedorIA
   MODELO_IA = ENV['MODELO_IA'].freeze
   API_KEY_IA = ENV['API_KEY_IA'].freeze
 
+  PROCESAMIENTO_TIPOS_DE_SUGERENCIAS = :procesar_mensaje_tipos_de_sugerencias
+  PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS].freeze
+
   def initialize(url_base = URL_BASE_IA)
     @cliente = Faraday.new(url: url_base) do |f|
       f.request :json
@@ -24,6 +27,13 @@ class ProveedorIA
 
     resultado = consultar_modelo(mensaje, instruccion_registro, schema_registro)
     validar_y_construir_datos_registro(resultado)
+  end
+
+  def interpretar_intencion(mensaje)
+    logger.info('Consultando IA para interpretar intencion del usuario...')
+
+    resultado = consultar_modelo(mensaje, instruccion_intencion, schema_intencion)
+    resultado['intencion'].to_sym
   end
 
   private
@@ -62,6 +72,29 @@ class ProveedorIA
       },
       required: %w[es_intento_de_registro nombre apellido email],
       propertyOrdering: %w[es_intento_de_registro nombre apellido email]
+    }
+  end
+
+  def instruccion_intencion
+    <<~INSTRUCCION
+      Eres un clasificador de intenciones para la plataforma FiuFlix.
+      Analiza el mensaje del usuario y clasifica su intención en una de las siguientes categorías:
+
+      - "#{PROCESAMIENTO_TIPOS_DE_SUGERENCIAS}": el usuario pregunta qué tipos de sugerencias, recomendaciones o modos de recomendación ofrece el sistema.
+    INSTRUCCION
+  end
+
+  def schema_intencion
+    {
+      type: 'OBJECT',
+      properties: {
+        intencion: {
+          type: 'STRING',
+          enum: PROCESAMIENTOS_INTENCION
+        }
+      },
+      required: %w[intencion],
+      propertyOrdering: %w[intencion]
     }
   end
 

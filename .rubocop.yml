@@ -13,6 +13,8 @@ Metrics/BlockLength:
 Layout/LineLength:
   Max: 200
   AllowedPatterns: ['(When|Given|Then)', '(get|post|put)']
+Metrics/ClassLength:
+  Max: 200
 Naming/PredicatePrefix:
   Enabled: false
 Style/FrozenStringLiteralComment:

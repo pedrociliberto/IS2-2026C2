@@ -102,4 +102,13 @@ describe 'ProveedorIA' do
     expect(datos.apellido).to be_nil
     expect(datos.email).to be_nil
   end
+
+  it 'deberia interpretar intencion de consultar tipos de sugerencias' do
+    stub_request_gemini(base_url, modelo, api_key, { 'intencion' => 'procesar_mensaje_tipos_de_sugerencias' })
+
+    proveedor_ia = ProveedorIA.new(base_url)
+    intencion = proveedor_ia.interpretar_intencion('¿Qué tipos de sugerencias ofrecen?')
+
+    expect(intencion).to eq(:procesar_mensaje_tipos_de_sugerencias)
+  end
 end
