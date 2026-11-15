@@ -60,4 +60,12 @@ describe 'SugerenciaDistender' do
 
     expect(sugerencias).to contain_exactly(peli_drama1, serie_drama, miniserie_drama)
   end
+
+  it 'deberia sugerir todos los contenidos si hay menos de 3 disponibles' do
+    catalogo = [peli_drama1, serie_drama]
+
+    sugerencias = SugerenciaDistender.sugerir(catalogo, [], true)
+
+    expect(sugerencias).to contain_exactly(peli_drama1, serie_drama)
+  end
 end
