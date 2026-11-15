@@ -638,7 +638,7 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias).to be_empty
   end
 
-  xit 'deberia ofrecer sugerencias para distenderse de otros géneros si no está lloviendo' do
+  it 'deberia ofrecer sugerencias para distenderse de otros géneros si no está lloviendo' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI004', 'Inception', 'Ciencia ficción', 2010)

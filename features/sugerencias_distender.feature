@@ -32,7 +32,7 @@ Característica: US 19 - Solicitud de sugerencias "solo quiero distenderme"
 
     Antecedentes:
       Dado que no está lloviendo
-    @wip
+
     Escenario: SD3 - Sin lluvia se sugiere contenido que no es drama
       Dado que existe la película "Toy Story" de género "Comedia" con identificador "PELI004"
       Y que existe la película "Alien" de género "Terror" con identificador "PELI005"
