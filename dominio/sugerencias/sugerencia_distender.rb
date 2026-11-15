@@ -2,7 +2,7 @@ class SugerenciaDistender
   GENERO_LLUVIA = 'Drama'.freeze
   LIMITE_SUGERENCIAS = 3
   FIN_FALTANTES = 0
-  PRIORIDAD = [Pelicula::TIPO, Serie::TIPO].freeze
+  PRIORIDAD = [Pelicula::TIPO, Serie::TIPO, Miniserie::TIPO].freeze
 
   def self.sugerir(contenidos, contenidos_vistos, lloviendo)
     new(contenidos, contenidos_vistos, lloviendo).sugerir
