@@ -1,4 +1,6 @@
 require_relative '../../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../../dominio/contenido/contenido_episodico/serie'
+require_relative '../../../dominio/contenido/contenido_episodico/miniserie'
 require_relative '../../../dominio/contenido/pelicula'
 require_relative '../../../dominio/errores/errores_contenido'
 require_relative '../../doubles/repositorio_contenidos_mock'
@@ -48,9 +50,19 @@ describe 'Episodio' do
     expect(episodio.es_individualmente_visualizable?).to be true
   end
 
-  it 'deberia retornar el título completo del episodio' do
+  it 'deberia retornar el título completo del episodio de una serie' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
     episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
+    serie.agregar_episodio(episodio)
 
-    expect(episodio.titulo).to eq('Red Tide - Temporada 1 - Episodio 3')
+    expect(episodio.titulo).to eq('Episodio 3: Red Tide - Temporada 1 - El Mentalista')
+  end
+
+  it 'deberia retornar el título del episodio de una miniserie sin temporada' do
+    miniserie = Miniserie.new('MIN001', 'Chernobyl', 'Drama', 2019)
+    episodio = Episodio.new('MEP001', 1, '1:23:45')
+    miniserie.agregar_episodio(episodio)
+
+    expect(episodio.titulo).to eq('Episodio 1: 1:23:45 - Chernobyl')
   end
 end

@@ -40,13 +40,16 @@ describe 'RepositorioEpisodios', :integration do
   end
 
   it 'deberia buscar un episodio por su identificador' do
-    serie = repositorio_contenidos.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
-    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1), serie)
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    episodio_nuevo = Episodio.new('EP003', 3, 'Red Tide', 1)
+    serie.agregar_episodio(episodio_nuevo)
+    repositorio_contenidos.save(serie)
 
     episodio = repositorio_episodios.buscar_por_identificador('EP003')
 
     expect(episodio).to be_a(Episodio)
     expect(episodio).to have_attributes(identificador: 'EP003', numero: 3, nombre: 'Red Tide',
                                         temporada: 1)
+    expect(episodio.titulo_completo).to eq('Episodio 3: Red Tide - Temporada 1 - El Mentalista')
   end
 end

@@ -10,4 +10,10 @@ class Miniserie < ContenidoEpisodico
     end
     ReporteLikes.crear_para_miniserie(self, calificaciones)
   end
+
+  private
+
+  def formatear_titulo_episodio(episodio)
+    "Episodio #{episodio.numero}: #{episodio.nombre} - #{@titulo}"
+  end
 end

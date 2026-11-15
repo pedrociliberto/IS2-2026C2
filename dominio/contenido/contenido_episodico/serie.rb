@@ -27,4 +27,10 @@ class Serie < ContenidoEpisodico
     end
     ReporteLikes.crear_para_serie(self, calificaciones)
   end
+
+  private
+
+  def formatear_titulo_episodio(episodio)
+    "Episodio #{episodio.numero}: #{episodio.nombre} - Temporada #{episodio.temporada} - #{@titulo}"
+  end
 end

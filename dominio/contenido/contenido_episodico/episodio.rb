@@ -2,7 +2,7 @@ require_relative '../../errores/errores_contenido'
 
 class Episodio
   attr_reader :identificador, :numero, :nombre, :temporada
-  attr_accessor :id
+  attr_accessor :id, :titulo_completo
 
   IDENTIFICADOR_VALIDO_REGEX = /\A[A-Za-z0-9]+\z/
 
@@ -22,7 +22,7 @@ class Episodio
   end
 
   def titulo
-    "#{@nombre} - Temporada #{@temporada} - Episodio #{@numero}"
+    @titulo_completo || "#{@numero}: #{@nombre}"
   end
 
   def reportar_likes(_repositorio_calificaciones)

@@ -22,6 +22,7 @@ class ContenidoEpisodico < Contenido
     raise EpisodioYaRegistradoError if tiene_episodio?(episodio.identificador)
     raise EpisodioRepetidoError if tiene_numero_en_temporada?(episodio.numero, episodio.temporada)
 
+    episodio.titulo_completo = formatear_titulo_episodio(episodio)
     @episodios << episodio
   end
 
