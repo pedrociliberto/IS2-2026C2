@@ -40,6 +40,8 @@ configure do
 end
 
 configure do
+  require_relative './spec/doubles/conector_clima_mock' if settings.test_features
+
   set :repositorio_chats, RepositorioChats.new
   set :repositorio_usuarios, RepositorioUsuarios.new(settings.repositorio_chats)
   set :repositorio_episodios, RepositorioEpisodios.new
@@ -48,6 +50,7 @@ configure do
   set :repositorio_visualizaciones, RepositorioVisualizaciones.new(settings.repositorio_usuarios,
                                                                    settings.repositorio_contenidos)
   set :conector_telegram, ConectorTelegram.new
+  set :conector_clima, settings.test_features ? ConectorClimaMock.new : ConectorClima.new
   set :repositorio_calificaciones, RepositorioCalificaciones.new(settings.repositorio_usuarios,
                                                                  settings.repositorio_contenidos)
   set :repositorio_solicitudes_calificacion,
@@ -59,7 +62,8 @@ configure do
                               settings.repositorio_visualizaciones,
                               settings.repositorio_solicitudes_calificacion,
                               settings.repositorio_calificaciones),
-    ConectoresFiuflix.new(settings.conector_catalogo, settings.conector_telegram)
+    ConectoresFiuflix.new(settings.conector_catalogo, settings.conector_telegram,
+                          settings.conector_clima)
   )
   settings.logger.info('Iniciando sistema...')
 end
@@ -116,6 +120,7 @@ post '/reset' do
   settings.repositorio_chats.delete_all
   settings.repositorio_usuarios.delete_all
   settings.repositorio_contenidos.delete_all
+  settings.conector_clima.configurar_lluvia(false)
 
   status :ok
 end
@@ -346,6 +351,15 @@ rescue ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 rescue ReporteSoloDeObrasError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
+end
+
+post '/clima' do
+  logger.debug("POST /clima: #{@params}")
+  validar_test_features
+  settings.conector_clima.configurar_lluvia(@params[:lloviendo])
+
+  status :ok
+  { lloviendo: settings.conector_clima.lloviendo? }.to_json
 end
 
 helpers do
