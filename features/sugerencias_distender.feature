@@ -59,7 +59,7 @@ Característica: US 19 - Solicitud de sugerencias "solo quiero distenderme"
       Y que existe la serie "The Crown" de género "Drama" con identificador "SERIE001"
       Cuando "juan@mail.com" pide sugerencias para distenderse
       Entonces se le sugieren "PELI001", "PELI002" y "PELI003"
-    @wip
+
     Escenario: SD6 - Si faltan películas se completa con series
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Titanic" de género "Drama" con identificador "PELI003"
