@@ -82,6 +82,8 @@ class SistemaFiuFlix
 
   def procesar_mensaje_segun_intencion(usuario, _mensaje)
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
+    # procesamiento = @proveedor_ia.interpretar_intencion(mensaje)
+    # procesamiento.call(datos_usuario, mensaje)
     GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
   end
 

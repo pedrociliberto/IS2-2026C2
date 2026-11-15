@@ -145,4 +145,19 @@ describe 'SistemaFiuFlix' do
 
     expect(respuesta).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
+
+  xit 'deberia responder mensaje con tipos de sugerencias cuando un usuario dispoible los consulta' do # rubocop:disable RSpec/PendingWithoutReason
+    procesar_registro
+    mensaje = '¿Qué tipos de sugerencias ofrecen?'
+    respuesta_esperada = <<~TEXT
+      ¡En FiuFlix 🎬 tu entretenimiento es nuestra prioridad #1!
+
+      Podemos ofrecerte las siguientes sugerencias personalizadas:
+      🌧️ Solo quiero distender: Ideal para días de lluvia
+      😉 Hoy elige... Ideal para tu próxima cita - PRÓXIMAMENTE
+      👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
+    TEXT
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada.strip)
+  end
 end
