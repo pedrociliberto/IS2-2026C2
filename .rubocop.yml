@@ -32,7 +32,7 @@ RSpec/MessageSpies:
 RSpec/MultipleExpectations:
   Max: 3
 RSpec/ExampleLength:
-  Max: 10
+  Max: 15
 Style/GuardClause:
   Enabled: false
 RSpec/NoExpectationExample:

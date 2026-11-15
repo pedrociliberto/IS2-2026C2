@@ -266,6 +266,24 @@ describe 'BotClient' do
     BotClient.new(token).run_once
   end
 
+  it 'deberia responder los tipos de sugerencias ofrecidos si un usuario disponible lo solicita' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    respuesta_esperada = <<~TEXT.strip
+      ¡En FiuFlix 🎬 tu entretenimiento es nuestra prioridad #1!
+      Podemos ofrecerte las siguientes sugerencias personalizadas:
+      🌧️ Solo quiero distender: Ideal para días de lluvia
+      😉 Hoy elige... Ideal para tu próxima cita - PRÓXIMAMENTE
+      👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
+    TEXT
+
+    when_i_send_text(token, '¿Qué tipos de sugerencias ofrecen?')
+    then_i_get_text(token, respuesta_esperada)
+
+    BotClient.new(token).run_once
+  end
+
   it 'should get a /say_hi message and respond with Hola Emilio' do
     token = 'fake_token'
 

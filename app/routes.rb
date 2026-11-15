@@ -76,6 +76,17 @@ class Routes
   end
 
   default do |bot, message|
+    if message.text == '¿Qué tipos de sugerencias ofrecen?'
+      respuesta = <<~TEXT
+        ¡En FiuFlix 🎬 tu entretenimiento es nuestra prioridad #1!
+        Podemos ofrecerte las siguientes sugerencias personalizadas:
+        🌧️ Solo quiero distender: Ideal para días de lluvia
+        😉 Hoy elige... Ideal para tu próxima cita - PRÓXIMAMENTE
+        👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
+      TEXT
+      bot.api.send_message(chat_id: message.chat.id, text: respuesta.strip)
+      next
+    end
     respuesta = @sistema_fiuflix.manejar_mensaje(message.chat.id, message.text)
     bot.api.send_message(chat_id: message.chat.id, text: respuesta.strip) unless respuesta.nil?
   rescue NoHayProcesamientoParaEstadoError
