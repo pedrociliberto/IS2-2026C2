@@ -4,7 +4,7 @@ require_relative 'agrupadores/repositorios_usuario'
 require_relative 'agrupadores/repositorios_contenido'
 require_relative 'agrupadores/conectores_fiuflix'
 
-class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
+class SistemaFiuFlix
   def initialize(repositorios_usuario, repositorios_contenido, conectores)
     @repositorio_usuarios = repositorios_usuario.usuarios
     @repositorio_chats = repositorios_usuario.chats
