@@ -32,9 +32,10 @@ describe 'SistemaFiuFlix' do
   let(:repositorio_calificaciones) { RepositorioCalificacionesMock.new }
   let(:repositorio_solicitudes_calificacion) { RepositorioSolicitudesCalificacionMock.new }
   let(:sistema) do
-    SistemaFiuFlix.new(repositorio_usuarios, repositorio_chats, repositorio_contenidos,
-                       conector_catalogo, repositorio_visualizaciones, conector_telegram,
-                       repositorio_calificaciones, repositorio_solicitudes_calificacion)
+    SistemaFiuFlix.new(RepositoriosUsuario.new(repositorio_usuarios, repositorio_chats),
+                       repositorio_contenidos, conector_catalogo, repositorio_visualizaciones,
+                       conector_telegram, repositorio_calificaciones,
+                       repositorio_solicitudes_calificacion)
   end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do

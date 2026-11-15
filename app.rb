@@ -54,7 +54,8 @@ configure do
       RepositorioSolicitudesCalificacion.new(settings.repositorio_usuarios,
                                              settings.repositorio_contenidos)
   set :sistema_fiuflix, SistemaFiuFlix.new(
-    settings.repositorio_usuarios, settings.repositorio_chats, settings.repositorio_contenidos,
+    RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats),
+    settings.repositorio_contenidos,
     settings.conector_catalogo, settings.repositorio_visualizaciones, settings.conector_telegram,
     settings.repositorio_calificaciones, settings.repositorio_solicitudes_calificacion
   )

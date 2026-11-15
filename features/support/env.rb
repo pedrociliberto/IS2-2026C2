@@ -27,8 +27,8 @@ def usar_conectores_mock
   conector_telegram = ConectorTelegramMock.new
   Sinatra::Application.set :conector_catalogo, conector_catalogo
   Sinatra::Application.set :conector_telegram, conector_telegram
-  Sinatra::Application.set :sistema_fiuflix, SistemaFiuFlix.new(settings.repositorio_usuarios,
-                                                                settings.repositorio_chats,
+  Sinatra::Application.set :sistema_fiuflix, SistemaFiuFlix.new(
+                                                                RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats),
                                                                 settings.repositorio_contenidos,
                                                                 conector_catalogo,
                                                                 settings.repositorio_visualizaciones,
