@@ -5,12 +5,22 @@ class ProveedorIAMock
   CANTIDAD_DATOS_REGISTRO = 3
   SEPARACION_DATOS_REGISTRO = ' '.freeze
   MENSAJES_NO_REGISTRO = ['¿Qué películas tienen?'].freeze
+  MENSAJE_TIPOS_DE_SUGERENCIAS = '¿Qué tipos de sugerencias ofrecen?'.freeze
 
   def parsear_datos_registro(mensaje)
     raise DatosRegistroNoReconocidosError if MENSAJES_NO_REGISTRO.include?(mensaje.strip)
 
     mensaje.strip.split(SEPARACION_DATOS_REGISTRO, CANTIDAD_DATOS_REGISTRO).then do |email, nombre, apellido|
       DatosRegistro.new(nombre, apellido, email)
+    end
+  end
+
+  def interpretar_intencion(mensaje)
+    case mensaje.strip
+    when MENSAJE_TIPOS_DE_SUGERENCIAS
+      :procesar_mensaje_tipos_de_sugerencias
+    else
+      :procesar_mensaje_saludo
     end
   end
 end

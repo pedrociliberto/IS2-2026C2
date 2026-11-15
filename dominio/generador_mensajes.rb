@@ -49,4 +49,15 @@ class GeneradorMensajes
   def self.generar_mensaje_saludo(nombre)
     "¡Hola #{nombre}! ¿En qué puedo ayudarte? 😃"
   end
+
+  def self.generar_mensaje_tipos_de_sugerencias
+    <<~TEXT
+      ¡En FiuFlix 🎬 tu entretenimiento es nuestra prioridad #1!
+
+      Podemos ofrecerte las siguientes sugerencias personalizadas:
+      🌧️ Solo quiero distender: Ideal para días de lluvia
+      😉 Hoy elige... Ideal para tu próxima cita - PRÓXIMAMENTE
+      👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
+    TEXT
+  end
 end

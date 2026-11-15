@@ -146,7 +146,7 @@ describe 'SistemaFiuFlix' do
     expect(respuesta).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
-  xit 'deberia responder mensaje con tipos de sugerencias cuando un usuario dispoible los consulta' do # rubocop:disable RSpec/PendingWithoutReason
+  it 'deberia responder mensaje con tipos de sugerencias cuando un usuario dispoible los consulta' do
     procesar_registro
     mensaje = '¿Qué tipos de sugerencias ofrecen?'
     respuesta_esperada = <<~TEXT
@@ -158,6 +158,6 @@ describe 'SistemaFiuFlix' do
       👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
     TEXT
 
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada.strip)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
   end
 end

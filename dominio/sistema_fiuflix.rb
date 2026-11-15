@@ -80,16 +80,23 @@ class SistemaFiuFlix
     GeneradorMensajes.send(metodo_error)
   end
 
-  def procesar_mensaje_segun_intencion(usuario, _mensaje)
+  def procesar_mensaje_segun_intencion(usuario, mensaje)
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
-    # procesamiento = @proveedor_ia.interpretar_intencion(mensaje)
-    # procesamiento.call(datos_usuario, mensaje)
-    GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
+    procesamiento = @proveedor_ia.interpretar_intencion(mensaje)
+    send(procesamiento, datos_usuario)
   end
 
   def procesar_mensaje_calificando(usuario, _mensaje)
     @conector_api.reenviar_solicitud_de_calificacion(usuario.chat_id)
     nil
+  end
+
+  def procesar_mensaje_tipos_de_sugerencias(_usuario)
+    GeneradorMensajes.generar_mensaje_tipos_de_sugerencias
+  end
+
+  def procesar_mensaje_saludo(usuario)
+    GeneradorMensajes.generar_mensaje_saludo(usuario.nombre)
   end
 
   def parsear_callback(callback_data)

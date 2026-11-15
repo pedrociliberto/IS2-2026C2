@@ -60,4 +60,15 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_confirmacion_calificacion(4))
       .to eq('Gracias por tu calificación de 4 ⭐, ¡tu opinión es muy importante para nosotros!')
   end
+
+  it 'deberia generar mensaje de tipos de sugerencias ofrecidos' do
+    expect(GeneradorMensajes.generar_mensaje_tipos_de_sugerencias).to eq(<<~TEXT)
+      ¡En FiuFlix 🎬 tu entretenimiento es nuestra prioridad #1!
+
+      Podemos ofrecerte las siguientes sugerencias personalizadas:
+      🌧️ Solo quiero distender: Ideal para días de lluvia
+      😉 Hoy elige... Ideal para tu próxima cita - PRÓXIMAMENTE
+      👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
+    TEXT
+  end
 end

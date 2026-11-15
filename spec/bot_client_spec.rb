@@ -266,7 +266,7 @@ describe 'BotClient' do
     BotClient.new(token).run_once
   end
 
-  xit 'deberia responder los tipos de sugerencias ofrecidos si un usuario disponible lo solicita' do # rubocop:disable RSpec/PendingWithoutReason
+  it 'deberia responder los tipos de sugerencias ofrecidos si un usuario disponible lo solicita' do
     token = 'fake_token'
     primer_usuario_puede_registrarse(token)
 
