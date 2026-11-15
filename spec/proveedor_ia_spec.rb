@@ -111,4 +111,13 @@ describe 'ProveedorIA' do
 
     expect(intencion).to eq(:procesar_mensaje_tipos_de_sugerencias)
   end
+
+  it 'deberia interpretar otra intencion como saludo por defecto' do
+    stub_request_gemini(base_url, modelo, api_key, { 'intencion' => 'procesar_mensaje_saludo' })
+
+    proveedor_ia = ProveedorIA.new(base_url)
+    intencion = proveedor_ia.interpretar_intencion('Hola!')
+
+    expect(intencion).to eq(:procesar_mensaje_saludo)
+  end
 end

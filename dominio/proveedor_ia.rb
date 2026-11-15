@@ -12,7 +12,8 @@ class ProveedorIA
   API_KEY_IA = ENV['API_KEY_IA'].freeze
 
   PROCESAMIENTO_TIPOS_DE_SUGERENCIAS = :procesar_mensaje_tipos_de_sugerencias
-  PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS].freeze
+  PROCESAMIENTO_SALUDO = :procesar_mensaje_saludo
+  PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS, PROCESAMIENTO_SALUDO].freeze
 
   def initialize(url_base = URL_BASE_IA)
     @cliente = Faraday.new(url: url_base) do |f|
@@ -81,6 +82,7 @@ class ProveedorIA
       Analiza el mensaje del usuario y clasifica su intención en una de las siguientes categorías:
 
       - "#{PROCESAMIENTO_TIPOS_DE_SUGERENCIAS}": el usuario pregunta qué tipos de sugerencias, recomendaciones o modos de recomendación ofrece el sistema.
+      - "#{PROCESAMIENTO_SALUDO}": cualquier otro mensaje (saludos, pedidos concretos, preguntas generales, etc.).
     INSTRUCCION
   end
 
