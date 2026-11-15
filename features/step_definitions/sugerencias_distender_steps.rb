@@ -49,16 +49,16 @@ Cuando('{string} pide sugerencias para distenderse varias veces') do |email|
   end
 end
 
-Entonces('se le sugieren {string}, {string} y {string}') do |id1, id2, id3|
+Entonces('se le sugieren {string}, {string} y {string}') do |titulo1, titulo2, titulo3|
   expect(@response.status).to eq(200)
-  sugeridos = JSON.parse(@response.body)['sugerencias'].map { |s| s['identificador'] }
-  expect(sugeridos).to contain_exactly(id1, id2, id3)
+  sugeridos = JSON.parse(@response.body)['sugerencias']
+  expect(sugeridos).to contain_exactly(titulo1, titulo2, titulo3)
 end
 
-Entonces('se le sugieren {string} y {string}') do |id1, id2|
+Entonces('se le sugieren {string} y {string}') do |titulo1, titulo2|
   expect(@response.status).to eq(200)
-  sugeridos = JSON.parse(@response.body)['sugerencias'].map { |s| s['identificador'] }
-  expect(sugeridos).to contain_exactly(id1, id2)
+  sugeridos = JSON.parse(@response.body)['sugerencias']
+  expect(sugeridos).to contain_exactly(titulo1, titulo2)
 end
 
 Entonces('se le informa {string}') do |mensaje|

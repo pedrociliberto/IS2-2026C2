@@ -362,6 +362,14 @@ post '/clima' do
   { lloviendo: settings.conector_clima.lloviendo? }.to_json
 end
 
+get '/sugerencias/distender' do
+  logger.debug("GET /sugerencias/distender: #{params}")
+  contenidos = sistema_fiuflix.obtener_sugerencias_para_distenderse(params[:email])
+
+  status :ok
+  { sugerencias: contenidos.map(&:titulo) }.to_json
+end
+
 helpers do
   def datos_reporte_likes(reporte)
     { tipo: reporte.tipo_contenido, identificador: reporte.identificador_contenido,
