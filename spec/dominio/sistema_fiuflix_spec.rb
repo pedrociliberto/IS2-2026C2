@@ -690,4 +690,21 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias).to have_attributes(size: 3)
     expect(sugerencias.map(&:titulo)).to include('El Padrino', 'Forrest Gump', 'The Crown')
   end
+
+  it 'deberia ofrecer sugerencias completando con miniseries si hay menos de 3 películas ' \
+  'y series disponibles' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    datos_serie_drama = DatosContenido.new('SER001', 'The Crown', 'Drama', 2016)
+    sistema.cargar_episodio_de_serie(datos_serie_drama, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    datos_miniserie_drama = DatosContenido.new('MINISERIE001', 'Chernobyl', 'Drama', 2019)
+    sistema.cargar_episodio_de_miniserie(datos_miniserie_drama,
+                                         DatosEpisodio.new('EP002', 1, 'Pilot', nil))
+
+    conector_clima.configurar_lluvia(true)
+    sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
+
+    expect(sugerencias).to have_attributes(size: 3)
+    expect(sugerencias.map(&:titulo)).to include('El Padrino', 'The Crown', 'Chernobyl')
+  end
 end

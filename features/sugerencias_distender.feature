@@ -67,7 +67,7 @@ Característica: US 19 - Solicitud de sugerencias "solo quiero distenderme"
       Y que existe la miniserie "Chernobyl" de género "Drama" con identificador "MINI001"
       Cuando "juan@mail.com" pide sugerencias para distenderse
       Entonces se le sugieren "PELI001", "PELI003" y "SERIE001"
-    @wip
+
     Escenario: SD7 - Si faltan películas y series se completa con miniseries
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la miniserie "Chernobyl" de género "Drama" con identificador "MINI001"

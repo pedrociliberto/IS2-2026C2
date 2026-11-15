@@ -25,7 +25,12 @@ Dado(
   'que existe la serie {string} de género {string} con identificador {string}'
 ) do |titulo, genero, id_serie|
   registrar_titulo(id_serie, titulo)
-  episodio = SERIE_POR_DEFECTO.merge(id_serie:, titulo_serie: titulo, genero:)
+  episodio = SERIE_POR_DEFECTO.merge(
+    id_serie:,
+    id_episodio: "#{id_serie}EP1",
+    titulo_serie: titulo,
+    genero:
+  )
   registrar_episodio_de_serie(episodio)
 end
 
@@ -34,7 +39,12 @@ Dado(
 ) do |titulo, genero, id_miniserie|
   registrar_titulo(id_miniserie, titulo)
   cargar_episodio_de_miniserie(
-    MINISERIE_POR_DEFECTO.merge(id_serie: id_miniserie, titulo_serie: titulo, genero:)
+    MINISERIE_POR_DEFECTO.merge(
+      id_serie: id_miniserie,
+      id_episodio: "#{id_miniserie}EP1",
+      titulo_serie: titulo,
+      genero:
+    )
   )
   expect(@response.status).to eq(201)
 end
