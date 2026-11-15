@@ -12,7 +12,7 @@ Característica: US 19 - Solicitud de sugerencias "solo quiero distenderme"
 
     Antecedentes:
       Dado que está lloviendo
-    @wip
+
     Escenario: SD1 - Con lluvia se sugieren solo dramas
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Forrest Gump" de género "Drama" con identificador "PELI002"

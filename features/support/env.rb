@@ -25,15 +25,17 @@ def usar_conectores_mock
   settings = Sinatra::Application.settings
   conector_catalogo = ConectorCatalogoMock.new
   conector_telegram = ConectorTelegramMock.new
+  conector_clima = ConectorClimaMock.new
   Sinatra::Application.set :conector_catalogo, conector_catalogo
   Sinatra::Application.set :conector_telegram, conector_telegram
+  Sinatra::Application.set :conector_clima, conector_clima
   Sinatra::Application.set :sistema_fiuflix, SistemaFiuFlix.new(
                                                                 RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats),
                                                                 RepositoriosContenido.new(settings.repositorio_contenidos,
                                                                                           settings.repositorio_visualizaciones,
                                                                                           settings.repositorio_solicitudes_calificacion,
                                                                                           settings.repositorio_calificaciones),
-                                                                ConectoresFiuflix.new(conector_catalogo, conector_telegram)
+                                                                ConectoresFiuflix.new(conector_catalogo, conector_telegram, conector_clima)
                                                               )
 end
 

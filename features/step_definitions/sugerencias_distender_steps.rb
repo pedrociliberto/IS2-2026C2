@@ -8,9 +8,15 @@ Dado('que no está lloviendo') do
   expect(respuesta.status).to eq(200)
 end
 
+def registrar_titulo(id, titulo)
+  @titulos_por_id ||= {}
+  @titulos_por_id[id] = titulo
+end
+
 Dado(
   'que existe la película {string} de género {string} con identificador {string}'
 ) do |titulo, genero, id|
+  registrar_titulo(id, titulo)
   cargar_pelicula(id, titulo, genero, 2010)
   expect(@response.status).to eq(201)
 end
@@ -18,6 +24,7 @@ end
 Dado(
   'que existe la serie {string} de género {string} con identificador {string}'
 ) do |titulo, genero, id_serie|
+  registrar_titulo(id_serie, titulo)
   episodio = SERIE_POR_DEFECTO.merge(id_serie:, titulo_serie: titulo, genero:)
   registrar_episodio_de_serie(episodio)
 end
@@ -25,6 +32,7 @@ end
 Dado(
   'que existe la miniserie {string} de género {string} con identificador {string}'
 ) do |titulo, genero, id_miniserie|
+  registrar_titulo(id_miniserie, titulo)
   cargar_episodio_de_miniserie(
     MINISERIE_POR_DEFECTO.merge(id_serie: id_miniserie, titulo_serie: titulo, genero:)
   )
@@ -49,16 +57,18 @@ Cuando('{string} pide sugerencias para distenderse varias veces') do |email|
   end
 end
 
-Entonces('se le sugieren {string}, {string} y {string}') do |titulo1, titulo2, titulo3|
+Entonces('se le sugieren {string}, {string} y {string}') do |id1, id2, id3|
   expect(@response.status).to eq(200)
   sugeridos = JSON.parse(@response.body)['sugerencias']
-  expect(sugeridos).to contain_exactly(titulo1, titulo2, titulo3)
+  titulos_esperados = [id1, id2, id3].map { |id| @titulos_por_id.fetch(id) }
+  expect(sugeridos).to contain_exactly(*titulos_esperados)
 end
 
-Entonces('se le sugieren {string} y {string}') do |titulo1, titulo2|
+Entonces('se le sugieren {string} y {string}') do |id1, id2|
   expect(@response.status).to eq(200)
   sugeridos = JSON.parse(@response.body)['sugerencias']
-  expect(sugeridos).to contain_exactly(titulo1, titulo2)
+  titulos_esperados = [id1, id2].map { |id| @titulos_por_id.fetch(id) }
+  expect(sugeridos).to contain_exactly(*titulos_esperados)
 end
 
 Entonces('se le informa {string}') do |mensaje|
