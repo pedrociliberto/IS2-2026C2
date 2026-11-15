@@ -81,9 +81,8 @@ class SistemaFiuFlix
   end
 
   def procesar_mensaje_segun_intencion(usuario, mensaje)
-    datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
     procesamiento = @proveedor_ia.interpretar_intencion(mensaje)
-    send(procesamiento, datos_usuario)
+    send(procesamiento, usuario)
   end
 
   def procesar_mensaje_calificando(usuario, _mensaje)
@@ -91,11 +90,17 @@ class SistemaFiuFlix
     nil
   end
 
-  def procesar_mensaje_tipos_de_sugerencias(_datos_usuario)
+  def procesar_mensaje_tipos_de_sugerencias(_usuario)
     GeneradorMensajes.generar_mensaje_tipos_de_sugerencias
   end
 
-  def procesar_mensaje_saludo(datos_usuario)
+  def procesar_mensaje_sugerencia_solo_quiero_distender(usuario)
+    sugerencias = @conector_api.obtener_sugerencia_solo_quiero_distender_para(usuario)
+    GeneradorMensajes.generar_mensaje_sugerencia_solo_quiero_distender(sugerencias)
+  end
+
+  def procesar_mensaje_saludo(usuario)
+    datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
     GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
   end
 
