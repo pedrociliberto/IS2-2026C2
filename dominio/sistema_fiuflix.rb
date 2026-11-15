@@ -14,6 +14,7 @@ class SistemaFiuFlix
     @repositorio_calificaciones = repositorios_contenido.calificaciones
     @conector_catalogo = conectores.catalogo
     @conector_telegram = conectores.telegram
+    @conector_clima = conectores.clima
   end
 
   def registrar_visualizacion(email, id_contenido)
@@ -143,6 +144,13 @@ class SistemaFiuFlix
     orden_de_tipos_en_reporte
       .flat_map { |tipo| contenidos_por_tipo.fetch(tipo, []) }
       .map { |contenido| contenido.reportar_likes(@repositorio_calificaciones) }
+  end
+
+  def obtener_sugerencias_para_distenderse(email)
+    usuario = recuperar_usuario(email)
+    vistos = @repositorio_visualizaciones.buscar_por_usuario(usuario).map(&:contenido)
+    SugerenciaDistender.sugerir(@repositorio_contenidos.all, vistos,
+                                @conector_clima.lloviendo?)
   end
 
   private

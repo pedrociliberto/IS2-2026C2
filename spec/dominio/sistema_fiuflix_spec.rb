@@ -613,7 +613,7 @@ describe 'SistemaFiuFlix' do
     expect(reportes.map(&:identificador_contenido)).to eq(%w[PELI001 SER001 MINI001])
   end
 
-  xit 'deberia obtener sugerencia para distenderse solo con dramas si está lloviendo' do
+  it 'deberia obtener sugerencia para distenderse solo con dramas si está lloviendo' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
