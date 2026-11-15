@@ -59,7 +59,7 @@ configure do
                               settings.repositorio_visualizaciones,
                               settings.repositorio_solicitudes_calificacion,
                               settings.repositorio_calificaciones),
-    settings.conector_catalogo, settings.conector_telegram
+    ConectoresFiuflix.new(settings.conector_catalogo, settings.conector_telegram)
   )
   settings.logger.info('Iniciando sistema...')
 end

@@ -37,7 +37,7 @@ describe 'SistemaFiuFlix' do
                                                  repositorio_visualizaciones,
                                                  repositorio_solicitudes_calificacion,
                                                  repositorio_calificaciones),
-                       conector_catalogo, conector_telegram)
+                       ConectoresFiuflix.new(conector_catalogo, conector_telegram))
   end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do

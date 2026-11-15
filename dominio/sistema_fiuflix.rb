@@ -2,18 +2,18 @@ require_relative 'errores/errores_contenido'
 require_relative 'errores/errores_calificacion'
 require_relative 'agrupadores/repositorios_usuario'
 require_relative 'agrupadores/repositorios_contenido'
+require_relative 'agrupadores/conectores_fiuflix'
 
 class SistemaFiuFlix # rubocop:disable Metrics/ClassLength
-  def initialize(repositorios_usuario, repositorios_contenido,
-                 conector_catalogo, conector_telegram)
+  def initialize(repositorios_usuario, repositorios_contenido, conectores)
     @repositorio_usuarios = repositorios_usuario.usuarios
     @repositorio_chats = repositorios_usuario.chats
     @repositorio_contenidos = repositorios_contenido.contenidos
     @repositorio_visualizaciones = repositorios_contenido.visualizaciones
     @repositorio_solicitudes_calificacion = repositorios_contenido.solicitudes_calificacion
     @repositorio_calificaciones = repositorios_contenido.calificaciones
-    @conector_catalogo = conector_catalogo
-    @conector_telegram = conector_telegram
+    @conector_catalogo = conectores.catalogo
+    @conector_telegram = conectores.telegram
   end
 
   def registrar_visualizacion(email, id_contenido)

@@ -33,7 +33,8 @@ def usar_conectores_mock
                                                                                           settings.repositorio_visualizaciones,
                                                                                           settings.repositorio_solicitudes_calificacion,
                                                                                           settings.repositorio_calificaciones),
-                                                                conector_catalogo, conector_telegram)
+                                                                ConectoresFiuflix.new(conector_catalogo, conector_telegram)
+                                                              )
 end
 
 Before do |_scenario|
