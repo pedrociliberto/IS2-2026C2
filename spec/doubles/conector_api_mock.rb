@@ -3,6 +3,8 @@ class ConectorApiMock
 
   attr_reader :calificaciones, :reenvios_de_solicitud
 
+  SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
+
   def initialize
     @usuarios = {}
     @datos_usuario = {}
@@ -33,6 +35,10 @@ class ConectorApiMock
 
   def reenviar_solicitud_de_calificacion(chat_id)
     @reenvios_de_solicitud << chat_id
+  end
+
+  def obtener_sugerencia_solo_quiero_distender_para(_usuario)
+    SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER
   end
 
   private

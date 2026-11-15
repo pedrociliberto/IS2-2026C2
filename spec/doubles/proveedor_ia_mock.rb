@@ -6,6 +6,7 @@ class ProveedorIAMock
   SEPARACION_DATOS_REGISTRO = ' '.freeze
   MENSAJES_NO_REGISTRO = ['¿Qué películas tienen?'].freeze
   MENSAJE_TIPOS_DE_SUGERENCIAS = '¿Qué tipos de sugerencias ofrecen?'.freeze
+  MENSAJE_SUGERENCIA_SOLO_QUIERO_DISTENDER = 'Quiero distenderme'.freeze
 
   def parsear_datos_registro(mensaje)
     raise DatosRegistroNoReconocidosError if MENSAJES_NO_REGISTRO.include?(mensaje.strip)
@@ -19,6 +20,8 @@ class ProveedorIAMock
     case mensaje.strip
     when MENSAJE_TIPOS_DE_SUGERENCIAS
       :procesar_mensaje_tipos_de_sugerencias
+    when MENSAJE_SUGERENCIA_SOLO_QUIERO_DISTENDER
+      :procesar_mensaje_sugerencia_solo_quiero_distender
     else
       :procesar_mensaje_saludo
     end

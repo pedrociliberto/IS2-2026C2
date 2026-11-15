@@ -60,4 +60,14 @@ class GeneradorMensajes
       👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
     TEXT
   end
+
+  def self.generar_mensaje_sugerencia_solo_quiero_distender(sugerencias)
+    listado = sugerencias.each_with_index.map { |titulo, i| "#{i + 1}. #{titulo}" }.join("\n")
+    <<~TEXT
+      ¡Genial 😁! El contenido sugerido para distender hoy es...
+      #{listado}
+
+      ¡Que lo disfrutes ⚡!
+    TEXT
+  end
 end

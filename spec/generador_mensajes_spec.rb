@@ -71,4 +71,15 @@ describe 'GeneradorMensajes' do
       👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
     TEXT
   end
+
+  it 'deberia generar mensaje de sugerencia para sugerencia "Solo quiero distender"' do
+    expect(GeneradorMensajes.generar_mensaje_sugerencia_solo_quiero_distender(['El Padrino', 'La Vida es Bella', 'El Pianista'])).to eq(<<~TEXT)
+      ¡Genial 😁! El contenido sugerido para distender hoy es...
+      1. El Padrino
+      2. La Vida es Bella
+      3. El Pianista
+
+      ¡Que lo disfrutes ⚡!
+    TEXT
+  end
 end

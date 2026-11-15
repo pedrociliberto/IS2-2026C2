@@ -161,11 +161,11 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
   end
 
-  xit 'deberia responder mensaje con sugerencias para "Solo quiero distender" cuando un usuario disponible lo consulta' do # rubocop:disable RSpec/PendingWithoutReason
+  it 'deberia responder mensaje con sugerencias para "Solo quiero distender" cuando un usuario disponible lo consulta' do
     procesar_registro
     mensaje = 'Quiero distenderme'
-    respuesta_esperada = <<~TEXT.strip
-      ¡Genial! 😃 El contenido sugerido para distender hoy es...
+    respuesta_esperada = <<~TEXT
+      ¡Genial 😁! El contenido sugerido para distender hoy es...
       1. El Padrino
       2. La Vida es Bella
       3. El Pianista
