@@ -91,12 +91,12 @@ class SistemaFiuFlix
     nil
   end
 
-  def procesar_mensaje_tipos_de_sugerencias(_usuario)
+  def procesar_mensaje_tipos_de_sugerencias(_datos_usuario)
     GeneradorMensajes.generar_mensaje_tipos_de_sugerencias
   end
 
-  def procesar_mensaje_saludo(usuario)
-    GeneradorMensajes.generar_mensaje_saludo(usuario.nombre)
+  def procesar_mensaje_saludo(datos_usuario)
+    GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
   end
 
   def parsear_callback(callback_data)

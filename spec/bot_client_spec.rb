@@ -285,6 +285,25 @@ describe 'BotClient' do
     BotClient.new(token).run_once
   end
 
+  xit 'deberia responder con contenio sugerido por sugerencia solo quiero distender' do # rubocop:disable RSpec/PendingWithoutReason
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    respuesta_esperada = <<~TEXT.strip
+      ¡Genial! 😃 El contenido sugerido para distender hoy es...
+      1. El Padrino
+      2. La Vida es Bella
+      3. El Pianista
+
+      ¡Que lo disfrutes ⚡!
+    TEXT
+
+    when_i_send_text(token, 'Quiero distenderme')
+    then_i_get_text(token, respuesta_esperada)
+
+    BotClient.new(token).run_once
+  end
+
   it 'should get a /say_hi message and respond with Hola Emilio' do
     token = 'fake_token'
 
