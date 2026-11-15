@@ -14,7 +14,8 @@ class ConectorApi
     'El nombre debe ser una cadena válida' => NombreApellidoVacioError,
     'El apellido debe ser una cadena válida' => NombreApellidoVacioError,
     'Ni el nombre ni el apellido pueden contener números' => NombreApellidoConNumerosError,
-    'El correo electrónico ya está registrado' => EmailYaRegistradoError
+    'El correo electrónico ya está registrado' => EmailYaRegistradoError,
+    'No se pudieron obtener sugerencias' => SugerenciasNoDisponiblesError
   }.freeze
 
   MSJ_ERROR_CONEXION_API = 'La API no responde o está desconectada'.freeze

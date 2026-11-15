@@ -3,3 +3,4 @@ class NombreApellidoVacioError < StandardError; end
 class NombreApellidoConNumerosError < StandardError; end
 class EmailYaRegistradoError < StandardError; end
 class ApiDesconectadaError < StandardError; end
+class SugerenciasNoDisponiblesError < StandardError; end
