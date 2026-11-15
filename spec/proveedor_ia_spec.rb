@@ -120,4 +120,13 @@ describe 'ProveedorIA' do
 
     expect(intencion).to eq(:procesar_mensaje_saludo)
   end
+
+  it 'deberia interpretar intencion de sugerencia "Solo quiero distender"' do
+    stub_request_gemini(base_url, modelo, api_key, { 'intencion' => 'procesar_mensaje_sugerencia_solo_quiero_distender' })
+
+    proveedor_ia = ProveedorIA.new(base_url)
+    intencion = proveedor_ia.interpretar_intencion('Quiero distenderme')
+
+    expect(intencion).to eq(:procesar_mensaje_sugerencia_solo_quiero_distender)
+  end
 end

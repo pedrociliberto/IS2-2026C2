@@ -12,8 +12,9 @@ class ProveedorIA
   API_KEY_IA = ENV['API_KEY_IA'].freeze
 
   PROCESAMIENTO_TIPOS_DE_SUGERENCIAS = :procesar_mensaje_tipos_de_sugerencias
+  PROCESAMIENTO_SOLO_QUIERO_DISTENDER = :procesar_mensaje_sugerencia_solo_quiero_distender
   PROCESAMIENTO_SALUDO = :procesar_mensaje_saludo
-  PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS, PROCESAMIENTO_SALUDO].freeze
+  PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS, PROCESAMIENTO_SOLO_QUIERO_DISTENDER, PROCESAMIENTO_SALUDO].freeze
 
   def initialize(url_base = URL_BASE_IA)
     @cliente = Faraday.new(url: url_base) do |f|
@@ -81,8 +82,13 @@ class ProveedorIA
       Eres un clasificador de intenciones para la plataforma FiuFlix.
       Analiza el mensaje del usuario y clasifica su intención en una de las siguientes categorías:
 
-      - "#{PROCESAMIENTO_TIPOS_DE_SUGERENCIAS}": el usuario pregunta qué tipos de sugerencias, recomendaciones o modos de recomendación ofrece el sistema.
-      - "#{PROCESAMIENTO_SALUDO}": cualquier otro mensaje (saludos, pedidos concretos, preguntas generales, etc.).
+      - "#{PROCESAMIENTO_TIPOS_DE_SUGERENCIAS}": el usuario pregunta qué tipos de sugerencias, recomendaciones o modos de recomendación ofrece el sistema (por ejemplo: "¿Qué tipos de sugerencias hay?", "¿Qué recomendaciones ofrecen?").
+      - "#{PROCESAMIENTO_SOLO_QUIERO_DISTENDER}": el usuario pide una recomendación o sugerencia de contenido porque quiere distenderse, relajarse, pasar el rato, o hace referencia al clima / día feo / lluvia / quedarse en casa para ver algo (por ejemplo: "Solo quiero distenderme", "Sugerime algo para relajarme", "Hoy el clima está re feo, no voy a salir de casa. Sugeríme en base a eso", "Está lloviendo, ¿qué puedo ver?").
+      - "#{PROCESAMIENTO_SALUDO}": cualquier otro mensaje (saludos, preguntas generales, agradecimientos, etc.).
+
+      Reglas:
+      - Si el usuario pregunta cuáles son las opciones disponibles sin pedir todavía una recomendación concreta, elige "#{PROCESAMIENTO_TIPOS_DE_SUGERENCIAS}".
+      - Si el usuario ya está pidiendo que le recomiendes o sugieras contenido para distenderse o según el clima/día, elige "#{PROCESAMIENTO_SOLO_QUIERO_DISTENDER}".
     INSTRUCCION
   end
 
