@@ -7,8 +7,11 @@ describe 'SugerenciaDistender' do
   let(:peli_comedia) { Pelicula.new('PELI004', 'Toy Story', 'Comedia', 1995) }
   let(:peli_terror) { Pelicula.new('PELI005', 'Alien', 'Terror', 1979) }
   let(:peli_accion) { Pelicula.new('PELI006', 'Die Hard', 'Acción', 1988) }
+  let(:serie_drama) { Serie.new('SERIE001', 'The Crown', 'Drama', 2016) }
 
-  let(:catalogo) { [peli_drama1, peli_drama2, peli_drama3, peli_comedia, peli_terror, peli_accion] }
+  let(:catalogo) do
+    [peli_drama1, peli_drama2, peli_drama3, peli_comedia, peli_terror, peli_accion, serie_drama]
+  end
 
   it 'deberia sugerir solo dramas si está lloviendo' do
     sugerencias = SugerenciaDistender.sugerir(catalogo, [], true)
@@ -30,5 +33,13 @@ describe 'SugerenciaDistender' do
     catalogo_solo_dramas = [peli_drama1, peli_drama2]
     sugerencias = SugerenciaDistender.sugerir(catalogo_solo_dramas, [], false)
     expect(sugerencias).to be_empty
+  end
+
+  it 'deberia sugerir 3 peliculas si hay suficientes peliculas disponibles' do
+    catalogo = [peli_drama1, peli_drama2, peli_drama3, serie_drama]
+
+    sugerencias = SugerenciaDistender.sugerir(catalogo, [], true)
+
+    expect(sugerencias).to contain_exactly(peli_drama1, peli_drama2, peli_drama3)
   end
 end
