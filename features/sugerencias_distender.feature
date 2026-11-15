@@ -20,7 +20,7 @@ Característica: US 19 - Solicitud de sugerencias "solo quiero distenderme"
       Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI004"
       Cuando "juan@mail.com" pide sugerencias para distenderse
       Entonces se le sugieren "PELI001", "PELI002" y "PELI003"
-    @wip
+
     Escenario: SD2 - Con lluvia y sin dramas no hay nada para ofrecer
       Dado que existe la película "Toy Story" de género "Comedia" con identificador "PELI004"
       Y que existe la película "Alien" de género "Terror" con identificador "PELI005"

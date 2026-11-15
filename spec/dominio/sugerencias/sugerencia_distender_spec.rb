@@ -12,4 +12,10 @@ describe 'SugerenciaDistender' do
     sugerencias = SugerenciaDistender.sugerir(catalogo, [], true)
     expect(sugerencias).to contain_exactly(peli_drama1, peli_drama2, peli_drama3)
   end
+
+  it 'no deberia sugerir nada si está lloviendo y no hay dramas' do
+    catalogo_sin_dramas = [peli_comedia]
+    sugerencias = SugerenciaDistender.sugerir(catalogo_sin_dramas, [], true)
+    expect(sugerencias).to be_empty
+  end
 end
