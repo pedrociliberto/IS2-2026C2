@@ -9,6 +9,7 @@ describe 'SistemaFiuFlix' do
   let(:repositorio_visualizaciones) { RepositorioVisualizacionesMock.new }
   let(:datos_serie) { DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008) }
   let(:conector_telegram) { ConectorTelegramMock.new }
+  let(:conector_clima) { ConectorClimaMock.new }
   let(:repositorio_calificaciones) { RepositorioCalificacionesMock.new }
   let(:repositorio_solicitudes_calificacion) { RepositorioSolicitudesCalificacionMock.new }
   let(:sistema) do
@@ -17,7 +18,7 @@ describe 'SistemaFiuFlix' do
                                                  repositorio_visualizaciones,
                                                  repositorio_solicitudes_calificacion,
                                                  repositorio_calificaciones),
-                       ConectoresFiuflix.new(conector_catalogo, conector_telegram))
+                       ConectoresFiuflix.new(conector_catalogo, conector_telegram, conector_clima))
   end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do
@@ -610,5 +611,19 @@ describe 'SistemaFiuFlix' do
     reportes = sistema.armar_reporte_de_likes
 
     expect(reportes.map(&:identificador_contenido)).to eq(%w[PELI001 SER001 MINI001])
+  end
+
+  xit 'deberia obtener sugerencia para distenderse solo con dramas si está lloviendo' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
+    sistema.cargar_pelicula('PELI004', 'Inception', 'Ciencia ficción', 2010)
+
+    conector_clima.configurar_lluvia(true)
+    sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
+
+    expect(sugerencias.map(&:titulo)).to include('El Padrino', 'Forrest Gump', 'Titanic')
+    expect(sugerencias.map(&:titulo)).not_to include('Inception')
   end
 end
