@@ -12,8 +12,10 @@ class SugerenciaDistender
   end
 
   def sugerir
-    return [] unless @lloviendo
-
-    @contenidos.select { |contenido| contenido.genero.casecmp?(GENERO_LLUVIA) }
+    if @lloviendo
+      @contenidos.select { |contenido| contenido.genero.casecmp?(GENERO_LLUVIA) }
+    else
+      @contenidos.select { |contenido| contenido.genero.casecmp?(GENERO_LLUVIA) == false }
+    end
   end
 end
