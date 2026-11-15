@@ -1,4 +1,4 @@
-require_relative '../../dominio/agrupadores/repositorios_usuario'
+require_relative '../../../dominio/agrupadores/repositorios_usuario'
 
 describe 'RepositoriosUsuario' do
   it 'deberia instanciase con con un repositorio de usuarios y un repositorio de chats' do

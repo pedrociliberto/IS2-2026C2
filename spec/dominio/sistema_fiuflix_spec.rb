@@ -1,25 +1,5 @@
-require_relative '../../dominio/usuario'
-require_relative '../../dominio/sistema_fiuflix'
-require_relative '../doubles/repositorio_usuarios_mock'
-require_relative '../../dominio/chat'
-require_relative '../doubles/repositorio_chats_mock'
-require_relative '../../dominio/contenido/pelicula'
-require_relative '../doubles/repositorio_contenidos_mock'
-require_relative '../../dominio/contenido/contenido_episodico/serie'
-require_relative '../../dominio/contenido/contenido_episodico/miniserie'
-require_relative '../../dominio/contenido/contenido_episodico/episodio'
-require_relative '../../dominio/errores/errores_contenido'
-require_relative '../../dominio/contenido/datos_contenido'
-require_relative '../../dominio/contenido/contenido_episodico/datos_episodio'
-require_relative '../doubles/conector_catalogo_mock'
-require_relative '../../dominio/visualizacion'
-require_relative '../doubles/repositorio_visualizaciones_mock'
-require_relative '../doubles/conector_telegram_mock'
-require_relative '../doubles/repositorio_calificaciones_mock'
-require_relative '../doubles/repositorio_solicitudes_calificacion_mock'
-require_relative '../../dominio/calificacion'
-require_relative '../../dominio/solicitud_calificacion'
-require_relative '../../dominio/errores/errores_calificacion'
+Dir[File.join(__dir__, '../../dominio/**/*.rb')].each { |file| require file }
+Dir[File.join(__dir__, '../doubles/**/*.rb')].each { |file| require file }
 
 describe 'SistemaFiuFlix' do
   let(:repositorio_chats) { RepositorioChatsMock.new }

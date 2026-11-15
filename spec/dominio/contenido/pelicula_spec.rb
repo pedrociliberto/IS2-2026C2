@@ -1,10 +1,10 @@
-require_relative '../../dominio/contenido/pelicula'
-require_relative '../../dominio/errores/errores_contenido'
-require_relative '../doubles/repositorio_contenidos_mock'
-require_relative '../../dominio/reportes/reporte_likes'
-require_relative '../../dominio/usuario'
-require_relative '../../dominio/calificacion'
-require_relative '../doubles/repositorio_calificaciones_mock'
+require_relative '../../../dominio/contenido/pelicula'
+require_relative '../../../dominio/errores/errores_contenido'
+require_relative '../../doubles/repositorio_contenidos_mock'
+require_relative '../../../dominio/reportes/reporte_likes'
+require_relative '../../../dominio/usuario'
+require_relative '../../../dominio/calificacion'
+require_relative '../../doubles/repositorio_calificaciones_mock'
 
 describe 'Pelicula' do
   it 'deberia crearse con su identificador, título, género y año' do

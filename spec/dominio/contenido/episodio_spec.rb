@@ -1,7 +1,7 @@
-require_relative '../../dominio/contenido/contenido_episodico/episodio'
-require_relative '../../dominio/contenido/pelicula'
-require_relative '../../dominio/errores/errores_contenido'
-require_relative '../doubles/repositorio_contenidos_mock'
+require_relative '../../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../../dominio/contenido/pelicula'
+require_relative '../../../dominio/errores/errores_contenido'
+require_relative '../../doubles/repositorio_contenidos_mock'
 
 describe 'Episodio' do
   it 'deberia crearse con su identificador, número, nombre y temporada' do

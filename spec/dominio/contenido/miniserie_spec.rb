@@ -1,10 +1,10 @@
-require_relative '../../dominio/contenido/contenido_episodico/miniserie'
-require_relative '../../dominio/contenido/contenido_episodico/episodio'
-require_relative '../../dominio/usuario'
-require_relative '../../dominio/chat'
-require_relative '../../dominio/calificacion'
-require_relative '../../dominio/reportes/reporte_likes'
-require_relative '../doubles/repositorio_calificaciones_mock'
+require_relative '../../../dominio/contenido/contenido_episodico/miniserie'
+require_relative '../../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../../dominio/usuario'
+require_relative '../../../dominio/chat'
+require_relative '../../../dominio/calificacion'
+require_relative '../../../dominio/reportes/reporte_likes'
+require_relative '../../doubles/repositorio_calificaciones_mock'
 
 describe 'Miniserie' do
   let(:repositorio_calificaciones) { RepositorioCalificacionesMock.new }

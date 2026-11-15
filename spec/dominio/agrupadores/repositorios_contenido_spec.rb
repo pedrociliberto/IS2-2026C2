@@ -1,4 +1,4 @@
-require_relative '../../dominio/agrupadores/repositorios_contenido'
+require_relative '../../../dominio/agrupadores/repositorios_contenido'
 
 describe 'RepositoriosContenido' do
   it 'deberia instanciase todos los repositorios de contenido' do

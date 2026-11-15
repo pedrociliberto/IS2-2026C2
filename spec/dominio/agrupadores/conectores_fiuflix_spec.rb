@@ -1,4 +1,4 @@
-require_relative '../../dominio/agrupadores/conectores_fiuflix'
+require_relative '../../../dominio/agrupadores/conectores_fiuflix'
 
 describe 'ConectoresFiuflix' do
   it 'deberia instanciase los conectores de catalogo y telegram' do
