@@ -145,4 +145,23 @@ describe 'ConectorApi' do
 
     expect(stub).to have_been_requested
   end
+
+  it 'deberia obtener sugerencias de tipo solo quiero distender para el usuario' do
+    sugerencias_esperadas = ['El Padrino', 'La Vida es Bella', 'El Pianista']
+    stub_request(:get, "#{url_base}/sugerencias/distender")
+      .with(query: { email: 'dal@test.com' })
+      .to_return(status: 200,
+                 body: { sugerencias: sugerencias_esperadas }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    usuario = Usuario.new(123, :disponible)
+    sugerencias = conector_api.obtener_sugerencia_solo_quiero_distender_para(usuario)
+
+    expect(sugerencias).to eq(sugerencias_esperadas)
+  end
 end

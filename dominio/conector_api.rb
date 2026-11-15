@@ -79,6 +79,15 @@ class ConectorApi
     request(:post, "usuarios/#{chat_id}/solicitudes-calificacion/pendiente")
   end
 
+  def obtener_sugerencia_solo_quiero_distender_para(usuario)
+    logger.info("Obteniendo sugerencia 'solo quiero distender' para el usuario con chat_id: #{usuario.chat_id}")
+    email = recuperar_datos_usuario(usuario).email
+    respuesta = request(:get, 'sugerencias/distender', { email: email })
+    return respuesta.body['sugerencias'] if respuesta.status == OK_STATUS
+
+    manejar_error_api(respuesta.body['error'])
+  end
+
   private
 
   def manejar_error_api(mensaje_error)
