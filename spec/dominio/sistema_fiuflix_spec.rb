@@ -649,4 +649,16 @@ describe 'SistemaFiuFlix' do
     sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
     expect(sugerencias.map(&:titulo)).to include('Inception', 'The Dark Knight', 'Toy Story')
   end
+
+  it 'deberia no ofrecer sugerencias para distenderse de dramas si no está lloviendo' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
+
+    conector_clima.configurar_lluvia(false)
+    sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
+
+    expect(sugerencias).to be_empty
+  end
 end
