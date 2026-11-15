@@ -29,12 +29,11 @@ def usar_conectores_mock
   Sinatra::Application.set :conector_telegram, conector_telegram
   Sinatra::Application.set :sistema_fiuflix, SistemaFiuFlix.new(
                                                                 RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats),
-                                                                settings.repositorio_contenidos,
-                                                                conector_catalogo,
-                                                                settings.repositorio_visualizaciones,
-                                                                conector_telegram,
-                                                                settings.repositorio_calificaciones,
-                                                                settings.repositorio_solicitudes_calificacion)
+                                                                RepositoriosContenido.new(settings.repositorio_contenidos,
+                                                                                          settings.repositorio_visualizaciones,
+                                                                                          settings.repositorio_solicitudes_calificacion,
+                                                                                          settings.repositorio_calificaciones),
+                                                                conector_catalogo, conector_telegram)
 end
 
 Before do |_scenario|

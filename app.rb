@@ -55,9 +55,11 @@ configure do
                                              settings.repositorio_contenidos)
   set :sistema_fiuflix, SistemaFiuFlix.new(
     RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats),
-    settings.repositorio_contenidos,
-    settings.conector_catalogo, settings.repositorio_visualizaciones, settings.conector_telegram,
-    settings.repositorio_calificaciones, settings.repositorio_solicitudes_calificacion
+    RepositoriosContenido.new(settings.repositorio_contenidos,
+                              settings.repositorio_visualizaciones,
+                              settings.repositorio_solicitudes_calificacion,
+                              settings.repositorio_calificaciones),
+    settings.conector_catalogo, settings.conector_telegram
   )
   settings.logger.info('Iniciando sistema...')
 end
