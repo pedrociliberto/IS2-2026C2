@@ -661,4 +661,18 @@ describe 'SistemaFiuFlix' do
 
     expect(sugerencias).to be_empty
   end
+
+  it 'deberia ofrecer sugerencias con 3 películas si hay suficientes disponibles' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
+    datos_serie_drama = DatosContenido.new('SER001', 'The Crown', 'Drama', 2016)
+    sistema.cargar_episodio_de_serie(datos_serie_drama, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+
+    conector_clima.configurar_lluvia(true)
+    sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
+
+    expect(sugerencias).to have_attributes(size: 3)
+  end
 end
