@@ -40,7 +40,7 @@ Característica: US 19 - Solicitud de sugerencias "solo quiero distenderme"
       Y que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Cuando "juan@mail.com" pide sugerencias para distenderse
       Entonces se le sugieren "PELI004", "PELI005" y "PELI006"
-    @wip
+
     Escenario: SD4 - Sin lluvia y con solo dramas no hay nada para ofrecer
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la serie "The Crown" de género "Drama" con identificador "SERIE001"
