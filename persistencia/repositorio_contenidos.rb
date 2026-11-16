@@ -34,6 +34,10 @@ class RepositorioContenidos < AbstractRepository
     buscar_por_identificador(identificador) || buscar_episodio(identificador)
   end
 
+  def obtener_peliculas
+    load_collection(dataset.where(tipo: Pelicula::TIPO).all)
+  end
+
   protected
 
   def load_object(fila)

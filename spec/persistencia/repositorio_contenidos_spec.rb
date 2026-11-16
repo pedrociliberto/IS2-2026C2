@@ -133,4 +133,14 @@ describe 'RepositorioContenidos', :integration do
     expect(repositorio.buscar_contenido_o_episodio('PELI001')).to be_a(Pelicula)
     expect(repositorio.buscar_contenido_o_episodio('EP003')).to be_a(Episodio)
   end
+
+  it 'deberia obtener solo las peliculas' do
+    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                  Date.new(2026, 11, 10)))
+    repositorio.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
+
+    peliculas = repositorio.obtener_peliculas
+
+    expect(peliculas.map(&:identificador)).to eq(['PELI001'])
+  end
 end
