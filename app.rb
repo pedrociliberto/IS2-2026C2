@@ -40,8 +40,6 @@ configure do
 end
 
 configure do
-  require_relative './spec/doubles/conector_clima_mock' if settings.test_features
-
   set :repositorio_chats, RepositorioChats.new
   set :repositorio_usuarios, RepositorioUsuarios.new(settings.repositorio_chats)
   set :repositorio_episodios, RepositorioEpisodios.new

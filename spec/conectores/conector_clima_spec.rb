@@ -1,5 +1,5 @@
 require 'webmock/rspec'
-require_relative '../../conectores/conector_clima'
+require_relative '../../conectores/conector_clima/conector_clima'
 
 describe 'ConectorClima' do
   let(:url_base) { ConectorClima::URL_BASE }

@@ -1,3 +1,4 @@
+Dir[File.join(__dir__, '../../conectores/**/*.rb')].each { |file| require file }
 Dir[File.join(__dir__, '../../dominio/**/*.rb')].each { |file| require file }
 Dir[File.join(__dir__, '../doubles/**/*.rb')].each { |file| require file }
 
