@@ -1,4 +1,6 @@
 class Novedad
+  SEPARADOR = ' - '.freeze
+
   def initialize(datos)
     @titulo = datos['titulo']
     @nombre_episodio = datos['nombre_episodio']
@@ -9,6 +11,9 @@ class Novedad
   def to_s
     return @titulo if @episodio.nil?
 
-    "Episodio #{@episodio}: #{@nombre_episodio} - Temporada #{@temporada} - #{@titulo}"
+    partes = ["Episodio #{@episodio}: #{@nombre_episodio}"]
+    partes << "Temporada #{@temporada}" unless @temporada.nil?
+    partes << @titulo
+    partes.join(SEPARADOR)
   end
 end
