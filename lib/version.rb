@@ -1,5 +1,5 @@
 class Version
   def self.current
-    '1.2.4'
+    '1.3.0'
   end
 end
