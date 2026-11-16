@@ -1,0 +1,18 @@
+require 'webmock/rspec'
+require_relative '../../conectores/conector_clima'
+
+describe 'ConectorClima' do
+  let(:url_base) { ConectorClima::URL_BASE }
+  let(:latitud) { -34.6037 }
+  let(:longitud) { -58.3816 }
+  let(:conector) { ConectorClima.new(url_base, latitud, longitud) }
+
+  it 'deberia obtener true si hay precipitaciones actuales' do
+    stub_request(:get, "#{url_base}/v1/forecast")
+      .with(query: { latitude: latitud, longitude: longitud, current: 'precipitation' })
+      .to_return(headers: { 'Content-Type' => 'application/json' },
+                 body: { current: { precipitation: 2.5 } }.to_json)
+
+    expect(conector.lloviendo?).to be true
+  end
+end
