@@ -97,7 +97,7 @@ class ConectorApi
   end
 
   def request(method, url, body = nil)
-    @cliente.send(method, url, body)
+    @cliente.send(method, url, body, { 'cid' => Thread.current[:cid] }.compact)
   rescue Faraday::ConnectionFailed, Faraday::TimeoutError
     logger.error('Error al conectar con la API.')
     raise ApiDesconectadaError, MSJ_ERROR_CONEXION_API

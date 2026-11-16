@@ -118,6 +118,19 @@ describe 'ConectorApi' do
     end.to raise_error(EmailYaRegistradoError)
   end
 
+  it 'deberia enviar el correlation id en el header cid de los pedidos a la api' do
+    Thread.current[:cid] = 'cid:123-45'
+    stub = stub_request(:get, "#{url_base}/usuarios/123/chat")
+           .with(headers: { 'cid' => 'cid:123-45' })
+           .to_return(status: 404)
+
+    conector_api.recuperar_usuario_con_chat_id(123)
+
+    expect(stub).to have_been_requested
+  ensure
+    Thread.current[:cid] = nil
+  end
+
   it 'deberia lanzar ApiDesconectadaError cuando la API no responde' do
     stub_request(:get, "#{url_base}/usuarios/123/chat").to_raise(Faraday::ConnectionFailed.new('Connection refused'))
 
