@@ -14,8 +14,12 @@ class ConectorClima
 
   def lloviendo?
     respuesta = obtener_pronostico
+    return false unless respuesta.success?
+
     precipitaciones_actuales = respuesta.body.dig('current', 'precipitation')
     !precipitaciones_actuales.nil? && precipitaciones_actuales > SIN_PRECIPITACIONES
+  rescue Faraday::Error
+    false
   end
 
   private

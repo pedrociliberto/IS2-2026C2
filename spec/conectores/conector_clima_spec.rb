@@ -33,4 +33,20 @@ describe 'ConectorClima' do
 
     expect(conector.lloviendo?).to be false
   end
+
+  it 'deberia devolver false si Open-Meteo no responde' do
+    stub_request(:get, "#{url_base}/v1/forecast")
+      .with(query: { latitude: latitud, longitude: longitud, current: 'precipitation' })
+      .to_timeout
+
+    expect(conector.lloviendo?).to be false
+  end
+
+  it 'deberia devolver false si Open-Meteo devuelve un error HTTP' do
+    stub_request(:get, "#{url_base}/v1/forecast")
+      .with(query: { latitude: latitud, longitude: longitud, current: 'precipitation' })
+      .to_return(status: 500, body: 'Internal Server Error')
+
+    expect(conector.lloviendo?).to be false
+  end
 end
