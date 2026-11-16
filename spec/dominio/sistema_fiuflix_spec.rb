@@ -741,4 +741,17 @@ describe 'SistemaFiuFlix' do
     expect(combinaciones).to all(have_attributes(size: 3))
     expect(combinaciones.uniq.size).to be > 1
   end
+
+  xit 'deberia no ofrecer sugerencias de contenidos ya vistos por el usuario' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI002')
+    conector_clima.configurar_lluvia(true)
+    sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
+    expect(sugerencias.map(&:titulo)).not_to include('El Padrino', 'Forrest Gump')
+    expect(sugerencias.map(&:titulo)).to include('Titanic')
+  end
 end
