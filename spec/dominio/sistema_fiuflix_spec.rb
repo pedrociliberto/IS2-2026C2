@@ -188,6 +188,13 @@ describe 'SistemaFiuFlix' do
                                                              nombre: 'Red Tide', temporada: 1)
   end
 
+  it 'deberia cargar un episodio de una serie con la fecha de carga del proveedor de fecha' do
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP003', 3, 'Red Tide', 1))
+
+    expect(sistema.buscar_contenido('SER001').episodios.first.fecha_carga)
+      .to eq(Date.new(2026, 11, 10))
+  end
+
   it 'deberia cargar un episodio de una serie nueva con el resumen del catálogo' do
     conector_catalogo.agregar_resumen('tt1196946', 'Un mentalista ayuda a la policía')
     datos = DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008, 'tt1196946')
