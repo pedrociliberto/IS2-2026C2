@@ -821,4 +821,13 @@ describe 'SistemaFiuFlix' do
     sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
     expect(sugerencias).to be_empty
   end
+
+  it 'deberia obtener como novedad la pelicula cargada mas recientemente' do
+    repositorio_contenidos.save(Pelicula.new('PELI002', 'Interstellar', 'Ciencia ficción', 2014,
+                                             Date.new(2026, 11, 8)))
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                             Date.new(2026, 11, 10)))
+
+    expect(sistema.obtener_novedades.identificador).to eq('PELI001')
+  end
 end

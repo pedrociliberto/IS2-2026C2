@@ -3,6 +3,7 @@ require_relative 'errores/errores_calificacion'
 require_relative 'agrupadores/repositorios_usuario'
 require_relative 'agrupadores/repositorios_contenido'
 require_relative 'agrupadores/conectores_fiuflix'
+require_relative 'novedades'
 
 class SistemaFiuFlix
   def initialize(repositorios_usuario, repositorios_contenido, conectores)
@@ -140,6 +141,10 @@ class SistemaFiuFlix
   def armar_reporte_de_likes_para(id_contenido)
     contenido = recuperar_contenido(id_contenido)
     contenido.reportar_likes(@repositorio_calificaciones)
+  end
+
+  def obtener_novedades
+    Novedades.new(@repositorio_contenidos.obtener_peliculas).obtener
   end
 
   def armar_reporte_de_likes

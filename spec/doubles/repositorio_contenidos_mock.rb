@@ -16,6 +16,10 @@ class RepositorioContenidosMock
     @contenidos.dup
   end
 
+  def obtener_peliculas
+    @contenidos.select { |contenido| contenido.is_a?(Pelicula) }
+  end
+
   def buscar_contenido_o_episodio(identificador)
     buscar_por_identificador(identificador) || buscar_episodio(identificador)
   end
