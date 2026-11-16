@@ -15,11 +15,17 @@ class SugerenciaDistender
   end
 
   def sugerir
-    acordes_a_clima = filtrar_por_clima(@contenidos)
+    disponibles = filtrar_no_vistos(@contenidos)
+    acordes_a_clima = filtrar_por_clima(disponibles)
     seleccionar_por_prioridad(acordes_a_clima)
   end
 
   private
+
+  def filtrar_no_vistos(contenidos)
+    ids_vistos = @contenidos_vistos.map(&:identificador).to_set
+    contenidos.reject { |contenido| ids_vistos.include?(contenido.identificador) }
+  end
 
   def filtrar_por_clima(contenidos)
     if @lloviendo

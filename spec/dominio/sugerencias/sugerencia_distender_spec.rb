@@ -81,4 +81,13 @@ describe 'SugerenciaDistender' do
     expect(combinaciones).to all(have_attributes(size: 3))
     expect(combinaciones.uniq.size).to be > 1
   end
+
+  it 'no deberia sugerir peliculas que el usuario ya vio' do
+    catalogo = [peli_drama1, peli_drama2, peli_drama3]
+    vistos = [peli_drama1]
+
+    sugerencias = SugerenciaDistender.sugerir(catalogo, vistos, true)
+
+    expect(sugerencias).to contain_exactly(peli_drama2, peli_drama3)
+  end
 end
