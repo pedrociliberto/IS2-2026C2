@@ -82,4 +82,9 @@ describe 'GeneradorMensajes' do
       ¡Que lo disfrutes ⚡!
     TEXT
   end
+
+  it 'deberia generar mensaje de que no hay nada para sugerir' do
+    expect(GeneradorMensajes.generar_mensaje_sin_sugerencias)
+      .to eq('No tengo nada para sugerirte hoy 😢')
+  end
 end

@@ -70,4 +70,8 @@ class GeneradorMensajes
       ¡Que lo disfrutes ⚡!
     TEXT
   end
+
+  def self.generar_mensaje_sin_sugerencias
+    'No tengo nada para sugerirte hoy 😢'
+  end
 end

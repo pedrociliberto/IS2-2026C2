@@ -175,4 +175,16 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
   end
+
+  it 'deberia responder que no hay nada para sugerir cuando la api no puede obtener sugerencias' do
+    conector = ConectorApiMock.new
+    allow(conector).to receive(:obtener_sugerencia_solo_quiero_distender_para).and_raise(SugerenciasNoDisponiblesError)
+    sistema = SistemaFiuFlix.new(conector, ProveedorIAMock.new)
+    sistema.manejar_mensaje(1, 'Hola, buenas tardes')
+    sistema.manejar_mensaje(1, 'usuario@ejemplo.com Juan Pérez')
+
+    respuesta = sistema.manejar_mensaje(1, 'Quiero distenderme')
+
+    expect(respuesta).to eq('No tengo nada para sugerirte hoy 😢')
+  end
 end
