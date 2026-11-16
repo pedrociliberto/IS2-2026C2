@@ -707,4 +707,17 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias).to have_attributes(size: 3)
     expect(sugerencias.map(&:titulo)).to include('El Padrino', 'The Crown', 'Chernobyl')
   end
+
+  it 'deberia ofrecer sugerencias con menos de 3 contenidos si no hay suficientes disponibles' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    datos_serie_drama = DatosContenido.new('SER001', 'The Crown', 'Drama', 2016)
+    sistema.cargar_episodio_de_serie(datos_serie_drama, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+
+    conector_clima.configurar_lluvia(true)
+    sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
+
+    expect(sugerencias).to have_attributes(size: 2)
+    expect(sugerencias.map(&:titulo)).to include('El Padrino', 'The Crown')
+  end
 end

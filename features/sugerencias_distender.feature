@@ -74,7 +74,7 @@ Característica: US 19 - Solicitud de sugerencias "solo quiero distenderme"
       Y que existe la miniserie "Gambito de Dama" de género "Drama" con identificador "MINI002"
       Cuando "juan@mail.com" pide sugerencias para distenderse
       Entonces se le sugieren "PELI001", "MINI001" y "MINI002"
-    @wip
+
     Escenario: SD8 - Si hay menos de 3 contenidos se sugieren los que haya
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la serie "The Crown" de género "Drama" con identificador "SERIE001"
