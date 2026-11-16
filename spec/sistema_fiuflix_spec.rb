@@ -218,7 +218,7 @@ describe 'SistemaFiuFlix' do
       2. Interstellar
     TEXT
 
-    expect(sistema_fiuflix.procesar_novedades_de_peliculas(1)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.procesar_novedades(1, 'novedades:peliculas')).to eq(respuesta_esperada)
   end
 
   it 'deberia responder las novedades de series cuando el usuario elige series' do

@@ -89,7 +89,7 @@ class Routes
   end
 
   on_response_pattern(/¿De qué contenido te gustaría recibir novedades\?/) do |bot, message|
-    respuesta = @sistema_fiuflix.procesar_novedades_de_peliculas(message.message.chat.id)
+    respuesta = @sistema_fiuflix.procesar_novedades(message.message.chat.id, message.data)
     bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.strip)
     bot.api.edit_message_reply_markup(chat_id: message.message.chat.id, message_id: message.message.message_id, reply_markup: nil)
   end
