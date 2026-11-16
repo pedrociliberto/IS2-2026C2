@@ -726,4 +726,19 @@ describe 'SistemaFiuFlix' do
       sistema.obtener_sugerencias_para_distenderse('ana@mail.com')
     end.to raise_error(UsuarioNoRegistradoError)
   end
+
+  it 'deberia obtener combinaciones variadas de 3 contenidos para distenderse' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    (1..5).each do |i|
+      sistema.cargar_pelicula("PELI00#{i}", "Drama #{i}", 'Drama', 2000 + i)
+    end
+    conector_clima.configurar_lluvia(true)
+
+    combinaciones = Array.new(10) do
+      sistema.obtener_sugerencias_para_distenderse('juan@mail.com').map(&:titulo).sort
+    end
+
+    expect(combinaciones).to all(have_attributes(size: 3))
+    expect(combinaciones.uniq.size).to be > 1
+  end
 end

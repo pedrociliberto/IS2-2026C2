@@ -1,3 +1,5 @@
+CANT_SUGERENCIAS_A_ENVIAR = 10
+
 Dado('que está lloviendo') do
   respuesta = Faraday.post('/clima', { lloviendo: true }.to_json, HEADERS_JSON)
   expect(respuesta.status).to eq(200)
@@ -59,11 +61,11 @@ Cuando('{string} pide sugerencias para distenderse') do |email|
 end
 
 Cuando('{string} pide sugerencias para distenderse varias veces') do |email|
-  @combinaciones_sugeridas = Array.new(10) do
+  @combinaciones_sugeridas = Array.new(CANT_SUGERENCIAS_A_ENVIAR) do
     pedir_sugerencias_distender(email)
     expect(@response.status).to eq(200)
     sugerencias = JSON.parse(@response.body)['sugerencias']
-    sugerencias.map { |s| s['identificador'] }.sort
+    sugerencias.sort
   end
 end
 
