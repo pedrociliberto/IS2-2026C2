@@ -68,4 +68,17 @@ describe 'SugerenciaDistender' do
 
     expect(sugerencias).to contain_exactly(peli_drama1, serie_drama)
   end
+
+  it 'deberia sugerir combinaciones variadas cuando hay mas de 3 peliculas disponibles' do
+    peliculas = (1..5).map do |i|
+      Pelicula.new("PELI00#{i}", "Drama #{i}", 'Drama', 2000 + i)
+    end
+
+    combinaciones = Array.new(10) do
+      SugerenciaDistender.sugerir(peliculas, [], true).map(&:identificador).sort
+    end
+
+    expect(combinaciones).to all(have_attributes(size: 3))
+    expect(combinaciones.uniq.size).to be > 1
+  end
 end
