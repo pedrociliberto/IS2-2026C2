@@ -13,11 +13,17 @@ class BotClient
   end
 
   def start
-    @logger.info "Starting bot version:#{Version.current}"
+    @logger.info "Starting bot at version:#{Version.current}"
     @logger.info "username is #{@username}"
     @logger.info "token is #{@token}"
     run_client do |bot|
-      bot.listen { |message| handle_message(message, bot) }
+      bot.listen do |message|
+        correlation_id = correlation_id_de(message)
+        Thread.current[:cid] = correlation_id
+        SemanticLogger.tagged(correlation_id) do
+          handle_message(message, bot)
+        end
+      end
     rescue StandardError => e
       @logger.fatal e.message
     end
@@ -33,6 +39,11 @@ class BotClient
 
   def run_client(&block)
     Telegram::Bot::Client.run(@token, logger: @logger) { |bot| block.call bot }
+  end
+
+  def correlation_id_de(message)
+    mensaje = message.is_a?(Telegram::Bot::Types::CallbackQuery) ? message.message : message
+    "cid:#{mensaje.chat.id}-#{mensaje.message_id}"
   end
 
   def handle_message(message, bot)
