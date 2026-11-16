@@ -13,8 +13,10 @@ class ProveedorIA
 
   PROCESAMIENTO_TIPOS_DE_SUGERENCIAS = :procesar_mensaje_tipos_de_sugerencias
   PROCESAMIENTO_SOLO_QUIERO_DISTENDER = :procesar_mensaje_sugerencia_solo_quiero_distender
+  PROCESAMIENTO_NOVEDADES = :procesar_mensaje_novedades
   PROCESAMIENTO_SALUDO = :procesar_mensaje_saludo
-  PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS, PROCESAMIENTO_SOLO_QUIERO_DISTENDER, PROCESAMIENTO_SALUDO].freeze
+  PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS, PROCESAMIENTO_SOLO_QUIERO_DISTENDER,
+                              PROCESAMIENTO_NOVEDADES, PROCESAMIENTO_SALUDO].freeze
 
   def initialize(url_base = URL_BASE_IA)
     @cliente = Faraday.new(url: url_base) do |f|
@@ -84,6 +86,7 @@ class ProveedorIA
 
       - "#{PROCESAMIENTO_TIPOS_DE_SUGERENCIAS}": el usuario pregunta qué tipos de sugerencias, recomendaciones o modos de recomendación ofrece el sistema (por ejemplo: "¿Qué tipos de sugerencias hay?", "¿Qué recomendaciones ofrecen?").
       - "#{PROCESAMIENTO_SOLO_QUIERO_DISTENDER}": el usuario pide una recomendación o sugerencia de contenido porque quiere distenderse, relajarse, pasar el rato, o hace referencia al clima / día feo / lluvia / quedarse en casa para ver algo (por ejemplo: "Solo quiero distenderme", "Sugerime algo para relajarme", "Hoy el clima está re feo, no voy a salir de casa. Sugeríme en base a eso", "Está lloviendo, ¿qué puedo ver?").
+      - "#{PROCESAMIENTO_NOVEDADES}": el usuario quiere conocer las novedades, los últimos estrenos o el contenido agregado recientemente al catálogo (por ejemplo: "¿Qué novedades hay?", "¿Qué hay de nuevo?", "Quiero ver lo último que agregaron").
       - "#{PROCESAMIENTO_SALUDO}": cualquier otro mensaje (saludos, preguntas generales, agradecimientos, etc.).
 
       Reglas:
