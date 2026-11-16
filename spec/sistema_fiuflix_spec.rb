@@ -220,4 +220,15 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.procesar_novedades_de_peliculas(1)).to eq(respuesta_esperada)
   end
+
+  it 'deberia responder las novedades de series cuando el usuario elige series' do
+    procesar_registro
+    respuesta_esperada = <<~TEXT
+      ¡Excelente decisión! 🙂 Las novedades de series son:
+      1. Episodio 1: Verdades - Temporada 2 - Dark
+      2. Episodio 14: Ozymandias - Temporada 5 - Breaking Bad
+    TEXT
+
+    expect(sistema_fiuflix.procesar_novedades(1, 'novedades:series')).to eq(respuesta_esperada)
+  end
 end

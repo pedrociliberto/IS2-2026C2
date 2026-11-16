@@ -25,6 +25,7 @@ class SistemaFiuFlix
 
   OPCIONES_NOVEDADES = [%w[Películas novedades:peliculas], %w[Series novedades:series],
                         %w[Miniseries novedades:miniseries]].freeze
+  NOMBRES_TIPOS_NOVEDADES = { 'peliculas' => 'películas', 'series' => 'series', 'miniseries' => 'miniseries' }.freeze
 
   def initialize(conector_api, proveedor_ia)
     @conector_api = conector_api
@@ -55,8 +56,13 @@ class SistemaFiuFlix
   end
 
   def procesar_novedades_de_peliculas(chat_id)
-    novedades = @conector_api.obtener_novedades_de_peliculas_para(Usuario.new(chat_id, :disponible))
-    GeneradorMensajes.generar_mensaje_novedades('películas', novedades)
+    procesar_novedades(chat_id, 'novedades:peliculas')
+  end
+
+  def procesar_novedades(chat_id, callback_data)
+    _, tipo = parsear_callback(callback_data)
+    novedades = @conector_api.obtener_novedades_para(Usuario.new(chat_id, :disponible), tipo)
+    GeneradorMensajes.generar_mensaje_novedades(NOMBRES_TIPOS_NOVEDADES.fetch(tipo), novedades)
   end
 
   private

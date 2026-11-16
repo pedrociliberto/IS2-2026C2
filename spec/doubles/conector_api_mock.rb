@@ -1,10 +1,16 @@
+require_relative '../../dominio/novedad'
+
 class ConectorApiMock
   EMAIL_VALIDO_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
   attr_reader :calificaciones, :reenvios_de_solicitud
 
   SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
-  NOVEDADES_PELICULAS_DEFAULT = %w[Inception Interstellar].freeze
+  NOVEDADES_DEFAULT = {
+    'peliculas' => [{ 'titulo' => 'Inception' }, { 'titulo' => 'Interstellar' }],
+    'series' => [{ 'titulo' => 'Dark', 'nombre_episodio' => 'Verdades', 'episodio' => 1, 'temporada' => 2 },
+                 { 'titulo' => 'Breaking Bad', 'nombre_episodio' => 'Ozymandias', 'episodio' => 14, 'temporada' => 5 }]
+  }.freeze
 
   def initialize
     @usuarios = {}
@@ -42,8 +48,8 @@ class ConectorApiMock
     SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER
   end
 
-  def obtener_novedades_de_peliculas_para(_usuario)
-    NOVEDADES_PELICULAS_DEFAULT
+  def obtener_novedades_para(_usuario, tipo)
+    NOVEDADES_DEFAULT.fetch(tipo).map { |datos| Novedad.new(datos) }
   end
 
   private
