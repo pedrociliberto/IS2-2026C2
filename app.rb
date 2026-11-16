@@ -2,8 +2,10 @@ require 'sinatra'
 require 'sinatra/json'
 require 'sequel'
 require 'sinatra/custom_logger'
+require 'uuid'
 require_relative './config/configuration'
 require_relative './lib/version'
+require_relative './config/middleware'
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'conectores', '**', '*.rb')].each { |file| require file }
@@ -35,6 +37,7 @@ configure do
   set :host_authorization, { permitted_hosts: [] }
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
+  use LogMiddleware
   set :test_features, ENV['TEST_FEATURES'] == 'true'
   set :views, File.join(__dir__, CARPETA_VISTAS)
 end
@@ -97,6 +100,7 @@ def servir_swagger
 end
 
 get '/version' do
+  logger.debug("version requested #{Thread.current[:cid]}")
   json({ version: Version.current, equipo: 'nogoya' })
 end
 
