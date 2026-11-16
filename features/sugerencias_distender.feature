@@ -115,7 +115,7 @@ Característica: US 19 - Solicitud de sugerencias "solo quiero distenderme"
       Y que "juan@mail.com" vio el contenido "PELI001"
       Cuando "juan@mail.com" pide sugerencias para distenderse
       Entonces se le sugieren "PELI002", "PELI003" y "PELI007"
-    @wip
+
     Escenario: SD12 - Si el usuario ya vio todos los contenidos disponibles no hay nada para ofrecer
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que "juan@mail.com" vio el contenido "PELI001"
