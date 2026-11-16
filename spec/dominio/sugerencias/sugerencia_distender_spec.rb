@@ -1,12 +1,16 @@
 require_relative '../../../dominio/sugerencias/sugerencia_distender'
 
 describe 'SugerenciaDistender' do
-  let(:peli_drama1) { Pelicula.new('PELI001', 'El Padrino', 'Drama', 1972) }
-  let(:peli_drama2) { Pelicula.new('PELI002', 'Forrest Gump', 'Drama', 1994) }
-  let(:peli_drama3) { Pelicula.new('PELI003', 'Titanic', 'Drama', 1997) }
-  let(:peli_comedia) { Pelicula.new('PELI004', 'Toy Story', 'Comedia', 1995) }
-  let(:peli_terror) { Pelicula.new('PELI005', 'Alien', 'Terror', 1979) }
-  let(:peli_accion) { Pelicula.new('PELI006', 'Die Hard', 'Acción', 1988) }
+  let(:peli_drama1) { Pelicula.new('PELI001', 'El Padrino', 'Drama', 1972, Date.new(2020, 1, 1)) }
+  let(:peli_drama2) do
+    Pelicula.new('PELI002', 'Forrest Gump', 'Drama', 1994, Date.new(2020, 1, 1))
+  end
+  let(:peli_drama3) { Pelicula.new('PELI003', 'Titanic', 'Drama', 1997, Date.new(2020, 1, 1)) }
+  let(:peli_comedia) do
+    Pelicula.new('PELI004', 'Toy Story', 'Comedia', 1995, Date.new(2020, 1, 1))
+  end
+  let(:peli_terror) { Pelicula.new('PELI005', 'Alien', 'Terror', 1979, Date.new(2020, 1, 1)) }
+  let(:peli_accion) { Pelicula.new('PELI006', 'Die Hard', 'Acción', 1988, Date.new(2020, 1, 1)) }
   let(:serie_drama) { Serie.new('SERIE001', 'The Crown', 'Drama', 2016) }
   let(:miniserie_drama) { Miniserie.new('MINISERIE001', 'Chernobyl', 'Drama', 2019) }
 
@@ -71,7 +75,7 @@ describe 'SugerenciaDistender' do
 
   it 'deberia sugerir combinaciones variadas cuando hay mas de 3 peliculas disponibles' do
     peliculas = (1..5).map do |i|
-      Pelicula.new("PELI00#{i}", "Drama #{i}", 'Drama', 2000 + i)
+      Pelicula.new("PELI00#{i}", "Drama #{i}", 'Drama', 2000 + i, Date.new(2020, 1, 1))
     end
 
     combinaciones = Array.new(10) do

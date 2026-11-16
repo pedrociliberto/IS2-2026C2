@@ -6,7 +6,9 @@ require_relative '../doubles/conector_telegram_mock'
 
 describe 'SolicitudCalificacion' do
   let(:usuario) { Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez') }
-  let(:pelicula) { Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010) }
+  let(:pelicula) do
+    Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
+  end
 
   it 'deberia crearse con el usuario y el contenido que vio' do
     solicitud = SolicitudCalificacion.new(usuario, pelicula)

@@ -22,10 +22,12 @@ describe 'RepositorioSolicitudesCalificacion', :integration do
     repositorio_usuarios.save(Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez'))
   end
   let(:pelicula) do
-    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                             Date.new(2020, 1, 1)))
   end
   let(:otra_pelicula) do
-    repositorio_contenidos.save(Pelicula.new('PELI002', 'Interstellar', 'Ciencia ficción', 2014))
+    repositorio_contenidos.save(Pelicula.new('PELI002', 'Interstellar', 'Ciencia ficción', 2014,
+                                             Date.new(2020, 1, 1)))
   end
 
   it 'deberia guardar las solicitudes de un usuario y recuperarlas en el orden en que se crearon' do

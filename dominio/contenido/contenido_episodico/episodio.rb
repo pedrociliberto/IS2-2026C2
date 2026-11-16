@@ -1,24 +1,27 @@
 require_relative '../../errores/errores_contenido'
 
 class Episodio
-  attr_reader :identificador, :numero, :nombre, :temporada
+  attr_reader :identificador, :numero, :nombre, :temporada, :fecha_carga
   attr_accessor :id, :titulo_completo
 
   IDENTIFICADOR_VALIDO_REGEX = /\A[A-Za-z0-9]+\z/
 
-  def self.crear_para(identificador, numero, nombre, temporada, repositorio_contenidos)
+  # rubocop:disable Metrics/ParameterLists
+  def self.crear_para(identificador, numero, nombre, temporada, fecha_carga, repositorio_contenidos)
     en_uso = repositorio_contenidos.identificador_en_uso?(identificador)
     raise EpisodioYaRegistradoError if en_uso
 
-    new(identificador, numero, nombre, temporada)
+    new(identificador, numero, nombre, temporada, fecha_carga)
   end
+  # rubocop:enable Metrics/ParameterLists
 
-  def initialize(identificador, numero, nombre, temporada = nil)
+  def initialize(identificador, numero, nombre, temporada, fecha_carga)
     validar_campos(identificador, numero, nombre)
     @identificador = identificador
     @numero = numero
     @nombre = nombre
     @temporada = temporada
+    @fecha_carga = fecha_carga
   end
 
   def titulo

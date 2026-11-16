@@ -7,7 +7,9 @@ require_relative '../../dominio/contenido/contenido_episodico/miniserie'
 
 describe 'Calificacion' do
   let(:usuario) { Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez') }
-  let(:pelicula) { Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010) }
+  let(:pelicula) do
+    Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
+  end
 
   it 'deberia crearse con el usuario, el contenido calificado y el puntaje' do
     calificacion = Calificacion.new(usuario, pelicula, 4)

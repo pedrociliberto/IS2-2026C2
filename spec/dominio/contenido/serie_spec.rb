@@ -11,8 +11,8 @@ describe 'Serie' do
   let(:repositorio_calificaciones) { RepositorioCalificacionesMock.new }
   let(:usuario) { Usuario.new('juan@mail.com', 123, 'Juan', 'Perez') }
   let(:serie) { Serie.new('SER001', 'El Mentalista', 'Policial', 2008) }
-  let(:episodio1) { Episodio.new('EP001', 1, 'Pilot', 1) }
-  let(:episodio2) { Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1) }
+  let(:episodio1) { Episodio.new('EP001', 1, 'Pilot', 1, Date.new(2020, 1, 1)) }
+  let(:episodio2) { Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1, Date.new(2020, 1, 1)) }
 
   it 'deberia crearse con su identificador, título, género y año' do
     expect(serie).to have_attributes(identificador: 'SER001', titulo: 'El Mentalista',
@@ -30,9 +30,9 @@ describe 'Serie' do
   end
 
   it 'deberia conocer sus temporadas ordenadas y sin repetir' do
-    serie.agregar_episodio(Episodio.new('EP301', 1, 'Uno', 3))
-    serie.agregar_episodio(Episodio.new('EP302', 2, 'Dos', 3))
-    serie.agregar_episodio(Episodio.new('EP101', 1, 'Pilot', 1))
+    serie.agregar_episodio(Episodio.new('EP301', 1, 'Uno', 3, Date.new(2020, 1, 1)))
+    serie.agregar_episodio(Episodio.new('EP302', 2, 'Dos', 3, Date.new(2020, 1, 1)))
+    serie.agregar_episodio(Episodio.new('EP101', 1, 'Pilot', 1, Date.new(2020, 1, 1)))
 
     expect(serie.temporadas).to eq([1, 3])
   end
@@ -40,14 +40,14 @@ describe 'Serie' do
   it 'deberia rechazar un episodio con identificador ya registrado' do
     serie.agregar_episodio(episodio1)
 
-    expect { serie.agregar_episodio(Episodio.new('EP001', 2, 'Otro', 1)) }
+    expect { serie.agregar_episodio(Episodio.new('EP001', 2, 'Otro', 1, Date.new(2020, 1, 1))) }
       .to raise_error(EpisodioYaRegistradoError)
   end
 
   it 'deberia rechazar un episodio con mismo número y temporada que otro' do
     serie.agregar_episodio(episodio1)
 
-    expect { serie.agregar_episodio(Episodio.new('EP999', 1, 'Otro', 1)) }
+    expect { serie.agregar_episodio(Episodio.new('EP999', 1, 'Otro', 1, Date.new(2020, 1, 1))) }
       .to raise_error(EpisodioRepetidoError)
   end
 
@@ -94,7 +94,7 @@ describe 'Serie' do
   end
 
   it 'deberia levantar un error al agregar un episodio de serie sin temporada' do
-    episodio_sin_temporada = Episodio.new('EP001', 1, 'Pilot', nil)
+    episodio_sin_temporada = Episodio.new('EP001', 1, 'Pilot', nil, Date.new(2020, 1, 1))
     expect do
       serie.agregar_episodio(episodio_sin_temporada)
     end.to raise_error(DatosObligatoriosFaltantesError)

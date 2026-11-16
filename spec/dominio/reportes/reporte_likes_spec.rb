@@ -2,7 +2,9 @@ require_relative '../../../dominio/reportes/reporte_likes'
 
 describe 'ReporteLikes' do
   let(:usuario) { Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez') }
-  let(:pelicula) { Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010) }
+  let(:pelicula) do
+    Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
+  end
 
   it 'deberia ser igual a otro reporte de likes con el mismo contenido y calificaciones' do
     reporte1 = ReporteLikes.new(pelicula, 1)
@@ -39,8 +41,8 @@ describe 'ReporteLikes' do
 
   it 'deberia reportar 0 likes si en una serie nadie vió todos los episodios de una temporada' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
-    episodio1 = Episodio.new('EP001', 1, 'Pilot', 1)
-    episodio2 = Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1)
+    episodio1 = Episodio.new('EP001', 1, 'Pilot', 1, Date.new(2020, 1, 1))
+    episodio2 = Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1, Date.new(2020, 1, 1))
     serie.agregar_episodio(episodio1)
     serie.agregar_episodio(episodio2)
 
@@ -53,8 +55,8 @@ describe 'ReporteLikes' do
 
   it 'deberia contar 1 like si una temporada completa tiene promedio redondeado >= 4' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
-    episodio1 = Episodio.new('EP001', 1, 'Pilot', 1)
-    episodio2 = Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1)
+    episodio1 = Episodio.new('EP001', 1, 'Pilot', 1, Date.new(2020, 1, 1))
+    episodio2 = Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1, Date.new(2020, 1, 1))
     serie.agregar_episodio(episodio1)
     serie.agregar_episodio(episodio2)
 

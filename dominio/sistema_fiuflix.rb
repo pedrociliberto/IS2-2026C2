@@ -114,7 +114,7 @@ class SistemaFiuFlix
                                datos_serie.genero, datos_serie.anio, @repositorio_contenidos)
     serie.completar_con_catalogo(datos_serie.id_externo, @conector_catalogo)
     episodio = Episodio.crear_para(datos_episodio.identificador, datos_episodio.numero,
-                                   datos_episodio.nombre, datos_episodio.temporada,
+                                   datos_episodio.nombre, datos_episodio.temporada, fecha_actual,
                                    @repositorio_contenidos)
     cargar_episodio(serie, episodio)
   end
@@ -124,12 +124,14 @@ class SistemaFiuFlix
                                        datos_miniserie.genero, datos_miniserie.anio,
                                        @repositorio_contenidos)
     episodio = Episodio.crear_para(datos_episodio.identificador, datos_episodio.numero,
-                                   datos_episodio.nombre, nil, @repositorio_contenidos)
+                                   datos_episodio.nombre, nil, fecha_actual,
+                                   @repositorio_contenidos)
     cargar_episodio(miniserie, episodio)
   end
 
   def cargar_pelicula(identificador, titulo, genero, anio, id_externo = nil)
-    pelicula = Pelicula.crear_para(identificador, titulo, genero, anio, @repositorio_contenidos)
+    pelicula = Pelicula.crear_para(identificador, titulo, genero, anio, fecha_actual,
+                                   @repositorio_contenidos)
     pelicula.completar_con_catalogo(id_externo, @conector_catalogo)
     guardar_contenido(pelicula)
   end
@@ -154,6 +156,10 @@ class SistemaFiuFlix
   end
 
   private
+
+  def fecha_actual
+    Date.today
+  end
 
   def orden_de_tipos_en_reporte
     [Pelicula::TIPO, Serie::TIPO, Miniserie::TIPO]

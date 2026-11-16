@@ -28,7 +28,8 @@ class RepositorioEpisodios < AbstractRepository
   protected
 
   def load_object(fila)
-    episodio = Episodio.new(fila[:identificador], fila[:numero], fila[:nombre], fila[:temporada])
+    episodio = Episodio.new(fila[:identificador], fila[:numero], fila[:nombre], fila[:temporada],
+                            fila[:fecha_carga])
     episodio.id = fila[:id]
     episodio.titulo_completo = fila[:titulo_completo]
     episodio
@@ -40,7 +41,8 @@ class RepositorioEpisodios < AbstractRepository
       numero: episodio.numero,
       nombre: episodio.nombre,
       temporada: episodio.temporada,
-      titulo_completo: episodio.titulo_completo
+      titulo_completo: episodio.titulo_completo,
+      fecha_carga: episodio.fecha_carga
     }
   end
 end

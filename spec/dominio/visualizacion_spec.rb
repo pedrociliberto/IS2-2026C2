@@ -10,7 +10,9 @@ require_relative '../doubles/repositorio_contenidos_mock'
 
 describe 'Visualizacion' do
   let(:usuario) { Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez') }
-  let(:pelicula) { Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010) }
+  let(:pelicula) do
+    Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
+  end
 
   it 'deberia crearse con el usuario y el contenido que vio' do
     visualizacion = Visualizacion.new(usuario, pelicula)

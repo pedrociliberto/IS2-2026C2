@@ -37,13 +37,19 @@ class RepositorioContenidos < AbstractRepository
   protected
 
   def load_object(fila)
-    clase = clase_segun_tipo(fila[:tipo])
-    contenido = clase.new(fila[:identificador], fila[:titulo], fila[:genero], fila[:anio])
+    contenido = instanciar_contenido(fila)
     contenido.id = fila[:id]
     contenido.id_externo = fila[:id_externo]
     contenido.resumen = fila[:resumen]
     cargar_episodios(contenido) if contenido.is_a?(ContenidoEpisodico)
     contenido
+  end
+
+  def instanciar_contenido(fila)
+    clase = clase_segun_tipo(fila[:tipo])
+    args = [fila[:identificador], fila[:titulo], fila[:genero], fila[:anio]]
+    args << fila[:fecha_carga] if fila[:tipo] == Pelicula::TIPO
+    clase.new(*args)
   end
 
   def clase_segun_tipo(tipo)
@@ -67,7 +73,8 @@ class RepositorioContenidos < AbstractRepository
       genero: contenido.genero,
       anio: contenido.anio,
       id_externo: contenido.id_externo,
-      resumen: contenido.resumen
+      resumen: contenido.resumen,
+      fecha_carga: (contenido.fecha_carga if contenido.is_a?(Pelicula))
     }
   end
 end

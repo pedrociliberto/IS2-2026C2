@@ -12,7 +12,8 @@ describe 'Miniserie' do
   let(:miniserie_de_cinco_capitulos) do
     miniserie = Miniserie.new('MINI001', 'Chernobyl', 'Drama', 2019)
     (1..5).each do |numero|
-      miniserie.agregar_episodio(Episodio.new("CAP10#{numero}", numero, "Capítulo #{numero}"))
+      miniserie.agregar_episodio(Episodio.new("CAP10#{numero}", numero, "Capítulo #{numero}",
+                                              nil, Date.new(2020, 1, 1)))
     end
     miniserie
   end
@@ -62,7 +63,7 @@ describe 'Miniserie' do
 
   it 'deberia agregar un episodio' do
     miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
-    episodio = Episodio.new('MEP004', 4, 'Medio juego')
+    episodio = Episodio.new('MEP004', 4, 'Medio juego', nil, Date.new(2020, 1, 1))
 
     miniserie.agregar_episodio(episodio)
 

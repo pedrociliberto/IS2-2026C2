@@ -5,12 +5,21 @@ require_relative '../reportes/reporte_likes'
 class Pelicula < Contenido
   TIPO = 'pelicula'.freeze
 
-  def self.crear_para(identificador, titulo, genero, anio, repositorio_contenidos)
+  attr_reader :fecha_carga
+
+  # rubocop:disable Metrics/ParameterLists
+  def self.crear_para(identificador, titulo, genero, anio, fecha_carga, repositorio_contenidos)
     if repositorio_contenidos.buscar_por_identificador(identificador)
       raise PeliculaYaRegistradaError
     end
 
-    new(identificador, titulo, genero, anio)
+    new(identificador, titulo, genero, anio, fecha_carga)
+  end
+  # rubocop:enable Metrics/ParameterLists
+
+  def initialize(identificador, titulo, genero, anio, fecha_carga)
+    super(identificador, titulo, genero, anio)
+    @fecha_carga = fecha_carga
   end
 
   def es_individualmente_visualizable?

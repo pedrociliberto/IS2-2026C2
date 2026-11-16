@@ -11,17 +11,19 @@ describe 'RepositorioContenidos', :integration do
   let(:repositorio) { RepositorioContenidos.new(repositorio_episodios) }
 
   it 'deberia guardar una película y recuperarla por su identificador' do
-    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                  Date.new(2020, 1, 1)))
 
     pelicula = repositorio.buscar_por_identificador('PELI001')
 
     expect(pelicula).to be_a(Pelicula)
     expect(pelicula).to have_attributes(identificador: 'PELI001', titulo: 'Inception',
-                                        genero: 'Ciencia ficción', anio: 2010)
+                                        genero: 'Ciencia ficción', anio: 2010,
+                                        fecha_carga: Date.new(2020, 1, 1))
   end
 
   it 'deberia guardar y recuperar el identificador externo y el resumen de un contenido' do
-    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
     pelicula.id_externo = 'tt1375666'
     pelicula.resumen = 'Un ladrón que roba secretos a través de los sueños'
     repositorio.save(pelicula)
@@ -54,7 +56,8 @@ describe 'RepositorioContenidos', :integration do
 
   it 'deberia recuperar una serie con sus episodios' do
     serie = repositorio.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
-    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1), serie)
+    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)),
+                                  serie)
 
     serie_recuperada = repositorio.buscar_por_identificador('SER001')
 
@@ -63,7 +66,7 @@ describe 'RepositorioContenidos', :integration do
 
   it 'deberia guardar una serie con sus episodios' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
-    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1))
+    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)))
 
     repositorio.save(serie)
 
@@ -73,10 +76,11 @@ describe 'RepositorioContenidos', :integration do
 
   it 'no deberia duplicar los episodios ya guardados al volver a guardar la serie' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
-    serie.agregar_episodio(Episodio.new('EP001', 1, 'Pilot', 1))
+    serie.agregar_episodio(Episodio.new('EP001', 1, 'Pilot', 1, Date.new(2020, 1, 1)))
     repositorio.save(serie)
     serie_recuperada = repositorio.buscar_por_identificador('SER001')
-    serie_recuperada.agregar_episodio(Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1))
+    serie_recuperada.agregar_episodio(Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1,
+                                                   Date.new(2020, 1, 1)))
 
     repositorio.save(serie_recuperada)
 
@@ -86,7 +90,7 @@ describe 'RepositorioContenidos', :integration do
 
   it 'deberia guardar una miniserie con sus episodios' do
     miniserie = Miniserie.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
-    miniserie.agregar_episodio(Episodio.new('MEP004', 4, 'Medio juego'))
+    miniserie.agregar_episodio(Episodio.new('MEP004', 4, 'Medio juego', nil, Date.new(2020, 1, 1)))
 
     repositorio.save(miniserie)
 
@@ -95,14 +99,15 @@ describe 'RepositorioContenidos', :integration do
   end
 
   it 'deberia indicar que un identificador está en uso si es de un contenido' do
-    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                  Date.new(2020, 1, 1)))
 
     expect(repositorio.identificador_en_uso?('PELI001')).to be(true)
   end
 
   it 'deberia indicar que un identificador está en uso si es de un episodio' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
-    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1))
+    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)))
     repositorio.save(serie)
 
     expect(repositorio.identificador_en_uso?('EP003')).to be(true)
@@ -110,7 +115,7 @@ describe 'RepositorioContenidos', :integration do
 
   it 'deberia buscar un episodio de una serie por su identificador' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
-    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1))
+    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)))
     repositorio.save(serie)
 
     episodio = repositorio.buscar_episodio('EP003')
@@ -119,9 +124,10 @@ describe 'RepositorioContenidos', :integration do
   end
 
   it 'deberia buscar un contenido o un episodio por su identificador' do
-    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                  Date.new(2020, 1, 1)))
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
-    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1))
+    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)))
     repositorio.save(serie)
 
     expect(repositorio.buscar_contenido_o_episodio('PELI001')).to be_a(Pelicula)

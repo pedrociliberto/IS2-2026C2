@@ -10,7 +10,7 @@ describe 'ConectorTelegram' do
   it 'deberia solicitar la calificacion del contenido al usuario y enviar el mensaje con el teclado\
       de calificacion' do
     usuario = Usuario.new('juan@ejemplo.com', Chat.new(123), 'Juan', 'Perez')
-    contenido = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010)
+    contenido = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
     opciones = [1, 2, 3]
 
     stub_request(:post, 'https://api.telegram.org/bot1/sendMessage')

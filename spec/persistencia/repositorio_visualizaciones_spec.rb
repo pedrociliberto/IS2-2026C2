@@ -20,7 +20,8 @@ describe 'RepositorioVisualizaciones', :integration do
     repositorio_usuarios.save(Usuario.new('juan@mail.com', Chat.new(123), 'Juan', 'Perez'))
   end
   let(:pelicula) do
-    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                             Date.new(2020, 1, 1)))
   end
 
   it 'deberia guardar una visualización y recuperarla entre las de su usuario' do
@@ -34,7 +35,7 @@ describe 'RepositorioVisualizaciones', :integration do
   end
 
   it 'deberia recuperar la visualización de un capítulo' do
-    episodio = Episodio.new('EP003', 3, 'Red Tide', 1)
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1))
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
     serie.agregar_episodio(episodio)
     repositorio_contenidos.save(serie)
