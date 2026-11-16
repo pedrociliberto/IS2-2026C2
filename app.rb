@@ -29,6 +29,43 @@ STATUS_BAD_REQUEST = 400
 STATUS_NOT_FOUND = 404
 STATUS_FORBIDDEN = 403
 
+def conector_clima_por_defecto
+  if settings.test_features && settings.environment != :production
+    ConectorClimaMock.new
+  else
+    ConectorClima.new
+  end
+end
+
+def construir_repositorios_usuario
+  RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats)
+end
+
+def construir_repositorios_contenido
+  RepositoriosContenido.new(settings.repositorio_contenidos,
+                            settings.repositorio_visualizaciones,
+                            settings.repositorio_solicitudes_calificacion,
+                            settings.repositorio_calificaciones)
+end
+
+def construir_conectores_fiuflix
+  ConectoresFiuflix.new(settings.conector_catalogo, settings.conector_telegram,
+                        settings.conector_clima)
+end
+
+def construir_sistema_fiuflix
+  SistemaFiuFlix.new(
+    construir_repositorios_usuario,
+    construir_repositorios_contenido,
+    construir_conectores_fiuflix
+  )
+end
+
+def actualizar_conector_clima(conector_clima)
+  Sinatra::Application.set :conector_clima, conector_clima
+  Sinatra::Application.set :sistema_fiuflix, construir_sistema_fiuflix
+end
+
 configure do
   customer_logger = Configuration.logger
   DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
@@ -51,21 +88,13 @@ configure do
   set :repositorio_visualizaciones, RepositorioVisualizaciones.new(settings.repositorio_usuarios,
                                                                    settings.repositorio_contenidos)
   set :conector_telegram, ConectorTelegram.new
-  set :conector_clima, settings.test_features ? ConectorClimaMock.new : ConectorClima.new
+  set :conector_clima, conector_clima_por_defecto
   set :repositorio_calificaciones, RepositorioCalificaciones.new(settings.repositorio_usuarios,
                                                                  settings.repositorio_contenidos)
   set :repositorio_solicitudes_calificacion,
       RepositorioSolicitudesCalificacion.new(settings.repositorio_usuarios,
                                              settings.repositorio_contenidos)
-  set :sistema_fiuflix, SistemaFiuFlix.new(
-    RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats),
-    RepositoriosContenido.new(settings.repositorio_contenidos,
-                              settings.repositorio_visualizaciones,
-                              settings.repositorio_solicitudes_calificacion,
-                              settings.repositorio_calificaciones),
-    ConectoresFiuflix.new(settings.conector_catalogo, settings.conector_telegram,
-                          settings.conector_clima)
-  )
+  set :sistema_fiuflix, construir_sistema_fiuflix
   settings.logger.info('Iniciando sistema...')
 end
 
@@ -122,7 +151,7 @@ post '/reset' do
   settings.repositorio_chats.delete_all
   settings.repositorio_usuarios.delete_all
   settings.repositorio_contenidos.delete_all
-  settings.conector_clima.configurar_lluvia(false)
+  actualizar_conector_clima(conector_clima_por_defecto)
 
   status :ok
 end
@@ -358,7 +387,9 @@ end
 post '/clima' do
   logger.debug("POST /clima: #{@params}")
   validar_test_features
-  settings.conector_clima.configurar_lluvia(@params[:lloviendo])
+  conector_clima = ConectorClimaMock.new
+  conector_clima.configurar_lluvia(@params[:lloviendo])
+  actualizar_conector_clima(conector_clima)
 
   status :ok
   { lloviendo: settings.conector_clima.lloviendo? }.to_json

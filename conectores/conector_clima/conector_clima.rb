@@ -1,11 +1,13 @@
 class ConectorClima
-  URL_BASE = 'https://api.open-meteo.com'.freeze
+  URL_BASE = ENV['URL_BASE_API_CLIMA'].freeze
   LATITUD_CABA = -34.6037
   LONGITUD_CABA = -58.3816
   RUTA_PRONOSTICO = '/v1/forecast'.freeze
   SIN_PRECIPITACIONES = 0.0
 
-  def initialize(url_base = URL_BASE, latitud = LATITUD_CABA, longitud = LONGITUD_CABA)
+  def initialize(url_base = URL_BASE,
+                 latitud = LATITUD_CABA,
+                 longitud = LONGITUD_CABA)
     @url_base = url_base
     @latitud = latitud
     @longitud = longitud

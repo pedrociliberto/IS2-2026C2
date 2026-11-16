@@ -2,7 +2,7 @@ require 'webmock/rspec'
 require_relative '../../conectores/conector_clima/conector_clima'
 
 describe 'ConectorClima' do
-  let(:url_base) { ConectorClima::URL_BASE }
+  let(:url_base) { 'https://test.com' }
   let(:latitud) { -34.6037 }
   let(:longitud) { -58.3816 }
   let(:conector) { ConectorClima.new(url_base, latitud, longitud) }

@@ -1,7 +1,7 @@
 require 'faraday'
 
 class ConectorCatalogo
-  URL_BASE = 'https://www.omdbapi.com'.freeze
+  URL_BASE = (ENV['URL_BASE_API_CATALOGO'] || 'https://www.omdbapi.com').freeze
   SIN_DATO = 'N/A'.freeze
 
   def initialize(api_key)
