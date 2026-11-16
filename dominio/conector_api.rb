@@ -89,6 +89,13 @@ class ConectorApi
     manejar_error_api(respuesta.body['error'])
   end
 
+  def obtener_novedades_de_peliculas_para(usuario)
+    logger.info("Obteniendo novedades de peliculas para el usuario con chat_id: #{usuario.chat_id}")
+    email = recuperar_datos_usuario(usuario).email
+    respuesta = request(:get, 'novedades/peliculas', { email: email })
+    respuesta.body['novedades'].map { |novedad| novedad['titulo'] }
+  end
+
   private
 
   def manejar_error_api(mensaje_error)

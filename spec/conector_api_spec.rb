@@ -195,4 +195,20 @@ describe 'ConectorApi' do
       conector_api.obtener_sugerencia_solo_quiero_distender_para(usuario)
     end.to raise_error(SugerenciasNoDisponiblesError)
   end
+
+  it 'deberia obtener las novedades de peliculas para el usuario' do
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/novedades/peliculas")
+      .with(query: { email: 'dal@test.com' })
+      .to_return(status: 200,
+                 body: { novedades: [{ titulo: 'Inception' }, { titulo: 'Interstellar' }] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    novedades = conector_api.obtener_novedades_de_peliculas_para(Usuario.new(123, :disponible))
+
+    expect(novedades).to eq(%w[Inception Interstellar])
+  end
 end
