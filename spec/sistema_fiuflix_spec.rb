@@ -241,4 +241,14 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.procesar_novedades(1, 'novedades:miniseries')).to eq(respuesta_esperada)
   end
+
+  it 'deberia responder con error inesperado si la api esta desconectada al pedir novedades' do
+    conector = ConectorApiMock.new
+    allow(conector).to receive(:obtener_novedades_para).and_raise(ApiDesconectadaError)
+    sistema = SistemaFiuFlix.new(conector, ProveedorIAMock.new)
+
+    respuesta = sistema.procesar_novedades(1, 'novedades:peliculas')
+
+    expect(respuesta).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+  end
 end

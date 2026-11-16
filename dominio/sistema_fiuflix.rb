@@ -59,6 +59,8 @@ class SistemaFiuFlix
     _, tipo = parsear_callback(callback_data)
     novedades = @conector_api.obtener_novedades_para(Usuario.new(chat_id, :disponible), tipo)
     GeneradorMensajes.generar_mensaje_novedades(NOMBRES_TIPOS_NOVEDADES.fetch(tipo), novedades)
+  rescue ApiDesconectadaError
+    GeneradorMensajes.generar_mensaje_error_inesperado
   end
 
   private
