@@ -55,6 +55,10 @@
         {
             "name": "reportes",
             "description": "Reportes para la plataforma"
+        },
+        {
+            "name": "sugerencias",
+            "description": "Sugerencias de contenido para los usuarios"
         }
     ],
     "paths": {
@@ -89,6 +93,34 @@
                 "responses": {
                     "200": {
                         "description": "Base de datos reseteada con éxito"
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
+        "/clima": {
+            "post": {
+                "summary": "Configurar estado del clima (solo local/test)",
+                "description": "Permite simular si está lloviendo o no en el entorno de pruebas. Solo habilitado cuando TEST_FEATURES=true.",
+                "tags": ["sistema"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": { "$ref": "#/components/schemas/RequestClima" }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Estado del clima actualizado con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseClima" }
+                            }
+                        }
                     },
                     "403": {
                         "description": "Operación prohibida en este ambiente"
@@ -1077,6 +1109,41 @@
                     }
                 }
             }
+        },
+        "/sugerencias/distender": {
+            "get": {
+                "summary": "Obtener sugerencias para distenderse",
+                "description": "Devuelve hasta 3 títulos sugeridos acordes al clima actual para un usuario registrado, excluyendo los contenidos que ya vio (en series y miniseries se considera vista si vio al menos un episodio) y priorizando primero películas, luego series y por último miniseries. Si está lloviendo sugiere dramas; si no está lloviendo sugiere contenidos que no sean drama.",
+                "tags": ["sugerencias"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario registrado",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de títulos sugeridos",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseSugerencias" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1356,6 +1423,29 @@
             "Response200ReportesLikes": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/ResponseReporteLikes" }
+            },
+            "RequestClima": {
+                "type": "object",
+                "properties": {
+                    "lloviendo": { "type": "boolean", "example": true }
+                },
+                "required": ["lloviendo"]
+            },
+            "ResponseClima": {
+                "type": "object",
+                "properties": {
+                    "lloviendo": { "type": "boolean", "example": true }
+                }
+            },
+            "ResponseSugerencias": {
+                "type": "object",
+                "properties": {
+                    "sugerencias": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "example": ["El Padrino", "Forrest Gump", "Titanic"]
+                    }
+                }
             }
         },
         "requestBodies": {},
