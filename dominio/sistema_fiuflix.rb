@@ -96,6 +96,8 @@ class SistemaFiuFlix
 
   def procesar_mensaje_sugerencia_solo_quiero_distender(usuario)
     sugerencias = @conector_api.obtener_sugerencia_solo_quiero_distender_para(usuario)
+    return GeneradorMensajes.generar_mensaje_sin_sugerencias if sugerencias.empty?
+
     GeneradorMensajes.generar_mensaje_sugerencia_solo_quiero_distender(sugerencias)
   rescue SugerenciasNoDisponiblesError
     GeneradorMensajes.generar_mensaje_sin_sugerencias
