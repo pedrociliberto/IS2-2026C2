@@ -230,6 +230,16 @@ describe 'SistemaFiuFlix' do
                                                                  temporada: nil)
   end
 
+  it 'deberia cargar un episodio de una miniserie con la fecha de carga del proveedor de fecha' do
+    datos_miniserie = DatosContenido.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
+
+    sistema.cargar_episodio_de_miniserie(datos_miniserie,
+                                         DatosEpisodio.new('MEP004', 4, 'Medio juego', nil))
+
+    expect(sistema.buscar_contenido('MINI001').episodios.first.fecha_carga)
+      .to eq(Date.new(2026, 11, 10))
+  end
+
   it 'deberia agregar un episodio a una serie ya registrada sin duplicarla' do
     sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
 
