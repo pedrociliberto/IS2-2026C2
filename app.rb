@@ -50,7 +50,7 @@ end
 
 def construir_conectores_fiuflix
   ConectoresFiuflix.new(settings.conector_catalogo, settings.conector_telegram,
-                        settings.conector_clima)
+                        settings.conector_clima, settings.proveedor_fecha)
 end
 
 def construir_sistema_fiuflix
@@ -89,6 +89,7 @@ configure do
                                                                    settings.repositorio_contenidos)
   set :conector_telegram, ConectorTelegram.new
   set :conector_clima, conector_clima_por_defecto
+  set :proveedor_fecha, ProveedorFecha.new
   set :repositorio_calificaciones, RepositorioCalificaciones.new(settings.repositorio_usuarios,
                                                                  settings.repositorio_contenidos)
   set :repositorio_solicitudes_calificacion,

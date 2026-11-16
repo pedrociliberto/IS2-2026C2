@@ -11,6 +11,7 @@ describe 'SistemaFiuFlix' do
   let(:datos_serie) { DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008) }
   let(:conector_telegram) { ConectorTelegramMock.new }
   let(:conector_clima) { ConectorClimaMock.new }
+  let(:proveedor_fecha) { ProveedorFechaMock.new(Date.new(2026, 11, 10)) }
   let(:repositorio_calificaciones) { RepositorioCalificacionesMock.new }
   let(:repositorio_solicitudes_calificacion) { RepositorioSolicitudesCalificacionMock.new }
   let(:sistema) do
@@ -19,7 +20,8 @@ describe 'SistemaFiuFlix' do
                                                  repositorio_visualizaciones,
                                                  repositorio_solicitudes_calificacion,
                                                  repositorio_calificaciones),
-                       ConectoresFiuflix.new(conector_catalogo, conector_telegram, conector_clima))
+                       ConectoresFiuflix.new(conector_catalogo, conector_telegram, conector_clima,
+                                             proveedor_fecha))
   end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do
@@ -152,6 +154,13 @@ describe 'SistemaFiuFlix' do
     expect(repositorio_contenidos.buscar_por_identificador('PELI001')).to have_attributes(
       identificador: 'PELI001', titulo: 'Inception', genero: 'Ciencia ficción', anio: 2010
     )
+  end
+
+  it 'deberia cargar una película con la fecha de carga del proveedor de fecha' do
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    expect(repositorio_contenidos.buscar_por_identificador('PELI001').fecha_carga)
+      .to eq(Date.new(2026, 11, 10))
   end
 
   it 'deberia cargar una película con el resumen del catálogo' do

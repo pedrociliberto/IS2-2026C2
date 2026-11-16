@@ -35,7 +35,8 @@ def usar_conectores_mock
                                                                                           settings.repositorio_visualizaciones,
                                                                                           settings.repositorio_solicitudes_calificacion,
                                                                                           settings.repositorio_calificaciones),
-                                                                ConectoresFiuflix.new(conector_catalogo, conector_telegram, conector_clima)
+                                                                ConectoresFiuflix.new(conector_catalogo, conector_telegram, conector_clima,
+                                                                                      settings.proveedor_fecha)
                                                               )
 end
 

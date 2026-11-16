@@ -15,6 +15,7 @@ class SistemaFiuFlix
     @conector_catalogo = conectores.catalogo
     @conector_telegram = conectores.telegram
     @conector_clima = conectores.clima
+    @proveedor_fecha = conectores.fecha
   end
 
   def registrar_visualizacion(email, id_contenido)
@@ -158,7 +159,7 @@ class SistemaFiuFlix
   private
 
   def fecha_actual
-    Date.today
+    @proveedor_fecha.hoy
   end
 
   def orden_de_tipos_en_reporte
