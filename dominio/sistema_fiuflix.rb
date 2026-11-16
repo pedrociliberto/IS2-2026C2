@@ -1,6 +1,5 @@
 require_relative '../dominio/generador_mensajes'
 require_relative '../dominio/usuario'
-require_relative '../dominio/respuesta_con_opciones'
 require_relative '../dominio/errores/errores_api'
 require_relative '../dominio/errores/errores_ia'
 
@@ -23,9 +22,8 @@ class SistemaFiuFlix
 
   SEPARADOR_CALLBACK_DATA = ':'.freeze
 
-  OPCIONES_NOVEDADES = [%w[Películas novedades:peliculas], %w[Series novedades:series],
-                        %w[Miniseries novedades:miniseries]].freeze
-  NOMBRES_TIPOS_NOVEDADES = { 'peliculas' => 'películas', 'series' => 'series', 'miniseries' => 'miniseries' }.freeze
+  TIPOS_NOVEDADES = { 'peliculas' => 'películas', 'series' => 'series', 'miniseries' => 'miniseries' }.freeze
+  PREFIJO_CALLBACK_NOVEDADES = 'novedades'.freeze
 
   def initialize(conector_api, proveedor_ia)
     @conector_api = conector_api
@@ -58,7 +56,7 @@ class SistemaFiuFlix
   def procesar_novedades(chat_id, callback_data)
     _, tipo = parsear_callback(callback_data)
     novedades = @conector_api.obtener_novedades_para(Usuario.new(chat_id, :disponible), tipo)
-    GeneradorMensajes.generar_mensaje_novedades(NOMBRES_TIPOS_NOVEDADES.fetch(tipo), novedades)
+    GeneradorMensajes.generar_mensaje_novedades(TIPOS_NOVEDADES.fetch(tipo), novedades)
   rescue ApiDesconectadaError
     GeneradorMensajes.generar_mensaje_error_inesperado
   end
@@ -117,7 +115,12 @@ class SistemaFiuFlix
   end
 
   def procesar_mensaje_novedades(_usuario)
-    RespuestaConOpciones.new(GeneradorMensajes.generar_mensaje_pregunta_tipo_novedades, OPCIONES_NOVEDADES)
+    tipos = TIPOS_NOVEDADES.to_h { |tipo, nombre| [callback_novedades(tipo), nombre] }
+    GeneradorMensajes.generar_mensaje_pregunta_tipo_novedades(tipos)
+  end
+
+  def callback_novedades(tipo)
+    [PREFIJO_CALLBACK_NOVEDADES, tipo].join(SEPARADOR_CALLBACK_DATA)
   end
 
   def procesar_mensaje_saludo(usuario)

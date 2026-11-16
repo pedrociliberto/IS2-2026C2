@@ -1,3 +1,5 @@
+require_relative 'respuesta_con_opciones'
+
 class GeneradorMensajes
   def self.generar_mensaje_bienvenida
     <<~TEXT
@@ -75,8 +77,9 @@ class GeneradorMensajes
     'No tengo nada para sugerirte hoy 😢'
   end
 
-  def self.generar_mensaje_pregunta_tipo_novedades
-    '¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️'
+  def self.generar_mensaje_pregunta_tipo_novedades(tipos)
+    opciones = tipos.map { |callback, nombre| [nombre.capitalize, callback] }
+    RespuestaConOpciones.new('¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️', opciones)
   end
 
   def self.generar_mensaje_novedades(nombre_tipo, novedades)

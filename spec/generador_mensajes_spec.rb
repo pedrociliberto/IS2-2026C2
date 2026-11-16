@@ -87,4 +87,13 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_sin_sugerencias)
       .to eq('No tengo nada para sugerirte hoy 😢')
   end
+
+  it 'deberia generar la pregunta de tipo de novedades con un boton por tipo' do
+    tipos = { 'novedades:peliculas' => 'películas', 'novedades:series' => 'series' }
+
+    respuesta = GeneradorMensajes.generar_mensaje_pregunta_tipo_novedades(tipos)
+
+    expect(respuesta.texto).to eq('¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️')
+    expect(respuesta.opciones).to eq([%w[Películas novedades:peliculas], %w[Series novedades:series]])
+  end
 end
