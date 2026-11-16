@@ -24,4 +24,13 @@ describe 'ConectorClima' do
 
     expect(conector.lloviendo?).to be false
   end
+
+  it 'deberia devolver false si la respuesta no contiene datos de clima actual' do
+    stub_request(:get, "#{url_base}/v1/forecast")
+      .with(query: { latitude: latitud, longitude: longitud, current: 'precipitation' })
+      .to_return(headers: { 'Content-Type' => 'application/json' },
+                 body: {}.to_json)
+
+    expect(conector.lloviendo?).to be false
+  end
 end
