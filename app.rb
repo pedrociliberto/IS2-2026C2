@@ -416,6 +416,14 @@ rescue Date::Error
   responder_error(MSJ_DE_ERROR_FECHA_INVALIDA, STATUS_BAD_REQUEST)
 end
 
+get '/novedades/peliculas' do
+  logger.debug("GET /novedades/peliculas: #{params}")
+  pelicula = sistema_fiuflix.obtener_novedades
+
+  status :ok
+  { novedades: [{ titulo: pelicula.titulo }] }.to_json
+end
+
 get '/sugerencias/distender' do
   logger.debug("GET /sugerencias/distender: #{params}")
   contenidos = sistema_fiuflix.obtener_sugerencias_para_distenderse(params[:email])

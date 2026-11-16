@@ -10,7 +10,6 @@ Característica: US 8 - Consulta de novedades
     Y que hoy es "11/11/2026"
 
   Regla: Se piden las novedades de películas, de series o de miniseries, y se devuelve lo visualizable
-    @wip
     Escenario: NV1 - Novedades de películas muestran el título de cada película
       Dado que el "10/11/2026" se cargó la película "Inception" con identificador "PELI001"
       Cuando "juan@mail.com" pide las novedades de "peliculas"
