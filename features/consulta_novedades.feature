@@ -1,0 +1,86 @@
+# language: es
+
+Característica: US 8 - Consulta de novedades
+  Como usuario registrado
+  Quiero poder solicitar las novedades
+  Para conocer el último contenido incorporado al catálogo
+
+  Antecedentes:
+    Dado que existe un usuario registrado en el sistema con mail "juan@mail.com"
+    Y que hoy es “11/11/2026”
+
+  Regla: Se piden las novedades de películas, de series o de miniseries, y se devuelve lo visualizable
+    @wip
+    Escenario: NV1 - Novedades de películas muestran el título de cada película
+      Dado que el "10/11/2026" se cargó la película "Inception" con identificador "PELI001"
+      Cuando "juan@mail.com" pide las novedades de "peliculas"
+      Entonces recibe las novedades:
+        | titulo    |
+        | Inception |
+    @wip
+    Escenario: NV2 - Novedades de series muestran cada capítulo con su serie, nombre, número y temporada
+      Dado que el "10/11/2026" se cargó el capítulo "CAP001" número 1 "Pilot" de la temporada 1 de la serie "Breaking Bad"
+      Cuando "juan@mail.com" pide las novedades de "series"
+      Entonces recibe las novedades:
+        | titulo       | nombre_capitulo | capitulo | temporada |
+        | Breaking Bad | Pilot           | 1        | 1         |
+    @wip
+    Escenario: NV3 - Novedades de miniseries muestran cada capítulo con su miniserie, nombre y número
+      Dado que el "10/11/2026" se cargó el capítulo "CAP101" número 1 "1:23:45" de la miniserie "Chernobyl"
+      Cuando "juan@mail.com" pide las novedades de "miniseries"
+      Entonces recibe las novedades:
+        | titulo    | nombre_capitulo | capitulo |
+        | Chernobyl | 1:23:45         | 1        |
+    @wip
+    Escenario: NV4 - Solo se devuelven novedades del tipo pedido
+      Dado que el "10/11/2026" se cargó la película "Inception" con identificador "PELI001"
+      Y que el "10/11/2026" se cargó el capítulo "CAP001" número 1 "Pilot" de la temporada 1 de la serie "Breaking Bad"
+      Cuando "juan@mail.com" pide las novedades de "peliculas"
+      Entonces recibe 1 novedades
+      Y las novedades no incluyen el capítulo "CAP001"
+
+  Regla: Se muestran hasta 10 novedades, de la más reciente a la más antigua
+    @wip
+    Escenario: NV5 - Con menos de 10 contenidos se muestran todos
+      Dado que el "10/11/2026" se cargaron 4 películas
+      Cuando "juan@mail.com" pide las novedades de "peliculas"
+      Entonces recibe 4 novedades
+    @wip
+    Escenario: NV6 - Con más de 10 contenidos se muestran los 10 más recientes
+      Dado que el "08/11/2026" se cargaron 5 películas
+      Y que el "09/11/2026" se cargaron 5 películas
+      Y que el "10/11/2026" se cargaron 3 películas
+      Cuando "juan@mail.com" pide las novedades de "peliculas"
+      Entonces recibe 10 novedades
+      Y incluyen las 3 películas cargadas el "10/11/2026"
+      Y incluyen las 5 películas cargadas el "09/11/2026"
+      Y incluyen 2 de las películas cargadas el "08/11/2026"
+    @wip
+    Escenario: NV7 - Las novedades se muestran de la más reciente a la más antigua
+      Dado que el "08/11/2026" se cargó la película "Interstellar" con identificador "PELI002"
+      Y que el "10/11/2026" se cargó la película "Inception" con identificador "PELI001"
+      Cuando "juan@mail.com" pide las novedades de "peliculas"
+      Entonces recibe las novedades:
+        | titulo       |
+        | Inception    |
+        | Interstellar |
+
+  Regla: Todo lo cargado el mismo día es igual de novedoso
+    @wip
+    Escenario: NV8 - Con más de 10 contenidos cargados el mismo día se eligen 10 al azar
+      Dado que el "10/11/2026" se cargaron 12 películas
+      Cuando "juan@mail.com" pide las novedades de "peliculas"
+      Entonces recibe 10 novedades
+      Y todas son películas cargadas el "10/11/2026"
+
+  Regla: Si no hay contenido del tipo pedido, la consulta falla
+    @wip
+    Esquema del escenario: NV9 - Falla la consulta si no hay contenido del tipo pedido
+      Cuando "juan@mail.com" pide las novedades de "<tipo>"
+      Entonces la consulta falla indicando que no hay novedades
+
+      Ejemplos:
+        | tipo       |
+        | peliculas  |
+        | series     |
+        | miniseries |
