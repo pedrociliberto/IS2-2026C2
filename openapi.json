@@ -128,6 +128,70 @@
                 }
             }
         },
+        "/fecha": {
+            "post": {
+                "summary": "Configurar la fecha del sistema (solo local/test)",
+                "description": "Fija la fecha que el sistema usa como 'hoy', por ejemplo para la fecha de carga del contenido. POST /reset vuelve a la fecha real. Solo habilitado cuando TEST_FEATURES=true.",
+                "tags": [
+                    "sistema"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "fecha": {
+                                        "type": "string",
+                                        "example": "10/11/2026",
+                                        "description": "Fecha con formato dd/mm/aaaa"
+                                    }
+                                },
+                                "required": [
+                                    "fecha"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Fecha del sistema actualizada con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "fecha": {
+                                            "type": "string",
+                                            "example": "10/11/2026",
+                                            "description": "Fecha con formato dd/mm/aaaa"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Fecha faltante o con formato inválido",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseError"
+                                },
+                                "example": {
+                                    "error": "La fecha debe tener el formato dd/mm/aaaa"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
         "/usuarios": {
             "get": {
                 "summary": "Obtener todos los usuarios",
