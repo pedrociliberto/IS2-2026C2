@@ -720,4 +720,10 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias).to have_attributes(size: 2)
     expect(sugerencias.map(&:titulo)).to include('El Padrino', 'The Crown')
   end
+
+  it 'deberia lanzar error si se intenta obtener sugerencias para un usuario no registrado' do
+    expect do
+      sistema.obtener_sugerencias_para_distenderse('ana@mail.com')
+    end.to raise_error(UsuarioNoRegistradoError)
+  end
 end
