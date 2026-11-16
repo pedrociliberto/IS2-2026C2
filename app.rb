@@ -19,6 +19,8 @@ MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO = 'contenido no encontrado'.freeze
 MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE = 'No se pudo procesar el lote completo de contenidos'.freeze
 MSJ_DE_ERROR_CALIFICACION_NO_ENCONTRADA = 'calificación no encontrada'.freeze
 MSJ_DE_ERROR_TIPO_INCORRECTO = 'El tipo de contenido no coincide con la ruta utilizada'.freeze
+MSJ_DE_ERROR_FECHA_INVALIDA = 'La fecha debe tener el formato dd/mm/aaaa'.freeze
+FORMATO_FECHA = '%d/%m/%Y'.freeze
 
 HEADER_API_KEY = 'HTTP_X_API_KEY'.freeze
 RUTAS_PUBLICAS = ['/swagger', '/openapi.json', '/version'].freeze
@@ -59,6 +61,11 @@ def construir_sistema_fiuflix
     construir_repositorios_contenido,
     construir_conectores_fiuflix
   )
+end
+
+def actualizar_proveedor_fecha(proveedor_fecha)
+  Sinatra::Application.set :proveedor_fecha, proveedor_fecha
+  Sinatra::Application.set :sistema_fiuflix, construir_sistema_fiuflix
 end
 
 def actualizar_conector_clima(conector_clima)
@@ -394,6 +401,18 @@ post '/clima' do
 
   status :ok
   { lloviendo: settings.conector_clima.lloviendo? }.to_json
+end
+
+post '/fecha' do
+  logger.debug("POST /fecha: #{@params}")
+  validar_test_features
+  fecha = Date.strptime(@params[:fecha].to_s, FORMATO_FECHA)
+  actualizar_proveedor_fecha(ProveedorFechaMock.new(fecha))
+
+  status :ok
+  { fecha: settings.proveedor_fecha.hoy.strftime(FORMATO_FECHA) }.to_json
+rescue Date::Error
+  responder_error(MSJ_DE_ERROR_FECHA_INVALIDA, STATUS_BAD_REQUEST)
 end
 
 get '/sugerencias/distender' do
