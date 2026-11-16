@@ -43,7 +43,8 @@ class BotClient
 
   def correlation_id_de(message)
     mensaje = message.is_a?(Telegram::Bot::Types::CallbackQuery) ? message.message : message
-    "cid:#{mensaje.chat.id}-#{mensaje.message_id}"
+    message_id = mensaje.respond_to?(:message_id) ? mensaje.message_id : 'sin-id'
+    "cid:#{mensaje.chat.id}-#{message_id}"
   end
 
   def handle_message(message, bot)
