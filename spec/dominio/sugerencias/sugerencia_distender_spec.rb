@@ -100,6 +100,15 @@ describe 'SugerenciaDistender' do
     expect(sugerencias).to contain_exactly(peli_drama1)
   end
 
+  it 'no deberia sugerir miniseries que el usuario ya vio' do
+    catalogo = [peli_drama1, miniserie_drama]
+    vistos = [miniserie_drama]
+
+    sugerencias = SugerenciaDistender.sugerir(catalogo, vistos, true)
+
+    expect(sugerencias).to contain_exactly(peli_drama1)
+  end
+
   it 'no deberia sugerir nada si el usuario ya vio todos los contenidos disponibles' do
     catalogo = [peli_drama1, peli_drama2]
     vistos = [peli_drama1, peli_drama2]

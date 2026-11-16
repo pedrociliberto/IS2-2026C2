@@ -769,6 +769,21 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias.map(&:titulo)).to include('Forrest Gump')
   end
 
+  it 'deberia no ofrecer sugerencias de miniseries ya vistas por el usuario' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    datos_miniserie_drama = DatosContenido.new('MINI001', 'Chernobyl', 'Drama', 2019)
+    sistema.cargar_episodio_de_miniserie(datos_miniserie_drama,
+                                         DatosEpisodio.new('MEP001', 1, 'Pilot', nil))
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'MEP001')
+    conector_clima.configurar_lluvia(true)
+    sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
+    expect(sugerencias.map(&:titulo)).not_to include('El Padrino', 'The Crown')
+    expect(sugerencias.map(&:titulo)).to include('Forrest Gump')
+  end
+
   it 'deberia no ofrecer sugerencias de contenidos si el usuario ya vio todos los disponibles' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
