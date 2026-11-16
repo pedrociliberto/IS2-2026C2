@@ -90,8 +90,19 @@ class Routes
 
   default do |bot, message|
     respuesta = @sistema_fiuflix.manejar_mensaje(message.chat.id, message.text)
-    bot.api.send_message(chat_id: message.chat.id, text: respuesta.strip) unless respuesta.nil?
+    enviar_respuesta(bot, message.chat.id, respuesta) unless respuesta.nil?
   rescue NoHayProcesamientoParaEstadoError
     logger.info('No hay un procesamiento por parte del bot para el usuario en su estado actual.')
+  end
+
+  def self.enviar_respuesta(bot, chat_id, respuesta)
+    # esto no se si esta muy bien
+    return bot.api.send_message(chat_id: chat_id, text: respuesta.strip) unless respuesta.is_a?(RespuestaConOpciones)
+
+    botones = respuesta.opciones.map do |texto, dato|
+      Telegram::Bot::Types::InlineKeyboardButton.new(text: texto, callback_data: dato)
+    end
+    markup = Telegram::Bot::Types::InlineKeyboardMarkup.new(inline_keyboard: [botones])
+    bot.api.send_message(chat_id: chat_id, text: respuesta.texto, reply_markup: markup)
   end
 end

@@ -304,6 +304,27 @@ describe 'BotClient' do
     BotClient.new(token).run_once
   end
 
+  it 'deberia preguntar el tipo de contenido con botones cuando un usuario disponible pide novedades' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    when_i_send_text(token, 'Quiero ver las novedades')
+    respuesta_telegram = { ok: true, result: { message_id: 12, date: 1_557_782_999, chat: { id: 141_733_544, type: 'private' } } }
+    stub = stub_request(:post, "https://api.telegram.org/bot#{token}/sendMessage")
+           .with(body: { 'chat_id' => '141733544',
+                         'text' => '¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️',
+                         'reply_markup' => { inline_keyboard: [[
+                           { text: 'Películas', callback_data: 'novedades:peliculas' },
+                           { text: 'Series', callback_data: 'novedades:series' },
+                           { text: 'Miniseries', callback_data: 'novedades:miniseries' }
+                         ]] }.to_json })
+           .to_return(status: 200, body: respuesta_telegram.to_json)
+
+    BotClient.new(token).run_once
+
+    expect(stub).to have_been_requested
+  end
+
   it 'should get a /say_hi message and respond with Hola Emilio' do
     token = 'fake_token'
 
