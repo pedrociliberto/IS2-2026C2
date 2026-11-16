@@ -1,5 +1,6 @@
 require_relative '../dominio/generador_mensajes'
 require_relative '../dominio/usuario'
+require_relative '../dominio/respuesta_con_opciones'
 require_relative '../dominio/errores/errores_api'
 require_relative '../dominio/errores/errores_ia'
 
@@ -21,6 +22,9 @@ class SistemaFiuFlix
   }.freeze
 
   SEPARADOR_CALLBACK_DATA = ':'.freeze
+
+  OPCIONES_NOVEDADES = [%w[Películas novedades:peliculas], %w[Series novedades:series],
+                        %w[Miniseries novedades:miniseries]].freeze
 
   def initialize(conector_api, proveedor_ia)
     @conector_api = conector_api
@@ -101,6 +105,10 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_sugerencia_solo_quiero_distender(sugerencias)
   rescue SugerenciasNoDisponiblesError
     GeneradorMensajes.generar_mensaje_sin_sugerencias
+  end
+
+  def procesar_mensaje_novedades(_usuario)
+    RespuestaConOpciones.new(GeneradorMensajes.generar_mensaje_pregunta_tipo_novedades, OPCIONES_NOVEDADES)
   end
 
   def procesar_mensaje_saludo(usuario)

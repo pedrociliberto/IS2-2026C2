@@ -199,4 +199,14 @@ describe 'SistemaFiuFlix' do
 
     expect(respuesta).to eq('No tengo nada para sugerirte hoy 😢')
   end
+
+  it 'deberia preguntar de que tipo de contenido quiere novedades cuando un usuario disponible las pide' do
+    procesar_registro
+
+    respuesta = sistema_fiuflix.manejar_mensaje(1, 'Quiero ver las novedades')
+
+    expect(respuesta.texto).to eq('¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️')
+    expect(respuesta.opciones).to eq([%w[Películas novedades:peliculas], %w[Series novedades:series],
+                                      %w[Miniseries novedades:miniseries]])
+  end
 end
