@@ -361,6 +361,23 @@ describe 'BotClient' do
     BotClient.new(token).run_once
   end
 
+  it 'deberia responder las novedades de miniseries al presionar el boton miniseries' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    respuesta_esperada = <<~TEXT.strip
+      ¡Excelente decisión! 🙂 Las novedades de miniseries son:
+      1. Episodio 1: 1:23:45 - Chernobyl
+    TEXT
+    texto_pregunta = '¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️'
+    when_i_send_keyboard_updates(token, texto_pregunta, 'novedades:miniseries')
+    then_i_get_text(token, respuesta_esperada)
+    stub_request(:post, "https://api.telegram.org/bot#{token}/editMessageReplyMarkup")
+      .to_return(status: 200, body: { ok: true, result: true }.to_json, headers: {})
+
+    BotClient.new(token).run_once
+  end
+
   it 'should get a /say_hi message and respond with Hola Emilio' do
     token = 'fake_token'
 

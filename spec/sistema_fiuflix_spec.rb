@@ -231,4 +231,14 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.procesar_novedades(1, 'novedades:series')).to eq(respuesta_esperada)
   end
+
+  it 'deberia responder las novedades de miniseries sin temporada cuando el usuario elige miniseries' do
+    procesar_registro
+    respuesta_esperada = <<~TEXT
+      ¡Excelente decisión! 🙂 Las novedades de miniseries son:
+      1. Episodio 1: 1:23:45 - Chernobyl
+    TEXT
+
+    expect(sistema_fiuflix.procesar_novedades(1, 'novedades:miniseries')).to eq(respuesta_esperada)
+  end
 end

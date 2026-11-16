@@ -9,7 +9,8 @@ class ConectorApiMock
   NOVEDADES_DEFAULT = {
     'peliculas' => [{ 'titulo' => 'Inception' }, { 'titulo' => 'Interstellar' }],
     'series' => [{ 'titulo' => 'Dark', 'nombre_episodio' => 'Verdades', 'episodio' => 1, 'temporada' => 2 },
-                 { 'titulo' => 'Breaking Bad', 'nombre_episodio' => 'Ozymandias', 'episodio' => 14, 'temporada' => 5 }]
+                 { 'titulo' => 'Breaking Bad', 'nombre_episodio' => 'Ozymandias', 'episodio' => 14, 'temporada' => 5 }],
+    'miniseries' => [{ 'titulo' => 'Chernobyl', 'nombre_episodio' => '1:23:45', 'episodio' => 1 }]
   }.freeze
 
   def initialize
