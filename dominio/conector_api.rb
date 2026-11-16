@@ -1,5 +1,6 @@
 require 'faraday'
 require 'semantic_logger'
+require_relative 'novedad'
 
 URL_BASE_API = ENV['URL_BASE_API'].freeze
 API_KEY_API  = ENV['API_KEY_API'].freeze
@@ -89,11 +90,11 @@ class ConectorApi
     manejar_error_api(respuesta.body['error'])
   end
 
-  def obtener_novedades_de_peliculas_para(usuario)
-    logger.info("Obteniendo novedades de peliculas para el usuario con chat_id: #{usuario.chat_id}")
+  def obtener_novedades_para(usuario, tipo)
+    logger.info("Obteniendo novedades de #{tipo} para el usuario con chat_id: #{usuario.chat_id}")
     email = recuperar_datos_usuario(usuario).email
-    respuesta = request(:get, 'novedades/peliculas', { email: email })
-    respuesta.body['novedades'].map { |novedad| novedad['titulo'] }
+    respuesta = request(:get, "novedades/#{tipo}", { email: email })
+    respuesta.body['novedades'].map { |datos| Novedad.new(datos) }
   end
 
   private

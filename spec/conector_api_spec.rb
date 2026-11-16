@@ -207,8 +207,24 @@ describe 'ConectorApi' do
                  body: { novedades: [{ titulo: 'Inception' }, { titulo: 'Interstellar' }] }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    novedades = conector_api.obtener_novedades_de_peliculas_para(Usuario.new(123, :disponible))
+    novedades = conector_api.obtener_novedades_para(Usuario.new(123, :disponible), 'peliculas')
 
-    expect(novedades).to eq(%w[Inception Interstellar])
+    expect(novedades.map(&:to_s)).to eq(%w[Inception Interstellar])
+  end
+
+  it 'deberia obtener las novedades de series con episodio, nombre y temporada para el usuario' do
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/novedades/series")
+      .with(query: { email: 'dal@test.com' })
+      .to_return(status: 200,
+                 body: { novedades: [{ titulo: 'Dark', nombre_episodio: 'Verdades', episodio: 1, temporada: 2 }] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    novedades = conector_api.obtener_novedades_para(Usuario.new(123, :disponible), 'series')
+
+    expect(novedades.map(&:to_s)).to eq(['Episodio 1: Verdades - Temporada 2 - Dark'])
   end
 end
