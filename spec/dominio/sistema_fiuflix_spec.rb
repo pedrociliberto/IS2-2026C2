@@ -742,7 +742,7 @@ describe 'SistemaFiuFlix' do
     expect(combinaciones.uniq.size).to be > 1
   end
 
-  xit 'deberia no ofrecer sugerencias de contenidos ya vistos por el usuario' do
+  it 'deberia no ofrecer sugerencias de contenidos ya vistos por el usuario' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)

@@ -148,7 +148,7 @@ class SistemaFiuFlix
 
   def obtener_sugerencias_para_distenderse(email)
     usuario = recuperar_usuario(email)
-    vistos = @repositorio_visualizaciones.buscar_por_usuario(usuario).map(&:contenido)
+    vistos = contenidos_vistos_por(usuario, @repositorio_contenidos.all)
     SugerenciaDistender.sugerir(@repositorio_contenidos.all, vistos,
                                 @conector_clima.lloviendo?)
   end
@@ -216,5 +216,18 @@ class SistemaFiuFlix
   def actualizar_estado(usuario, estado)
     usuario.actualizar_estado(estado)
     @repositorio_usuarios.save(usuario)
+  end
+
+  def contenidos_vistos_por(usuario, contenidos)
+    ids_vistos = @repositorio_visualizaciones.buscar_por_usuario(usuario)
+                                             .map { |v| v.contenido.identificador }
+                                             .to_set
+    contenidos.select { |c| contenido_visto?(c, ids_vistos) }
+  end
+
+  def contenido_visto?(contenido, ids_vistos)
+    return ids_vistos.include?(contenido.identificador) if contenido.tipo == Pelicula::TIPO
+
+    contenido.episodios.any? { |e| ids_vistos.include?(e.identificador) }
   end
 end
