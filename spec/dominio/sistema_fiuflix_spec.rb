@@ -742,7 +742,7 @@ describe 'SistemaFiuFlix' do
     expect(combinaciones.uniq.size).to be > 1
   end
 
-  it 'deberia no ofrecer sugerencias de contenidos ya vistos por el usuario' do
+  it 'deberia no ofrecer sugerencias de peliculas ya vistas por el usuario' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
@@ -753,6 +753,20 @@ describe 'SistemaFiuFlix' do
     sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
     expect(sugerencias.map(&:titulo)).not_to include('El Padrino', 'Forrest Gump')
     expect(sugerencias.map(&:titulo)).to include('Titanic')
+  end
+
+  it 'deberia no ofrecer sugerencias de series ya vistas por el usuario' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    datos_serie_drama = DatosContenido.new('SER001', 'The Crown', 'Drama', 2016)
+    sistema.cargar_episodio_de_serie(datos_serie_drama, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'EP001')
+    conector_clima.configurar_lluvia(true)
+    sugerencias = sistema.obtener_sugerencias_para_distenderse('juan@mail.com')
+    expect(sugerencias.map(&:titulo)).not_to include('El Padrino', 'The Crown')
+    expect(sugerencias.map(&:titulo)).to include('Forrest Gump')
   end
 
   it 'deberia no ofrecer sugerencias de contenidos si el usuario ya vio todos los disponibles' do
