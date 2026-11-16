@@ -209,4 +209,15 @@ describe 'SistemaFiuFlix' do
     expect(respuesta.opciones).to eq([%w[Películas novedades:peliculas], %w[Series novedades:series],
                                       %w[Miniseries novedades:miniseries]])
   end
+
+  it 'deberia responder las novedades de peliculas cuando el usuario elige peliculas' do
+    procesar_registro
+    respuesta_esperada = <<~TEXT
+      ¡Excelente decisión! 🙂 Las novedades de películas son:
+      1. Inception
+      2. Interstellar
+    TEXT
+
+    expect(sistema_fiuflix.procesar_novedades_de_peliculas(1)).to eq(respuesta_esperada)
+  end
 end

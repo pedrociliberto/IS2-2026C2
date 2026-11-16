@@ -54,6 +54,11 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_error_inesperado
   end
 
+  def procesar_novedades_de_peliculas(chat_id)
+    novedades = @conector_api.obtener_novedades_de_peliculas_para(Usuario.new(chat_id, :disponible))
+    GeneradorMensajes.generar_mensaje_novedades('películas', novedades)
+  end
+
   private
 
   def es_primer_mensaje?(usuario)

@@ -78,4 +78,12 @@ class GeneradorMensajes
   def self.generar_mensaje_pregunta_tipo_novedades
     '¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️'
   end
+
+  def self.generar_mensaje_novedades(nombre_tipo, novedades)
+    listado = novedades.each_with_index.map { |novedad, i| "#{i + 1}. #{novedad}" }.join("\n")
+    <<~TEXT
+      ¡Excelente decisión! 🙂 Las novedades de #{nombre_tipo} son:
+      #{listado}
+    TEXT
+  end
 end

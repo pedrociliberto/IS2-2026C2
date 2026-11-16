@@ -4,6 +4,7 @@ class ConectorApiMock
   attr_reader :calificaciones, :reenvios_de_solicitud
 
   SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
+  NOVEDADES_PELICULAS_DEFAULT = %w[Inception Interstellar].freeze
 
   def initialize
     @usuarios = {}
@@ -39,6 +40,10 @@ class ConectorApiMock
 
   def obtener_sugerencia_solo_quiero_distender_para(_usuario)
     SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER
+  end
+
+  def obtener_novedades_de_peliculas_para(_usuario)
+    NOVEDADES_PELICULAS_DEFAULT
   end
 
   private
