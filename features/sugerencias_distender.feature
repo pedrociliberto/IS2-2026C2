@@ -82,7 +82,7 @@ Característica: US 19 - Solicitud de sugerencias "solo quiero distenderme"
       Entonces se le sugieren "PELI001" y "SERIE001"
 
   Regla: Solo los usuarios registrados pueden pedir sugerencias
-    @wip
+
     Escenario: SD9 - Un usuario no registrado no puede pedir sugerencias
       Dado que "ana@mail.com" no está registrado como usuario del sistema
       Cuando "ana@mail.com" pide sugerencias para distenderse

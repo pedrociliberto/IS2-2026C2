@@ -368,6 +368,8 @@ get '/sugerencias/distender' do
 
   status :ok
   { sugerencias: contenidos.map(&:titulo) }.to_json
+rescue UsuarioNoRegistradoError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
 end
 
 helpers do
