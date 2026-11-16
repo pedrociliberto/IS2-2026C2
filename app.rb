@@ -160,6 +160,7 @@ post '/reset' do
   settings.repositorio_usuarios.delete_all
   settings.repositorio_contenidos.delete_all
   actualizar_conector_clima(conector_clima_por_defecto)
+  actualizar_proveedor_fecha(ProveedorFecha.new)
 
   status :ok
 end
