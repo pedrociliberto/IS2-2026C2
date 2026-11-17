@@ -243,4 +243,20 @@ describe 'ConectorApi' do
 
     expect(novedades.map(&:to_s)).to eq(['Episodio 1: 1:23:45 - Chernobyl'])
   end
+
+  it 'deberia lanzar SinNovedadesError cuando la api no tiene novedades del tipo pedido' do
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/novedades/peliculas")
+      .with(query: { email: 'dal@test.com' })
+      .to_return(status: 404,
+                 body: { error: 'No hay novedades del tipo pedido' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    expect do
+      conector_api.obtener_novedades_para(Usuario.new(123, :disponible), 'peliculas')
+    end.to raise_error(SinNovedadesError)
+  end
 end

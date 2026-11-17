@@ -16,7 +16,8 @@ class ConectorApi
     'El apellido debe ser una cadena válida' => NombreApellidoVacioError,
     'Ni el nombre ni el apellido pueden contener números' => NombreApellidoConNumerosError,
     'El correo electrónico ya está registrado' => EmailYaRegistradoError,
-    'No se pudieron obtener sugerencias' => SugerenciasNoDisponiblesError
+    'No se pudieron obtener sugerencias' => SugerenciasNoDisponiblesError,
+    'No hay novedades del tipo pedido' => SinNovedadesError
   }.freeze
 
   MSJ_ERROR_CONEXION_API = 'La API no responde o está desconectada'.freeze
@@ -94,7 +95,9 @@ class ConectorApi
     logger.info("Obteniendo novedades de #{tipo} para el usuario con chat_id: #{usuario.chat_id}")
     email = recuperar_datos_usuario(usuario).email
     respuesta = request(:get, "novedades/#{tipo}", { email: email })
-    respuesta.body['novedades'].map { |datos| Novedad.new(datos) }
+    return respuesta.body['novedades'].map { |datos| Novedad.new(datos) } if respuesta.status == OK_STATUS
+
+    manejar_error_api(respuesta.body['error'])
   end
 
   private
