@@ -418,26 +418,26 @@ end
 
 get '/novedades/peliculas' do
   logger.debug("GET /novedades/peliculas: #{params}")
-  novedad = sistema_fiuflix.novedades_para(Pelicula::TIPO)
+  novedades = sistema_fiuflix.novedades_para(Pelicula::TIPO)
 
   status :ok
-  { novedades: [datos_novedad(novedad)] }.to_json
+  { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
 end
 
 get '/novedades/series' do
   logger.debug("GET /novedades/series: #{params}")
-  novedad = sistema_fiuflix.novedades_para(Serie::TIPO)
+  novedades = sistema_fiuflix.novedades_para(Serie::TIPO)
 
   status :ok
-  { novedades: [datos_novedad(novedad)] }.to_json
+  { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
 end
 
 get '/novedades/miniseries' do
   logger.debug("GET /novedades/miniseries: #{params}")
-  novedad = sistema_fiuflix.novedades_para(Miniserie::TIPO)
+  novedades = sistema_fiuflix.novedades_para(Miniserie::TIPO)
 
   status :ok
-  { novedades: [datos_novedad(novedad)] }.to_json
+  { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
 end
 
 get '/sugerencias/distender' do

@@ -146,7 +146,7 @@ class SistemaFiuFlix
 
   def novedades_para(tipo)
     contenidos = @repositorio_contenidos.obtener_por_tipo(tipo)
-    clases_de_novedades.fetch(tipo).new(contenidos).obtener.first
+    clases_de_novedades.fetch(tipo).new(contenidos).obtener
   end
 
   def armar_reporte_de_likes

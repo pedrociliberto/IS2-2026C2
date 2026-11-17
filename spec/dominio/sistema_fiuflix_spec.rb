@@ -828,7 +828,18 @@ describe 'SistemaFiuFlix' do
     repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
                                              Date.new(2026, 11, 10)))
 
-    expect(sistema.novedades_para(Pelicula::TIPO).titulo).to eq('Inception')
+    expect(sistema.novedades_para(Pelicula::TIPO).first.titulo).to eq('Inception')
+  end
+
+  it 'deberia obtener como novedades todas las peliculas si hay menos de 10' do
+    repositorio_contenidos.save(Pelicula.new('PELI002', 'Interstellar', 'Ciencia ficción', 2014,
+                                             Date.new(2026, 11, 8)))
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                             Date.new(2026, 11, 10)))
+
+    titulos = sistema.novedades_para(Pelicula::TIPO).map(&:titulo)
+
+    expect(titulos).to eq(%w[Inception Interstellar])
   end
 
   it 'deberia obtener como novedad de series el episodio cargado mas recientemente' do
@@ -837,7 +848,7 @@ describe 'SistemaFiuFlix' do
     serie.agregar_episodio(Episodio.new('CAP002', 2, 'Cat in the Bag', 1, Date.new(2026, 11, 10)))
     repositorio_contenidos.save(serie)
 
-    novedad = sistema.novedades_para(Serie::TIPO)
+    novedad = sistema.novedades_para(Serie::TIPO).first
 
     expect(novedad).to have_attributes(titulo: 'Breaking Bad', nombre_episodio: 'Cat in the Bag')
   end
@@ -848,7 +859,7 @@ describe 'SistemaFiuFlix' do
     miniserie.agregar_episodio(Episodio.new('CAP102', 2, 'Exchanges', nil, Date.new(2026, 11, 10)))
     repositorio_contenidos.save(miniserie)
 
-    novedad = sistema.novedades_para(Miniserie::TIPO)
+    novedad = sistema.novedades_para(Miniserie::TIPO).first
 
     expect(novedad).to have_attributes(titulo: "The Queen's Gambit", nombre_episodio: 'Exchanges')
   end
