@@ -11,6 +11,6 @@ describe 'NovedadesPeliculas' do
 
     novedades = NovedadesPeliculas.new([interstellar, inception])
 
-    expect(novedades.obtener).to eq(inception)
+    expect(novedades.obtener.titulo).to eq('Inception')
   end
 end

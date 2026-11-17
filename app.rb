@@ -418,10 +418,10 @@ end
 
 get '/novedades/peliculas' do
   logger.debug("GET /novedades/peliculas: #{params}")
-  pelicula = sistema_fiuflix.novedades_para(Pelicula::TIPO)
+  novedad = sistema_fiuflix.novedades_para(Pelicula::TIPO)
 
   status :ok
-  { novedades: [{ titulo: pelicula.titulo }] }.to_json
+  { novedades: [datos_novedad(novedad)] }.to_json
 end
 
 get '/novedades/series' do
@@ -429,8 +429,7 @@ get '/novedades/series' do
   novedad = sistema_fiuflix.novedades_para(Serie::TIPO)
 
   status :ok
-  { novedades: [{ titulo: novedad.titulo, nombre_episodio: novedad.nombre_episodio,
-                  episodio: novedad.episodio, temporada: novedad.temporada }] }.to_json
+  { novedades: [datos_novedad(novedad)] }.to_json
 end
 
 get '/novedades/miniseries' do
@@ -438,8 +437,7 @@ get '/novedades/miniseries' do
   novedad = sistema_fiuflix.novedades_para(Miniserie::TIPO)
 
   status :ok
-  { novedades: [{ titulo: novedad.titulo, nombre_episodio: novedad.nombre_episodio,
-                  episodio: novedad.episodio }] }.to_json
+  { novedades: [datos_novedad(novedad)] }.to_json
 end
 
 get '/sugerencias/distender' do
@@ -453,6 +451,11 @@ rescue UsuarioNoRegistradoError => e
 end
 
 helpers do
+  def datos_novedad(novedad)
+    { titulo: novedad.titulo, nombre_episodio: novedad.nombre_episodio,
+      episodio: novedad.episodio, temporada: novedad.temporada }.compact
+  end
+
   def datos_reporte_likes(reporte)
     { tipo: reporte.tipo_contenido, identificador: reporte.identificador_contenido,
       titulo: reporte.titulo_contenido, likes: reporte.likes }

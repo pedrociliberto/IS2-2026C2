@@ -828,7 +828,7 @@ describe 'SistemaFiuFlix' do
     repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
                                              Date.new(2026, 11, 10)))
 
-    expect(sistema.novedades_para(Pelicula::TIPO).identificador).to eq('PELI001')
+    expect(sistema.novedades_para(Pelicula::TIPO).titulo).to eq('Inception')
   end
 
   it 'deberia obtener como novedad de series el episodio cargado mas recientemente' do
