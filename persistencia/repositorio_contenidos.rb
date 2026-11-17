@@ -38,6 +38,10 @@ class RepositorioContenidos < AbstractRepository
     load_collection(dataset.where(tipo: Pelicula::TIPO).all)
   end
 
+  def obtener_series
+    load_collection(dataset.where(tipo: Serie::TIPO).all)
+  end
+
   protected
 
   def load_object(fila)
