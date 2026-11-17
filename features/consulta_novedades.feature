@@ -50,7 +50,7 @@ Característica: US 8 - Consulta de novedades
       Dado que el "10/11/2026" se cargaron 4 episodios de la serie "Breaking Bad"
       Cuando "juan@mail.com" pide las novedades de "series"
       Entonces recibe 4 novedades
-    @wip
+
     Escenario: NV7 - Con menos de 10 episodios de miniseries se muestran todos
       Dado que el "10/11/2026" se cargaron 4 episodios de la miniserie "Chernobyl"
       Cuando "juan@mail.com" pide las novedades de "miniseries"
