@@ -59,6 +59,10 @@
         {
             "name": "sugerencias",
             "description": "Sugerencias de contenido para los usuarios"
+        },
+        {
+            "name": "novedades",
+            "description": "Último contenido incorporado al catálogo"
         }
     ],
     "paths": {
@@ -1208,6 +1212,87 @@
                     }
                 }
             }
+        },
+        "/novedades/peliculas": {
+            "get": {
+                "summary": "Obtener las novedades de películas",
+                "description": "Devuelve hasta 10 películas, de la cargada más recientemente a la más antigua. Si hay más de 10 cargadas el mismo día, se eligen al azar entre ellas.",
+                "tags": ["novedades"],
+                "responses": {
+                    "200": {
+                        "description": "Listado de novedades de películas",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseNovedades" },
+                                "example": { "novedades": [{ "titulo": "Inception" }, { "titulo": "Interstellar" }] }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No hay películas cargadas",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "No hay novedades del tipo pedido" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/novedades/series": {
+            "get": {
+                "summary": "Obtener las novedades de series",
+                "description": "Devuelve hasta 10 episodios de series, del cargado más recientemente al más antiguo. Si hay más de 10 cargados el mismo día, se eligen al azar entre ellos.",
+                "tags": ["novedades"],
+                "responses": {
+                    "200": {
+                        "description": "Listado de novedades de series",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseNovedades" },
+                                "example": { "novedades": [{ "titulo": "Breaking Bad", "nombre_episodio": "Pilot", "episodio": 1, "temporada": 1 }] }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No hay episodios de series cargados",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "No hay novedades del tipo pedido" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/novedades/miniseries": {
+            "get": {
+                "summary": "Obtener las novedades de miniseries",
+                "description": "Devuelve hasta 10 episodios de miniseries, del cargado más recientemente al más antiguo. Si hay más de 10 cargados el mismo día, se eligen al azar entre ellos.",
+                "tags": ["novedades"],
+                "responses": {
+                    "200": {
+                        "description": "Listado de novedades de miniseries",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseNovedades" },
+                                "example": { "novedades": [{ "titulo": "Chernobyl", "nombre_episodio": "1:23:45", "episodio": 1 }] }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No hay episodios de miniseries cargados",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "No hay novedades del tipo pedido" }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1508,6 +1593,26 @@
                         "type": "array",
                         "items": { "type": "string" },
                         "example": ["El Padrino", "Forrest Gump", "Titanic"]
+                    }
+                }
+            },
+            "Novedad": {
+                "type": "object",
+                "description": "Película o episodio. En películas solo viene el título; en miniseries no viene la temporada.",
+                "properties": {
+                    "titulo": { "type": "string", "example": "Breaking Bad", "description": "Título de la película, o de la serie/miniserie del episodio" },
+                    "nombre_episodio": { "type": "string", "example": "Pilot", "description": "Solo en series y miniseries" },
+                    "episodio": { "type": "integer", "example": 1, "description": "Número de episodio. Solo en series y miniseries" },
+                    "temporada": { "type": "integer", "example": 1, "description": "Solo en series" }
+                },
+                "required": ["titulo"]
+            },
+            "ResponseNovedades": {
+                "type": "object",
+                "properties": {
+                    "novedades": {
+                        "type": "array",
+                        "items": { "$ref": "#/components/schemas/Novedad" }
                     }
                 }
             }
