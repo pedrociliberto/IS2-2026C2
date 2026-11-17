@@ -45,12 +45,14 @@ class ConectorTelegram
     }
     payload[:reply_markup] = reply_markup if reply_markup
 
-    logger.info(
-      "Enviando mensaje de Telegram a usuario #{usuario.email} " \
-      "con chat_id #{usuario.chat.chat_id}"
-    )
-    @cliente.post("/bot#{@token}/sendMessage", payload)
-  rescue Faraday::Error
+    logger.info("Enviando mensaje de Telegram al chat_id #{usuario.chat.chat_id}")
+    respuesta = @cliente.post("/bot#{@token}/sendMessage", payload)
+    unless respuesta.success?
+      logger.error("La API de Telegram respondio con status #{respuesta.status}")
+    end
+    respuesta
+  rescue Faraday::Error => e
+    logger.error("Error al conectar con la API de Telegram: #{e.message}")
     nil
   end
 
