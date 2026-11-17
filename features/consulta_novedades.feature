@@ -85,7 +85,7 @@ Característica: US 8 - Consulta de novedades
       Y incluyen los 3 episodios de la miniserie "Chernobyl" cargados el "10/11/2026"
       Y incluyen los 5 episodios de la miniserie "The Queen's Gambit" cargados el "09/11/2026"
       Y incluyen 2 de los episodios de la miniserie "Band of Brothers" cargados el "08/11/2026"
-    @wip
+
     Escenario: NV11 - Las novedades de películas se muestran de la más reciente a la más antigua
       Dado que el "08/11/2026" se cargó la película "Interstellar" con identificador "PELI002"
       Y que el "10/11/2026" se cargó la película "Inception" con identificador "PELI001"
