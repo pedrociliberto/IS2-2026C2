@@ -75,7 +75,7 @@ Característica: US 8 - Consulta de novedades
       Y incluyen los 3 episodios de la serie "Severance" cargados el "10/11/2026"
       Y incluyen los 5 episodios de la serie "The Bear" cargados el "09/11/2026"
       Y incluyen 2 de los episodios de la serie "Dark" cargados el "08/11/2026"
-    @wip
+
     Escenario: NV10 - Con más de 10 episodios de miniseries se muestran los 10 más recientes
       Dado que el "08/11/2026" se cargaron 5 episodios de la miniserie "Band of Brothers"
       Y que el "09/11/2026" se cargaron 5 episodios de la miniserie "The Queen's Gambit"
