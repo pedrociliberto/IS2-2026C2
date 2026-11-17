@@ -40,7 +40,7 @@ Característica: US 8 - Consulta de novedades
       Y las novedades no incluyen el episodio "CAP001"
 
   Regla: Se muestran hasta 10 novedades, de la más reciente a la más antigua
-    @wip
+
     Escenario: NV5 - Con menos de 10 películas se muestran todas
       Dado que el "10/11/2026" se cargaron 4 películas
       Cuando "juan@mail.com" pide las novedades de "peliculas"
