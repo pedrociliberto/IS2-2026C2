@@ -47,4 +47,16 @@ describe 'NovedadesContenidoEpisodico' do
 
     expect(novedad).to have_attributes(titulo: 'Chernobyl', nombre_episodio: '1:23:45')
   end
+
+  it 'deberia obtener todos los episodios si hay menos de 10' do
+    serie = Serie.new('SERIE001', 'Breaking Bad', 'Drama', 2008)
+    (1..4).each do |numero|
+      serie.agregar_episodio(Episodio.new("CAP00#{numero}", numero, "Episodio #{numero}", 1,
+                                          Date.new(2026, 11, 10)))
+    end
+
+    novedades = NovedadesContenidoEpisodico.new([serie])
+
+    expect(novedades.obtener.size).to eq(4)
+  end
 end
