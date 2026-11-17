@@ -16,7 +16,6 @@ Característica: US 8 - Consulta de novedades
       Entonces recibe las novedades:
         | titulo    |
         | Inception |
-    @wip
     Escenario: NV2 - Novedades de series muestran cada episodio con su serie, nombre, número y temporada
       Dado que el "10/11/2026" se cargó el episodio "CAP001" número 1 "Pilot" de la temporada 1 de la serie "Breaking Bad"
       Cuando "juan@mail.com" pide las novedades de "series"

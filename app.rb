@@ -424,6 +424,15 @@ get '/novedades/peliculas' do
   { novedades: [{ titulo: pelicula.titulo }] }.to_json
 end
 
+get '/novedades/series' do
+  logger.debug("GET /novedades/series: #{params}")
+  novedad = sistema_fiuflix.obtener_novedades_de_series
+
+  status :ok
+  { novedades: [{ titulo: novedad.titulo, nombre_episodio: novedad.nombre_episodio,
+                  episodio: novedad.episodio, temporada: novedad.temporada }] }.to_json
+end
+
 get '/sugerencias/distender' do
   logger.debug("GET /sugerencias/distender: #{params}")
   contenidos = sistema_fiuflix.obtener_sugerencias_para_distenderse(params[:email])
