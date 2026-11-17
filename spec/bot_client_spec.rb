@@ -378,6 +378,20 @@ describe 'BotClient' do
     BotClient.new(token).run_once
   end
 
+  it 'deberia avisar que no hay novedades al presionar un boton sin contenido de ese tipo' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+    allow(conector_api).to receive(:obtener_novedades_para).and_raise(SinNovedadesError)
+
+    texto_pregunta = '¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️'
+    when_i_send_keyboard_updates(token, texto_pregunta, 'novedades:peliculas')
+    then_i_get_text(token, 'Actualmente no tenemos novedades de este tipo de contenido. 😔')
+    stub_request(:post, "https://api.telegram.org/bot#{token}/editMessageReplyMarkup")
+      .to_return(status: 200, body: { ok: true, result: true }.to_json, headers: {})
+
+    BotClient.new(token).run_once
+  end
+
   it 'should get a /say_hi message and respond with Hola Emilio' do
     token = 'fake_token'
 
