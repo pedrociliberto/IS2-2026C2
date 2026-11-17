@@ -156,4 +156,18 @@ describe 'RepositorioContenidos', :integration do
     expect(series.map(&:identificador)).to eq(['SER001'])
     expect(series.first.episodios.map(&:identificador)).to eq(['EP001'])
   end
+
+  it 'deberia obtener solo las miniseries con sus episodios' do
+    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                  Date.new(2026, 11, 10)))
+    repositorio.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
+    miniserie = Miniserie.new('MINI001', 'Chernobyl', 'Drama', 2019)
+    miniserie.agregar_episodio(Episodio.new('CAP101', 1, '1:23:45', nil, Date.new(2026, 11, 10)))
+    repositorio.save(miniserie)
+
+    miniseries = repositorio.obtener_miniseries
+
+    expect(miniseries.map(&:identificador)).to eq(['MINI001'])
+    expect(miniseries.first.episodios.map(&:identificador)).to eq(['CAP101'])
+  end
 end

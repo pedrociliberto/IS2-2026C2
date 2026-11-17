@@ -42,6 +42,10 @@ class RepositorioContenidos < AbstractRepository
     load_collection(dataset.where(tipo: Serie::TIPO).all)
   end
 
+  def obtener_miniseries
+    load_collection(dataset.where(tipo: Miniserie::TIPO).all)
+  end
+
   protected
 
   def load_object(fila)
