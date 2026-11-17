@@ -55,7 +55,7 @@ Característica: US 8 - Consulta de novedades
       Dado que el "10/11/2026" se cargaron 4 episodios de la miniserie "Chernobyl"
       Cuando "juan@mail.com" pide las novedades de "miniseries"
       Entonces recibe 4 novedades
-    @wip
+
     Escenario: NV8 - Con más de 10 películas se muestran las 10 más recientes
       Dado que el "08/11/2026" se cargaron 5 películas
       Y que el "09/11/2026" se cargaron 5 películas
