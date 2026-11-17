@@ -1,0 +1,50 @@
+require 'date'
+require_relative '../../dominio/novedades_contenido_episodico'
+require_relative '../../dominio/contenido/contenido_episodico/serie'
+require_relative '../../dominio/contenido/contenido_episodico/miniserie'
+require_relative '../../dominio/contenido/contenido_episodico/episodio'
+
+describe 'NovedadesContenidoEpisodico' do
+  it 'deberia obtener el episodio cargado mas recientemente de una serie' do
+    serie = Serie.new('SERIE001', 'Breaking Bad', 'Drama', 2008)
+    serie.agregar_episodio(Episodio.new('CAP001', 1, 'Pilot', 1, Date.new(2026, 11, 8)))
+    serie.agregar_episodio(Episodio.new('CAP002', 2, 'Cat in the Bag', 1, Date.new(2026, 11, 10)))
+
+    novedad = NovedadesContenidoEpisodico.new([serie]).obtener
+
+    expect(novedad).to have_attributes(titulo: 'Breaking Bad', nombre_episodio: 'Cat in the Bag')
+  end
+
+  it 'deberia obtener el episodio cargado mas recientemente entre varias series' do
+    breaking_bad = Serie.new('SERIE001', 'Breaking Bad', 'Drama', 2008)
+    breaking_bad.agregar_episodio(Episodio.new('CAP001', 1, 'Pilot', 1, Date.new(2026, 11, 8)))
+    the_bear = Serie.new('SERIE002', 'The Bear', 'Drama', 2022)
+    the_bear.agregar_episodio(Episodio.new('CAP101', 1, 'System', 1, Date.new(2026, 11, 10)))
+
+    novedad = NovedadesContenidoEpisodico.new([breaking_bad, the_bear]).obtener
+
+    expect(novedad).to have_attributes(titulo: 'The Bear', nombre_episodio: 'System')
+  end
+
+  it 'deberia obtener el episodio cargado mas recientemente de una miniserie' do
+    miniserie = Miniserie.new('MINI001', "The Queen's Gambit", 'Drama', 2020)
+    miniserie.agregar_episodio(Episodio.new('CAP101', 1, 'Openings', nil, Date.new(2026, 11, 8)))
+    miniserie.agregar_episodio(Episodio.new('CAP102', 2, 'Exchanges', nil, Date.new(2026, 11, 10)))
+
+    novedad = NovedadesContenidoEpisodico.new([miniserie]).obtener
+
+    expect(novedad).to have_attributes(titulo: "The Queen's Gambit", nombre_episodio: 'Exchanges')
+  end
+
+  it 'deberia obtener el episodio cargado mas recientemente entre varias miniseries' do
+    queens_gambit = Miniserie.new('MINI001', "The Queen's Gambit", 'Drama', 2020)
+    queens_gambit.agregar_episodio(Episodio.new('CAP101', 1, 'Openings', nil,
+                                                Date.new(2026, 11, 8)))
+    chernobyl = Miniserie.new('MINI002', 'Chernobyl', 'Drama', 2019)
+    chernobyl.agregar_episodio(Episodio.new('CAP201', 1, '1:23:45', nil, Date.new(2026, 11, 10)))
+
+    novedad = NovedadesContenidoEpisodico.new([queens_gambit, chernobyl]).obtener
+
+    expect(novedad).to have_attributes(titulo: 'Chernobyl', nombre_episodio: '1:23:45')
+  end
+end
