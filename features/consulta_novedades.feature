@@ -114,13 +114,13 @@ Característica: US 8 - Consulta de novedades
         | Band of Brothers | Currahee        | 1        |
 
   Regla: Todo lo cargado el mismo día es igual de novedoso
-    @wip
+
     Escenario: NV14 - Con más de 10 películas cargadas el mismo día se eligen 10 al azar
       Dado que el "10/11/2026" se cargaron 12 películas
       Cuando "juan@mail.com" pide las novedades de "peliculas"
       Entonces recibe 10 novedades
       Y todas son películas cargadas el "10/11/2026"
-    @wip
+
     Escenario: NV15 - Con más de 10 episodios de distintas series cargados el mismo día se eligen 10 al azar
       Dado que el "10/11/2026" se cargaron 3 episodios de la serie "Glee"
       Y que el "10/11/2026" se cargaron 5 episodios de la serie "Supernatural"
@@ -128,7 +128,7 @@ Característica: US 8 - Consulta de novedades
       Cuando "juan@mail.com" pide las novedades de "series"
       Entonces recibe 10 novedades
       Y todas son episodios cargados el "10/11/2026"
-    @wip
+
     Escenario: NV16 - Con más de 10 episodios de distintas miniseries cargados el mismo día se eligen 10 al azar
       Dado que el "10/11/2026" se cargaron 3 episodios de la miniserie "Chernobyl"
       Y que el "10/11/2026" se cargaron 5 episodios de la miniserie "The Queen's Gambit"

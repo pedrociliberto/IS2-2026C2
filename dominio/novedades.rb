@@ -7,7 +7,7 @@ class Novedades
   end
 
   def obtener
-    candidatas.sort_by(&:fecha_carga).reverse.first(CANTIDAD_MAXIMA)
+    candidatas.sort_by { |novedad| [novedad.fecha_carga, rand] }.reverse.first(CANTIDAD_MAXIMA)
   end
 
   private
