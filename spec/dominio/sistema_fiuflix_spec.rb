@@ -856,6 +856,22 @@ describe 'SistemaFiuFlix' do
     expect(cantidades_obtenidas).to eq({ 10 => 3, 9 => 5, 8 => 2 })
   end
 
+  it 'deberia obtener como novedades los 10 episodios de series mas recientes si hay mas de 10' do
+    episodios_por_serie = { 'Dark' => [8, 5], 'The Bear' => [9, 5], 'Severance' => [10, 3] }
+    episodios_por_serie.each do |titulo, (dia, cantidad)|
+      serie = Serie.new("SERIE#{dia}", titulo, 'Drama', 2020)
+      (1..cantidad).each do |numero|
+        serie.agregar_episodio(Episodio.new("CAP#{dia}#{numero}", numero, "Episodio #{numero}", 1,
+                                            Date.new(2026, 11, dia)))
+      end
+      repositorio_contenidos.save(serie)
+    end
+
+    cantidades_obtenidas = sistema.novedades_para(Serie::TIPO).map(&:titulo).tally
+
+    expect(cantidades_obtenidas).to eq({ 'Severance' => 3, 'The Bear' => 5, 'Dark' => 2 })
+  end
+
   it 'deberia obtener como novedad de series el episodio cargado mas recientemente' do
     serie = Serie.new('SERIE001', 'Breaking Bad', 'Drama', 2008)
     serie.agregar_episodio(Episodio.new('CAP001', 1, 'Pilot', 1, Date.new(2026, 11, 8)))
