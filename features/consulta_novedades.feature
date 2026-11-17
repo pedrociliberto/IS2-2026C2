@@ -94,7 +94,7 @@ Característica: US 8 - Consulta de novedades
         | titulo       |
         | Inception    |
         | Interstellar |
-    @wip
+
     Escenario: NV12 - Las novedades de series se muestran de la más reciente a la más antigua
       Dado que el "08/11/2026" se cargó el episodio "CAP002" número 1 "Ozymandias" de la temporada 5 de la serie "Breaking Bad"
       Y que el "10/11/2026" se cargó el episodio "CAP001" número 1 "Pilot" de la temporada 1 de la serie "The Bear"
