@@ -1,6 +1,6 @@
 require 'date'
-require_relative '../../dominio/novedad_pelicula'
-require_relative '../../dominio/contenido/pelicula'
+require_relative '../../../dominio/novedades/novedad_pelicula'
+require_relative '../../../dominio/contenido/pelicula'
 
 describe 'NovedadPelicula' do
   it 'deberia exponer el titulo y la fecha de carga de la pelicula, sin datos de episodio' do

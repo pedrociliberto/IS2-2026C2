@@ -3,8 +3,8 @@ require_relative 'errores/errores_calificacion'
 require_relative 'agrupadores/repositorios_usuario'
 require_relative 'agrupadores/repositorios_contenido'
 require_relative 'agrupadores/conectores_fiuflix'
-require_relative 'novedades_peliculas'
-require_relative 'novedades_contenido_episodico'
+require_relative 'novedades/novedades_peliculas'
+require_relative 'novedades/novedades_contenido_episodico'
 
 class SistemaFiuFlix
   def initialize(repositorios_usuario, repositorios_contenido, conectores)

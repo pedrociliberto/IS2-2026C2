@@ -1,4 +1,4 @@
-require_relative 'errores/errores_contenido'
+require_relative '../errores/errores_contenido'
 
 class Novedades
   MSJ_RESPONSABILIDAD_DE_SUBCLASE = 'Debe ser implementado por las subclases'.freeze

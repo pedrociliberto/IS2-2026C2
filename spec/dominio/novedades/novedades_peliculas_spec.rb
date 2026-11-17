@@ -1,6 +1,6 @@
 require 'date'
-require_relative '../../dominio/novedades_peliculas'
-require_relative '../../dominio/contenido/pelicula'
+require_relative '../../../dominio/novedades/novedades_peliculas'
+require_relative '../../../dominio/contenido/pelicula'
 
 describe 'NovedadesPeliculas' do
   it 'deberia obtener la pelicula cargada mas recientemente' do
