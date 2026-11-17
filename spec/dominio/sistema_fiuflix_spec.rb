@@ -830,4 +830,15 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema.obtener_novedades.identificador).to eq('PELI001')
   end
+
+  it 'deberia obtener como novedad de series el episodio cargado mas recientemente' do
+    serie = Serie.new('SERIE001', 'Breaking Bad', 'Drama', 2008)
+    serie.agregar_episodio(Episodio.new('CAP001', 1, 'Pilot', 1, Date.new(2026, 11, 8)))
+    serie.agregar_episodio(Episodio.new('CAP002', 2, 'Cat in the Bag', 1, Date.new(2026, 11, 10)))
+    repositorio_contenidos.save(serie)
+
+    novedad = sistema.obtener_novedades_de_series
+
+    expect(novedad).to have_attributes(titulo: 'Breaking Bad', nombre_episodio: 'Cat in the Bag')
+  end
 end

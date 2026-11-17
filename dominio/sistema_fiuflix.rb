@@ -4,6 +4,7 @@ require_relative 'agrupadores/repositorios_usuario'
 require_relative 'agrupadores/repositorios_contenido'
 require_relative 'agrupadores/conectores_fiuflix'
 require_relative 'novedades'
+require_relative 'novedades_series'
 
 class SistemaFiuFlix
   def initialize(repositorios_usuario, repositorios_contenido, conectores)
@@ -145,6 +146,10 @@ class SistemaFiuFlix
 
   def obtener_novedades
     Novedades.new(@repositorio_contenidos.obtener_peliculas).obtener
+  end
+
+  def obtener_novedades_de_series
+    NovedadesSeries.new(@repositorio_contenidos.obtener_series).obtener
   end
 
   def armar_reporte_de_likes
