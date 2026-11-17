@@ -22,7 +22,6 @@ Característica: US 8 - Consulta de novedades
       Entonces recibe las novedades:
         | titulo       | nombre_episodio | episodio | temporada |
         | Breaking Bad | Pilot           | 1        | 1         |
-    @wip
     Escenario: NV3 - Novedades de miniseries muestran cada episodio con su miniserie, nombre y número
       Dado que el "10/11/2026" se cargó el episodio "CAP101" número 1 "1:23:45" de la miniserie "Chernobyl"
       Cuando "juan@mail.com" pide las novedades de "miniseries"
