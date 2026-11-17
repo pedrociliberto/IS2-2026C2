@@ -138,7 +138,6 @@ Característica: US 8 - Consulta de novedades
       Y todas son episodios cargados el "10/11/2026"
 
   Regla: Si no hay contenido del tipo pedido, la consulta falla
-    @wip
     Esquema del escenario: NV17 - Falla la consulta si no hay contenido del tipo pedido
       Cuando "juan@mail.com" pide las novedades de "<tipo>"
       Entonces la consulta falla indicando que no hay novedades

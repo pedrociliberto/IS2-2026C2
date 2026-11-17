@@ -422,6 +422,8 @@ get '/novedades/peliculas' do
 
   status :ok
   { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
+rescue SinNovedadesError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
 end
 
 get '/novedades/series' do
@@ -430,6 +432,8 @@ get '/novedades/series' do
 
   status :ok
   { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
+rescue SinNovedadesError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
 end
 
 get '/novedades/miniseries' do
@@ -438,6 +442,8 @@ get '/novedades/miniseries' do
 
   status :ok
   { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
+rescue SinNovedadesError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
 end
 
 get '/sugerencias/distender' do
