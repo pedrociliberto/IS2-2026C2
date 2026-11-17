@@ -842,6 +842,20 @@ describe 'SistemaFiuFlix' do
     expect(titulos).to eq(%w[Inception Interstellar])
   end
 
+  it 'deberia obtener como novedades las 10 peliculas mas recientes si hay mas de 10' do
+    { 8 => 5, 9 => 5, 10 => 3 }.each do |dia, cantidad|
+      (1..cantidad).each do |numero|
+        repositorio_contenidos.save(Pelicula.new("PELI#{dia}#{numero}", "Pelicula #{dia}-#{numero}",
+                                                 'Drama', 2010, Date.new(2026, 11, dia)))
+      end
+    end
+
+    novedades = sistema.novedades_para(Pelicula::TIPO)
+    cantidades_obtenidas = novedades.map { |novedad| novedad.fecha_carga.day }.tally
+
+    expect(cantidades_obtenidas).to eq({ 10 => 3, 9 => 5, 8 => 2 })
+  end
+
   it 'deberia obtener como novedad de series el episodio cargado mas recientemente' do
     serie = Serie.new('SERIE001', 'Breaking Bad', 'Drama', 2008)
     serie.agregar_episodio(Episodio.new('CAP001', 1, 'Pilot', 1, Date.new(2026, 11, 8)))
