@@ -1,12 +1,13 @@
 class Novedades
   MSJ_RESPONSABILIDAD_DE_SUBCLASE = 'Debe ser implementado por las subclases'.freeze
+  CANTIDAD_MAXIMA = 10
 
   def initialize(contenidos)
     @contenidos = contenidos
   end
 
   def obtener
-    candidatas.sort_by(&:fecha_carga).reverse
+    candidatas.sort_by(&:fecha_carga).reverse.first(CANTIDAD_MAXIMA)
   end
 
   private

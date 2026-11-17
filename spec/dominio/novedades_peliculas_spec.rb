@@ -23,4 +23,19 @@ describe 'NovedadesPeliculas' do
 
     expect(novedades.obtener.size).to eq(4)
   end
+
+  it 'deberia obtener las 10 peliculas cargadas mas recientemente si hay mas de 10' do
+    cantidades_por_dia = { 8 => 5, 9 => 5, 10 => 3 }
+    peliculas = cantidades_por_dia.flat_map do |dia, cantidad|
+      (1..cantidad).map do |numero|
+        Pelicula.new("PELI#{dia}#{numero}", "Pelicula #{dia}-#{numero}", 'Drama', 2010,
+                     Date.new(2026, 11, dia))
+      end
+    end
+
+    novedades = NovedadesPeliculas.new(peliculas).obtener
+    cantidades_obtenidas = novedades.map { |novedad| novedad.fecha_carga.day }.tally
+
+    expect(cantidades_obtenidas).to eq({ 10 => 3, 9 => 5, 8 => 2 })
+  end
 end
