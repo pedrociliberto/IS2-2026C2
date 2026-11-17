@@ -841,4 +841,15 @@ describe 'SistemaFiuFlix' do
 
     expect(novedad).to have_attributes(titulo: 'Breaking Bad', nombre_episodio: 'Cat in the Bag')
   end
+
+  it 'deberia obtener como novedad de miniseries el episodio cargado mas recientemente' do
+    miniserie = Miniserie.new('MINI001', "The Queen's Gambit", 'Drama', 2020)
+    miniserie.agregar_episodio(Episodio.new('CAP101', 1, 'Openings', nil, Date.new(2026, 11, 8)))
+    miniserie.agregar_episodio(Episodio.new('CAP102', 2, 'Exchanges', nil, Date.new(2026, 11, 10)))
+    repositorio_contenidos.save(miniserie)
+
+    novedad = sistema.obtener_novedades_de_miniseries
+
+    expect(novedad).to have_attributes(titulo: "The Queen's Gambit", nombre_episodio: 'Exchanges')
+  end
 end

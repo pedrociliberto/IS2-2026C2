@@ -1,4 +1,4 @@
-require_relative 'novedades'
+require_relative 'novedad_episodio'
 
 class NovedadesMiniseries
   def initialize(miniseries)
