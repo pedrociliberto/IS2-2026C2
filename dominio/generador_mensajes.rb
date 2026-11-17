@@ -89,4 +89,8 @@ class GeneradorMensajes
       #{listado}
     TEXT
   end
+
+  def self.generar_mensaje_sin_novedades
+    'Actualmente no tenemos novedades de este tipo de contenido. 😔'
+  end
 end
