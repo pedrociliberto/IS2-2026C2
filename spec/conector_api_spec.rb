@@ -197,12 +197,7 @@ describe 'ConectorApi' do
   end
 
   it 'deberia obtener las novedades de peliculas para el usuario' do
-    stub_request(:get, "#{url_base}/usuarios/123")
-      .to_return(status: 200,
-                 body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
-                 headers: { 'Content-Type' => 'application/json' })
     stub_request(:get, "#{url_base}/novedades/peliculas")
-      .with(query: { email: 'dal@test.com' })
       .to_return(status: 200,
                  body: { novedades: [{ titulo: 'Inception' }, { titulo: 'Interstellar' }] }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
@@ -213,12 +208,7 @@ describe 'ConectorApi' do
   end
 
   it 'deberia obtener las novedades de series con episodio, nombre y temporada para el usuario' do
-    stub_request(:get, "#{url_base}/usuarios/123")
-      .to_return(status: 200,
-                 body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
-                 headers: { 'Content-Type' => 'application/json' })
     stub_request(:get, "#{url_base}/novedades/series")
-      .with(query: { email: 'dal@test.com' })
       .to_return(status: 200,
                  body: { novedades: [{ titulo: 'Dark', nombre_episodio: 'Verdades', episodio: 1, temporada: 2 }] }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
@@ -229,12 +219,7 @@ describe 'ConectorApi' do
   end
 
   it 'deberia obtener las novedades de miniseries con episodio y nombre para el usuario' do
-    stub_request(:get, "#{url_base}/usuarios/123")
-      .to_return(status: 200,
-                 body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
-                 headers: { 'Content-Type' => 'application/json' })
     stub_request(:get, "#{url_base}/novedades/miniseries")
-      .with(query: { email: 'dal@test.com' })
       .to_return(status: 200,
                  body: { novedades: [{ titulo: 'Chernobyl', nombre_episodio: '1:23:45', episodio: 1 }] }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
@@ -245,12 +230,7 @@ describe 'ConectorApi' do
   end
 
   it 'deberia lanzar SinNovedadesError cuando la api no tiene novedades del tipo pedido' do
-    stub_request(:get, "#{url_base}/usuarios/123")
-      .to_return(status: 200,
-                 body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
-                 headers: { 'Content-Type' => 'application/json' })
     stub_request(:get, "#{url_base}/novedades/peliculas")
-      .with(query: { email: 'dal@test.com' })
       .to_return(status: 404,
                  body: { error: 'No hay novedades del tipo pedido' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })

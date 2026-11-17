@@ -93,8 +93,7 @@ class ConectorApi
 
   def obtener_novedades_para(usuario, tipo)
     logger.info("Obteniendo novedades de #{tipo} para el usuario con chat_id: #{usuario.chat_id}")
-    email = recuperar_datos_usuario(usuario).email
-    respuesta = request(:get, "novedades/#{tipo}", { email: email })
+    respuesta = request(:get, "novedades/#{tipo}")
     return respuesta.body['novedades'].map { |datos| Novedad.new(datos) } if respuesta.status == OK_STATUS
 
     manejar_error_api(respuesta.body['error'])
