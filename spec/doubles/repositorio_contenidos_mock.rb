@@ -16,16 +16,8 @@ class RepositorioContenidosMock
     @contenidos.dup
   end
 
-  def obtener_peliculas
-    @contenidos.select { |contenido| contenido.is_a?(Pelicula) }
-  end
-
-  def obtener_series
-    @contenidos.select { |contenido| contenido.is_a?(Serie) }
-  end
-
-  def obtener_miniseries
-    @contenidos.select { |contenido| contenido.is_a?(Miniserie) }
+  def obtener_por_tipo(tipo)
+    @contenidos.select { |contenido| contenido.tipo == tipo }
   end
 
   def buscar_contenido_o_episodio(identificador)

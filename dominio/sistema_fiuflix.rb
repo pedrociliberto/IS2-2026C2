@@ -145,15 +145,18 @@ class SistemaFiuFlix
   end
 
   def obtener_novedades
-    NovedadesPeliculas.new(@repositorio_contenidos.obtener_peliculas).obtener
+    peliculas = @repositorio_contenidos.obtener_por_tipo(Pelicula::TIPO)
+    NovedadesPeliculas.new(peliculas).obtener
   end
 
   def obtener_novedades_de_series
-    NovedadesContenidoEpisodico.new(@repositorio_contenidos.obtener_series).obtener
+    series = @repositorio_contenidos.obtener_por_tipo(Serie::TIPO)
+    NovedadesContenidoEpisodico.new(series).obtener
   end
 
   def obtener_novedades_de_miniseries
-    NovedadesContenidoEpisodico.new(@repositorio_contenidos.obtener_miniseries).obtener
+    miniseries = @repositorio_contenidos.obtener_por_tipo(Miniserie::TIPO)
+    NovedadesContenidoEpisodico.new(miniseries).obtener
   end
 
   def armar_reporte_de_likes

@@ -139,7 +139,7 @@ describe 'RepositorioContenidos', :integration do
                                   Date.new(2026, 11, 10)))
     repositorio.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
 
-    peliculas = repositorio.obtener_peliculas
+    peliculas = repositorio.obtener_por_tipo(Pelicula::TIPO)
 
     expect(peliculas.map(&:identificador)).to eq(['PELI001'])
   end
@@ -151,7 +151,7 @@ describe 'RepositorioContenidos', :integration do
     serie.agregar_episodio(Episodio.new('EP001', 1, 'Pilot', 1, Date.new(2026, 11, 10)))
     repositorio.save(serie)
 
-    series = repositorio.obtener_series
+    series = repositorio.obtener_por_tipo(Serie::TIPO)
 
     expect(series.map(&:identificador)).to eq(['SER001'])
     expect(series.first.episodios.map(&:identificador)).to eq(['EP001'])
@@ -165,7 +165,7 @@ describe 'RepositorioContenidos', :integration do
     miniserie.agregar_episodio(Episodio.new('CAP101', 1, '1:23:45', nil, Date.new(2026, 11, 10)))
     repositorio.save(miniserie)
 
-    miniseries = repositorio.obtener_miniseries
+    miniseries = repositorio.obtener_por_tipo(Miniserie::TIPO)
 
     expect(miniseries.map(&:identificador)).to eq(['MINI001'])
     expect(miniseries.first.episodios.map(&:identificador)).to eq(['CAP101'])

@@ -34,16 +34,8 @@ class RepositorioContenidos < AbstractRepository
     buscar_por_identificador(identificador) || buscar_episodio(identificador)
   end
 
-  def obtener_peliculas
-    load_collection(dataset.where(tipo: Pelicula::TIPO).all)
-  end
-
-  def obtener_series
-    load_collection(dataset.where(tipo: Serie::TIPO).all)
-  end
-
-  def obtener_miniseries
-    load_collection(dataset.where(tipo: Miniserie::TIPO).all)
+  def obtener_por_tipo(tipo)
+    load_collection(dataset.where(tipo:).all)
   end
 
   protected
