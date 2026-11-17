@@ -458,8 +458,13 @@ end
 
 helpers do
   def datos_novedad(novedad)
-    { titulo: novedad.titulo, nombre_episodio: novedad.nombre_episodio,
-      episodio: novedad.episodio, temporada: novedad.temporada }.compact
+    datos = { titulo: novedad.titulo }
+    if novedad.is_a?(NovedadEpisodio)
+      datos.merge!(nombre_episodio: novedad.nombre_episodio,
+                   episodio: novedad.episodio,
+                   temporada: novedad.temporada)
+    end
+    datos.compact
   end
 
   def datos_reporte_likes(reporte)

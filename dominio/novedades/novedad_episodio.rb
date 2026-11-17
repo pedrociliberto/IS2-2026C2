@@ -1,11 +1,9 @@
-class NovedadEpisodio
-  def initialize(contenido, episodio)
-    @contenido = contenido
-    @episodio = episodio
-  end
+require_relative 'novedad'
 
-  def titulo
-    @contenido.titulo
+class NovedadEpisodio < Novedad
+  def initialize(contenido, episodio)
+    super(contenido)
+    @episodio = episodio
   end
 
   def nombre_episodio

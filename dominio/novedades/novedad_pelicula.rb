@@ -1,25 +1,7 @@
-class NovedadPelicula
-  def initialize(pelicula)
-    @pelicula = pelicula
-  end
+require_relative 'novedad'
 
-  def titulo
-    @pelicula.titulo
-  end
-
+class NovedadPelicula < Novedad
   def fecha_carga
-    @pelicula.fecha_carga
-  end
-
-  def nombre_episodio
-    nil
-  end
-
-  def episodio
-    nil
-  end
-
-  def temporada
-    nil
+    @contenido.fecha_carga
   end
 end
