@@ -38,4 +38,8 @@ describe 'NovedadesPeliculas' do
 
     expect(cantidades_obtenidas).to eq({ 10 => 3, 9 => 5, 8 => 2 })
   end
+
+  it 'deberia lanzar SinNovedadesError si no hay peliculas' do
+    expect { NovedadesPeliculas.new([]).obtener }.to raise_error(SinNovedadesError)
+  end
 end

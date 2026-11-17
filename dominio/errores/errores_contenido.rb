@@ -43,6 +43,12 @@ class AnioInvalidoError < ContenidoInvalidoError
   end
 end
 
+class SinNovedadesError < StandardError
+  def initialize
+    super('No hay novedades del tipo pedido')
+  end
+end
+
 class ReporteSoloDeObrasError < StandardError
   def initialize
     super('El reporte es solo de películas, series y miniseries')

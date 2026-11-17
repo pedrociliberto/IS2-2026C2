@@ -1,3 +1,5 @@
+require_relative 'errores/errores_contenido'
+
 class Novedades
   MSJ_RESPONSABILIDAD_DE_SUBCLASE = 'Debe ser implementado por las subclases'.freeze
   CANTIDAD_MAXIMA = 10
@@ -7,7 +9,10 @@ class Novedades
   end
 
   def obtener
-    candidatas.sort_by { |novedad| [novedad.fecha_carga, rand] }.reverse.first(CANTIDAD_MAXIMA)
+    novedades = candidatas
+    raise SinNovedadesError if novedades.empty?
+
+    novedades.sort_by { |novedad| [novedad.fecha_carga, rand] }.reverse.first(CANTIDAD_MAXIMA)
   end
 
   private
