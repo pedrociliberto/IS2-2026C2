@@ -10,25 +10,28 @@ Característica: US 8 - Consulta de novedades
     Y que hoy es "11/11/2026"
 
   Regla: Se piden las novedades de películas, de series o de miniseries, y se devuelve lo visualizable
+
     Escenario: NV1 - Novedades de películas muestran el título de cada película
       Dado que el "10/11/2026" se cargó la película "Inception" con identificador "PELI001"
       Cuando "juan@mail.com" pide las novedades de "peliculas"
       Entonces recibe las novedades:
         | titulo    |
         | Inception |
+
     Escenario: NV2 - Novedades de series muestran cada episodio con su serie, nombre, número y temporada
       Dado que el "10/11/2026" se cargó el episodio "CAP001" número 1 "Pilot" de la temporada 1 de la serie "Breaking Bad"
       Cuando "juan@mail.com" pide las novedades de "series"
       Entonces recibe las novedades:
         | titulo       | nombre_episodio | episodio | temporada |
         | Breaking Bad | Pilot           | 1        | 1         |
+
     Escenario: NV3 - Novedades de miniseries muestran cada episodio con su miniserie, nombre y número
       Dado que el "10/11/2026" se cargó el episodio "CAP101" número 1 "1:23:45" de la miniserie "Chernobyl"
       Cuando "juan@mail.com" pide las novedades de "miniseries"
       Entonces recibe las novedades:
         | titulo    | nombre_episodio | episodio |
         | Chernobyl | 1:23:45         | 1        |
-    @wip
+
     Escenario: NV4 - Solo se devuelven novedades del tipo pedido
       Dado que el "10/11/2026" se cargó la película "Inception" con identificador "PELI001"
       Y que el "10/11/2026" se cargó el episodio "CAP001" número 1 "Pilot" de la temporada 1 de la serie "Breaking Bad"
