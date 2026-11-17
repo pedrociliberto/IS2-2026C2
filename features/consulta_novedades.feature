@@ -103,7 +103,7 @@ Característica: US 8 - Consulta de novedades
         | titulo       | nombre_episodio | episodio | temporada |
         | The Bear     | Pilot           | 1        | 1         |
         | Breaking Bad | Ozymandias      | 1        | 5         |
-    @wip
+
     Escenario: NV13 - Las novedades de miniseries se muestran de la más reciente a la más antigua
       Dado que el "08/11/2026" se cargó el episodio "CAP102" número 1 "Currahee" de la miniserie "Band of Brothers"
       Y que el "10/11/2026" se cargó el episodio "CAP101" número 1 "1:23:45" de la miniserie "Chernobyl"
