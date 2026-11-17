@@ -10,7 +10,7 @@ describe 'NovedadesContenidoEpisodico' do
     serie.agregar_episodio(Episodio.new('CAP001', 1, 'Pilot', 1, Date.new(2026, 11, 8)))
     serie.agregar_episodio(Episodio.new('CAP002', 2, 'Cat in the Bag', 1, Date.new(2026, 11, 10)))
 
-    novedad = NovedadesContenidoEpisodico.new([serie]).obtener
+    novedad = NovedadesContenidoEpisodico.new([serie]).obtener.first
 
     expect(novedad).to have_attributes(titulo: 'Breaking Bad', nombre_episodio: 'Cat in the Bag')
   end
@@ -21,7 +21,7 @@ describe 'NovedadesContenidoEpisodico' do
     the_bear = Serie.new('SERIE002', 'The Bear', 'Drama', 2022)
     the_bear.agregar_episodio(Episodio.new('CAP101', 1, 'System', 1, Date.new(2026, 11, 10)))
 
-    novedad = NovedadesContenidoEpisodico.new([breaking_bad, the_bear]).obtener
+    novedad = NovedadesContenidoEpisodico.new([breaking_bad, the_bear]).obtener.first
 
     expect(novedad).to have_attributes(titulo: 'The Bear', nombre_episodio: 'System')
   end
@@ -31,7 +31,7 @@ describe 'NovedadesContenidoEpisodico' do
     miniserie.agregar_episodio(Episodio.new('CAP101', 1, 'Openings', nil, Date.new(2026, 11, 8)))
     miniserie.agregar_episodio(Episodio.new('CAP102', 2, 'Exchanges', nil, Date.new(2026, 11, 10)))
 
-    novedad = NovedadesContenidoEpisodico.new([miniserie]).obtener
+    novedad = NovedadesContenidoEpisodico.new([miniserie]).obtener.first
 
     expect(novedad).to have_attributes(titulo: "The Queen's Gambit", nombre_episodio: 'Exchanges')
   end
@@ -43,7 +43,7 @@ describe 'NovedadesContenidoEpisodico' do
     chernobyl = Miniserie.new('MINI002', 'Chernobyl', 'Drama', 2019)
     chernobyl.agregar_episodio(Episodio.new('CAP201', 1, '1:23:45', nil, Date.new(2026, 11, 10)))
 
-    novedad = NovedadesContenidoEpisodico.new([queens_gambit, chernobyl]).obtener
+    novedad = NovedadesContenidoEpisodico.new([queens_gambit, chernobyl]).obtener.first
 
     expect(novedad).to have_attributes(titulo: 'Chernobyl', nombre_episodio: '1:23:45')
   end

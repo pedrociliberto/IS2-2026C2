@@ -6,7 +6,7 @@ class Novedades
   end
 
   def obtener
-    candidatas.max_by(&:fecha_carga)
+    candidatas.sort_by(&:fecha_carga).reverse
   end
 
   private
