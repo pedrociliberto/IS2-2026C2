@@ -20,6 +20,7 @@ MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE = 'No se pudo procesar el lote completo d
 MSJ_DE_ERROR_CALIFICACION_NO_ENCONTRADA = 'calificación no encontrada'.freeze
 MSJ_DE_ERROR_TIPO_INCORRECTO = 'El tipo de contenido no coincide con la ruta utilizada'.freeze
 MSJ_DE_ERROR_FECHA_INVALIDA = 'La fecha debe tener el formato dd/mm/aaaa'.freeze
+MSJ_DE_ERROR_INTERNO = 'Error interno del servidor'.freeze
 FORMATO_FECHA = '%d/%m/%Y'.freeze
 
 HEADER_API_KEY = 'HTTP_X_API_KEY'.freeze
@@ -30,6 +31,7 @@ STATUS_CREATED = 201
 STATUS_BAD_REQUEST = 400
 STATUS_NOT_FOUND = 404
 STATUS_FORBIDDEN = 403
+STATUS_INTERNAL_SERVER_ERROR = 500
 
 def conector_clima_por_defecto
   if settings.test_features && settings.environment != :production
@@ -121,6 +123,13 @@ before do
     request.body.rewind
     @params = JSON.parse(request.body.read, symbolize_names: true)
   end
+end
+
+error StandardError do
+  excepcion = env['sinatra.error']
+  logger.error("Error inesperado: #{excepcion.class} - #{excepcion.message}")
+  status STATUS_INTERNAL_SERVER_ERROR
+  { error: MSJ_DE_ERROR_INTERNO }.to_json
 end
 
 def sistema_fiuflix
