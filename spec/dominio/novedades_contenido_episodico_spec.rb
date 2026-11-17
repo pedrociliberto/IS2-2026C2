@@ -59,4 +59,21 @@ describe 'NovedadesContenidoEpisodico' do
 
     expect(novedades.obtener.size).to eq(4)
   end
+
+  it 'deberia obtener los 10 episodios cargados mas recientemente si hay mas de 10' do
+    episodios_por_serie = { 'Dark' => [8, 5], 'The Bear' => [9, 5], 'Severance' => [10, 3] }
+    series = episodios_por_serie.map do |titulo, (dia, cantidad)|
+      serie = Serie.new("SERIE#{dia}", titulo, 'Drama', 2020)
+      (1..cantidad).each do |numero|
+        serie.agregar_episodio(Episodio.new("CAP#{dia}#{numero}", numero, "Episodio #{numero}", 1,
+                                            Date.new(2026, 11, dia)))
+      end
+      serie
+    end
+
+    novedades = NovedadesContenidoEpisodico.new(series).obtener
+    cantidades_obtenidas = novedades.map(&:titulo).tally
+
+    expect(cantidades_obtenidas).to eq({ 'Severance' => 3, 'The Bear' => 5, 'Dark' => 2 })
+  end
 end
