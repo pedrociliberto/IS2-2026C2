@@ -45,7 +45,7 @@ Característica: US 8 - Consulta de novedades
       Dado que el "10/11/2026" se cargaron 4 películas
       Cuando "juan@mail.com" pide las novedades de "peliculas"
       Entonces recibe 4 novedades
-    @wip
+
     Escenario: NV6 - Con menos de 10 episodios de series se muestran todos
       Dado que el "10/11/2026" se cargaron 4 episodios de la serie "Breaking Bad"
       Cuando "juan@mail.com" pide las novedades de "series"
