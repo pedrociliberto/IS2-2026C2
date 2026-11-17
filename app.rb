@@ -418,7 +418,7 @@ end
 
 get '/novedades/peliculas' do
   logger.debug("GET /novedades/peliculas: #{params}")
-  pelicula = sistema_fiuflix.obtener_novedades
+  pelicula = sistema_fiuflix.novedades_para(Pelicula::TIPO)
 
   status :ok
   { novedades: [{ titulo: pelicula.titulo }] }.to_json
@@ -426,7 +426,7 @@ end
 
 get '/novedades/series' do
   logger.debug("GET /novedades/series: #{params}")
-  novedad = sistema_fiuflix.obtener_novedades_de_series
+  novedad = sistema_fiuflix.novedades_para(Serie::TIPO)
 
   status :ok
   { novedades: [{ titulo: novedad.titulo, nombre_episodio: novedad.nombre_episodio,
@@ -435,7 +435,7 @@ end
 
 get '/novedades/miniseries' do
   logger.debug("GET /novedades/miniseries: #{params}")
-  novedad = sistema_fiuflix.obtener_novedades_de_miniseries
+  novedad = sistema_fiuflix.novedades_para(Miniserie::TIPO)
 
   status :ok
   { novedades: [{ titulo: novedad.titulo, nombre_episodio: novedad.nombre_episodio,

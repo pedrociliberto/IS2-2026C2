@@ -144,19 +144,9 @@ class SistemaFiuFlix
     contenido.reportar_likes(@repositorio_calificaciones)
   end
 
-  def obtener_novedades
-    peliculas = @repositorio_contenidos.obtener_por_tipo(Pelicula::TIPO)
-    NovedadesPeliculas.new(peliculas).obtener
-  end
-
-  def obtener_novedades_de_series
-    series = @repositorio_contenidos.obtener_por_tipo(Serie::TIPO)
-    NovedadesContenidoEpisodico.new(series).obtener
-  end
-
-  def obtener_novedades_de_miniseries
-    miniseries = @repositorio_contenidos.obtener_por_tipo(Miniserie::TIPO)
-    NovedadesContenidoEpisodico.new(miniseries).obtener
+  def novedades_para(tipo)
+    contenidos = @repositorio_contenidos.obtener_por_tipo(tipo)
+    clases_de_novedades.fetch(tipo).new(contenidos).obtener
   end
 
   def armar_reporte_de_likes
@@ -177,6 +167,12 @@ class SistemaFiuFlix
 
   def fecha_actual
     @proveedor_fecha.hoy
+  end
+
+  def clases_de_novedades
+    { Pelicula::TIPO => NovedadesPeliculas,
+      Serie::TIPO => NovedadesContenidoEpisodico,
+      Miniserie::TIPO => NovedadesContenidoEpisodico }
   end
 
   def orden_de_tipos_en_reporte
