@@ -3,7 +3,7 @@ require_relative 'errores/errores_calificacion'
 require_relative 'agrupadores/repositorios_usuario'
 require_relative 'agrupadores/repositorios_contenido'
 require_relative 'agrupadores/conectores_fiuflix'
-require_relative 'novedades'
+require_relative 'novedades_peliculas'
 require_relative 'novedades_series'
 require_relative 'novedades_miniseries'
 
@@ -146,7 +146,7 @@ class SistemaFiuFlix
   end
 
   def obtener_novedades
-    Novedades.new(@repositorio_contenidos.obtener_peliculas).obtener
+    NovedadesPeliculas.new(@repositorio_contenidos.obtener_peliculas).obtener
   end
 
   def obtener_novedades_de_series
