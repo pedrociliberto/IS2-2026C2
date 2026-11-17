@@ -65,7 +65,7 @@ Característica: US 8 - Consulta de novedades
       Y incluyen las 3 películas cargadas el "10/11/2026"
       Y incluyen las 5 películas cargadas el "09/11/2026"
       Y incluyen 2 de las películas cargadas el "08/11/2026"
-    @wip
+
     Escenario: NV9 - Con más de 10 episodios de series se muestran los 10 más recientes
       Dado que el "08/11/2026" se cargaron 5 episodios de la serie "Dark"
       Y que el "09/11/2026" se cargaron 5 episodios de la serie "The Bear"
