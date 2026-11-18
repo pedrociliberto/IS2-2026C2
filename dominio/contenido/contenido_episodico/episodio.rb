@@ -28,7 +28,7 @@ class Episodio
     @titulo_completo || "#{@numero}: #{@nombre}"
   end
 
-  def reportar_likes(_repositorio_calificaciones)
+  def reportar_likes_dislikes(_repositorio_calificaciones)
     raise ReporteSoloDeObrasError
   end
 

@@ -1,5 +1,5 @@
 require_relative './contenido_episodico'
-require_relative '../../reportes/reporte_likes'
+require_relative '../../reportes/reporte_likes_dislikes'
 
 class Serie < ContenidoEpisodico
   TIPO = 'serie'.freeze
@@ -21,11 +21,11 @@ class Serie < ContenidoEpisodico
     end
   end
 
-  def reportar_likes(repositorio_calificaciones)
+  def reportar_likes_dislikes(repositorio_calificaciones)
     calificaciones = episodios.flat_map do |episodio|
       repositorio_calificaciones.buscar_por_contenido(episodio)
     end
-    ReporteLikes.crear_para_serie(self, calificaciones)
+    ReporteLikesDislikes.crear_para_serie(self, calificaciones)
   end
 
   private

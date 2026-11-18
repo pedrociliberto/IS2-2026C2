@@ -139,9 +139,9 @@ class SistemaFiuFlix
     guardar_contenido(pelicula)
   end
 
-  def armar_reporte_de_likes_para(id_contenido)
+  def armar_reporte_para(id_contenido)
     contenido = recuperar_contenido(id_contenido)
-    contenido.reportar_likes(@repositorio_calificaciones)
+    contenido.reportar_likes_dislikes(@repositorio_calificaciones)
   end
 
   def novedades_para(tipo)
@@ -149,11 +149,11 @@ class SistemaFiuFlix
     clases_de_novedades.fetch(tipo).new(contenidos).obtener
   end
 
-  def armar_reporte_de_likes
+  def armar_reporte
     contenidos_por_tipo = @repositorio_contenidos.all.group_by(&:tipo)
     orden_de_tipos_en_reporte
       .flat_map { |tipo| contenidos_por_tipo.fetch(tipo, []) }
-      .map { |contenido| contenido.reportar_likes(@repositorio_calificaciones) }
+      .map { |contenido| contenido.reportar_likes_dislikes(@repositorio_calificaciones) }
   end
 
   def obtener_sugerencias_para_distenderse(email)

@@ -1,12 +1,12 @@
-class ReporteLikes
+class ReporteLikesDislikes
   attr_reader :contenido, :likes, :dislikes
 
-  UMBRAL_MINIMO = 4
+  UMBRAL_MINIMO_LIKE = 4
   UMBRAL_MAXIMO_DISLIKE = 2
   PORCENTAJE_MINIMO_CALIFICADO_MINISERIE = Rational(60, 100)
 
   def self.crear_para_pelicula(pelicula, calificaciones)
-    likes = calificaciones.count { |calificacion| calificacion.puntaje >= UMBRAL_MINIMO }
+    likes = calificaciones.count { |calificacion| calificacion.puntaje >= UMBRAL_MINIMO_LIKE }
     dislikes = calificaciones.count { |calificacion| calificacion.puntaje <= UMBRAL_MAXIMO_DISLIKE }
     new(pelicula, likes, dislikes)
   end
@@ -21,7 +21,7 @@ class ReporteLikes
   def self.crear_para_miniserie(miniserie, calificaciones)
     likes = calificaciones.group_by { |c| c.usuario.email }.count do |_email, califs_usuario|
       califico_porcentaje_minimo?(miniserie, califs_usuario) &&
-        promedio_redondeado(califs_usuario) >= UMBRAL_MINIMO
+        promedio_redondeado(califs_usuario) >= UMBRAL_MINIMO_LIKE
     end
     new(miniserie, likes)
   end
@@ -54,7 +54,7 @@ class ReporteLikes
     validas = calificaciones_usuario.select do |calificacion|
       temporadas_completas.include?(calificacion.contenido.temporada)
     end
-    validas.any? && promedio_redondeado(validas) >= UMBRAL_MINIMO
+    validas.any? && promedio_redondeado(validas) >= UMBRAL_MINIMO_LIKE
   end
   private_class_method :dio_like_a_serie?
 

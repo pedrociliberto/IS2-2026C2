@@ -1,7 +1,7 @@
 require_relative '../../../dominio/contenido/pelicula'
 require_relative '../../../dominio/errores/errores_contenido'
 require_relative '../../doubles/repositorio_contenidos_mock'
-require_relative '../../../dominio/reportes/reporte_likes'
+require_relative '../../../dominio/reportes/reporte_likes_dislikes'
 require_relative '../../../dominio/usuario'
 require_relative '../../../dominio/calificacion'
 require_relative '../../doubles/repositorio_calificaciones_mock'
@@ -76,7 +76,7 @@ describe 'Pelicula' do
     calificacion = Calificacion.new(usuario, pelicula, 5)
     repositorio_calificaciones.save(calificacion)
 
-    reporte_esperado = ReporteLikes.new(pelicula, 1)
-    expect(pelicula.reportar_likes(repositorio_calificaciones)).to eq(reporte_esperado)
+    reporte_esperado = ReporteLikesDislikes.new(pelicula, 1)
+    expect(pelicula.reportar_likes_dislikes(repositorio_calificaciones)).to eq(reporte_esperado)
   end
 end

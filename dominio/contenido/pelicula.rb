@@ -1,6 +1,6 @@
 require_relative './contenido'
 require_relative '../errores/errores_contenido'
-require_relative '../reportes/reporte_likes'
+require_relative '../reportes/reporte_likes_dislikes'
 
 class Pelicula < Contenido
   TIPO = 'pelicula'.freeze
@@ -26,8 +26,8 @@ class Pelicula < Contenido
     true
   end
 
-  def reportar_likes(repositorio_calificaciones)
+  def reportar_likes_dislikes(repositorio_calificaciones)
     calificaciones = repositorio_calificaciones.buscar_por_contenido(self)
-    ReporteLikes.crear_para_pelicula(self, calificaciones)
+    ReporteLikesDislikes.crear_para_pelicula(self, calificaciones)
   end
 end

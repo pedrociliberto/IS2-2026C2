@@ -391,11 +391,11 @@ get '/reportes' do
   logger.debug("GET /reportes: #{params}")
   status :ok
   if params[:id_contenido].nil?
-    reportes = sistema_fiuflix.armar_reporte_de_likes
-    return reportes.map { |reporte| datos_reporte_likes(reporte) }.to_json
+    reportes = sistema_fiuflix.armar_reporte
+    return reportes.map { |reporte| datos_reporte(reporte) }.to_json
   end
 
-  datos_reporte_likes(sistema_fiuflix.armar_reporte_de_likes_para(params[:id_contenido])).to_json
+  datos_reporte(sistema_fiuflix.armar_reporte_para(params[:id_contenido])).to_json
 rescue ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 rescue ReporteSoloDeObrasError => e
@@ -476,7 +476,7 @@ helpers do
     datos.compact
   end
 
-  def datos_reporte_likes(reporte)
+  def datos_reporte(reporte)
     { tipo: reporte.tipo_contenido, identificador: reporte.identificador_contenido,
       titulo: reporte.titulo_contenido, likes: reporte.likes, dislikes: reporte.dislikes }
   end

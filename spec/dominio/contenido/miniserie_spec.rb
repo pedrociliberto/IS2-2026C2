@@ -3,7 +3,7 @@ require_relative '../../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../../../dominio/usuario'
 require_relative '../../../dominio/chat'
 require_relative '../../../dominio/calificacion'
-require_relative '../../../dominio/reportes/reporte_likes'
+require_relative '../../../dominio/reportes/reporte_likes_dislikes'
 require_relative '../../doubles/repositorio_calificaciones_mock'
 
 describe 'Miniserie' do
@@ -27,24 +27,24 @@ describe 'Miniserie' do
   it 'deberia reportar 1 like si se califico el 60% de los capitulos con promedio >= 4' do
     calificar(usuario, miniserie_de_cinco_capitulos, 3, 4)
 
-    reporte_esperado = ReporteLikes.new(miniserie_de_cinco_capitulos, 1)
-    expect(miniserie_de_cinco_capitulos.reportar_likes(repositorio_calificaciones))
+    reporte_esperado = ReporteLikesDislikes.new(miniserie_de_cinco_capitulos, 1)
+    expect(miniserie_de_cinco_capitulos.reportar_likes_dislikes(repositorio_calificaciones))
       .to eq(reporte_esperado)
   end
 
   it 'deberia reportar 0 likes si se califico menos del 60% de los capitulos' do
     calificar(usuario, miniserie_de_cinco_capitulos, 2, 5)
 
-    reporte_esperado = ReporteLikes.new(miniserie_de_cinco_capitulos, 0)
-    expect(miniserie_de_cinco_capitulos.reportar_likes(repositorio_calificaciones))
+    reporte_esperado = ReporteLikesDislikes.new(miniserie_de_cinco_capitulos, 0)
+    expect(miniserie_de_cinco_capitulos.reportar_likes_dislikes(repositorio_calificaciones))
       .to eq(reporte_esperado)
   end
 
   it 'deberia reportar 0 likes si se califico el 60% de los capitulos con promedio menor a 4' do
     calificar(usuario, miniserie_de_cinco_capitulos, 3, 3)
 
-    reporte_esperado = ReporteLikes.new(miniserie_de_cinco_capitulos, 0)
-    expect(miniserie_de_cinco_capitulos.reportar_likes(repositorio_calificaciones))
+    reporte_esperado = ReporteLikesDislikes.new(miniserie_de_cinco_capitulos, 0)
+    expect(miniserie_de_cinco_capitulos.reportar_likes_dislikes(repositorio_calificaciones))
       .to eq(reporte_esperado)
   end
 

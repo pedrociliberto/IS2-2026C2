@@ -32,7 +32,7 @@ class Contenido
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end
 
-  def reportar_likes(repositorio_calificaciones)
+  def reportar_likes_dislikes(repositorio_calificaciones)
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end
 

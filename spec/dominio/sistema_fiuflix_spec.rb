@@ -608,34 +608,34 @@ describe 'SistemaFiuFlix' do
                        'No existe una solicitud de calificación para ese usuario y contenido')
   end
 
-  it 'deberia retornar un reporte de likes de un contenido con calificaciones' do
+  it 'deberia retornar un reporte de un contenido con calificaciones' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
     sistema.calificar('juan@mail.com', 'PELI001', 4)
 
-    reporte = sistema.armar_reporte_de_likes_para('PELI001')
-    reporte_esperado = ReporteLikes.new(sistema.buscar_contenido('PELI001'), 1)
+    reporte = sistema.armar_reporte_para('PELI001')
+    reporte_esperado = ReporteLikesDislikes.new(sistema.buscar_contenido('PELI001'), 1)
     expect(reporte).to eq(reporte_esperado)
   end
 
-  it 'deberia rechazar armar el reporte de likes de un capitulo' do
+  it 'deberia rechazar armar el reporte de un capitulo' do
     sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
 
     expect do
-      sistema.armar_reporte_de_likes_para('EP001')
+      sistema.armar_reporte_para('EP001')
     end.to raise_error(ReporteSoloDeObrasError,
                        'El reporte es solo de películas, series y miniseries')
   end
 
-  it 'deberia armar el reporte de likes de todos los contenidos ordenado por tipo' do
+  it 'deberia armar el reporte de todos los contenidos ordenado por tipo' do
     datos_miniserie = DatosContenido.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
     sistema.cargar_episodio_de_miniserie(datos_miniserie,
                                          DatosEpisodio.new('MEP001', 1, 'Aperturas', nil))
     sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
-    reportes = sistema.armar_reporte_de_likes
+    reportes = sistema.armar_reporte
 
     expect(reportes.map(&:identificador_contenido)).to eq(%w[PELI001 SER001 MINI001])
   end
