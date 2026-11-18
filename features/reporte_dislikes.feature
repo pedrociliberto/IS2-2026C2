@@ -27,20 +27,17 @@ Característica: US 17 - Reporte histórico de likes y dislikes por contenido
         | 3       | 0        |
         | 4       | 0        |
         | 5       | 0        |
-    @wip
     Escenario: RD2 - Se acumulan los dislikes de todos los usuarios
       Dado que "juan@mail.com" calificó el contenido "PELI001" con 1
       Y que "ana@mail.com" calificó el contenido "PELI001" con 2
       Y que "pedro@mail.com" calificó el contenido "PELI001" con 5
       Cuando Netflix consulta el reporte de "PELI001"
       Entonces el reporte indica 2 dislikes
-    @wip
     Escenario: RD3 - Al volver a calificar, cuenta solo la última calificación
       Dado que "juan@mail.com" calificó el contenido "PELI001" con 1
       Y que "juan@mail.com" calificó el contenido "PELI001" con 5
       Cuando Netflix consulta el reporte de "PELI001"
       Entonces el reporte indica 0 dislikes
-    @wip
     Escenario: RD4 - Un contenido sin calificaciones tiene 0 dislikes
       Cuando Netflix consulta el reporte de "PELI001"
       Entonces el reporte indica 0 dislikes
