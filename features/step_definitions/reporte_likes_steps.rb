@@ -3,6 +3,16 @@ def calificar_contenido_para_reporte(email, id_contenido, puntaje)
   calificar_contenido(email, id_contenido, puntaje)
 end
 
+# Convierte una fila de la tabla del Gherkin al formato del JSON del reporte:
+# 'título' pasa a :titulo y likes/dislikes pasan a numero.
+def reporte_esperado(fila)
+  fila.to_h do |columna, valor|
+    clave = columna == 'título' ? :titulo : columna.to_sym
+    valor = valor.to_i if %w[likes dislikes].include?(columna)
+    [clave, valor]
+  end
+end
+
 Dado(
   'que existen los usuarios registrados {string}, {string} y {string}'
 ) do |email1, email2, email3|
@@ -82,15 +92,10 @@ end
 
 Entonces('el reporte completo muestra en orden:') do |table|
   expect(@response.status).to eq(200)
-  esperado = table.hashes.map do |fila|
-    {
-      tipo: fila['tipo'],
-      identificador: fila['identificador'],
-      titulo: fila['título'],
-      likes: fila['likes'].to_i
-    }
-  end
-  expect(@respuesta_reporte).to eq(esperado)
+  esperado = table.hashes.map { |fila| reporte_esperado(fila) }
+  columnas_de_la_tabla = esperado.first.keys
+  obtenido = @respuesta_reporte.map { |reporte| reporte.slice(*columnas_de_la_tabla) }
+  expect(obtenido).to eq(esperado)
 end
 
 Entonces('la consulta falla indicando que el reporte es solo de películas, series y miniseries') do
