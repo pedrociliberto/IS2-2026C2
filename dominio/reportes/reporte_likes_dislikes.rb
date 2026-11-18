@@ -6,24 +6,20 @@ class ReporteLikesDislikes
   PORCENTAJE_MINIMO_CALIFICADO_MINISERIE = Rational(60, 100)
 
   def self.crear_para_pelicula(pelicula, calificaciones)
-    likes = calificaciones.count { |calificacion| calificacion.puntaje >= UMBRAL_MINIMO_LIKE }
-    dislikes = calificaciones.count { |calificacion| calificacion.puntaje <= UMBRAL_MAXIMO_DISLIKE }
-    new(pelicula, likes, dislikes)
+    puntajes = calificaciones.map(&:puntaje)
+    new(pelicula, contar_likes(puntajes), contar_dislikes(puntajes))
   end
 
   def self.crear_para_serie(serie, calificaciones)
-    likes = calificaciones.group_by { |c| c.usuario.email }.count do |_email, califs_usuario|
-      dio_like_a_serie?(serie, califs_usuario)
-    end
-    new(serie, likes)
+    puntajes = por_usuario(calificaciones).filter_map { |calif| puntaje_en_serie(serie, calif) }
+    new(serie, contar_likes(puntajes))
   end
 
   def self.crear_para_miniserie(miniserie, calificaciones)
-    likes = calificaciones.group_by { |c| c.usuario.email }.count do |_email, califs_usuario|
-      califico_porcentaje_minimo?(miniserie, califs_usuario) &&
-        promedio_redondeado(califs_usuario) >= UMBRAL_MINIMO_LIKE
+    puntajes = por_usuario(calificaciones).filter_map do |calif|
+      puntaje_en_miniserie(miniserie, calif)
     end
-    new(miniserie, likes)
+    new(miniserie, contar_likes(puntajes))
   end
 
   def initialize(contenido, likes, dislikes = 0)
@@ -48,15 +44,37 @@ class ReporteLikesDislikes
     @contenido == other.contenido && @likes == other.likes
   end
 
-  def self.dio_like_a_serie?(serie, calificaciones_usuario)
+  def self.contar_likes(puntajes)
+    puntajes.count { |puntaje| puntaje >= UMBRAL_MINIMO_LIKE }
+  end
+  private_class_method :contar_likes
+
+  def self.contar_dislikes(puntajes)
+    puntajes.count { |puntaje| puntaje <= UMBRAL_MAXIMO_DISLIKE }
+  end
+  private_class_method :contar_dislikes
+
+  def self.por_usuario(calificaciones)
+    calificaciones.group_by { |calificacion| calificacion.usuario.email }.values
+  end
+  private_class_method :por_usuario
+
+  def self.puntaje_en_serie(serie, calificaciones_usuario)
     episodios_calificados = calificaciones_usuario.map(&:contenido)
     temporadas_completas = serie.que_temporadas_complete_si_vi?(episodios_calificados)
     validas = calificaciones_usuario.select do |calificacion|
       temporadas_completas.include?(calificacion.contenido.temporada)
     end
-    validas.any? && promedio_redondeado(validas) >= UMBRAL_MINIMO_LIKE
+    promedio_redondeado(validas) if validas.any?
   end
-  private_class_method :dio_like_a_serie?
+  private_class_method :puntaje_en_serie
+
+  def self.puntaje_en_miniserie(miniserie, calificaciones_usuario)
+    return unless califico_porcentaje_minimo?(miniserie, calificaciones_usuario)
+
+    promedio_redondeado(calificaciones_usuario)
+  end
+  private_class_method :puntaje_en_miniserie
 
   def self.califico_porcentaje_minimo?(miniserie, calificaciones_usuario)
     calificaciones_usuario.size >=
