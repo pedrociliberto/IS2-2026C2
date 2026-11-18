@@ -79,4 +79,18 @@ describe 'ReporteLikesDislikes' do
     expect(reporte.contenido).to eq(serie)
     expect(reporte.likes).to eq(1)
   end
+
+  it 'deberia contar 1 dislike si una temporada completa tiene promedio redondeado <= 2' do
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    episodio1 = Episodio.new('EP001', 1, 'Pilot', 1, Date.new(2020, 1, 1))
+    episodio2 = Episodio.new('EP002', 2, 'Red Hair and Silver Tape', 1, Date.new(2020, 1, 1))
+    serie.agregar_episodio(episodio1)
+    serie.agregar_episodio(episodio2)
+
+    calificacion1 = Calificacion.new(usuario, episodio1, 1)
+    calificacion2 = Calificacion.new(usuario, episodio2, 3)
+    reporte = ReporteLikesDislikes.crear_para_serie(serie, [calificacion1, calificacion2])
+
+    expect(reporte.dislikes).to eq(1)
+  end
 end

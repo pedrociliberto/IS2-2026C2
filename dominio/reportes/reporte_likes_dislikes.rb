@@ -12,7 +12,7 @@ class ReporteLikesDislikes
 
   def self.crear_para_serie(serie, calificaciones)
     puntajes = por_usuario(calificaciones).filter_map { |calif| puntaje_en_serie(serie, calif) }
-    new(serie, contar_likes(puntajes))
+    new(serie, contar_likes(puntajes), contar_dislikes(puntajes))
   end
 
   def self.crear_para_miniserie(miniserie, calificaciones)
