@@ -93,4 +93,19 @@ describe 'ReporteLikesDislikes' do
 
     expect(reporte.dislikes).to eq(1)
   end
+
+  it 'deberia contar 1 dislike si se califico el 60% de una miniserie con promedio <= 2' do
+    miniserie = Miniserie.new('MINI001', 'Chernobyl', 'Drama', 2019)
+    (1..5).each do |numero|
+      miniserie.agregar_episodio(Episodio.new("CAP10#{numero}", numero, "Capítulo #{numero}",
+                                              nil, Date.new(2020, 1, 1)))
+    end
+    calificaciones = miniserie.episodios.first(3).map do |episodio|
+      Calificacion.new(usuario, episodio, 2)
+    end
+
+    reporte = ReporteLikesDislikes.crear_para_miniserie(miniserie, calificaciones)
+
+    expect(reporte.dislikes).to eq(1)
+  end
 end

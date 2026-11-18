@@ -19,7 +19,7 @@ class ReporteLikesDislikes
     puntajes = por_usuario(calificaciones).filter_map do |calif|
       puntaje_en_miniserie(miniserie, calif)
     end
-    new(miniserie, contar_likes(puntajes))
+    new(miniserie, contar_likes(puntajes), contar_dislikes(puntajes))
   end
 
   def initialize(contenido, likes, dislikes = 0)
