@@ -1131,8 +1131,8 @@
         },
         "/reportes": {
             "get": {
-                "summary": "Reporte histórico de likes",
-                "description": "Con id_contenido devuelve el reporte de likes de esa película, serie o miniserie. Sin id_contenido devuelve el reporte de todos los contenidos, ordenado por tipo: primero películas, luego series y finalmente miniseries. En una película, una calificación de 4 o 5 es un like. En una serie cuenta el promedio redondeado de los capítulos de las temporadas completamente calificadas por el usuario. En una miniserie cuenta el promedio redondeado si el usuario calificó al menos el 60% de los capítulos.",
+                "summary": "Reporte histórico de likes y dislikes",
+                "description": "Con id_contenido devuelve el reporte de likes y dislikes de esa película, serie o miniserie. Sin id_contenido devuelve el reporte de todos los contenidos, ordenado por tipo: primero películas, luego series y finalmente miniseries. Cada usuario aporta como mucho un like o un dislike por contenido: un puntaje de 4 o 5 es un like y uno de 1 o 2 es un dislike (un 3 no cuenta). En una película se usa la última calificación del usuario. En una serie se usa el promedio redondeado de los capítulos de las temporadas que el usuario calificó completas. En una miniserie se usa el promedio redondeado si el usuario calificó al menos el 60% de los capítulos.",
                 "tags": ["reportes"],
                 "parameters": [
                     {
@@ -1150,8 +1150,8 @@
                             "application/json": {
                                 "schema": {
                                     "oneOf": [
-                                        { "$ref": "#/components/schemas/ResponseReporteLikes" },
-                                        { "$ref": "#/components/schemas/Response200ReportesLikes" }
+                                        { "$ref": "#/components/schemas/ResponseReporte" },
+                                        { "$ref": "#/components/schemas/Response200Reportes" }
                                     ]
                                 }
                             }
@@ -1560,18 +1560,19 @@
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/ResponseCalificacion" }
             },
-            "ResponseReporteLikes": {
+            "ResponseReporte": {
                 "type": "object",
                 "properties": {
                     "tipo": { "type": "string", "enum": ["pelicula", "serie", "miniserie"], "example": "pelicula" },
                     "identificador": { "type": "string", "example": "PELI001" },
                     "titulo": { "type": "string", "example": "Inception" },
-                    "likes": { "type": "integer", "example": 2 }
+                    "likes": { "type": "integer", "example": 2 },
+                    "dislikes": { "type": "integer", "example": 1 }
                 }
             },
-            "Response200ReportesLikes": {
+            "Response200Reportes": {
                 "type": "array",
-                "items": { "$ref": "#/components/schemas/ResponseReporteLikes" }
+                "items": { "$ref": "#/components/schemas/ResponseReporte" }
             },
             "RequestClima": {
                 "type": "object",
