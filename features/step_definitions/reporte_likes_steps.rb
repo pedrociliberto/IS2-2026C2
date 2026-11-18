@@ -67,12 +67,12 @@ Dado(
 end
 
 Cuando('Netflix consulta el reporte de likes de {string}') do |id_contenido|
-  @response = Faraday.get("/reportes/likes?id_contenido=#{id_contenido}", nil, HEADERS_JSON)
+  @response = Faraday.get("/reportes?id_contenido=#{id_contenido}", nil, HEADERS_JSON)
   @respuesta_reporte = JSON.parse(@response.body, symbolize_names: true)
 end
 
 Cuando('Netflix consulta el reporte de likes sin indicar contenido') do
-  @response = Faraday.get('/reportes/likes', nil, HEADERS_JSON)
+  @response = Faraday.get('/reportes', nil, HEADERS_JSON)
   @respuesta_reporte = JSON.parse(@response.body, symbolize_names: true)
 end
 

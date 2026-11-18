@@ -387,8 +387,8 @@ rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 
-get '/reportes/likes' do
-  logger.debug("GET /reportes/likes: #{params}")
+get '/reportes' do
+  logger.debug("GET /reportes: #{params}")
   status :ok
   if params[:id_contenido].nil?
     reportes = sistema_fiuflix.armar_reporte_de_likes

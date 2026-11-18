@@ -1129,7 +1129,7 @@
                 }
             }
         },
-        "/reportes/likes": {
+        "/reportes": {
             "get": {
                 "summary": "Reporte histórico de likes",
                 "description": "Con id_contenido devuelve el reporte de likes de esa película, serie o miniserie. Sin id_contenido devuelve el reporte de todos los contenidos, ordenado por tipo: primero películas, luego series y finalmente miniseries. En una película, una calificación de 4 o 5 es un like. En una serie cuenta el promedio redondeado de los capítulos de las temporadas completamente calificadas por el usuario. En una miniserie cuenta el promedio redondeado si el usuario calificó al menos el 60% de los capítulos.",
