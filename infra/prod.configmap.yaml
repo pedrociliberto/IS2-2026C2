@@ -6,3 +6,7 @@ data:
   APP_MODE: production
   LOG_LEVEL: info
   TELEGRAM_USERNAME: nogoyaprodbot
+  LOG_URL: https://us-east-1.aws.edge.axiom.co/v1/ingest/nogoya-bot-prod
+  URL_BASE_IA: https://generativelanguage.googleapis.com/v1beta
+  MODELO_IA: gemini-3.5-flash-lite  
+  URL_BASE_API: https://api.9521.com.ar/nogoya-prod
