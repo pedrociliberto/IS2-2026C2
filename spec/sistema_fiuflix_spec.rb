@@ -24,35 +24,35 @@ describe 'SistemaFiuFlix' do
       Ejemplo: "usuario@ejemplo.com Nombre Apellido"
     TEXT
 
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia obtener datos de registro validos y responder con mensaje de confirmacion luego de la bienvenida' do
     sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
     mensaje = 'usuario@ejemplo.com Juan Pérez'
     respuesta_esperada = '¡Has sido registrado exitosamente! 😃'
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder con error cuando el email tiene formato inválido luego de la bienvenida' do
     sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
     mensaje = 'correo_invalido Juan Pérez'
     respuesta_esperada = 'El correo electrónico ingresado es inválido 😔, ¡Ingresá los datos correctamente para poder finalizar el registro!'
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder con error cuando el nombre o apellido no se ingresan luego de la bienvenida' do
     sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
     mensaje = 'usuario@ejemplo.com  Pérez'
     respuesta_esperada = 'Tanto el nombre como el apellido deben ser cadenas de texto 😁, ¡Ingresá los datos correctamente para poder finalizar el registro!'
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder con error cuando el nombre o apellido contienen numeros luego de la bienvenida' do
     sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
     mensaje = 'usuario@ejemplo.com Juan1 Pérez'
     respuesta_esperada = 'Ni el nombre ni el apellido pueden contener números 😔, ¡Ingresá los datos correctamente para poder finalizar el registro!'
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder con error cuando el email ya esta registrado luego de la bienvenida' do
@@ -61,7 +61,7 @@ describe 'SistemaFiuFlix' do
     sistema_fiuflix.manejar_mensaje(2, 'Hola, buenas tardes')
     mensaje = 'usuario@ejemplo.com Juan Pérez'
     respuesta_esperada = 'El correo electrónico ingresado ya fue utilizado 😳, ¡Ingresá los datos correctamente para poder finalizar el registro!'
-    expect(sistema_fiuflix.manejar_mensaje(2, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(2, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia pedir que se registre cuando el mensaje no es de registro luego de la bienvenida' do
@@ -72,7 +72,7 @@ describe 'SistemaFiuFlix' do
       Ingresá tu correo electrónico, nombre y apellido.
       Ejemplo: "usuario@ejemplo.com Nombre Apellido"
     TEXT
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia permitir registrarse luego de un mensaje que no es de registro' do
@@ -80,7 +80,7 @@ describe 'SistemaFiuFlix' do
     sistema_fiuflix.manejar_mensaje(1, '¿Qué películas tienen?')
     mensaje = 'usuario@ejemplo.com Juan Pérez'
     respuesta_esperada = '¡Has sido registrado exitosamente! 😃'
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder con un mensaje generico cuando ocurre un error inesperado luego de la bienvenida' do
@@ -90,14 +90,14 @@ describe 'SistemaFiuFlix' do
 
     sistema.manejar_mensaje(1, 'Hola, buenas tardes')
     respuesta_esperada = '¡Ups! Algo salió mal 😓, por favor intentá nuevamente.'
-    expect(sistema.manejar_mensaje(1, 'usuario@ejemplo.com Juan Pérez')).to eq(respuesta_esperada)
+    expect(sistema.manejar_mensaje(1, 'usuario@ejemplo.com Juan Pérez').generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder con un mensaje de saludo cuando el usuario ya esta registrado y envia un mensaje saludando' do
     procesar_registro
     mensaje = 'Hola, ¿cómo estás?'
     respuesta_esperada = '¡Hola Juan! ¿En qué puedo ayudarte? 😃'
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia levantar un error cuando el estado del usuario no tiene un procesamiento definido' do
@@ -130,8 +130,8 @@ describe 'SistemaFiuFlix' do
     end
 
     esperado = GeneradorMensajes.generar_mensaje_confirmacion_calificacion(5)
-    expect(respuesta).to eq(esperado)
-    expect(mensaje_yield).to eq(esperado)
+    expect(respuesta.generar).to eq(esperado.generar)
+    expect(mensaje_yield.generar).to eq(esperado.generar)
     expect(sistema_fiuflix.instance_variable_get(:@conector_api).calificaciones)
       .to include({ email: 'usuario@ejemplo.com', id_contenido: 'PELI001', puntaje: 5 })
   end
@@ -143,7 +143,7 @@ describe 'SistemaFiuFlix' do
 
     respuesta = sistema.procesar_calificacion(1, 'calificar:PELI001:4')
 
-    expect(respuesta).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+    expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
   it 'deberia responder mensaje con tipos de sugerencias cuando un usuario disponible los consulta' do
@@ -158,7 +158,7 @@ describe 'SistemaFiuFlix' do
       👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
     TEXT
 
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder mensaje con sugerencias para "Solo quiero distender" cuando un usuario disponible lo consulta' do
@@ -173,7 +173,7 @@ describe 'SistemaFiuFlix' do
       ¡Que lo disfrutes ⚡!
     TEXT
 
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje)).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder que no hay nada para sugerir cuando la api no puede obtener sugerencias' do
@@ -185,7 +185,7 @@ describe 'SistemaFiuFlix' do
 
     respuesta = sistema.manejar_mensaje(1, 'Quiero distenderme')
 
-    expect(respuesta).to eq('No tengo nada para sugerirte hoy 😢')
+    expect(respuesta.generar).to eq('No tengo nada para sugerirte hoy 😢')
   end
 
   it 'deberia responder que no hay nada para sugerir cuando la api no devuelve sugerencias' do
@@ -197,7 +197,7 @@ describe 'SistemaFiuFlix' do
 
     respuesta = sistema.manejar_mensaje(1, 'Quiero distenderme')
 
-    expect(respuesta).to eq('No tengo nada para sugerirte hoy 😢')
+    expect(respuesta.generar).to eq('No tengo nada para sugerirte hoy 😢')
   end
 
   it 'deberia preguntar de que tipo de contenido quiere novedades cuando un usuario disponible las pide' do
@@ -205,7 +205,7 @@ describe 'SistemaFiuFlix' do
 
     respuesta = sistema_fiuflix.manejar_mensaje(1, 'Quiero ver las novedades')
 
-    expect(respuesta.texto).to eq('¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️')
+    expect(respuesta.generar).to eq('¡Excelente! 😁 ¿De qué contenido te gustaría recibir novedades? 📽️')
     expect(respuesta.opciones).to eq([%w[Películas novedades:peliculas], %w[Series novedades:series],
                                       %w[Miniseries novedades:miniseries]])
   end
@@ -218,7 +218,7 @@ describe 'SistemaFiuFlix' do
       2. Interstellar
     TEXT
 
-    expect(sistema_fiuflix.procesar_novedades(1, 'novedades:peliculas')).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.procesar_novedades(1, 'novedades:peliculas').generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder las novedades de series cuando el usuario elige series' do
@@ -229,7 +229,7 @@ describe 'SistemaFiuFlix' do
       2. Episodio 14: Ozymandias - Temporada 5 - Breaking Bad
     TEXT
 
-    expect(sistema_fiuflix.procesar_novedades(1, 'novedades:series')).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.procesar_novedades(1, 'novedades:series').generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder las novedades de miniseries sin temporada cuando el usuario elige miniseries' do
@@ -239,7 +239,7 @@ describe 'SistemaFiuFlix' do
       1. Episodio 1: 1:23:45 - Chernobyl
     TEXT
 
-    expect(sistema_fiuflix.procesar_novedades(1, 'novedades:miniseries')).to eq(respuesta_esperada)
+    expect(sistema_fiuflix.procesar_novedades(1, 'novedades:miniseries').generar).to eq(respuesta_esperada)
   end
 
   it 'deberia responder con error inesperado si la api esta desconectada al pedir novedades' do
@@ -249,7 +249,7 @@ describe 'SistemaFiuFlix' do
 
     respuesta = sistema.procesar_novedades(1, 'novedades:peliculas')
 
-    expect(respuesta).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+    expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
   it 'deberia responder que no hay novedades cuando la api no tiene novedades del tipo pedido' do
@@ -259,6 +259,6 @@ describe 'SistemaFiuFlix' do
 
     respuesta = sistema.procesar_novedades(1, 'novedades:peliculas')
 
-    expect(respuesta).to eq('Actualmente no tenemos novedades de este tipo de contenido. 😔')
+    expect(respuesta.generar).to eq('Actualmente no tenemos novedades de este tipo de contenido. 😔')
   end
 end

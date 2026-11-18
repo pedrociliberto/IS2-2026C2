@@ -206,7 +206,7 @@ describe 'BotClient' do
 
     procesar_mensaje_de_registro(token)
     when_i_send_text(token, '¿Qué películas tienen?')
-    then_i_get_text(token, GeneradorMensajes.generar_mensaje_error_registro_datos_no_reconocidos.strip)
+    then_i_get_text(token, GeneradorMensajes.generar_mensaje_error_registro_datos_no_reconocidos.generar.strip)
     BotClient.new(token).run_once
 
     when_i_send_text(token, 'juanperez@gmail.com Juan Pérez')
@@ -236,7 +236,7 @@ describe 'BotClient' do
 
   def segundo_usuario_no_puede_registrarse(token, segundo_chat_id)
     when_i_send_text_from_chat(token, 'Hola', segundo_chat_id)
-    then_i_get_text_for_chat(token, GeneradorMensajes.generar_mensaje_bienvenida.strip, segundo_chat_id)
+    then_i_get_text_for_chat(token, GeneradorMensajes.generar_mensaje_bienvenida.generar.strip, segundo_chat_id)
     BotClient.new(token).run_once
 
     when_i_send_text_from_chat(token, 'juanperez@gmail.com Pedro Gomez', segundo_chat_id)
@@ -259,7 +259,7 @@ describe 'BotClient' do
 
     texto_solicitud = "¿Qué te pareció Inception 🎬?\nNos gustaría conocer tu opinión para poder ofrecerte una mejor experiencia 😊\n\n¡Elegí un puntaje del 1 al 5!"
     when_i_send_keyboard_updates(token, texto_solicitud, 'calificar:PELI001:4')
-    then_i_get_text(token, GeneradorMensajes.generar_mensaje_confirmacion_calificacion(4).strip)
+    then_i_get_text(token, GeneradorMensajes.generar_mensaje_confirmacion_calificacion(4).generar.strip)
     stub_request(:post, "https://api.telegram.org/bot#{token}/editMessageReplyMarkup")
       .to_return(status: 200, body: { ok: true, result: true }.to_json, headers: {})
 

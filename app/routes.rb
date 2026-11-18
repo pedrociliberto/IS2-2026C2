@@ -29,17 +29,17 @@ class Routes
 
   on_response_pattern(/¡Elegí un puntaje del 1 al 5!/) do |bot, message|
     enviado = false
-    respuesta = @sistema_fiuflix.procesar_calificacion(message.message.chat.id, message.data) do |texto|
-      bot.api.send_message(chat_id: message.message.chat.id, text: texto.strip)
+    respuesta = @sistema_fiuflix.procesar_calificacion(message.message.chat.id, message.data) do |mensaje|
+      bot.api.send_message(chat_id: message.message.chat.id, text: mensaje.generar.strip)
       enviado = true
     end
-    bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.strip) unless enviado
+    bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.generar.strip) unless enviado
     bot.api.edit_message_reply_markup(chat_id: message.message.chat.id, message_id: message.message.message_id, reply_markup: nil)
   end
 
   on_response_pattern(/¿De qué contenido te gustaría recibir novedades\?/) do |bot, message|
     respuesta = @sistema_fiuflix.procesar_novedades(message.message.chat.id, message.data)
-    bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.strip)
+    bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.generar.strip)
     bot.api.edit_message_reply_markup(chat_id: message.message.chat.id, message_id: message.message.message_id, reply_markup: nil)
   end
 
@@ -51,12 +51,12 @@ class Routes
   end
 
   def self.enviar_respuesta(bot, chat_id, respuesta)
-    return bot.api.send_message(chat_id: chat_id, text: respuesta.strip) unless respuesta.is_a?(RespuestaConOpciones)
+    return bot.api.send_message(chat_id: chat_id, text: respuesta.generar.strip) unless respuesta.is_a?(GeneradorMensajesConOpciones)
 
     botones = respuesta.opciones.map do |texto, dato|
       Telegram::Bot::Types::InlineKeyboardButton.new(text: texto, callback_data: dato)
     end
     markup = Telegram::Bot::Types::InlineKeyboardMarkup.new(inline_keyboard: [botones])
-    bot.api.send_message(chat_id: chat_id, text: respuesta.texto, reply_markup: markup)
+    bot.api.send_message(chat_id: chat_id, text: respuesta.generar, reply_markup: markup)
   end
 end

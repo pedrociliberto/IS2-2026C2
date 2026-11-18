@@ -1,4 +1,5 @@
-require_relative '../dominio/generador_mensajes'
+require_relative '../presentacion/generador_mensajes'
+require_relative '../presentacion/generador_mensajes_con_opciones'
 require_relative '../dominio/usuario'
 require_relative '../dominio/errores/errores_api'
 require_relative '../dominio/errores/errores_ia'
@@ -118,7 +119,7 @@ class SistemaFiuFlix
 
   def procesar_mensaje_novedades(_usuario)
     tipos = TIPOS_NOVEDADES.to_h { |tipo, nombre| [callback_novedades(tipo), nombre] }
-    GeneradorMensajes.generar_mensaje_pregunta_tipo_novedades(tipos)
+    GeneradorMensajesConOpciones.generar_mensaje_pregunta_tipo_novedades(tipos)
   end
 
   def callback_novedades(tipo)
