@@ -1,13 +1,11 @@
-class GeneradorMensajesConOpciones
-  attr_reader :opciones
+require_relative 'generador_mensajes_abstracto'
+
+class GeneradorMensajesConOpciones < GeneradorMensajesAbstracto
+  attr_reader :texto, :opciones
 
   def initialize(texto, opciones)
-    @texto = texto
+    super(texto)
     @opciones = opciones
-  end
-
-  def generar
-    @texto
   end
 
   def self.generar_mensaje_pregunta_tipo_novedades(tipos)

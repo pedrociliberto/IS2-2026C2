@@ -1,11 +1,7 @@
-class GeneradorMensajes
-  def initialize(texto)
-    @texto = texto
-  end
+require_relative 'generador_mensajes_abstracto'
 
-  def generar
-    @texto
-  end
+class GeneradorMensajes < GeneradorMensajesAbstracto
+  attr_reader :texto
 
   def self.generar_mensaje_bienvenida
     new(<<~TEXT)
