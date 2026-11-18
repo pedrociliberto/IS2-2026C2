@@ -6,3 +6,6 @@ data:
   APP_MODE: production
   LOG_LEVEL: debug
   PORT: "3000"
+  URL_BASE_API_TELEGRAM: https://api.telegram.org
+  URL_BASE_API_CLIMA: https://api.open-meteo.com
+  URL_BASE_API_CATALOGO: https://www.omdbapi.com
