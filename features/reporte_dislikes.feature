@@ -43,31 +43,26 @@ Característica: US 17 - Reporte histórico de likes y dislikes por contenido
       Entonces el reporte indica 0 dislikes
 
   Regla: En una serie cuenta el promedio redondeado de los capítulos de las temporadas completamente calificadas
-    @wip
     Escenario: RD5 - Una temporada incompleta no cuenta
       Dado que "juan@mail.com" calificó el capítulo "CAP001" de la temporada 1 con 1
       Cuando Netflix consulta el reporte de "SERIE001"
       Entonces el reporte indica 0 dislikes
-    @wip
     Escenario: RD6 - Con una temporada completa cuenta el promedio redondeado
       Dado que "juan@mail.com" calificó el capítulo "CAP001" de la temporada 1 con 1
       Y que "juan@mail.com" calificó el capítulo "CAP002" de la temporada 1 con 3
       Cuando Netflix consulta el reporte de "SERIE001"
       Entonces el reporte indica 1 dislikes
-    @wip
     Escenario: RD7 - Cuenta una temporada completa aunque no se haya calificado la anterior
       Dado que "juan@mail.com" calificó el capítulo "CAP003" de la temporada 2 con 1
       Y que "juan@mail.com" calificó el capítulo "CAP004" de la temporada 2 con 1
       Cuando Netflix consulta el reporte de "SERIE001"
       Entonces el reporte indica 1 dislikes
-    @wip
     Escenario: RD8 - Los capítulos de una temporada incompleta no entran al promedio
       Dado que "juan@mail.com" calificó el capítulo "CAP001" de la temporada 1 con 2
       Y que "juan@mail.com" calificó el capítulo "CAP002" de la temporada 1 con 2
       Y que "juan@mail.com" calificó el capítulo "CAP003" de la temporada 2 con 5
       Cuando Netflix consulta el reporte de "SERIE001"
       Entonces el reporte indica 1 dislikes
-    @wip
     Escenario: RD9 - Al completar otra temporada, sus capítulos se suman al promedio
       Dado que "juan@mail.com" calificó el capítulo "CAP001" de la temporada 1 con 1
       Y que "juan@mail.com" calificó el capítulo "CAP002" de la temporada 1 con 1
