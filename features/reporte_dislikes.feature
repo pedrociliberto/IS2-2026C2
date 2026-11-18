@@ -15,7 +15,6 @@ Característica: US 17 - Reporte histórico de likes y dislikes por contenido
     Y que la miniserie "Chernobyl" con identificador "MINI001" tiene 5 capítulos, de "CAP101" a "CAP105"
 
   Regla: En una película, una calificación de 1 o 2 es un dislike
-    @wip
     Esquema del escenario: RD1 - Solo una calificación de 1 o 2 cuenta como dislike
       Dado que "juan@mail.com" calificó el contenido "PELI001" con <puntaje>
       Cuando Netflix consulta el reporte de "PELI001"
