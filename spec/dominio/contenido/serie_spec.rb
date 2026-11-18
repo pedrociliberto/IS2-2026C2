@@ -110,7 +110,7 @@ describe 'Serie' do
 
     repositorio_calificaciones.save(Calificacion.new(usuario, episodio1, 4))
 
-    reporte_esperado = ReporteLikesDislikes.new(serie, 0)
+    reporte_esperado = ReporteLikesDislikes.new(serie, 0, 0)
     expect(serie.reportar_likes_dislikes(repositorio_calificaciones)).to eq(reporte_esperado)
   end
 
@@ -121,7 +121,7 @@ describe 'Serie' do
     repositorio_calificaciones.save(Calificacion.new(usuario, episodio1, 4))
     repositorio_calificaciones.save(Calificacion.new(usuario, episodio2, 3))
 
-    reporte_esperado = ReporteLikesDislikes.new(serie, 1)
+    reporte_esperado = ReporteLikesDislikes.new(serie, 1, 0)
     expect(serie.reportar_likes_dislikes(repositorio_calificaciones)).to eq(reporte_esperado)
   end
 end

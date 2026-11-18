@@ -7,24 +7,24 @@ describe 'ReporteLikesDislikes' do
   end
 
   it 'deberia ser igual a otro reporte con el mismo contenido y calificaciones' do
-    reporte1 = ReporteLikesDislikes.new(pelicula, 1)
-    reporte2 = ReporteLikesDislikes.new(pelicula, 1)
+    reporte1 = ReporteLikesDislikes.new(pelicula, 1, 0)
+    reporte2 = ReporteLikesDislikes.new(pelicula, 1, 0)
 
     expect(reporte1).to eq(reporte2)
   end
 
   it 'deberia conocer el tipo de contenido que reporta' do
-    reporte = ReporteLikesDislikes.new(pelicula, 1)
+    reporte = ReporteLikesDislikes.new(pelicula, 1, 0)
     expect(reporte.tipo_contenido).to eq('pelicula')
   end
 
   it 'deberia conocer el identificador del contenido que reporta' do
-    reporte = ReporteLikesDislikes.new(pelicula, 1)
+    reporte = ReporteLikesDislikes.new(pelicula, 1, 0)
     expect(reporte.identificador_contenido).to eq('PELI001')
   end
 
   it 'deberia conocer el título del contenido que reporta' do
-    reporte = ReporteLikesDislikes.new(pelicula, 1)
+    reporte = ReporteLikesDislikes.new(pelicula, 1, 0)
     expect(reporte.titulo_contenido).to eq('Inception')
   end
 

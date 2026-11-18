@@ -76,7 +76,7 @@ describe 'Pelicula' do
     calificacion = Calificacion.new(usuario, pelicula, 5)
     repositorio_calificaciones.save(calificacion)
 
-    reporte_esperado = ReporteLikesDislikes.new(pelicula, 1)
+    reporte_esperado = ReporteLikesDislikes.new(pelicula, 1, 0)
     expect(pelicula.reportar_likes_dislikes(repositorio_calificaciones)).to eq(reporte_esperado)
   end
 end

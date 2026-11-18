@@ -22,7 +22,7 @@ class ReporteLikesDislikes
     new(miniserie, contar_likes(puntajes), contar_dislikes(puntajes))
   end
 
-  def initialize(contenido, likes, dislikes = 0)
+  def initialize(contenido, likes, dislikes)
     @contenido = contenido
     @likes = likes
     @dislikes = dislikes
@@ -41,7 +41,7 @@ class ReporteLikesDislikes
   end
 
   def ==(other)
-    @contenido == other.contenido && @likes == other.likes
+    @contenido == other.contenido && @likes == other.likes && @dislikes == other.dislikes
   end
 
   def self.contar_likes(puntajes)

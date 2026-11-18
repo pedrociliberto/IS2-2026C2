@@ -615,7 +615,7 @@ describe 'SistemaFiuFlix' do
     sistema.calificar('juan@mail.com', 'PELI001', 4)
 
     reporte = sistema.armar_reporte_para('PELI001')
-    reporte_esperado = ReporteLikesDislikes.new(sistema.buscar_contenido('PELI001'), 1)
+    reporte_esperado = ReporteLikesDislikes.new(sistema.buscar_contenido('PELI001'), 1, 0)
     expect(reporte).to eq(reporte_esperado)
   end
 

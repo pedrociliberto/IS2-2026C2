@@ -27,7 +27,7 @@ describe 'Miniserie' do
   it 'deberia reportar 1 like si se califico el 60% de los capitulos con promedio >= 4' do
     calificar(usuario, miniserie_de_cinco_capitulos, 3, 4)
 
-    reporte_esperado = ReporteLikesDislikes.new(miniserie_de_cinco_capitulos, 1)
+    reporte_esperado = ReporteLikesDislikes.new(miniserie_de_cinco_capitulos, 1, 0)
     expect(miniserie_de_cinco_capitulos.reportar_likes_dislikes(repositorio_calificaciones))
       .to eq(reporte_esperado)
   end
@@ -35,7 +35,7 @@ describe 'Miniserie' do
   it 'deberia reportar 0 likes si se califico menos del 60% de los capitulos' do
     calificar(usuario, miniserie_de_cinco_capitulos, 2, 5)
 
-    reporte_esperado = ReporteLikesDislikes.new(miniserie_de_cinco_capitulos, 0)
+    reporte_esperado = ReporteLikesDislikes.new(miniserie_de_cinco_capitulos, 0, 0)
     expect(miniserie_de_cinco_capitulos.reportar_likes_dislikes(repositorio_calificaciones))
       .to eq(reporte_esperado)
   end
@@ -43,7 +43,7 @@ describe 'Miniserie' do
   it 'deberia reportar 0 likes si se califico el 60% de los capitulos con promedio menor a 4' do
     calificar(usuario, miniserie_de_cinco_capitulos, 3, 3)
 
-    reporte_esperado = ReporteLikesDislikes.new(miniserie_de_cinco_capitulos, 0)
+    reporte_esperado = ReporteLikesDislikes.new(miniserie_de_cinco_capitulos, 0, 0)
     expect(miniserie_de_cinco_capitulos.reportar_likes_dislikes(repositorio_calificaciones))
       .to eq(reporte_esperado)
   end
