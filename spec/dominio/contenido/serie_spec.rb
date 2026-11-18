@@ -1,4 +1,5 @@
 require_relative '../../../dominio/contenido/contenido_episodico/serie'
+require_relative '../../../dominio/contenido/datos_contenido'
 require_relative '../../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../../../dominio/errores/errores_contenido'
 require_relative '../../doubles/repositorio_contenidos_mock'
@@ -52,7 +53,8 @@ describe 'Serie' do
   end
 
   it 'deberia obtener una serie nueva si no está registrada' do
-    serie = Serie.obtener_para('SER001', 'El Mentalista', 'Policial', 2008, repositorio_contenidos)
+    serie = Serie.obtener_para(DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008),
+                               repositorio_contenidos)
 
     expect(serie).to be_a(Serie)
     expect(serie).to have_attributes(identificador: 'SER001', titulo: 'El Mentalista')
@@ -62,7 +64,8 @@ describe 'Serie' do
     registrada = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
     repositorio_contenidos.save(registrada)
 
-    serie = Serie.obtener_para('SER001', 'El Mentalista', 'Policial', 2008, repositorio_contenidos)
+    serie = Serie.obtener_para(DatosContenido.new('SER001', 'El Mentalista', 'Policial', 2008),
+                               repositorio_contenidos)
 
     expect(serie).to equal(registrada)
   end
@@ -71,7 +74,8 @@ describe 'Serie' do
     repositorio_contenidos.save(serie)
 
     expect do
-      Serie.obtener_para('SER001', 'Dark', 'Ciencia ficción', 2008, repositorio_contenidos)
+      Serie.obtener_para(DatosContenido.new('SER001', 'Dark', 'Ciencia ficción', 2008),
+                         repositorio_contenidos)
     end.to raise_error(SerieNoCoincideError)
   end
 

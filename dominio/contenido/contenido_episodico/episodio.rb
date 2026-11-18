@@ -6,14 +6,13 @@ class Episodio
 
   IDENTIFICADOR_VALIDO_REGEX = /\A[A-Za-z0-9]+\z/
 
-  # rubocop:disable Metrics/ParameterLists
-  def self.crear_para(identificador, numero, nombre, temporada, fecha_carga, repositorio_contenidos)
-    en_uso = repositorio_contenidos.identificador_en_uso?(identificador)
+  def self.crear_para(datos_episodio, fecha_carga, repositorio_contenidos)
+    en_uso = repositorio_contenidos.identificador_en_uso?(datos_episodio.identificador)
     raise EpisodioYaRegistradoError if en_uso
 
-    new(identificador, numero, nombre, temporada, fecha_carga)
+    new(datos_episodio.identificador, datos_episodio.numero, datos_episodio.nombre,
+        datos_episodio.temporada, fecha_carga)
   end
-  # rubocop:enable Metrics/ParameterLists
 
   def initialize(identificador, numero, nombre, temporada, fecha_carga)
     validar_campos(identificador, numero, nombre)

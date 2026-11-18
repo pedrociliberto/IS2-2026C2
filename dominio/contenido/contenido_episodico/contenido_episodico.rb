@@ -4,9 +4,10 @@ require_relative '../../errores/errores_contenido'
 class ContenidoEpisodico < Contenido
   attr_reader :episodios
 
-  def self.obtener_para(identificador, titulo, genero, anio, repositorio_contenidos)
-    candidato = new(identificador, titulo, genero, anio)
-    existente = repositorio_contenidos.buscar_por_identificador(identificador)
+  def self.obtener_para(datos_contenido, repositorio_contenidos)
+    candidato = new(datos_contenido.identificador, datos_contenido.titulo,
+                    datos_contenido.genero, datos_contenido.anio)
+    existente = repositorio_contenidos.buscar_por_identificador(datos_contenido.identificador)
     return candidato if existente.nil?
     raise SerieNoCoincideError unless existente.coincide_con?(candidato)
 

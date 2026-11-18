@@ -7,15 +7,14 @@ class Pelicula < Contenido
 
   attr_reader :fecha_carga
 
-  # rubocop:disable Metrics/ParameterLists
-  def self.crear_para(identificador, titulo, genero, anio, fecha_carga, repositorio_contenidos)
-    if repositorio_contenidos.buscar_por_identificador(identificador)
+  def self.crear_para(datos_contenido, fecha_carga, repositorio_contenidos)
+    if repositorio_contenidos.buscar_por_identificador(datos_contenido.identificador)
       raise PeliculaYaRegistradaError
     end
 
-    new(identificador, titulo, genero, anio, fecha_carga)
+    new(datos_contenido.identificador, datos_contenido.titulo, datos_contenido.genero,
+        datos_contenido.anio, fecha_carga)
   end
-  # rubocop:enable Metrics/ParameterLists
 
   def initialize(identificador, titulo, genero, anio, fecha_carga)
     super(identificador, titulo, genero, anio)

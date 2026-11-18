@@ -1,4 +1,5 @@
 require_relative '../../../dominio/contenido/pelicula'
+require_relative '../../../dominio/contenido/datos_contenido'
 require_relative '../../../dominio/errores/errores_contenido'
 require_relative '../../doubles/repositorio_contenidos_mock'
 require_relative '../../../dominio/reportes/reporte_likes_dislikes'
@@ -36,30 +37,32 @@ describe 'Pelicula' do
     repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
                                              Date.new(2020, 1, 1)))
     expect do
-      Pelicula.crear_para('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1),
-                          repositorio_contenidos)
+      Pelicula.crear_para(DatosContenido.new('PELI001', 'Inception', 'Ciencia ficción', 2010),
+                          Date.new(2020, 1, 1), repositorio_contenidos)
     end.to raise_error(PeliculaYaRegistradaError)
   end
 
   it 'deberia levantar un error al intentar crearse si el identificador es inválido' do
     repositorio_contenidos = RepositorioContenidosMock.new
     expect do
-      Pelicula.crear_para('PELI-001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1),
-                          repositorio_contenidos)
+      Pelicula.crear_para(DatosContenido.new('PELI-001', 'Inception', 'Ciencia ficción', 2010),
+                          Date.new(2020, 1, 1), repositorio_contenidos)
     end.to raise_error(IdentificadorInvalidoError)
   end
 
   it 'deberia levantar un error al intentar crearse sin campos obligatorios' do
     expect do
-      Pelicula.crear_para('PELI002', '', 'Ciencia ficción', 2010, Date.new(2020, 1, 1),
-                          RepositorioContenidosMock.new)
+      Pelicula.crear_para(DatosContenido.new('PELI002', '', 'Ciencia ficción', 2010),
+                          Date.new(2020, 1, 1), RepositorioContenidosMock.new)
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
 
   it 'deberia levantar un error al intentar crearse con año que no es un número' do
     expect do
-      Pelicula.crear_para('PELI003', 'Inception', 'Ciencia ficción', 'dos mil diez',
-                          Date.new(2020, 1, 1), RepositorioContenidosMock.new)
+      Pelicula.crear_para(
+        DatosContenido.new('PELI003', 'Inception', 'Ciencia ficción', 'dos mil diez'),
+        Date.new(2020, 1, 1), RepositorioContenidosMock.new
+      )
     end.to raise_error(AnioInvalidoError)
   end
 

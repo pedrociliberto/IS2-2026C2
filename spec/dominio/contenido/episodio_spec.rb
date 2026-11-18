@@ -1,4 +1,5 @@
 require_relative '../../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../../dominio/contenido/contenido_episodico/datos_episodio'
 require_relative '../../../dominio/contenido/contenido_episodico/serie'
 require_relative '../../../dominio/contenido/contenido_episodico/miniserie'
 require_relative '../../../dominio/contenido/pelicula'
@@ -25,7 +26,8 @@ describe 'Episodio' do
                                              Date.new(2020, 1, 1)))
 
     expect do
-      Episodio.crear_para('PELI001', 1, 'Pilot', 1, Date.new(2020, 1, 1), repositorio_contenidos)
+      Episodio.crear_para(DatosEpisodio.new('PELI001', 1, 'Pilot', 1), Date.new(2020, 1, 1),
+                          repositorio_contenidos)
     end.to raise_error(EpisodioYaRegistradoError)
   end
 
@@ -33,7 +35,8 @@ describe 'Episodio' do
     repositorio_contenidos = RepositorioContenidosMock.new
 
     expect do
-      Episodio.crear_para('EP#001', 1, 'Pilot', 1, Date.new(2020, 1, 1), repositorio_contenidos)
+      Episodio.crear_para(DatosEpisodio.new('EP#001', 1, 'Pilot', 1), Date.new(2020, 1, 1),
+                          repositorio_contenidos)
     end.to raise_error(IdentificadorInvalidoError)
   end
 
@@ -41,7 +44,8 @@ describe 'Episodio' do
     repositorio_contenidos = RepositorioContenidosMock.new
 
     expect do
-      Episodio.crear_para('EP002', 2, '', 1, Date.new(2020, 1, 1), repositorio_contenidos)
+      Episodio.crear_para(DatosEpisodio.new('EP002', 2, '', 1), Date.new(2020, 1, 1),
+                          repositorio_contenidos)
     end.to raise_error(DatosObligatoriosFaltantesError)
   end
 

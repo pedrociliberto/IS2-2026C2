@@ -113,28 +113,24 @@ class SistemaFiuFlix
   end
 
   def cargar_episodio_de_serie(datos_serie, datos_episodio)
-    serie = Serie.obtener_para(datos_serie.identificador, datos_serie.titulo,
-                               datos_serie.genero, datos_serie.anio, @repositorio_contenidos)
+    serie = Serie.obtener_para(datos_serie, @repositorio_contenidos)
     serie.completar_con_catalogo(datos_serie.id_externo, @conector_catalogo)
-    episodio = Episodio.crear_para(datos_episodio.identificador, datos_episodio.numero,
-                                   datos_episodio.nombre, datos_episodio.temporada, fecha_actual,
-                                   @repositorio_contenidos)
+    episodio = Episodio.crear_para(datos_episodio, fecha_actual, @repositorio_contenidos)
     cargar_episodio(serie, episodio)
   end
 
   def cargar_episodio_de_miniserie(datos_miniserie, datos_episodio)
-    miniserie = Miniserie.obtener_para(datos_miniserie.identificador, datos_miniserie.titulo,
-                                       datos_miniserie.genero, datos_miniserie.anio,
-                                       @repositorio_contenidos)
-    episodio = Episodio.crear_para(datos_episodio.identificador, datos_episodio.numero,
-                                   datos_episodio.nombre, nil, fecha_actual,
-                                   @repositorio_contenidos)
+    miniserie = Miniserie.obtener_para(datos_miniserie, @repositorio_contenidos)
+    episodio = Episodio.crear_para(DatosEpisodio.new(datos_episodio.identificador,
+                                                     datos_episodio.numero,
+                                                     datos_episodio.nombre, nil),
+                                   fecha_actual, @repositorio_contenidos)
     cargar_episodio(miniserie, episodio)
   end
 
   def cargar_pelicula(identificador, titulo, genero, anio, id_externo = nil)
-    pelicula = Pelicula.crear_para(identificador, titulo, genero, anio, fecha_actual,
-                                   @repositorio_contenidos)
+    datos = DatosContenido.new(identificador, titulo, genero, anio, id_externo)
+    pelicula = Pelicula.crear_para(datos, fecha_actual, @repositorio_contenidos)
     pelicula.completar_con_catalogo(id_externo, @conector_catalogo)
     guardar_contenido(pelicula)
   end
