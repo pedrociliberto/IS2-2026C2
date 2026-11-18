@@ -30,6 +30,10 @@ class ContenidoEpisodico < Contenido
     false
   end
 
+  def tiene_episodios?
+    true
+  end
+
   private
 
   def tiene_episodio?(identificador)

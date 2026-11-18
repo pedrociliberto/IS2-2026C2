@@ -4,12 +4,6 @@ class RepositorioEpisodios < AbstractRepository
   self.table_name = :episodios
   self.model_class = 'Episodio'
 
-  def guardar(episodio, contenido)
-    fila = changeset(episodio).merge(contenido_id: contenido.id, created_on: Date.today)
-    episodio.id = dataset.insert(fila)
-    episodio
-  end
-
   def episodios_de(contenido)
     load_collection(dataset.where(contenido_id: contenido.id).order(:temporada, :numero).all)
   end
@@ -32,6 +26,7 @@ class RepositorioEpisodios < AbstractRepository
                             fila[:fecha_carga])
     episodio.id = fila[:id]
     episodio.titulo_completo = fila[:titulo_completo]
+    episodio.contenido_id = fila[:contenido_id]
     episodio
   end
 
@@ -42,7 +37,8 @@ class RepositorioEpisodios < AbstractRepository
       nombre: episodio.nombre,
       temporada: episodio.temporada,
       titulo_completo: episodio.titulo_completo,
-      fecha_carga: episodio.fecha_carga
+      fecha_carga: episodio.fecha_carga,
+      contenido_id: episodio.contenido_id
     }
   end
 end

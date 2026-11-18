@@ -91,8 +91,7 @@ end
 configure do
   set :repositorio_chats, RepositorioChats.new
   set :repositorio_usuarios, RepositorioUsuarios.new(settings.repositorio_chats)
-  set :repositorio_episodios, RepositorioEpisodios.new
-  set :repositorio_contenidos, RepositorioContenidos.new(settings.repositorio_episodios)
+  set :repositorio_contenidos, RepositorioContenidos.new
   set :conector_catalogo, ConectorCatalogo.new(ENV['OMDB_API_KEY'])
   set :repositorio_visualizaciones, RepositorioVisualizaciones.new(settings.repositorio_usuarios,
                                                                    settings.repositorio_contenidos)

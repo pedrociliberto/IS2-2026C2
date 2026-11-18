@@ -1,17 +1,18 @@
 require_relative './abstract_repository'
+require_relative './repositorio_episodios'
 
 class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
-  self.model_class = 'Pelicula'
+  self.model_class = 'Contenido'
 
-  def initialize(repositorio_episodios)
-    super()
-    @repositorio_episodios = repositorio_episodios
+  def initialize
+    super
+    @repositorio_episodios = RepositorioEpisodios.new
   end
 
   def save(contenido)
     super
-    guardar_episodios(contenido) if contenido.is_a?(ContenidoEpisodico)
+    guardar_episodios(contenido)
     contenido
   end
 
@@ -45,7 +46,7 @@ class RepositorioContenidos < AbstractRepository
     contenido.id = fila[:id]
     contenido.id_externo = fila[:id_externo]
     contenido.resumen = fila[:resumen]
-    cargar_episodios(contenido) if contenido.is_a?(ContenidoEpisodico)
+    cargar_episodios(contenido) if contenido.tiene_episodios?
     contenido
   end
 
@@ -60,9 +61,12 @@ class RepositorioContenidos < AbstractRepository
     { Pelicula::TIPO => Pelicula, Serie::TIPO => Serie, Miniserie::TIPO => Miniserie }.fetch(tipo)
   end
 
-  def guardar_episodios(serie)
-    episodios_nuevos = serie.episodios.select { |episodio| episodio.id.nil? }
-    episodios_nuevos.each { |episodio| @repositorio_episodios.guardar(episodio, serie) }
+  def guardar_episodios(contenido)
+    episodios_nuevos = contenido.episodios.select { |episodio| episodio.id.nil? }
+    episodios_nuevos.each do |episodio|
+      episodio.contenido_id = contenido.id
+      @repositorio_episodios.save(episodio)
+    end
   end
 
   def cargar_episodios(serie)

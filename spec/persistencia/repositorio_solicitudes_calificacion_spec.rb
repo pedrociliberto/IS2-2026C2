@@ -8,13 +8,12 @@ require_relative '../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../../dominio/solicitud_calificacion'
 require_relative '../../persistencia/repositorio_chats'
 require_relative '../../persistencia/repositorio_usuarios'
-require_relative '../../persistencia/repositorio_episodios'
 require_relative '../../persistencia/repositorio_contenidos'
 require_relative '../../persistencia/repositorio_solicitudes_calificacion'
 
 describe 'RepositorioSolicitudesCalificacion', :integration do
   let(:repositorio_usuarios) { RepositorioUsuarios.new(RepositorioChats.new) }
-  let(:repositorio_contenidos) { RepositorioContenidos.new(RepositorioEpisodios.new) }
+  let(:repositorio_contenidos) { RepositorioContenidos.new }
   let(:repositorio) do
     RepositorioSolicitudesCalificacion.new(repositorio_usuarios, repositorio_contenidos)
   end

@@ -32,6 +32,14 @@ class Contenido
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end
 
+  def episodios
+    []
+  end
+
+  def tiene_episodios?
+    false
+  end
+
   def reportar_likes_dislikes(repositorio_calificaciones)
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end

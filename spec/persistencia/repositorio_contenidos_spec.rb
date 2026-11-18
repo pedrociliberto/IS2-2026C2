@@ -4,11 +4,9 @@ require_relative '../../dominio/contenido/contenido_episodico/serie'
 require_relative '../../dominio/contenido/contenido_episodico/miniserie'
 require_relative '../../dominio/contenido/contenido_episodico/episodio'
 require_relative '../../persistencia/repositorio_contenidos'
-require_relative '../../persistencia/repositorio_episodios'
 
 describe 'RepositorioContenidos', :integration do
-  let(:repositorio_episodios) { RepositorioEpisodios.new }
-  let(:repositorio) { RepositorioContenidos.new(repositorio_episodios) }
+  let(:repositorio) { RepositorioContenidos.new }
 
   it 'deberia guardar una película y recuperarla por su identificador' do
     repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
@@ -55,9 +53,9 @@ describe 'RepositorioContenidos', :integration do
   end
 
   it 'deberia recuperar una serie con sus episodios' do
-    serie = repositorio.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
-    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)),
-                                  serie)
+    serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
+    serie.agregar_episodio(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)))
+    repositorio.save(serie)
 
     serie_recuperada = repositorio.buscar_por_identificador('SER001')
 

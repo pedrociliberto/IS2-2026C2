@@ -1,8 +1,8 @@
 require_relative '../../errores/errores_contenido'
 
 class Episodio
-  attr_reader :identificador, :numero, :nombre, :temporada, :fecha_carga
-  attr_accessor :id, :titulo_completo
+  attr_reader :identificador, :numero, :nombre, :temporada, :fecha_carga, :created_on, :updated_on
+  attr_accessor :id, :titulo_completo, :contenido_id
 
   IDENTIFICADOR_VALIDO_REGEX = /\A[A-Za-z0-9]+\z/
 

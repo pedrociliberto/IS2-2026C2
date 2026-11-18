@@ -6,12 +6,13 @@ require_relative '../../persistencia/repositorio_episodios'
 
 describe 'RepositorioEpisodios', :integration do
   let(:repositorio_episodios) { RepositorioEpisodios.new }
-  let(:repositorio_contenidos) { RepositorioContenidos.new(repositorio_episodios) }
+  let(:repositorio_contenidos) { RepositorioContenidos.new }
 
   it 'deberia guardar los episodios de un contenido y recuperarlos' do
     serie = repositorio_contenidos.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
-    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)),
-                                  serie)
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1))
+    episodio.contenido_id = serie.id
+    repositorio_episodios.save(episodio)
 
     episodios = repositorio_episodios.episodios_de(serie)
 
@@ -19,16 +20,19 @@ describe 'RepositorioEpisodios', :integration do
     expect(episodios.first).to be_a(Episodio)
     expect(episodios.first).to have_attributes(identificador: 'EP003', numero: 3,
                                                nombre: 'Red Tide', temporada: 1,
-                                               fecha_carga: Date.new(2020, 1, 1))
+                                               fecha_carga: Date.new(2020, 1, 1),
+                                               contenido_id: serie.id)
   end
 
   it 'deberia recuperar solo los episodios de ese contenido' do
     mentalista = repositorio_contenidos.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
     dark = repositorio_contenidos.save(Serie.new('SER002', 'Dark', 'Ciencia ficción', 2017))
-    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)),
-                                  mentalista)
-    repositorio_episodios.guardar(Episodio.new('DK001', 1, 'Secretos', 1, Date.new(2020, 1, 1)),
-                                  dark)
+    ep_mentalista = Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1))
+    ep_mentalista.contenido_id = mentalista.id
+    repositorio_episodios.save(ep_mentalista)
+    ep_dark = Episodio.new('DK001', 1, 'Secretos', 1, Date.new(2020, 1, 1))
+    ep_dark.contenido_id = dark.id
+    repositorio_episodios.save(ep_dark)
 
     episodios = repositorio_episodios.episodios_de(mentalista)
 
@@ -37,8 +41,9 @@ describe 'RepositorioEpisodios', :integration do
 
   it 'deberia indicar si existe un episodio con un identificador' do
     serie = repositorio_contenidos.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
-    repositorio_episodios.guardar(Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1)),
-                                  serie)
+    episodio = Episodio.new('EP003', 3, 'Red Tide', 1, Date.new(2020, 1, 1))
+    episodio.contenido_id = serie.id
+    repositorio_episodios.save(episodio)
 
     expect(repositorio_episodios.existe?('EP003')).to be(true)
     expect(repositorio_episodios.existe?('EP999')).to be(false)
