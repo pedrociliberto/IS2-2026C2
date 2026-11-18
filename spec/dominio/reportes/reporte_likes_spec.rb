@@ -39,6 +39,18 @@ describe 'ReporteLikes' do
     expect(reporte.likes).to eq(2)
   end
 
+  it 'deberia contar como dislike las calificaciones de 1 o 2 de una película' do
+    otro_usuario = Usuario.new('ana@mail.com', Chat.new(456), 'Ana', 'Gomez')
+    tercer_usuario = Usuario.new('pedro@mail.com', Chat.new(789), 'Pedro', 'Diaz')
+    calificaciones = [Calificacion.new(usuario, pelicula, 1),
+                      Calificacion.new(otro_usuario, pelicula, 2),
+                      Calificacion.new(tercer_usuario, pelicula, 3)]
+
+    reporte = ReporteLikes.crear_para_pelicula(pelicula, calificaciones)
+
+    expect(reporte.dislikes).to eq(2)
+  end
+
   it 'deberia reportar 0 likes si en una serie nadie vió todos los episodios de una temporada' do
     serie = Serie.new('SER001', 'El Mentalista', 'Policial', 2008)
     episodio1 = Episodio.new('EP001', 1, 'Pilot', 1, Date.new(2020, 1, 1))

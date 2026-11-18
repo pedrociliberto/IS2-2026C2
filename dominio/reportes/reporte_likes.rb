@@ -1,12 +1,14 @@
 class ReporteLikes
-  attr_reader :contenido, :likes
+  attr_reader :contenido, :likes, :dislikes
 
   UMBRAL_MINIMO = 4
+  UMBRAL_MAXIMO_DISLIKE = 2
   PORCENTAJE_MINIMO_CALIFICADO_MINISERIE = Rational(60, 100)
 
   def self.crear_para_pelicula(pelicula, calificaciones)
     likes = calificaciones.count { |calificacion| calificacion.puntaje >= UMBRAL_MINIMO }
-    new(pelicula, likes)
+    dislikes = calificaciones.count { |calificacion| calificacion.puntaje <= UMBRAL_MAXIMO_DISLIKE }
+    new(pelicula, likes, dislikes)
   end
 
   def self.crear_para_serie(serie, calificaciones)
@@ -24,9 +26,10 @@ class ReporteLikes
     new(miniserie, likes)
   end
 
-  def initialize(contenido, likes)
+  def initialize(contenido, likes, dislikes = 0)
     @contenido = contenido
     @likes = likes
+    @dislikes = dislikes
   end
 
   def tipo_contenido
