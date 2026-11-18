@@ -1,8 +1,8 @@
 require 'faraday'
 require 'json'
 require 'semantic_logger'
-require_relative 'datos_registro'
-require_relative 'errores/errores_ia'
+require_relative '../dominio/datos_registro'
+require_relative '../dominio/errores/errores_ia'
 
 class ProveedorIA
   include SemanticLogger::Loggable

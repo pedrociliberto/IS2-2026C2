@@ -1,9 +1,9 @@
 require 'spec_helper'
 require 'web_mock'
-require_relative '../dominio/conector_api'
-require_relative '../dominio/usuario'
-require_relative '../dominio/datos_registro'
-require_relative '../dominio/errores/errores_api'
+require_relative '../../conectores/conector_api'
+require_relative '../../dominio/usuario'
+require_relative '../../dominio/datos_registro'
+require_relative '../../dominio/errores/errores_api'
 
 describe 'ConectorApi' do
   let(:url_base) { 'http://fake_url.com' }

@@ -1,6 +1,9 @@
 require 'faraday'
 require 'semantic_logger'
-require_relative 'novedad'
+require_relative '../dominio/novedad'
+require_relative '../dominio/usuario'
+require_relative '../dominio/datos_registro'
+require_relative '../dominio/errores/errores_api'
 
 URL_BASE_API = ENV['URL_BASE_API'].freeze
 API_KEY_API  = ENV['API_KEY_API'].freeze

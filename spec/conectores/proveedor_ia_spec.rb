@@ -1,5 +1,5 @@
 require 'spec_helper'
-require "#{File.dirname(__FILE__)}/../dominio/proveedor_ia"
+require "#{File.dirname(__FILE__)}/../../conectores/proveedor_ia"
 
 def stub_request_obtener_datos_registro_exito(base_url, modelo, api_key)
   respuesta_ia = {
