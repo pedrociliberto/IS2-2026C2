@@ -938,7 +938,7 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias.size).to be <= 3
   end
 
-  xit 'no se sugiere para salir de zona de confort el contenido que no es película' do
+  it 'no se sugiere para salir de zona de confort el contenido que no es película' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)

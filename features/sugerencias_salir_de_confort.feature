@@ -38,7 +38,7 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Entonces se le sugiere "PELI002"
 
   Regla: Si un género nunca visto no tiene películas se pasa al siguiente
-    @wip
+
     Escenario: ZC4 - Se saltea un género nunca visto que no tiene películas
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la serie "Planeta Tierra" de género "Documental" con identificador "SERIE001"

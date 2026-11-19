@@ -12,7 +12,8 @@ class SugerenciaSalirDeConfort
 
   def sugerir
     generos_vistos = obtener_generos_vistos
-    candidatas = @contenidos.reject { |contenido| generos_vistos.include?(contenido.genero) }
+    peliculas = obtener_peliculas
+    candidatas = peliculas.reject { |pelicula| generos_vistos.include?(pelicula.genero) }
     candidatas.sample(LIMITE_SUGERENCIAS)
   end
 
@@ -20,5 +21,9 @@ class SugerenciaSalirDeConfort
 
   def obtener_generos_vistos
     @contenidos_vistos.map(&:genero).uniq
+  end
+
+  def obtener_peliculas
+    @contenidos.select { |contenido| contenido.tipo == Pelicula::TIPO }
   end
 end

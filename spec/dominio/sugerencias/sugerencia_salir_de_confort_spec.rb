@@ -10,6 +10,7 @@ describe 'SugerenciaSalirDeConfort' do
   let(:peli_accion) { Pelicula.new('PELI006', 'Die Hard', 'Acción', 1988, Date.new(2020, 1, 1)) }
   let(:catalogo) { [peli_drama1, peli_drama2, peli_drama3, peli_comedia] }
   let(:catalogo_extendido) { catalogo + [peli_terror, peli_accion, peli_comedia2] }
+  let(:miniserie_comedia) { Miniserie.new('MINISERIE001', 'Chernobyl', 'Comedia', 2019) }
 
   it 'deberia inciarse con el contenido disponible y el visto' do
     sugerencia = SugerenciaSalirDeConfort.new(catalogo, [peli_drama1, peli_comedia])
@@ -33,5 +34,13 @@ describe 'SugerenciaSalirDeConfort' do
     sugerencias = sugerencia.sugerir
 
     expect(sugerencias.size).to be <= 3
+  end
+
+  it 'debería sugerir únicamente películas' do
+    sugerencia = SugerenciaSalirDeConfort.new(catalogo + [miniserie_comedia],
+                                              [peli_drama1, peli_drama2])
+    sugerencias = sugerencia.sugerir
+
+    expect(sugerencias).to all(be_a(Pelicula))
   end
 end
