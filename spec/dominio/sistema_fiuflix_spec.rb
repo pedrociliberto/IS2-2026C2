@@ -937,4 +937,18 @@ describe 'SistemaFiuFlix' do
 
     expect(sugerencias.size).to be <= 3
   end
+
+  xit 'no se sugiere para salir de zona de confort el contenido que no es película' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
+    sistema.cargar_pelicula('PELI004', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI004')
+
+    sugerencias = sistema.obtener_sugerencias_salir_de_confort('juan@mail.com')
+
+    expect(sugerencias.map(&:titulo)).to include('Forrest Gump', 'Titanic')
+    expect(sugerencias.map(&:titulo)).not_to include('El Mentalista')
+  end
 end

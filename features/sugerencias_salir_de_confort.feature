@@ -29,7 +29,7 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Y que "juan@mail.com" vio el contenido "PELI001"
       Cuando "juan@mail.com" quiere salir de su zona de confort
       Entonces se le sugieren 3 películas de género "Comedia"
-    @wip
+    
     Escenario: ZC3 - Si hay menos de 3 películas del género se sugieren las que hay
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI002"
