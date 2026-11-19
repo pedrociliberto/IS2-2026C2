@@ -1,4 +1,8 @@
 class SugerenciaSalirDeConfort
+  def self.sugerir(contenidos, contenidos_vistos)
+    new(contenidos, contenidos_vistos).sugerir
+  end
+
   def initialize(contenidos, contenidos_vistos)
     @contenidos = contenidos
     @contenidos_vistos = contenidos_vistos

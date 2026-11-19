@@ -911,7 +911,7 @@ describe 'SistemaFiuFlix' do
     expect(novedad).to have_attributes(titulo: "The Queen's Gambit", nombre_episodio: 'Exchanges')
   end
 
-  xit 'deberia obtener sugerencia para salir de zona de confort con peliculas de un género que
+  it 'deberia obtener sugerencia para salir de zona de confort con peliculas de un género que
   nunca vio' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)

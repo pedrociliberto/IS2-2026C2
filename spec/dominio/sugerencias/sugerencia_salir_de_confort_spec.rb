@@ -16,8 +16,13 @@ describe 'SugerenciaSalirDeConfort' do
     expect(sugerencia.instance_variable_get(:@contenidos_vistos)).to eq([peli_drama1, peli_comedia])
   end
 
-  it 'debería sugerir películas del género que nunca vio' do
+  it 'deberia sugerir películas del género que nunca vio' do
     sugerencia = SugerenciaSalirDeConfort.new(catalogo, [peli_drama1, peli_drama2])
     expect(sugerencia.sugerir).to include(peli_comedia)
+  end
+
+  it 'deberia permitir sugerir llamando directamente al método de clase' do
+    sugerencias = SugerenciaSalirDeConfort.sugerir(catalogo, [peli_drama1, peli_drama2])
+    expect(sugerencias).to include(peli_comedia)
   end
 end

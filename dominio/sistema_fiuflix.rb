@@ -163,7 +163,7 @@ class SistemaFiuFlix
     usuario = recuperar_usuario(email)
     contenidos = @repositorio_contenidos.all
     vistos = contenidos_vistos_por(usuario, contenidos)
-    SugerenciasSalirDeConfort.sugerir(contenidos, vistos)
+    SugerenciaSalirDeConfort.sugerir(contenidos, vistos)
   end
 
   private
