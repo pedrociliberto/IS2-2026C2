@@ -11,19 +11,32 @@ class SugerenciaSalirDeConfort
   end
 
   def sugerir
-    generos_vistos = obtener_generos_vistos
-    peliculas = obtener_peliculas
-    candidatas = peliculas.reject { |pelicula| generos_vistos.include?(pelicula.genero) }
+    peliculas = obtener_peliculas_no_vistas
+    _, candidatas = peliculas.group_by(&:genero)
+                             .min_by { |genero, _| vistas_por_genero.fetch(genero, 0) }
     candidatas.sample(LIMITE_SUGERENCIAS)
   end
 
   private
 
-  def obtener_generos_vistos
-    @contenidos_vistos.map(&:genero).uniq
+  def vistas_por_genero
+    obtener_peliculas_vistas.group_by(&:genero).transform_values(&:size)
   end
 
-  def obtener_peliculas
-    @contenidos.select { |contenido| contenido.tipo == Pelicula::TIPO }
+  def obtener_peliculas(contenido)
+    contenido.select { |c| c.tipo == Pelicula::TIPO }
+  end
+
+  def obtener_peliculas_catalogo
+    obtener_peliculas(@contenidos)
+  end
+
+  def obtener_peliculas_vistas
+    obtener_peliculas(@contenidos_vistos)
+  end
+
+  def obtener_peliculas_no_vistas
+    ids_vistos = obtener_peliculas_vistas.to_set(&:identificador)
+    obtener_peliculas_catalogo.reject { |pelicula| ids_vistos.include?(pelicula.identificador) }
   end
 end

@@ -952,7 +952,7 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias.map(&:titulo)).not_to include('El Mentalista')
   end
 
-  xit 'deberia sugerir el contenido que menos vio, si vio todos los géneros' do
+  it 'deberia sugerir el contenido que menos vio, si vio todos los géneros' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Titanic', 'Drama', 1997)

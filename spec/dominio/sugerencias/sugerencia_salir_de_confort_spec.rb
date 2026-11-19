@@ -43,4 +43,12 @@ describe 'SugerenciaSalirDeConfort' do
 
     expect(sugerencias).to all(be_a(Pelicula))
   end
+
+  it 'deberia sugerir el genero menos visto si vio todos' do
+    sugerencia = SugerenciaSalirDeConfort.new(catalogo + [peli_comedia2],
+                                              [peli_drama1, peli_drama2, peli_drama3, peli_comedia])
+    sugerencias = sugerencia.sugerir
+
+    expect(sugerencias).to include(peli_comedia2)
+  end
 end

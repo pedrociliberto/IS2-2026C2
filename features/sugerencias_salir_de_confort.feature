@@ -48,7 +48,7 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Entonces se le sugiere "PELI002"
 
   Regla: Si ningún género nunca visto tiene películas se sugiere el género que menos vio
-    @wip
+
     Escenario: ZC5 - Se sugiere el género que el usuario menos vio
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Titanic" de género "Drama" con identificador "PELI002"
