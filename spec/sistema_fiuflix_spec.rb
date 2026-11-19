@@ -266,7 +266,7 @@ describe 'SistemaFiuFlix' do
     expect(conector_api.reenvios_de_solicitud).to eq([1])
   end
 
-  xit 'deberia responder mensaje con sugerencias para "Salir de mi zona de confort" cuando un usuario disponible lo consulta' do # rubocop:disable RSpec/PendingWithoutReason
+  it 'deberia responder mensaje con sugerencias para "Salir de mi zona de confort" cuando un usuario disponible lo consulta' do
     procesar_registro
     mensaje = 'Quiero salir de mi zona de confort'
     respuesta_esperada = <<~TEXT

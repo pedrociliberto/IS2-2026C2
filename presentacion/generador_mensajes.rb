@@ -66,13 +66,19 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
   end
 
   def self.generar_mensaje_sugerencia_solo_quiero_distender(sugerencias)
-    listado = sugerencias.each_with_index.map { |titulo, i| "#{i + 1}. #{titulo}" }.join("\n")
-    new(<<~TEXT)
-      ¡Genial 😁! El contenido sugerido para distender hoy es...
-      #{listado}
+    generar_mensaje_con_listado(
+      '¡Genial 😁! El contenido sugerido para distender hoy es...',
+      sugerencias,
+      cierre: '¡Que lo disfrutes ⚡!'
+    )
+  end
 
-      ¡Que lo disfrutes ⚡!
-    TEXT
+  def self.generar_mensaje_sugerencia_salir_de_confort(sugerencias)
+    generar_mensaje_con_listado(
+      '¡Excelente 😎! El contenido sugerido para salir de tu zona de confort hoy es...',
+      sugerencias,
+      cierre: '¡Que lo disfrutes ✨!'
+    )
   end
 
   def self.generar_mensaje_sin_sugerencias
@@ -80,14 +86,20 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
   end
 
   def self.generar_mensaje_novedades(nombre_tipo, novedades)
-    listado = novedades.each_with_index.map { |novedad, i| "#{i + 1}. #{novedad}" }.join("\n")
-    new(<<~TEXT)
-      ¡Excelente decisión! 🙂 Las novedades de #{nombre_tipo} son:
-      #{listado}
-    TEXT
+    generar_mensaje_con_listado(
+      "¡Excelente decisión! 🙂 Las novedades de #{nombre_tipo} son:",
+      novedades
+    )
   end
 
   def self.generar_mensaje_sin_novedades
     new('Actualmente no tenemos novedades de este tipo de contenido. 😔')
+  end
+
+  def self.generar_mensaje_con_listado(encabezado, items, cierre: nil)
+    listado = items.each_with_index.map { |item, i| "#{i + 1}. #{item}" }.join("\n")
+    partes = [encabezado, listado]
+    partes << "\n#{cierre}" if cierre
+    new("#{partes.join("\n")}\n")
   end
 end

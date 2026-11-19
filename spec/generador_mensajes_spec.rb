@@ -101,4 +101,15 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_sin_novedades.generar)
       .to eq('Actualmente no tenemos novedades de este tipo de contenido. 😔')
   end
+
+  it 'deberia generar mensaje de sugerencia para sugerencia "Salir de mi zona de confort"' do
+    expect(GeneradorMensajes.generar_mensaje_sugerencia_salir_de_confort(['La Naranja Mecánica', 'El Club de la Pelea', 'Memento']).generar).to eq(<<~TEXT)
+      ¡Excelente 😎! El contenido sugerido para salir de tu zona de confort hoy es...
+      1. La Naranja Mecánica
+      2. El Club de la Pelea
+      3. Memento
+
+      ¡Que lo disfrutes ✨!
+    TEXT
+  end
 end

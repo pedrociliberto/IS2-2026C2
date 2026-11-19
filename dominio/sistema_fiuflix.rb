@@ -17,8 +17,6 @@ class SistemaFiuFlix
     registrando: :procesar_mensaje_de_registro,
     disponible: :procesar_mensaje_segun_intencion,
     calificando: :procesar_mensaje_calificando
-    # TODO: Agregar más estados y sus correspondientes métodos de procesamiento
-    # - si el estado es "disponible", se debería procesar la intención con lenguaje natural.
   }.freeze
 
   SEPARADOR_CALLBACK_DATA = ':'.freeze
@@ -114,6 +112,8 @@ class SistemaFiuFlix
   end
 
   def procesar_mensaje_sugerencia_solo_quiero_distender(usuario)
+    # Nota: No hubo que modelar contenidos a nivel bot dado que solo se maneja su título,
+    # de forma que modelarlos como un string es suficiente para un bot "tonto" como este.
     sugerencias = @conector_api.obtener_sugerencia_solo_quiero_distender_para(usuario)
     return GeneradorMensajes.generar_mensaje_sin_sugerencias if sugerencias.empty?
 

@@ -415,7 +415,7 @@ describe 'BotClient' do
     app.run_once
   end
 
-  xit 'deberia responder con contenio sugerido por sugerencia salir de zona de confort' do # rubocop:disable RSpec/PendingWithoutReason
+  it 'deberia responder con contenio sugerido por sugerencia salir de zona de confort' do
     token = 'fake_token'
     primer_usuario_puede_registrarse(token)
 
