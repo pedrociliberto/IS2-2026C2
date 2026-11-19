@@ -10,3 +10,12 @@ end
 Entonces('la respuesta es de tipo json') do
   expect(last_response.headers['Content-Type']).to eq 'application/json'
 end
+
+Cuando('pido get health') do
+  get '/health'
+end
+
+Entonces('obtengo un estado saludable') do
+  expect(last_response.status).to be == 200
+  expect(JSON.parse(last_response.body)['status']).to eq 'ok'
+end

@@ -24,7 +24,7 @@ MSJ_DE_ERROR_INTERNO = 'Error interno del servidor'.freeze
 FORMATO_FECHA = '%d/%m/%Y'.freeze
 
 HEADER_API_KEY = 'HTTP_X_API_KEY'.freeze
-RUTAS_PUBLICAS = ['/swagger', '/openapi.json', '/version'].freeze
+RUTAS_PUBLICAS = ['/swagger', '/openapi.json', '/version', '/health'].freeze
 API_KEY_VALIDA = ENV['API_KEY'].freeze
 
 STATUS_CREATED = 201
@@ -145,8 +145,12 @@ def servir_swagger
 end
 
 get '/version' do
-  logger.debug("version requested #{Thread.current[:cid]}")
   json({ version: Version.current, equipo: 'nogoya' })
+end
+
+get '/health' do
+  DB.fetch('SELECT 1').first
+  json({ status: 'ok' })
 end
 
 get '/openapi.json' do

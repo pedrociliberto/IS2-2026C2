@@ -89,6 +89,31 @@
                 }
             }
         },
+        "/health": {
+            "get": {
+                "summary": "Verificar estado del servicio y la base de datos",
+                "tags": ["sistema"],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Servicio y base de datos operativos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": { "type": "string", "example": "ok" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error al conectar con la base de datos"
+                    }
+                }
+            }
+        },
         "/reset": {
             "post": {
                 "summary": "Resetear base de datos (solo local/test)",
