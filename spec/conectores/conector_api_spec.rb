@@ -178,7 +178,7 @@ describe 'ConectorApi' do
     expect(sugerencias).to eq(sugerencias_esperadas)
   end
 
-  it 'deberia lanzar SugerenciasNoDisponiblesError cuando la api no puede obtener sugerencias' do
+  it 'deberia lanzar SugerenciasNoDisponiblesError cuando la api no puede obtener sugerencias de tipo distender' do
     stub_request(:get, "#{url_base}/sugerencias/distender")
       .with(query: { email: 'dal@test.com' })
       .to_return(status: 503,
@@ -255,5 +255,23 @@ describe 'ConectorApi' do
     sugerencias = conector_api.obtener_sugerencia_salir_de_confort_para(Usuario.new(123, :disponible))
 
     expect(sugerencias).to eq(sugerencias_esperadas)
+  end
+
+  it 'deberia lanzar SugerenciasNoDisponiblesError cuando la api no puede obtener sugerencias de tipo salir de mi zona de confort' do
+    stub_request(:get, "#{url_base}/sugerencias/salir-de-confort")
+      .with(query: { email: 'dal@test.com' })
+      .to_return(status: 503,
+                 body: { error: 'No se pudieron obtener sugerencias' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    usuario = Usuario.new(123, :disponible)
+    expect do
+      conector_api.obtener_sugerencia_salir_de_confort_para(usuario)
+    end.to raise_error(SugerenciasNoDisponiblesError)
   end
 end
