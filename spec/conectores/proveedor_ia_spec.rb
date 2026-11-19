@@ -138,4 +138,13 @@ describe 'ProveedorIA' do
 
     expect(intencion).to eq(:procesar_mensaje_novedades)
   end
+
+  it 'deberia interpretar intencion de sugerencia "Salir de mi zona de confort"' do
+    stub_request_gemini(base_url, modelo, api_key, { 'intencion' => 'procesar_mensaje_sugerencia_salir_de_confort' })
+
+    proveedor_ia = ProveedorIA.new(base_url)
+    intencion = proveedor_ia.interpretar_intencion('Quiero salir de mi zona de confort')
+
+    expect(intencion).to eq(:procesar_mensaje_sugerencia_salir_de_confort)
+  end
 end

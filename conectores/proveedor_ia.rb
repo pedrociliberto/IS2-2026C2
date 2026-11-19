@@ -13,10 +13,11 @@ class ProveedorIA
 
   PROCESAMIENTO_TIPOS_DE_SUGERENCIAS = :procesar_mensaje_tipos_de_sugerencias
   PROCESAMIENTO_SOLO_QUIERO_DISTENDER = :procesar_mensaje_sugerencia_solo_quiero_distender
+  PROCESAMIENTO_SALIR_DE_CONFORT = :procesar_mensaje_sugerencia_salir_de_confort
   PROCESAMIENTO_NOVEDADES = :procesar_mensaje_novedades
   PROCESAMIENTO_SALUDO = :procesar_mensaje_saludo
   PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS, PROCESAMIENTO_SOLO_QUIERO_DISTENDER,
-                              PROCESAMIENTO_NOVEDADES, PROCESAMIENTO_SALUDO].freeze
+                              PROCESAMIENTO_SALIR_DE_CONFORT, PROCESAMIENTO_NOVEDADES, PROCESAMIENTO_SALUDO].freeze
 
   def initialize(url_base = URL_BASE_IA)
     @cliente = Faraday.new(url: url_base) do |f|
@@ -86,12 +87,14 @@ class ProveedorIA
 
       - "#{PROCESAMIENTO_TIPOS_DE_SUGERENCIAS}": el usuario pregunta qué tipos de sugerencias, recomendaciones o modos de recomendación ofrece el sistema (por ejemplo: "¿Qué tipos de sugerencias hay?", "¿Qué recomendaciones ofrecen?").
       - "#{PROCESAMIENTO_SOLO_QUIERO_DISTENDER}": el usuario pide una recomendación o sugerencia de contenido porque quiere distenderse, relajarse, pasar el rato, o hace referencia al clima / día feo / lluvia / quedarse en casa para ver algo (por ejemplo: "Solo quiero distenderme", "Sugerime algo para relajarme", "Hoy el clima está re feo, no voy a salir de casa. Sugeríme en base a eso", "Está lloviendo, ¿qué puedo ver?").
+      - "#{PROCESAMIENTO_SALIR_DE_CONFORT}": el usuario pide una recomendación o sugerencia de contenido porque quiere salir de su zona de confort, descubrir algo nuevo, ver algo diferente o arriesgarse a ver algo que normalmente no elegiría (por ejemplo: "Quiero salir de mi zona de confort", "Sugerime algo que normalmente no vería", "Quiero ver algo diferente").
       - "#{PROCESAMIENTO_NOVEDADES}": el usuario quiere conocer las novedades, los últimos estrenos o el contenido agregado recientemente al catálogo (por ejemplo: "¿Qué novedades hay?", "¿Qué hay de nuevo?", "Quiero ver lo último que agregaron").
       - "#{PROCESAMIENTO_SALUDO}": cualquier otro mensaje (saludos, preguntas generales, agradecimientos, etc.).
 
       Reglas:
       - Si el usuario pregunta cuáles son las opciones disponibles sin pedir todavía una recomendación concreta, elige "#{PROCESAMIENTO_TIPOS_DE_SUGERENCIAS}".
       - Si el usuario ya está pidiendo que le recomiendes o sugieras contenido para distenderse o según el clima/día, elige "#{PROCESAMIENTO_SOLO_QUIERO_DISTENDER}".
+      - Si el usuario quiere salir de su zona de confort o descubrir algo nuevo, elige "#{PROCESAMIENTO_SALIR_DE_CONFORT}".
     INSTRUCCION
   end
 
