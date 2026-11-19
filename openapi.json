@@ -1238,6 +1238,41 @@
                 }
             }
         },
+        "/sugerencias/salir-de-confort": {
+            "get": {
+                "summary": "Obtener sugerencias para salir de la zona de confort",
+                "description": "Devuelve hasta 3 títulos de películas no vistas por el usuario de un género que nunca haya visto (solo cuentan películas vistas). Si no hay películas disponibles en géneros nunca vistos, sugiere del género menos visto con películas sin ver.",
+                "tags": ["sugerencias"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario registrado",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de títulos sugeridos",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseSugerencias" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/novedades/peliculas": {
             "get": {
                 "summary": "Obtener las novedades de películas",
