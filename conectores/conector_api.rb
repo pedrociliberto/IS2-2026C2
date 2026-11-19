@@ -20,7 +20,8 @@ class ConectorApi
     'Ni el nombre ni el apellido pueden contener números' => NombreApellidoConNumerosError,
     'El correo electrónico ya está registrado' => EmailYaRegistradoError,
     'No se pudieron obtener sugerencias' => SugerenciasNoDisponiblesError,
-    'No hay novedades del tipo pedido' => SinNovedadesError
+    'No hay novedades del tipo pedido' => SinNovedadesError,
+    'No existe una solicitud de calificación para ese usuario y contenido' => SolicitudCalificacionNoEncontradaError
   }.freeze
 
   MSJ_ERROR_CONEXION_API = 'La API no responde o está desconectada'.freeze

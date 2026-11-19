@@ -27,19 +27,18 @@ class Routes
   end
 
   on_response_pattern(/¡Elegí un puntaje del 1 al 5!/) do |bot, message|
-    enviado = false
-    respuesta = @sistema_fiuflix.procesar_calificacion(message.message.chat.id, message.data) do |mensaje|
-      bot.api.send_message(chat_id: message.message.chat.id, text: mensaje.generar.strip)
-      enviado = true
-    end
-    bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.generar.strip) unless enviado
-    bot.api.edit_message_reply_markup(chat_id: message.message.chat.id, message_id: message.message.message_id, reply_markup: nil)
+    desactivar_botones(bot, message)
+    respuesta = @sistema_fiuflix.procesar_calificacion(message.message.chat.id, message.data)
+    next if respuesta.nil?
+
+    bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.generar.strip)
+    @sistema_fiuflix.enviar_solicitud_de_calificacion_pendiente(message.message.chat.id)
   end
 
   on_response_pattern(/¿De qué contenido te gustaría recibir novedades\?/) do |bot, message|
+    desactivar_botones(bot, message)
     respuesta = @sistema_fiuflix.procesar_novedades(message.message.chat.id, message.data)
     bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.generar.strip)
-    bot.api.edit_message_reply_markup(chat_id: message.message.chat.id, message_id: message.message.message_id, reply_markup: nil)
   end
 
   default do |bot, message|
@@ -58,4 +57,12 @@ class Routes
     markup = Telegram::Bot::Types::InlineKeyboardMarkup.new(inline_keyboard: [botones])
     bot.api.send_message(chat_id: chat_id, text: respuesta.generar, reply_markup: markup)
   end
+
+  def self.desactivar_botones(bot, message)
+    bot.api.edit_message_reply_markup(chat_id: message.message.chat.id, message_id: message.message.message_id, reply_markup: nil)
+  rescue Telegram::Bot::Exceptions::ResponseError => e
+    raise unless e.message.include?('message is not modified')
+  end
+
+  private_class_method :enviar_respuesta, :desactivar_botones
 end

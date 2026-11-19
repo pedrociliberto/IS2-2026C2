@@ -44,12 +44,17 @@ class SistemaFiuFlix
     usuario = Usuario.new(chat_id, :calificando)
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
     _, id_contenido, puntaje = parsear_callback(callback_data)
-
-    mensaje_confirmacion = GeneradorMensajes.generar_mensaje_confirmacion_calificacion(puntaje)
-    yield(mensaje_confirmacion) if block_given?
     @conector_api.calificar_contenido(datos_usuario.email, id_contenido, puntaje.to_i)
 
-    mensaje_confirmacion
+    GeneradorMensajes.generar_mensaje_confirmacion_calificacion(puntaje)
+  rescue ApiDesconectadaError
+    GeneradorMensajes.generar_mensaje_error_inesperado
+  rescue SolicitudCalificacionNoEncontradaError
+    nil
+  end
+
+  def enviar_solicitud_de_calificacion_pendiente(chat_id)
+    enviar_solicitud_de_calificacion_desde_conector(chat_id)
   rescue ApiDesconectadaError
     GeneradorMensajes.generar_mensaje_error_inesperado
   end
@@ -100,7 +105,7 @@ class SistemaFiuFlix
   end
 
   def procesar_mensaje_calificando(usuario, _mensaje)
-    @conector_api.reenviar_solicitud_de_calificacion(usuario.chat_id)
+    enviar_solicitud_de_calificacion_desde_conector(usuario.chat_id)
     nil
   end
 
@@ -129,6 +134,10 @@ class SistemaFiuFlix
   def procesar_mensaje_saludo(usuario)
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
     GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
+  end
+
+  def enviar_solicitud_de_calificacion_desde_conector(chat_id)
+    @conector_api.reenviar_solicitud_de_calificacion(chat_id)
   end
 
   def parsear_callback(callback_data)

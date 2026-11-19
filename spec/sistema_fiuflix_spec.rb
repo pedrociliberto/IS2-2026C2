@@ -123,15 +123,11 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia procesar la calificacion de un contenido y devolver el mensaje de confirmacion' do
     procesar_registro
-    mensaje_yield = nil
 
-    respuesta = sistema_fiuflix.procesar_calificacion(1, 'calificar:PELI001:5') do |msg|
-      mensaje_yield = msg
-    end
+    respuesta = sistema_fiuflix.procesar_calificacion(1, 'calificar:PELI001:5')
 
     esperado = GeneradorMensajes.generar_mensaje_confirmacion_calificacion(5)
     expect(respuesta.generar).to eq(esperado.generar)
-    expect(mensaje_yield.generar).to eq(esperado.generar)
     expect(sistema_fiuflix.instance_variable_get(:@conector_api).calificaciones)
       .to include({ email: 'usuario@ejemplo.com', id_contenido: 'PELI001', puntaje: 5 })
   end
@@ -260,5 +256,13 @@ describe 'SistemaFiuFlix' do
     respuesta = sistema.procesar_novedades(1, 'novedades:peliculas')
 
     expect(respuesta.generar).to eq('Actualmente no tenemos novedades de este tipo de contenido. 😔')
+  end
+
+  it 'deberia enviar solicitud de calificacion pendiente al usuario' do
+    procesar_registro
+    sistema_fiuflix.enviar_solicitud_de_calificacion_pendiente(1)
+
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    expect(conector_api.reenvios_de_solicitud).to eq([1])
   end
 end
