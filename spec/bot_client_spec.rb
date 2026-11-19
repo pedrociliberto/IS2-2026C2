@@ -274,9 +274,12 @@ describe 'BotClient' do
       ¡En FiuFlix 🎬 tu entretenimiento es nuestra prioridad #1!
 
       Podemos ofrecerte las siguientes sugerencias personalizadas:
+
       🌧️ Solo quiero distender: Ideal si no querés pensar qué ver hoy, nos basamos en el clima
+
+      👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido
+
       😉 Hoy elige... Ideal para tu próxima cita - PRÓXIMAMENTE
-      👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido - PRÓXIMAMENTE
     TEXT
 
     when_i_send_text(token, '¿Qué tipos de sugerencias ofrecen?')
