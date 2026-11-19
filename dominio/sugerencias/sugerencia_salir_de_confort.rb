@@ -12,6 +12,8 @@ class SugerenciaSalirDeConfort
 
   def sugerir
     peliculas = obtener_peliculas_no_vistas
+    return [] if peliculas.empty?
+
     _, candidatas = peliculas.group_by(&:genero)
                              .min_by { |genero, _| vistas_por_genero.fetch(genero, 0) }
     candidatas.sample(LIMITE_SUGERENCIAS)

@@ -967,4 +967,14 @@ describe 'SistemaFiuFlix' do
 
     expect(sugerencias.map(&:titulo)).to include('Shrek', 'Mi Pobre Angelito')
   end
+
+  it 'deberia dar una sugerencia vacia cuando no hay contenido que no haya visto' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    sugerencias = sistema.obtener_sugerencias_salir_de_confort('juan@mail.com')
+
+    expect(sugerencias).to be_empty
+  end
 end

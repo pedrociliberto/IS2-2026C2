@@ -76,7 +76,7 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Entonces se le sugieren "PELI004" y "PELI005"
 
   Regla: Si no hay contenido se informa que no hay nada para sugerir
-    @wip
+
     Escenario: ZC7 - Sin películas se informa que no hay contenido
       Cuando "juan@mail.com" quiere salir de su zona de confort
       Entonces se le informa "No contamos con contenido por ahora"

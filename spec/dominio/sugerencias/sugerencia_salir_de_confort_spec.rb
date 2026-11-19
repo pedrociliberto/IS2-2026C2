@@ -51,4 +51,11 @@ describe 'SugerenciaSalirDeConfort' do
 
     expect(sugerencias).to include(peli_comedia2)
   end
+
+  it 'deberia dar una sugerencia vacia si no hay contenido para sugerir' do
+    sugerencia = SugerenciaSalirDeConfort.new([peli_drama1], [peli_drama1])
+    sugerencias = sugerencia.sugerir
+
+    expect(sugerencias).to be_empty
+  end
 end
