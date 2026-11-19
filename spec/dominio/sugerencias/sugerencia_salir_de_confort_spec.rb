@@ -7,12 +7,17 @@ describe 'SugerenciaSalirDeConfort' do
   let(:peli_comedia) { Pelicula.new('PELI004', 'Toy Story', 'Comedia', 1995, Date.new(2020, 1, 1)) }
   let(:peli_terror) { Pelicula.new('PELI005', 'Alien', 'Terror', 1979, Date.new(2020, 1, 1)) }
   let(:peli_accion) { Pelicula.new('PELI006', 'Die Hard', 'Acción', 1988, Date.new(2020, 1, 1)) }
-  let(:catalogo) { [peli_drama1, peli_drama2, peli_drama3, peli_comedia, peli_terror, peli_accion] }
+  let(:catalogo) { [peli_drama1, peli_drama2, peli_drama3, peli_comedia] }
 
   it 'deberia inciarse con el contenido disponible y el visto' do
-    sugerencia = SugerenciasSalirDeConfort.new(catalogo, [peli_drama1, peli_comedia])
+    sugerencia = SugerenciaSalirDeConfort.new(catalogo, [peli_drama1, peli_comedia])
 
     expect(sugerencia.instance_variable_get(:@contenidos)).to eq(catalogo)
     expect(sugerencia.instance_variable_get(:@contenidos_vistos)).to eq([peli_drama1, peli_comedia])
+  end
+
+  it 'debería sugerir películas del género que nunca vio' do
+    sugerencia = SugerenciaSalirDeConfort.new(catalogo, [peli_drama1, peli_drama2])
+    expect(sugerencia.sugerir).to include(peli_comedia)
   end
 end
