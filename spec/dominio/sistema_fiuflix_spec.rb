@@ -951,4 +951,20 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias.map(&:titulo)).to include('Forrest Gump', 'Titanic')
     expect(sugerencias.map(&:titulo)).not_to include('El Mentalista')
   end
+
+  xit 'deberia sugerir el contenido que menos vio, si vio todos los géneros' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Titanic', 'Drama', 1997)
+    sistema.cargar_pelicula('PELI003', 'Toy Story', 'Comedia', 1995)
+    sistema.cargar_pelicula('PELI004', 'Shrek', 'Comedia', 2001)
+    sistema.cargar_pelicula('PELI005', 'Mi Pobre Angelito', 'Comedia', 1990)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI002')
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI003')
+
+    sugerencias = sistema.obtener_sugerencias_salir_de_confort('juan@mail.com')
+
+    expect(sugerencias.map(&:titulo)).to include('Shrek', 'Mi Pobre Angelito')
+  end
 end
