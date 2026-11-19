@@ -414,4 +414,23 @@ describe 'BotClient' do
 
     app.run_once
   end
+
+  xit 'deberia responder con contenio sugerido por sugerencia salir de zona de confort' do # rubocop:disable RSpec/PendingWithoutReason
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    respuesta_esperada = <<~TEXT.strip
+      ¡Genial 😎! El contenido sugerido para salir de tu zona de confort hoy es...
+      1. El Padrino
+      2. La Vida es Bella
+      3. El Pianista
+
+      ¡Que lo disfrutes ⚡!
+    TEXT
+
+    when_i_send_text(token, 'Quiero salir de mi zona de confort')
+    then_i_get_text(token, respuesta_esperada)
+
+    BotClient.new(token).run_once
+  end
 end
