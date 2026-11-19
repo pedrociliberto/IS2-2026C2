@@ -1,6 +1,5 @@
 require "#{File.dirname(__FILE__)}/../lib/routing"
 require "#{File.dirname(__FILE__)}/../lib/version"
-require "#{File.dirname(__FILE__)}/tv/series"
 require "#{File.dirname(__FILE__)}/../dominio/sistema_fiuflix"
 require "#{File.dirname(__FILE__)}/../conectores/proveedor_ia"
 require "#{File.dirname(__FILE__)}/../conectores/conector_api"
