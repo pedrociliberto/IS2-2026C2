@@ -5,9 +5,11 @@ describe 'SugerenciaSalirDeConfort' do
   let(:peli_drama2) { Pelicula.new('PELI002', 'Forrest Gump', 'Drama', 1994, Date.new(2020, 1, 1)) }
   let(:peli_drama3) { Pelicula.new('PELI003', 'Titanic', 'Drama', 1997, Date.new(2020, 1, 1)) }
   let(:peli_comedia) { Pelicula.new('PELI004', 'Toy Story', 'Comedia', 1995, Date.new(2020, 1, 1)) }
+  let(:peli_comedia2) { Pelicula.new('PELI007', 'The Mask', 'Comedia', 1994, Date.new(2020, 1, 1)) }
   let(:peli_terror) { Pelicula.new('PELI005', 'Alien', 'Terror', 1979, Date.new(2020, 1, 1)) }
   let(:peli_accion) { Pelicula.new('PELI006', 'Die Hard', 'Acción', 1988, Date.new(2020, 1, 1)) }
   let(:catalogo) { [peli_drama1, peli_drama2, peli_drama3, peli_comedia] }
+  let(:catalogo_extendido) { catalogo + [peli_terror, peli_accion, peli_comedia2] }
 
   it 'deberia inciarse con el contenido disponible y el visto' do
     sugerencia = SugerenciaSalirDeConfort.new(catalogo, [peli_drama1, peli_comedia])
@@ -24,5 +26,12 @@ describe 'SugerenciaSalirDeConfort' do
   it 'deberia permitir sugerir llamando directamente al método de clase' do
     sugerencias = SugerenciaSalirDeConfort.sugerir(catalogo, [peli_drama1, peli_drama2])
     expect(sugerencias).to include(peli_comedia)
+  end
+
+  it 'debería sugerir a lo sumo 3 películas del género que nunca vio' do
+    sugerencia = SugerenciaSalirDeConfort.new(catalogo_extendido, [peli_drama1, peli_drama2])
+    sugerencias = sugerencia.sugerir
+
+    expect(sugerencias.size).to be <= 3
   end
 end

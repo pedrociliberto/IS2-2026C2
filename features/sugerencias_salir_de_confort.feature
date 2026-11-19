@@ -19,7 +19,6 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Entonces se le sugieren "PELI002", "PELI003" y "PELI004"
 
   Regla: Se sugieren como máximo 3 películas del género ganador
-    @wip
     Escenario: ZC2 - Si hay más de 3 películas del género se sugieren solo 3
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI002"

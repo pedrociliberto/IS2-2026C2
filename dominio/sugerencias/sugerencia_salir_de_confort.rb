@@ -1,4 +1,6 @@
 class SugerenciaSalirDeConfort
+  LIMITE_SUGERENCIAS = 3
+
   def self.sugerir(contenidos, contenidos_vistos)
     new(contenidos, contenidos_vistos).sugerir
   end
@@ -10,7 +12,8 @@ class SugerenciaSalirDeConfort
 
   def sugerir
     generos_vistos = obtener_generos_vistos
-    @contenidos.reject { |contenido| generos_vistos.include?(contenido.genero) }
+    candidatas = @contenidos.reject { |contenido| generos_vistos.include?(contenido.genero) }
+    candidatas.sample(LIMITE_SUGERENCIAS)
   end
 
   private

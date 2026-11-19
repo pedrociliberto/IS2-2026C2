@@ -925,4 +925,16 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias.map(&:titulo)).to include('El Padrino', 'Forrest Gump', 'Titanic')
     expect(sugerencias.map(&:titulo)).not_to include('Inception')
   end
+
+  it 'deberia sugerir para salir de zona de confort a lo sumo 3 películas' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
+    sistema.cargar_pelicula('PELI004', 'La Vida es Bella', 'Drama', 2010)
+
+    sugerencias = sistema.obtener_sugerencias_salir_de_confort('juan@mail.com')
+
+    expect(sugerencias.size).to be <= 3
+  end
 end
