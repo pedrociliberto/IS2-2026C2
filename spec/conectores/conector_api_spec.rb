@@ -239,4 +239,21 @@ describe 'ConectorApi' do
       conector_api.obtener_novedades_para(Usuario.new(123, :disponible), 'peliculas')
     end.to raise_error(SinNovedadesError)
   end
+
+  it 'deberia obtener sugerencias de tipo salir de mi zona de confort para el usuario' do
+    sugerencias_esperadas = ['El Padrino', 'La Vida es Bella', 'El Pianista']
+    stub_request(:get, "#{url_base}/sugerencias/salir-de-confort")
+      .with(query: { email: 'usuario@example.com' })
+      .to_return(status: 200,
+                 body: { sugerencias: sugerencias_esperadas }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    sugerencias = conector_api.obtener_sugerencia_salir_de_confort_para(Usuario.new(123, :disponible))
+
+    expect(sugerencias).to eq(sugerencias_esperadas)
+  end
 end

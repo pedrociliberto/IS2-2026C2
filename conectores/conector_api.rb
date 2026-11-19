@@ -95,6 +95,14 @@ class ConectorApi
     manejar_error_api(respuesta.body['error'])
   end
 
+  def obtener_sugerencia_salir_de_confort_para(usuario)
+    logger.info("Obteniendo sugerencia 'salir de confort' para el usuario con chat_id: #{usuario.chat_id}")
+    email = recuperar_datos_usuario(usuario).email
+    respuesta = request(:get, 'sugerencias/salir-de-confort', { email: email })
+
+    respuesta.body['sugerencias']
+  end
+
   def obtener_novedades_para(usuario, tipo)
     logger.info("Obteniendo novedades de #{tipo} para el usuario con chat_id: #{usuario.chat_id}")
     respuesta = request(:get, "novedades/#{tipo}")
