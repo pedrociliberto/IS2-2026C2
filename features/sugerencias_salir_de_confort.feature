@@ -9,7 +9,6 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
     Dado que existe un usuario registrado en el sistema con mail "juan@mail.com"
 
   Regla: Se sugieren películas de un género que el usuario nunca vio
-    @wip
     Escenario: ZC1 - Se sugieren las películas del género que el usuario nunca vio
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI002"
