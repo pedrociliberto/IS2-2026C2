@@ -1,15 +1,6 @@
-class SugerenciaSalirDeConfort
-  LIMITE_SUGERENCIAS = 3
+require_relative 'sugerencia'
 
-  def self.sugerir(contenidos, contenidos_vistos)
-    new(contenidos, contenidos_vistos).sugerir
-  end
-
-  def initialize(contenidos, contenidos_vistos)
-    @contenidos = contenidos
-    @contenidos_vistos = contenidos_vistos
-  end
-
+class SugerenciaSalirDeConfort < Sugerencia
   def sugerir
     peliculas = obtener_peliculas_no_vistas
     return [] if peliculas.empty?
@@ -38,7 +29,6 @@ class SugerenciaSalirDeConfort
   end
 
   def obtener_peliculas_no_vistas
-    ids_vistos = obtener_peliculas_vistas.to_set(&:identificador)
-    obtener_peliculas_catalogo.reject { |pelicula| ids_vistos.include?(pelicula.identificador) }
+    filtrar_no_vistos(obtener_peliculas_catalogo, obtener_peliculas_vistas)
   end
 end

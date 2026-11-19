@@ -1,31 +1,22 @@
-class SugerenciaDistender
+require_relative 'sugerencia'
+
+class SugerenciaDistender < Sugerencia
   GENERO_LLUVIA = 'Drama'.freeze
-  LIMITE_SUGERENCIAS = 3
   FIN_FALTANTES = 0
   PRIORIDAD = [Pelicula::TIPO, Serie::TIPO, Miniserie::TIPO].freeze
 
-  def self.sugerir(contenidos, contenidos_vistos, lloviendo)
-    new(contenidos, contenidos_vistos, lloviendo).sugerir
-  end
-
   def initialize(contenidos, contenidos_vistos, lloviendo)
-    @contenidos = contenidos
-    @contenidos_vistos = contenidos_vistos
+    super(contenidos, contenidos_vistos)
     @lloviendo = lloviendo
   end
 
   def sugerir
-    disponibles = filtrar_no_vistos(@contenidos)
+    disponibles = filtrar_no_vistos(@contenidos, @contenidos_vistos)
     acordes_a_clima = filtrar_por_clima(disponibles)
     seleccionar_por_prioridad(acordes_a_clima)
   end
 
   private
-
-  def filtrar_no_vistos(contenidos)
-    ids_vistos = @contenidos_vistos.map(&:identificador).to_set
-    contenidos.reject { |contenido| ids_vistos.include?(contenido.identificador) }
-  end
 
   def filtrar_por_clima(contenidos)
     if @lloviendo
