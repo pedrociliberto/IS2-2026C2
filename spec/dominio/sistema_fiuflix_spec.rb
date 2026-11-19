@@ -910,4 +910,19 @@ describe 'SistemaFiuFlix' do
 
     expect(novedad).to have_attributes(titulo: "The Queen's Gambit", nombre_episodio: 'Exchanges')
   end
+
+  xit 'deberia obtener sugerencia para salir de zona de confort con peliculas de un género que
+  nunca vio' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
+    sistema.cargar_pelicula('PELI004', 'Inception', 'Ciencia ficción', 2010)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI004')
+
+    sugerencias = sistema.obtener_sugerencias_salir_de_confort('juan@mail.com')
+
+    expect(sugerencias.map(&:titulo)).to include('El Padrino', 'Forrest Gump', 'Titanic')
+    expect(sugerencias.map(&:titulo)).not_to include('Inception')
+  end
 end

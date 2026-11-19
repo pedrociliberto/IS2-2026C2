@@ -159,6 +159,13 @@ class SistemaFiuFlix
                                 @conector_clima.lloviendo?)
   end
 
+  def obtener_sugerencias_salir_de_confort(email)
+    usuario = recuperar_usuario(email)
+    contenidos = @repositorio_contenidos.all
+    vistos = contenidos_vistos_por(usuario, contenidos)
+    SugerenciasSalirDeConfort.sugerir(contenidos, vistos)
+  end
+
   private
 
   def fecha_actual

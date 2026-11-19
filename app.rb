@@ -468,6 +468,16 @@ rescue UsuarioNoRegistradoError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 
+get '/sugerencias/salir-de-confort' do
+  logger.debug("GET /sugerencias/salir-de-confort: #{params}")
+  contenidos = sistema_fiuflix.obtener_sugerencias_salir_de_confort(params[:email])
+
+  status :ok
+  { sugerencias: contenidos.map(&:titulo) }.to_json
+rescue UsuarioNoRegistradoError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
+end
+
 helpers do
   def datos_novedad(novedad)
     datos = { titulo: novedad.titulo }
