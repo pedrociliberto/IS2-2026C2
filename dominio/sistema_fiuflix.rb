@@ -202,8 +202,9 @@ class SistemaFiuFlix
   end
 
   def enviar_solicitud_de_calificacion(usuario, contenido)
-    pendientes = @repositorio_solicitudes_calificacion
-                 .recuperar_por_usuario_en_orden_de_creacion(usuario)
+    pendientes = obtener_solicitudes_de_calificacion_pendientes_para(usuario)
+    return if hay_solicitud_pendiente_con_identificador?(pendientes, contenido.identificador)
+
     solicitud_calificacion = SolicitudCalificacion.new(usuario, contenido)
     @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
     return unless pendientes.empty?
@@ -213,15 +214,8 @@ class SistemaFiuFlix
 
   def eliminar_solicitud_de_calificacion(solicitud)
     @repositorio_solicitudes_calificacion.destroy(solicitud)
-    enviar_siguiente_solicitud_de_calificacion(solicitud.usuario)
-  end
-
-  def enviar_siguiente_solicitud_de_calificacion(usuario)
-    siguiente = @repositorio_solicitudes_calificacion
-                .recuperar_por_usuario_en_orden_de_creacion(usuario).first
-    return actualizar_estado(usuario, :disponible) if siguiente.nil?
-
-    enviar_solicitud(siguiente)
+    pendientes = obtener_solicitudes_de_calificacion_pendientes_para(solicitud.usuario)
+    actualizar_estado(solicitud.usuario, :disponible) if pendientes.empty?
   end
 
   def enviar_solicitud(solicitud)
@@ -245,5 +239,14 @@ class SistemaFiuFlix
     return ids_vistos.include?(contenido.identificador) if contenido.tipo == Pelicula::TIPO
 
     contenido.episodios.any? { |e| ids_vistos.include?(e.identificador) }
+  end
+
+  def obtener_solicitudes_de_calificacion_pendientes_para(usuario)
+    @repositorio_solicitudes_calificacion
+      .recuperar_por_usuario_en_orden_de_creacion(usuario)
+  end
+
+  def hay_solicitud_pendiente_con_identificador?(pendientes, identificador)
+    pendientes.any? { |solicitud| solicitud.contenido.identificador == identificador }
   end
 end

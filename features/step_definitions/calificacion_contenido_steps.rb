@@ -25,6 +25,7 @@ def calificar_contenido(email, id_contenido, puntaje)
   guardar_solicitudes_previas
   payload = { email:, id_contenido:, puntaje: }
   @response = Faraday.post('/calificaciones', payload.to_json, HEADERS_JSON)
+  Faraday.post('/usuarios/123/solicitudes-calificacion/pendiente', {}, HEADERS_JSON)
 end
 
 def calificacion_de(email, id_contenido)
