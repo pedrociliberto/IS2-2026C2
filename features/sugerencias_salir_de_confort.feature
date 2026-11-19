@@ -62,7 +62,7 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Entonces se le sugiere "PELI004"
 
   Regla: No se sugieren películas que el usuario ya vio
-    @wip
+
     Escenario: ZC6 - Del género menos visto se sugieren solo las películas que no vio
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Titanic" de género "Drama" con identificador "PELI002"
@@ -82,14 +82,14 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Entonces se le informa "No contamos con contenido por ahora"
 
   Regla: Solo los usuarios registrados pueden pedir sugerencias
-    @wip
+
     Escenario: ZC8 - Un usuario no registrado no puede salir de su zona de confort
       Dado que "ana@mail.com" no está registrado como usuario del sistema
       Cuando "ana@mail.com" quiere salir de su zona de confort
       Entonces la solicitud falla indicando que el usuario no está registrado
 
   Regla: Solo se sugieren películas
-    @wip
+
     Escenario: ZC9 - Del género ganador no se sugieren series ni miniseries
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI002"
@@ -99,7 +99,7 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Entonces se le sugiere "PELI002"
 
   Regla: Si ya vio todas las películas del género menos visto se pasa al siguiente menos visto
-    @wip
+
     Escenario: ZC10 - Se sugiere el segundo género menos visto si ya vio todo el primero
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Titanic" de género "Drama" con identificador "PELI002"
@@ -112,7 +112,7 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Entonces se le sugiere "PELI003"
 
   Regla: Para elegir el género solo cuentan las películas vistas
-    @wip
+
     Escenario: ZC11 - Ver series de un género no cuenta como haber visto ese género
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Titanic" de género "Drama" con identificador "PELI002"
