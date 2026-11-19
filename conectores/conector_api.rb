@@ -87,21 +87,11 @@ class ConectorApi
   end
 
   def obtener_sugerencia_solo_quiero_distender_para(usuario)
-    logger.info("Obteniendo sugerencia 'solo quiero distender' para el usuario con chat_id: #{usuario.chat_id}")
-    email = recuperar_datos_usuario(usuario).email
-    respuesta = request(:get, 'sugerencias/distender', { email: email })
-    return respuesta.body['sugerencias'] if respuesta.status == OK_STATUS
-
-    manejar_error_api(respuesta.body['error'])
+    obtener_sugerencias_para(usuario, 'sugerencias/distender', 'solo quiero distender')
   end
 
   def obtener_sugerencia_salir_de_confort_para(usuario)
-    logger.info("Obteniendo sugerencia 'salir de confort' para el usuario con chat_id: #{usuario.chat_id}")
-    email = recuperar_datos_usuario(usuario).email
-    respuesta = request(:get, 'sugerencias/salir-de-confort', { email: email })
-    return respuesta.body['sugerencias'] if respuesta.status == OK_STATUS
-
-    manejar_error_api(respuesta.body['error'])
+    obtener_sugerencias_para(usuario, 'sugerencias/salir-de-confort', 'salir de confort')
   end
 
   def obtener_novedades_para(usuario, tipo)
@@ -113,6 +103,15 @@ class ConectorApi
   end
 
   private
+
+  def obtener_sugerencias_para(usuario, endpoint, tipo_sugerencia)
+    logger.info("Obteniendo sugerencia '#{tipo_sugerencia}' para el usuario con chat_id: #{usuario.chat_id}")
+    email = recuperar_datos_usuario(usuario).email
+    respuesta = request(:get, endpoint, { email: email })
+    return respuesta.body['sugerencias'] if respuesta.status == OK_STATUS
+
+    manejar_error_api(respuesta.body['error'])
+  end
 
   def manejar_error_api(mensaje_error)
     error_clase = ERRORES_API[mensaje_error]
