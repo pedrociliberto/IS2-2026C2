@@ -265,4 +265,19 @@ describe 'SistemaFiuFlix' do
     conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
     expect(conector_api.reenvios_de_solicitud).to eq([1])
   end
+
+  xit 'deberia responder mensaje con sugerencias para "Salir de mi zona de confort" cuando un usuario disponible lo consulta' do # rubocop:disable RSpec/PendingWithoutReason
+    procesar_registro
+    mensaje = 'Quiero salir de mi zona de confort'
+    respuesta_esperada = <<~TEXT
+      ¡Excelente 😎! El contenido sugerido para salir de tu zona de confort hoy es...
+      1. El Padrino
+      2. La Vida es Bella
+      3. El Pianista
+
+      ¡Que lo disfrutes ✨!
+    TEXT
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
+  end
 end

@@ -420,12 +420,12 @@ describe 'BotClient' do
     primer_usuario_puede_registrarse(token)
 
     respuesta_esperada = <<~TEXT.strip
-      ¡Genial 😎! El contenido sugerido para salir de tu zona de confort hoy es...
+      ¡Excelente 😎! El contenido sugerido para salir de tu zona de confort hoy es...
       1. El Padrino
       2. La Vida es Bella
       3. El Pianista
 
-      ¡Que lo disfrutes ⚡!
+      ¡Que lo disfrutes ✨!
     TEXT
 
     when_i_send_text(token, 'Quiero salir de mi zona de confort')

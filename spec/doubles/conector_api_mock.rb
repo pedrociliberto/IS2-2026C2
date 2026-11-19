@@ -5,7 +5,9 @@ class ConectorApiMock
 
   attr_reader :calificaciones, :reenvios_de_solicitud
 
-  SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
+  SUGERENCIA_TRIPLE_DEFAILT = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
+  SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = SUGERENCIA_TRIPLE_DEFAILT
+  SUGERNECIA_DEFAULT_SALIR_DE_CONFORT = SUGERENCIA_TRIPLE_DEFAILT
   NOVEDADES_DEFAULT = {
     'peliculas' => [{ 'titulo' => 'Inception' }, { 'titulo' => 'Interstellar' }],
     'series' => [{ 'titulo' => 'Dark', 'nombre_episodio' => 'Verdades', 'episodio' => 1, 'temporada' => 2 },
@@ -47,6 +49,10 @@ class ConectorApiMock
 
   def obtener_sugerencia_solo_quiero_distender_para(_usuario)
     SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER
+  end
+
+  def obtener_sugerencia_salir_de_confort_para(_usuario)
+    SUGERNECIA_DEFAULT_SALIR_DE_CONFORT
   end
 
   def obtener_novedades_para(_usuario, tipo)

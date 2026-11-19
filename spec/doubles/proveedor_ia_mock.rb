@@ -7,6 +7,7 @@ class ProveedorIAMock
   MENSAJES_NO_REGISTRO = ['¿Qué películas tienen?'].freeze
   MENSAJE_TIPOS_DE_SUGERENCIAS = '¿Qué tipos de sugerencias ofrecen?'.freeze
   MENSAJE_SUGERENCIA_SOLO_QUIERO_DISTENDER = 'Quiero distenderme'.freeze
+  MENSAJE_SUGERENCIA_SALIR_DE_CONFORT = 'Quiero salir de mi zona de confort'.freeze
   MENSAJE_NOVEDADES = 'Quiero ver las novedades'.freeze
 
   def parsear_datos_registro(mensaje)
@@ -23,6 +24,8 @@ class ProveedorIAMock
       :procesar_mensaje_tipos_de_sugerencias
     when MENSAJE_SUGERENCIA_SOLO_QUIERO_DISTENDER
       :procesar_mensaje_sugerencia_solo_quiero_distender
+    when MENSAJE_SUGERENCIA_SALIR_DE_CONFORT
+      :procesar_mensaje_sugerencia_salir_de_confort
     when MENSAJE_NOVEDADES
       :procesar_mensaje_novedades
     else

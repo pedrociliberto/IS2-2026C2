@@ -122,6 +122,15 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_sin_sugerencias
   end
 
+  def procesar_mensaje_sugerencia_salir_de_confort(usuario)
+    sugerencias = @conector_api.obtener_sugerencia_salir_de_confort_para(usuario)
+    return GeneradorMensajes.generar_mensaje_sin_sugerencias if sugerencias.empty?
+
+    GeneradorMensajes.generar_mensaje_sugerencia_salir_de_confort(sugerencias)
+  rescue SugerenciasNoDisponiblesError
+    GeneradorMensajes.generar_mensaje_sin_sugerencias
+  end
+
   def procesar_mensaje_novedades(_usuario)
     tipos = TIPOS_NOVEDADES.to_h { |tipo, nombre| [callback_novedades(tipo), nombre] }
     GeneradorMensajesConOpciones.generar_mensaje_pregunta_tipo_novedades(tipos)
