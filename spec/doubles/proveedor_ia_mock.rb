@@ -8,7 +8,8 @@ class ProveedorIAMock
   MENSAJE_TIPOS_DE_SUGERENCIAS = '¿Qué tipos de sugerencias ofrecen?'.freeze
   MENSAJE_SUGERENCIA_SOLO_QUIERO_DISTENDER = 'Quiero distenderme'.freeze
   MENSAJE_SUGERENCIA_SALIR_DE_CONFORT = 'Quiero salir de mi zona de confort'.freeze
-  MENSAJES_SUGERENCIA_JUNTARSE = ['¡Hoy mis sugerencias las elige mi pareja!'].freeze
+  MENSAJES_SUGERENCIA_JUNTARSE = ['¡Hoy mis sugerencias las elige mi pareja!',
+                                  'Quiero que hoy elija @juan, porque tenemos un plan.'].freeze
   MENSAJE_NOVEDADES = 'Quiero ver las novedades'.freeze
 
   def parsear_datos_registro(mensaje)

@@ -320,4 +320,15 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
+
+  it 'deberia responder con la sugerencia para juntarse con el usuario indicado' do
+    procesar_registro
+    mensaje = 'Quiero que hoy elija @juan, porque tenemos un plan.'
+    respuesta_esperada = <<~TEXT
+      ¡Perfecto 🤩! Si vas a ver a @juan, de seguro le gustará ver Harry Potter.
+      ¡Que la disfrutes 🥰!
+    TEXT
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
+  end
 end

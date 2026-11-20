@@ -24,6 +24,8 @@ class SistemaFiuFlix
   TIPOS_NOVEDADES = { 'peliculas' => 'películas', 'series' => 'series', 'miniseries' => 'miniseries' }.freeze
   PREFIJO_CALLBACK_NOVEDADES = 'novedades'.freeze
 
+  USER_HANDLE_REGEX = /@(\w+)/
+
   def initialize(conector_api, proveedor_ia)
     @conector_api = conector_api
     @proveedor_ia = proveedor_ia
@@ -140,8 +142,12 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_sin_sugerencias
   end
 
-  def procesar_mensaje_sugerencia_juntarse(_usuario, _mensaje)
-    GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_otro_usuario
+  def procesar_mensaje_sugerencia_juntarse(usuario, mensaje)
+    user_handle = mensaje[USER_HANDLE_REGEX, 1]
+    return GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_otro_usuario if user_handle.nil?
+
+    sugerencia = @conector_api.obtener_sugerencia_juntarse_para(usuario, user_handle)
+    GeneradorMensajes.generar_mensaje_sugerencia_juntarse(user_handle, sugerencia)
   end
 
   def procesar_mensaje_novedades(_usuario, _mensaje)

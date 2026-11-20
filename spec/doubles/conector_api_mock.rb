@@ -8,6 +8,7 @@ class ConectorApiMock
   SUGERENCIA_TRIPLE_DEFAILT = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
   SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = SUGERENCIA_TRIPLE_DEFAILT
   SUGERNECIA_DEFAULT_SALIR_DE_CONFORT = SUGERENCIA_TRIPLE_DEFAILT
+  SUGERENCIA_DEFAULT_JUNTARSE = 'Harry Potter'.freeze
   NOVEDADES_DEFAULT = {
     'peliculas' => [{ 'titulo' => 'Inception' }, { 'titulo' => 'Interstellar' }],
     'series' => [{ 'titulo' => 'Dark', 'nombre_episodio' => 'Verdades', 'episodio' => 1, 'temporada' => 2 },
@@ -55,6 +56,10 @@ class ConectorApiMock
 
   def obtener_sugerencia_salir_de_confort_para(_usuario)
     SUGERNECIA_DEFAULT_SALIR_DE_CONFORT
+  end
+
+  def obtener_sugerencia_juntarse_para(_usuario, _user_handle)
+    SUGERENCIA_DEFAULT_JUNTARSE
   end
 
   def obtener_novedades_para(_usuario, tipo)
