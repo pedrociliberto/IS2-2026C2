@@ -977,4 +977,25 @@ describe 'SistemaFiuFlix' do
 
     expect(sugerencias).to be_empty
   end
+
+  xit 'deberia contar series y miniseries vistas al elegir el género menos ' \
+  'visto para salir de confort' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Titanic', 'Drama', 1997)
+    sistema.cargar_pelicula('PELI003', 'Toy Story', 'Comedia', 1995)
+    datos_serie_comedia = DatosContenido.new('SERIE001', 'Friends', 'Comedia', 1994)
+    sistema.cargar_episodio_de_serie(datos_serie_comedia, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    datos_miniserie_comedia = DatosContenido.new('MINI001', 'The Office Especial', 'Comedia', 2003)
+    sistema.cargar_episodio_de_miniserie(datos_miniserie_comedia,
+                                         DatosEpisodio.new('MEP001', 1, 'Parte 1', nil))
+
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'EP001')
+    sistema.registrar_visualizacion('juan@mail.com', 'MEP001')
+
+    sugerencias = sistema.obtener_sugerencias_salir_de_confort('juan@mail.com')
+
+    expect(sugerencias.map(&:titulo)).to eq(['Titanic'])
+  end
 end
