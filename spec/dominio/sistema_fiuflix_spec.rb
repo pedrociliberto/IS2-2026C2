@@ -998,4 +998,25 @@ describe 'SistemaFiuFlix' do
 
     expect(sugerencias.map(&:titulo)).to eq(['Titanic'])
   end
+
+  it 'deberia sugerir el género no visto aunque haya series y miniseries vistas de otros géneros' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Toy Story', 'Comedia', 1995)
+    sistema.cargar_pelicula('PELI003', 'Pulp Fiction', 'Crimen', 1994)
+    sistema.cargar_pelicula('PELI004', 'El Señor de los Anillos', 'Fantasía', 2001)
+    datos_serie_crimen = DatosContenido.new('SERIE001', 'Breaking Bad', 'Crimen', 2008)
+    sistema.cargar_episodio_de_serie(datos_serie_crimen, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    datos_miniserie_fantasia = DatosContenido.new('MINI001', 'Chernobyl', 'Fantasía', 2019)
+    sistema.cargar_episodio_de_miniserie(datos_miniserie_fantasia,
+                                         DatosEpisodio.new('MEP001', 1, '1:23:45', nil))
+
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+    sistema.registrar_visualizacion('juan@mail.com', 'EP001')
+    sistema.registrar_visualizacion('juan@mail.com', 'MEP001')
+
+    sugerencias = sistema.obtener_sugerencias_salir_de_confort('juan@mail.com')
+
+    expect(sugerencias.map(&:titulo)).to eq(['Toy Story'])
+  end
 end
