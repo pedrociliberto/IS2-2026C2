@@ -23,4 +23,12 @@ describe 'RepositorioChats', :integration do
 
     expect(repositorio.buscar_por_chat_id(123).user_handle).to eq('juan')
   end
+
+  it 'deberia poder buscar un chat por su user_handle' do
+    repositorio = RepositorioChats.new
+    chat = Chat.new(123, '@maria')
+    repositorio.save(chat)
+
+    expect(repositorio.buscar_por_user_handle('maria').chat_id).to eq(123)
+  end
 end

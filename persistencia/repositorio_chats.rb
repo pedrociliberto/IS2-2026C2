@@ -11,6 +11,13 @@ class RepositorioChats < AbstractRepository
     load_object(fila)
   end
 
+  def buscar_por_user_handle(user_handle)
+    fila = dataset.where(user_handle:).first
+    return nil if fila.nil?
+
+    load_object(fila)
+  end
+
   protected
 
   def load_object(a_hash)
