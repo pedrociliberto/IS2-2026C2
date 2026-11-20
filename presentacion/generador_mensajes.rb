@@ -84,6 +84,13 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     )
   end
 
+  def self.generar_mensaje_sugerencia_juntarse(user_handle, titulo)
+    new(<<~TEXT)
+      ¡Perfecto 🤩! Si vas a ver a @#{user_handle}, de seguro le gustará ver #{titulo}.
+      ¡Que la disfrutes 🥰!
+    TEXT
+  end
+
   def self.generar_mensaje_sin_sugerencias
     new('No tengo nada para sugerirte hoy 😢')
   end

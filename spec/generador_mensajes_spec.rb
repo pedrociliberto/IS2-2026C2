@@ -115,4 +115,11 @@ describe 'GeneradorMensajes' do
       ¡Que lo disfrutes ✨!
     TEXT
   end
+
+  it 'deberia generar mensaje de sugerencia para juntarse con otro usuario' do
+    expect(GeneradorMensajes.generar_mensaje_sugerencia_juntarse('juan', 'Harry Potter').generar).to eq(<<~TEXT)
+      ¡Perfecto 🤩! Si vas a ver a @juan, de seguro le gustará ver Harry Potter.
+      ¡Que la disfrutes 🥰!
+    TEXT
+  end
 end
