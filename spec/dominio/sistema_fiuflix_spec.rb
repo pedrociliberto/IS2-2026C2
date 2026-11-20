@@ -1036,4 +1036,21 @@ describe 'SistemaFiuFlix' do
     sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
     expect(['El Padrino', 'Forrest Gump']).to include(sugerencia.titulo)
   end
+
+  it 'deberia sugerir una película sin contar calificaciones menores a 4 para elegir el género' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Superbad', 'Comedia', 2007)
+    sistema.cargar_pelicula('PELI003', 'Alien', 'Terror', 1979)
+    sistema.registrar_visualizacion('maria@mail.com', 'PELI001')
+    sistema.calificar('maria@mail.com', 'PELI001', 2)
+    sistema.registrar_visualizacion('maria@mail.com', 'PELI002')
+    sistema.calificar('maria@mail.com', 'PELI002', 3)
+    sistema.registrar_visualizacion('maria@mail.com', 'PELI003')
+    sistema.calificar('maria@mail.com', 'PELI003', 4)
+
+    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(sugerencia.titulo).to eq('Alien')
+  end
 end
