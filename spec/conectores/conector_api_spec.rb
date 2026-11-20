@@ -306,9 +306,25 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    sugerencia = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'ana')
+    titulo, = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'ana')
 
-    expect(sugerencia).to eq('Harry Potter')
+    expect(titulo).to eq('Harry Potter')
+  end
+
+  it 'deberia indicar en la sugerencia para juntarse si el otro usuario no vio contenido' do
+    stub_request(:get, "#{url_base}/sugerencias/juntarse")
+      .with(query: { email: 'usuario@example.com', user_handle: 'ana' })
+      .to_return(status: 200,
+                 body: { sugerencia: 'Toy Story', vio_contenido: false }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    _titulo, vio_contenido = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'ana')
+
+    expect(vio_contenido).to be(false)
   end
 
   it 'deberia lanzar UsuarioNoRegistradoError cuando el otro usuario de la sugerencia para juntarse no esta registrado' do

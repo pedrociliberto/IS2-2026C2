@@ -8,7 +8,7 @@ class ConectorApiMock
   SUGERENCIA_TRIPLE_DEFAILT = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
   SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = SUGERENCIA_TRIPLE_DEFAILT
   SUGERNECIA_DEFAULT_SALIR_DE_CONFORT = SUGERENCIA_TRIPLE_DEFAILT
-  SUGERENCIA_DEFAULT_JUNTARSE = 'Harry Potter'.freeze
+  SUGERENCIA_DEFAULT_JUNTARSE = ['Harry Potter', true].freeze
   USER_HANDLE_NO_REGISTRADO = 'NoRegistrado'.freeze
   NOVEDADES_DEFAULT = {
     'peliculas' => [{ 'titulo' => 'Inception' }, { 'titulo' => 'Interstellar' }],

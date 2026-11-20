@@ -101,7 +101,7 @@ class ConectorApi
     logger.info("Obteniendo sugerencia 'juntarse' con #{user_handle} para el usuario con chat_id: #{usuario.chat_id}")
     email = recuperar_datos_usuario(usuario).email
     respuesta = request(:get, 'sugerencias/juntarse', { email: email, user_handle: user_handle })
-    return respuesta.body['sugerencia'] if respuesta.status == OK_STATUS
+    return respuesta.body['sugerencia'], respuesta.body['vio_contenido'] if respuesta.status == OK_STATUS
 
     manejar_error_api(respuesta.body['error'])
   end
