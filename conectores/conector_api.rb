@@ -21,7 +21,8 @@ class ConectorApi
     'El correo electrónico ya está registrado' => EmailYaRegistradoError,
     'No se pudieron obtener sugerencias' => SugerenciasNoDisponiblesError,
     'No hay novedades del tipo pedido' => SinNovedadesError,
-    'No existe una solicitud de calificación para ese usuario y contenido' => SolicitudCalificacionNoEncontradaError
+    'No existe una solicitud de calificación para ese usuario y contenido' => SolicitudCalificacionNoEncontradaError,
+    'El usuario no está registrado' => UsuarioNoRegistradoError
   }.freeze
 
   MSJ_ERROR_CONEXION_API = 'La API no responde o está desconectada'.freeze

@@ -310,4 +310,20 @@ describe 'ConectorApi' do
 
     expect(sugerencia).to eq('Harry Potter')
   end
+
+  it 'deberia lanzar UsuarioNoRegistradoError cuando el otro usuario de la sugerencia para juntarse no esta registrado' do
+    stub_request(:get, "#{url_base}/sugerencias/juntarse")
+      .with(query: { email: 'usuario@example.com', user_handle: 'pedro' })
+      .to_return(status: 404,
+                 body: { error: 'El usuario no está registrado' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    expect do
+      conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'pedro')
+    end.to raise_error(UsuarioNoRegistradoError)
+  end
 end
