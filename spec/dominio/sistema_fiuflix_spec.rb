@@ -1085,4 +1085,17 @@ describe 'SistemaFiuFlix' do
     sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
     expect(['El Padrino', 'Toy Story']).to include(sugerencia.titulo)
   end
+
+  it 'deberia obtener sugerencia para juntarse aunque cualquiera de los usuarios ' \
+  'haya visto la película' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.registrar_visualizacion('maria@mail.com', 'PELI001')
+    sistema.calificar('maria@mail.com', 'PELI001', 5)
+    sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
+
+    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(sugerencia.titulo).to eq('El Padrino')
+  end
 end
