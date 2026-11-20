@@ -169,7 +169,14 @@ class SistemaFiuFlix
     SugerenciaSalirDeConfort.sugerir(contenidos, vistos)
   end
 
-  def obtener_sugerencia_para_juntarse(email, user_handle_otro_usuario) end
+  def obtener_sugerencia_para_juntarse(email, user_handle_otro_usuario)
+    recuperar_usuario(email)
+    otro_usuario = recuperar_usuario_por_user_handle(user_handle_otro_usuario)
+    contenidos = @repositorio_contenidos.all
+    vistos = contenidos_vistos_por(otro_usuario, contenidos)
+    calificaciones = @repositorio_calificaciones.buscar_por_usuario(otro_usuario)
+    SugerenciaJuntarse.sugerir(contenidos, vistos, calificaciones)
+  end
 
   private
 
@@ -198,6 +205,12 @@ class SistemaFiuFlix
 
   def recuperar_usuario(email)
     @repositorio_usuarios.buscar_por_email(email) || raise(UsuarioNoRegistradoError)
+  end
+
+  def recuperar_usuario_por_user_handle(user_handle)
+    handle_normalizado = Chat.normalizar_user_handle(user_handle)
+    chat = @repositorio_chats.buscar_por_user_handle(handle_normalizado)
+    @repositorio_usuarios.buscar_por_chat_id(chat.chat_id)
   end
 
   def recuperar_contenido(identificador)

@@ -1020,7 +1020,7 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias.map(&:titulo)).to eq(['Toy Story'])
   end
 
-  xit 'deberia sugerir una película del género con más likes del otro usuario' do
+  it 'deberia sugerir una película del género con más likes del otro usuario' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
     sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)

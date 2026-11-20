@@ -5,10 +5,14 @@ class Chat
   ESTADO_INICIAL = :registrando
   PREFIJO_USER_HANDLE = '@'.freeze
 
+  def self.normalizar_user_handle(user_handle)
+    user_handle&.delete_prefix(PREFIJO_USER_HANDLE)
+  end
+
   def initialize(chat_id, user_handle = nil)
     @chat_id = chat_id
     @estado = ESTADO_INICIAL
-    @user_handle = normalizar_user_handle(user_handle)
+    @user_handle = self.class.normalizar_user_handle(user_handle)
   end
 
   def actualizar_estado(nuevo_estado)
@@ -16,12 +20,6 @@ class Chat
   end
 
   def actualizar_user_handle(nuevo_user_handle)
-    @user_handle = normalizar_user_handle(nuevo_user_handle)
-  end
-
-  private
-
-  def normalizar_user_handle(user_handle)
-    user_handle&.delete_prefix(PREFIJO_USER_HANDLE)
+    @user_handle = self.class.normalizar_user_handle(nuevo_user_handle)
   end
 end
