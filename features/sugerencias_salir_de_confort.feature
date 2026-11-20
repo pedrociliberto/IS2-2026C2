@@ -112,7 +112,7 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Entonces se le sugiere "PELI003"
 
   Regla: Para elegir el género se cuentan películas, series y miniseries vistas
-    @wip
+
     Escenario: ZC11 - Ver series o miniseries de un género sí cuenta como haber visto ese género
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Titanic" de género "Drama" con identificador "PELI002"
