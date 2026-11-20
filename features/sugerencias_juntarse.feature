@@ -23,7 +23,7 @@ Característica: US 11 - Solicitud de sugerencias para juntarte con alguien
       Y que "ana@mail.com" calificó el contenido "PELI003" con 5
       Cuando "juan@mail.com" pide una sugerencia de película de "@ana"
       Entonces se le sugiere cualquiera de las películas del género ganador
-    @wip
+
     Escenario: SJ2 - Las calificaciones menores a 4 no cuentan como like para elegir el género favorito
       Dado que existe la película "Toy Story" de género "Comedia" con identificador "PELI001"
       Y que existe la película "Superbad" de género "Comedia" con identificador "PELI002"
