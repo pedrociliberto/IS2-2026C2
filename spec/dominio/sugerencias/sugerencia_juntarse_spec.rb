@@ -70,4 +70,19 @@ describe 'SugerenciaJuntarse' do
 
     expect([peli_drama1, peli_comedia]).to include(sugerencia)
   end
+
+  it 'deberia sugerir una película aunque el usuario consultado o el solicitante ' \
+  'ya la hayan visto' do
+    catalogo = [peli_drama1]
+
+    otro_usuario = Usuario.new('maria@mail.com', Chat.new(456, '@maria'), 'Maria', 'Gomez')
+    contenidos_vistos = [peli_drama1]
+    calificaciones = [
+      Calificacion.new(otro_usuario, peli_drama1, 5)
+    ]
+
+    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+
+    expect(sugerencia).to eq(peli_drama1)
+  end
 end
