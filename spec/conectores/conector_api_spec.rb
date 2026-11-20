@@ -294,4 +294,20 @@ describe 'ConectorApi' do
       conector_api.obtener_sugerencia_salir_de_confort_para(usuario)
     end.to raise_error(SugerenciasNoDisponiblesError)
   end
+
+  it 'deberia obtener la sugerencia para juntarse con otro usuario segun su user handle' do
+    stub_request(:get, "#{url_base}/sugerencias/juntarse")
+      .with(query: { email: 'usuario@example.com', user_handle: 'ana' })
+      .to_return(status: 200,
+                 body: { sugerencias: ['Harry Potter'], vio_contenido: true }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    sugerencias = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'ana')
+
+    expect(sugerencias).to eq(['Harry Potter'])
+  end
 end
