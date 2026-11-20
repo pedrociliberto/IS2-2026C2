@@ -11,7 +11,8 @@ class ProveedorIAMock
   MENSAJES_SUGERENCIA_JUNTARSE = ['¡Hoy mis sugerencias las elige mi pareja!',
                                   'Quiero que hoy elija @juan, porque tenemos un plan.',
                                   'Sugerime lo que quiera @NoRegistrado...',
-                                  'Sugerime lo que quiera @nuevo...'].freeze
+                                  'Sugerime lo que quiera @nuevo...',
+                                  'Sugerime lo que quiera @sinpeliculas...'].freeze
   MENSAJE_NOVEDADES = 'Quiero ver las novedades'.freeze
 
   def parsear_datos_registro(mensaje)

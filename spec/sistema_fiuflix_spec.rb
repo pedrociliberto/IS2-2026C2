@@ -351,4 +351,11 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
+
+  it 'deberia responder que no hay sugerencias para juntarse cuando no hay peliculas en el catalogo' do
+    procesar_registro
+    mensaje = 'Sugerime lo que quiera @sinpeliculas...'
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq('No tengo nada para sugerirte hoy 😢')
+  end
 end
