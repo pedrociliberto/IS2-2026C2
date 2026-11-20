@@ -111,9 +111,9 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Cuando "juan@mail.com" quiere salir de su zona de confort
       Entonces se le sugiere "PELI003"
 
-  Regla: Para elegir el género solo cuentan las películas vistas
-
-    Escenario: ZC11 - Ver series de un género no cuenta como haber visto ese género
+  Regla: Para elegir el género se cuentan películas, series y miniseries vistas
+    @wip
+    Escenario: ZC11 - Ver series o miniseries de un género sí cuenta como haber visto ese género
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Titanic" de género "Drama" con identificador "PELI002"
       Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI003"
@@ -123,4 +123,17 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Y que "juan@mail.com" vio un capítulo de "SERIE001"
       Y que "juan@mail.com" vio un capítulo de "MINI001"
       Cuando "juan@mail.com" quiere salir de su zona de confort
-      Entonces se le sugiere "PELI003"
+      Entonces se le sugiere "PELI002"
+    @wip
+    Escenario: ZC12 - No se sugiere un género que solo fue visto a través de series o miniseries
+      Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
+      Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI002"
+      Y que existe la película "Pulp Fiction" de género "Crimen" con identificador "PELI003"
+      Y que existe la película "El Señor de los Anillos" de género "Fantasía" con identificador "PELI004"
+      Y que existe la serie "Breaking Bad" de género "Crimen" con identificador "SERIE001"
+      Y que existe la miniserie "Chernobyl" de género "Fantasía" con identificador "MINI001"
+      Y que "juan@mail.com" vio el contenido "PELI001"
+      Y que "juan@mail.com" vio un capítulo de "SERIE001"
+      Y que "juan@mail.com" vio un capítulo de "MINI001"
+      Cuando "juan@mail.com" quiere salir de su zona de confort
+      Entonces se le sugiere "PELI002"
