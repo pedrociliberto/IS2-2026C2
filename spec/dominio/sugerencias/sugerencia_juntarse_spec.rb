@@ -20,9 +20,9 @@ describe 'SugerenciaJuntarse' do
       Calificacion.new(otro_usuario, peli_comedia, 5)
     ]
 
-    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+    resultado = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
 
-    expect([peli_drama1, peli_drama2]).to include(sugerencia)
+    expect([peli_drama1, peli_drama2]).to include(resultado.pelicula)
   end
 
   it 'deberia sugerir una película sin contar calificaciones menores a 4 para elegir el género' do
@@ -36,9 +36,9 @@ describe 'SugerenciaJuntarse' do
       Calificacion.new(otro_usuario, peli_comedia, 4)
     ]
 
-    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+    resultado = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
 
-    expect(sugerencia).to eq(peli_comedia)
+    expect(resultado.pelicula).to eq(peli_comedia)
   end
 
   it 'deberia sugerir una película sin contar likes en series o miniseries para elegir el género' do
@@ -52,9 +52,9 @@ describe 'SugerenciaJuntarse' do
       Calificacion.new(otro_usuario, peli_comedia, 4)
     ]
 
-    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+    resultado = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
 
-    expect(sugerencia).to eq(peli_comedia)
+    expect(resultado.pelicula).to eq(peli_comedia)
   end
 
   it 'deberia sugerir una película de cualquier género en caso de empate ' \
@@ -68,9 +68,9 @@ describe 'SugerenciaJuntarse' do
       Calificacion.new(otro_usuario, peli_comedia, 5)
     ]
 
-    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+    resultado = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
 
-    expect([peli_drama1, peli_comedia]).to include(sugerencia)
+    expect([peli_drama1, peli_comedia]).to include(resultado.pelicula)
   end
 
   it 'deberia sugerir una película aunque el usuario consultado o el solicitante ' \
@@ -83,9 +83,9 @@ describe 'SugerenciaJuntarse' do
       Calificacion.new(otro_usuario, peli_drama1, 5)
     ]
 
-    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+    resultado = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
 
-    expect(sugerencia).to eq(peli_drama1)
+    expect(resultado.pelicula).to eq(peli_drama1)
   end
 
   it 'deberia sugerir la última película subida si el otro usuario no vio contenido' do
@@ -95,8 +95,8 @@ describe 'SugerenciaJuntarse' do
     contenidos_vistos = []
     calificaciones = []
 
-    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+    resultado = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
 
-    expect(sugerencia).to eq(peli_comedia)
+    expect(resultado.pelicula).to eq(peli_comedia)
   end
 end

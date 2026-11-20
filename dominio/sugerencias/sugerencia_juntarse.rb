@@ -1,4 +1,5 @@
 require_relative 'sugerencia'
+require_relative 'resultado_sugerencia_juntarse'
 
 class SugerenciaJuntarse < Sugerencia
   PUNTAJE_MINIMO_LIKE = 4
@@ -9,14 +10,19 @@ class SugerenciaJuntarse < Sugerencia
   end
 
   def sugerir
+    pelicula = elegir_pelicula
+    ResultadoSugerenciaJuntarse.new(pelicula, !@contenidos_vistos.empty?)
+  end
+
+  private
+
+  def elegir_pelicula
     peliculas = obtener_peliculas(@contenidos)
     genero_ganador = obtener_genero_mas_likeado
     return ultima_pelicula_cargada(peliculas) if genero_ganador.nil?
 
     peliculas.select { |pelicula| pelicula.genero == genero_ganador }.sample
   end
-
-  private
 
   def obtener_peliculas(contenidos)
     contenidos.select { |c| c.is_a?(Pelicula) }

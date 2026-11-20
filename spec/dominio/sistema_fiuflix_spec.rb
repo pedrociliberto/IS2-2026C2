@@ -1033,8 +1033,8 @@ describe 'SistemaFiuFlix' do
     sistema.registrar_visualizacion('maria@mail.com', 'PELI003')
     sistema.calificar('maria@mail.com', 'PELI003', 5)
 
-    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
-    expect(['El Padrino', 'Forrest Gump']).to include(sugerencia.titulo)
+    resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(['El Padrino', 'Forrest Gump']).to include(resultado.pelicula.titulo)
   end
 
   it 'deberia obtener sugerencia para juntarse sin contar calificaciones ' \
@@ -1051,8 +1051,8 @@ describe 'SistemaFiuFlix' do
     sistema.registrar_visualizacion('maria@mail.com', 'PELI003')
     sistema.calificar('maria@mail.com', 'PELI003', 4)
 
-    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
-    expect(sugerencia.titulo).to eq('Alien')
+    resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(resultado.pelicula.titulo).to eq('Alien')
   end
 
   it 'deberia obtener sugerencia para juntarse sin contar likes de ' \
@@ -1068,8 +1068,8 @@ describe 'SistemaFiuFlix' do
     sistema.registrar_visualizacion('maria@mail.com', 'PELI002')
     sistema.calificar('maria@mail.com', 'PELI002', 4)
 
-    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
-    expect(sugerencia.titulo).to eq('Toy Story')
+    resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(resultado.pelicula.titulo).to eq('Toy Story')
   end
 
   it 'deberia obtener sugerencia para juntarse de cualquier género ganador si están empatados' do
@@ -1082,8 +1082,8 @@ describe 'SistemaFiuFlix' do
     sistema.registrar_visualizacion('maria@mail.com', 'PELI002')
     sistema.calificar('maria@mail.com', 'PELI002', 5)
 
-    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
-    expect(['El Padrino', 'Toy Story']).to include(sugerencia.titulo)
+    resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(['El Padrino', 'Toy Story']).to include(resultado.pelicula.titulo)
   end
 
   it 'deberia obtener sugerencia para juntarse aunque cualquiera de los usuarios ' \
@@ -1095,8 +1095,8 @@ describe 'SistemaFiuFlix' do
     sistema.calificar('maria@mail.com', 'PELI001', 5)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
 
-    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
-    expect(sugerencia.titulo).to eq('El Padrino')
+    resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(resultado.pelicula.titulo).to eq('El Padrino')
   end
 
   def actualizar_fecha(fecha)
@@ -1119,7 +1119,7 @@ describe 'SistemaFiuFlix' do
     sistema = actualizar_fecha(Date.new(2026, 11, 11))
     sistema.cargar_pelicula('PELI002', 'Toy Story', 'Comedia', 1995)
 
-    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
-    expect(sugerencia.titulo).to eq('Toy Story')
+    resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(resultado.pelicula.titulo).to eq('Toy Story')
   end
 end
