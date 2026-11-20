@@ -74,7 +74,7 @@ Característica: US 11 - Solicitud de sugerencias para juntarte con alguien
       Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI002" que se agregó en la fecha "11/11/2026"
       Cuando "juan@mail.com" pide una sugerencia de película de "@ana"
       Entonces se le informa que "@ana" no vio nada todavía y se le sugiere "Toy Story"
-    @wip
+
     Escenario: SJ7 - Si el otro usuario vio contenido pero no tiene likes de películas se sugiere la última película cargada
       Dado que hoy es "12/11/2026"
       Y que existe la película "El Padrino" de género "Drama" con identificador "PELI001" que se agregó en la fecha "10/11/2026"
