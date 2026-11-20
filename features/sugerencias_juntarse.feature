@@ -92,7 +92,7 @@ Característica: US 11 - Solicitud de sugerencias para juntarte con alguien
       Entonces no se le recomienda ninguna película
 
   Regla: La solicitud requiere un usuario válido y registrado para consultar sus gustos
-    @wip
+
     Escenario: SJ9 - Si falta indicar el otro usuario, la solicitud falla y recomienda revisar las sugerencias
       Cuando "juan@mail.com" pide una sugerencia para juntarse sin indicar usuario
       Entonces la solicitud falla informando que falta indicar el usuario de Telegram del otro usuario y recomienda revisar todas las sugerencias

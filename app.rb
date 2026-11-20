@@ -501,6 +501,8 @@ get '/sugerencias/juntarse' do
 
   status :ok
   { sugerencia: resultado.pelicula&.titulo, vio_contenido: resultado.vio_contenido }.to_json
+rescue ArgumentError => e
+  responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
 helpers do
