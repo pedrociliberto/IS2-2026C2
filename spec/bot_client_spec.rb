@@ -145,6 +145,13 @@ describe 'BotClient' do
     procesar_mensaje_de_registro(token)
   end
 
+  it 'deberia guardar al usuario con el user handle de su mensaje de telegram' do
+    token = 'fake_token'
+    procesar_mensaje_de_registro(token)
+
+    expect(conector_api.recuperar_usuario_con_chat_id(141_733_544).user_handle).to eq('egutter')
+  end
+
   it 'deberia obtener datos de registro validos y responder con mensaje de confirmacion' do
     token = 'fake_token'
 
