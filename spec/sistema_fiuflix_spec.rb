@@ -27,6 +27,13 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
+  it 'deberia guardar al usuario con su user handle cuando envia su primer mensaje' do
+    sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes', 'ana')
+
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    expect(conector_api.recuperar_usuario_con_chat_id(1).user_handle).to eq('ana')
+  end
+
   it 'deberia obtener datos de registro validos y responder con mensaje de confirmacion luego de la bienvenida' do
     sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes')
     mensaje = 'usuario@ejemplo.com Juan Pérez'

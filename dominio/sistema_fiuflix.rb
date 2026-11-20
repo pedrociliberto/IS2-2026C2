@@ -29,9 +29,9 @@ class SistemaFiuFlix
     @proveedor_ia = proveedor_ia
   end
 
-  def manejar_mensaje(chat_id, mensaje)
+  def manejar_mensaje(chat_id, mensaje, user_handle = nil)
     usuario = @conector_api.recuperar_usuario_con_chat_id(chat_id)
-    return procesar_mensaje_de_bienvenida(chat_id) if es_primer_mensaje?(usuario)
+    return procesar_mensaje_de_bienvenida(chat_id, user_handle) if es_primer_mensaje?(usuario)
 
     procesar_mensaje_de(usuario, mensaje)
   rescue ApiDesconectadaError
@@ -81,8 +81,8 @@ class SistemaFiuFlix
     send(metodo, usuario, mensaje)
   end
 
-  def procesar_mensaje_de_bienvenida(chat_id)
-    @conector_api.guardar_usuario(Usuario.new(chat_id, :registrando))
+  def procesar_mensaje_de_bienvenida(chat_id, user_handle)
+    @conector_api.guardar_usuario(Usuario.new(chat_id, :registrando, user_handle))
     GeneradorMensajes.generar_mensaje_bienvenida
   end
 
