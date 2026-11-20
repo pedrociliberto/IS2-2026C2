@@ -124,7 +124,7 @@ Característica: US 18 - Solicitud de sugerencias "quiero salir de mi zona de co
       Y que "juan@mail.com" vio un capítulo de "MINI001"
       Cuando "juan@mail.com" quiere salir de su zona de confort
       Entonces se le sugiere "PELI002"
-    @wip
+
     Escenario: ZC12 - No se sugiere un género que solo fue visto a través de series o miniseries
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI002"
