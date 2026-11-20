@@ -100,6 +100,13 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     TEXT
   end
 
+  def self.generar_mensaje_sugerencia_juntarse_sin_otro_usuario
+    new(<<~TEXT)
+      No ingresaste el otro usuario. 😔
+      ¡Recomendamos que revises la lista de sugerencias!
+    TEXT
+  end
+
   def self.generar_mensaje_sin_sugerencias
     new('No tengo nada para sugerirte hoy 😢')
   end

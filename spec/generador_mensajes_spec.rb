@@ -131,4 +131,11 @@ describe 'GeneradorMensajes' do
       ¡Que la disfrutes 🥰!
     TEXT
   end
+
+  it 'deberia generar mensaje de sugerencia para juntarse sin otro usuario ingresado' do
+    expect(GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_otro_usuario.generar).to eq(<<~TEXT)
+      No ingresaste el otro usuario. 😔
+      ¡Recomendamos que revises la lista de sugerencias!
+    TEXT
+  end
 end
