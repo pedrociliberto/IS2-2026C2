@@ -443,4 +443,19 @@ describe 'BotClient' do
 
     BotClient.new(token).run_once
   end
+
+  it 'deberia responder con la sugerencia para juntarse con el usuario indicado' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    respuesta_esperada = <<~TEXT.strip
+      ¡Perfecto 🤩! Si vas a ver a @juan, de seguro le gustará ver Harry Potter.
+      ¡Que la disfrutes 🥰!
+    TEXT
+
+    when_i_send_text(token, 'Quiero que hoy elija @juan, porque tenemos un plan.')
+    then_i_get_text(token, respuesta_esperada)
+
+    BotClient.new(token).run_once
+  end
 end
