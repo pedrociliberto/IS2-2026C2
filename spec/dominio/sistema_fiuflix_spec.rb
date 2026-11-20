@@ -1121,5 +1121,22 @@ describe 'SistemaFiuFlix' do
 
     resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
     expect(resultado.pelicula.titulo).to eq('Toy Story')
+    expect(resultado.vio_contenido).to be false
+  end
+
+  it 'deberia obtener sugerencia para juntarse aunque el otro usuario haya visto contenido ' \
+  'pero no tenga likes de películas, obteniendo la ultima pelicula cargada' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema = actualizar_fecha(Date.new(2026, 11, 10))
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema = actualizar_fecha(Date.new(2026, 11, 11))
+    sistema.cargar_pelicula('PELI002', 'Toy Story', 'Comedia', 1995)
+    sistema.registrar_visualizacion('maria@mail.com', 'PELI001')
+    sistema.calificar('maria@mail.com', 'PELI001', 2)
+
+    resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(resultado.pelicula.titulo).to eq('Toy Story')
+    expect(resultado.vio_contenido).to be true
   end
 end
