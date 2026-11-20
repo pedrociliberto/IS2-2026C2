@@ -1139,4 +1139,13 @@ describe 'SistemaFiuFlix' do
     expect(resultado.pelicula.titulo).to eq('Toy Story')
     expect(resultado.vio_contenido).to be true
   end
+
+  it 'deberia obtener sugerencia para juntarse sin película si el sistema ' \
+  'no tiene películas cargadas' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+
+    resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(resultado.pelicula).to be_nil
+  end
 end
