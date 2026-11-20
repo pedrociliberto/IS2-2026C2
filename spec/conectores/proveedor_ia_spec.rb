@@ -147,4 +147,15 @@ describe 'ProveedorIA' do
 
     expect(intencion).to eq(:procesar_mensaje_sugerencia_salir_de_confort)
   end
+
+  it 'deberia interpretar intencion de sugerencia para juntarse con otro usuario' do
+    stub_request_gemini(base_url, modelo, api_key, { 'intencion' => 'procesar_mensaje_sugerencia_juntarse' })
+
+    proveedor_ia = ProveedorIA.new(base_url)
+    intencion = proveedor_ia.interpretar_intencion('Quiero que hoy elija @juan, porque tenemos un plan')
+
+    expect(intencion).to eq(:procesar_mensaje_sugerencia_juntarse)
+    expect(a_request(:post, "#{base_url}/models/#{modelo}:generateContent")
+      .with { |request| request.body.include?('procesar_mensaje_sugerencia_juntarse') }).to have_been_made
+  end
 end
