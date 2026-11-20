@@ -14,4 +14,9 @@ describe 'Usuario' do
     usuario.actualizar_estado(:disponible)
     expect(usuario.estado).to eq(:disponible)
   end
+
+  it 'deberia crear un usuario con su user handle' do
+    usuario = Usuario.new(1, :disponible, 'ana')
+    expect(usuario.user_handle).to eq('ana')
+  end
 end
