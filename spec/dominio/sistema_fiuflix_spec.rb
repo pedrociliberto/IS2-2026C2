@@ -1157,4 +1157,14 @@ describe 'SistemaFiuFlix' do
       sistema.obtener_sugerencia_para_juntarse('juan@mail.com', nil)
     end.to raise_error(ArgumentError)
   end
+
+  it 'deberia fallar al obtener sugerencia para juntarse si el otro usuario ' \
+  'no se encuentra en el sistema' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+
+    expect do
+      sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@pedro')
+    end.to raise_error(UsuarioNoRegistradoError)
+  end
 end
