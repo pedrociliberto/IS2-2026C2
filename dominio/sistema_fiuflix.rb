@@ -66,9 +66,10 @@ class SistemaFiuFlix
     @repositorio_visualizaciones.all
   end
 
-  def guardar_chat(chat_id, estado)
+  def guardar_chat(chat_id, estado, user_handle = nil)
     chat = recuperar_chat(chat_id)
     chat.actualizar_estado(estado)
+    chat.actualizar_user_handle(user_handle) unless user_handle.nil?
     @repositorio_chats.save(chat)
   end
 
@@ -93,8 +94,10 @@ class SistemaFiuFlix
     guardar_usuario(usuario)
   end
 
-  def crear_usuario(email, chat_id, nombre, apellido)
-    usuario = Usuario.crear_para(email, recuperar_chat(chat_id), nombre, apellido,
+  def crear_usuario(email, chat_id, nombre, apellido, user_handle = nil)
+    chat = recuperar_chat(chat_id)
+    chat.actualizar_user_handle(user_handle) unless user_handle.nil?
+    usuario = Usuario.crear_para(email, chat, nombre, apellido,
                                  @repositorio_usuarios)
     guardar_usuario(usuario)
     usuario

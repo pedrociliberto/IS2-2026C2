@@ -216,10 +216,10 @@ end
 put '/usuarios/:chat_id' do |chat_id|
   logger.debug("PUT /usuarios/#{chat_id}: #{@params}")
   chat_id = pasar_a_entero(chat_id)
-  chat = sistema_fiuflix.guardar_chat(chat_id, @params[:estado].to_sym)
+  chat = sistema_fiuflix.guardar_chat(chat_id, @params[:estado].to_sym, @params[:user_handle])
 
   status :ok
-  { chat_id: chat.chat_id, estado: chat.estado }.to_json
+  { chat_id: chat.chat_id, estado: chat.estado, user_handle: chat.user_handle }.to_json
 end
 
 patch '/usuarios/:chat_id' do |chat_id|
@@ -255,7 +255,7 @@ get '/usuarios/:chat_id/chat' do |chat_id|
   responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, STATUS_NOT_FOUND) if chat.nil?
 
   status :ok
-  { chat_id: chat.chat_id, estado: chat.estado }.to_json
+  { chat_id: chat.chat_id, estado: chat.estado, user_handle: chat.user_handle }.to_json
 end
 
 post '/usuarios/:chat_id/solicitudes-calificacion/pendiente' do |chat_id|
