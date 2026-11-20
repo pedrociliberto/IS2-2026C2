@@ -144,6 +144,21 @@
                 }
             }
         },
+        "/reset/clima": {
+            "post": {
+                "summary": "Resetear el estado del clima (solo local/test)",
+                "description": "Restaura el conector de clima a su estado por defecto sin borrar los datos de la base. Solo habilitado en entornos locales o de test.",
+                "tags": ["sistema"],
+                "responses": {
+                    "200": {
+                        "description": "Estado del clima reseteado con éxito"
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
         "/clima": {
             "post": {
                 "summary": "Configurar estado del clima (solo local/test)",

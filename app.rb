@@ -185,6 +185,14 @@ post '/reset/fecha' do
   status :ok
 end
 
+post '/reset/clima' do
+  logger.debug("POST /reset/clima: #{@params}")
+  validar_test_features
+  actualizar_conector_clima(conector_clima_por_defecto)
+
+  status :ok
+end
+
 get '/usuarios' do
   logger.debug("GET /usuarios: #{@params}")
   validar_test_features
