@@ -18,6 +18,8 @@ class SugerenciaJuntarse < Sugerencia
 
   def elegir_pelicula
     peliculas = obtener_peliculas(@contenidos)
+    return nil if peliculas.empty?
+
     genero_ganador = obtener_genero_mas_likeado
     return ultima_pelicula_cargada(peliculas) if genero_ganador.nil?
 

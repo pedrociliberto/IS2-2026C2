@@ -114,4 +114,16 @@ describe 'SugerenciaJuntarse' do
 
     expect(resultado.pelicula).to eq(peli_comedia)
   end
+
+  it 'no deberia sugerir nada si no hay películas en el catálogo' do
+    catalogo = []
+
+    _otro_usuario = Usuario.new('maria@mail.com', Chat.new(456, '@maria'), 'Maria', 'Gomez')
+    contenidos_vistos = []
+    calificaciones = []
+
+    resultado = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+
+    expect(resultado.pelicula).to be_nil
+  end
 end
