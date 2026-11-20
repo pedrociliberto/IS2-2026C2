@@ -309,4 +309,15 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
+
+  it 'deberia responder que falta el otro usuario cuando se pide una sugerencia para juntarse sin indicarlo' do
+    procesar_registro
+    mensaje = '¡Hoy mis sugerencias las elige mi pareja!'
+    respuesta_esperada = <<~TEXT
+      No ingresaste el otro usuario. 😔
+      ¡Recomendamos que revises la lista de sugerencias!
+    TEXT
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
+  end
 end

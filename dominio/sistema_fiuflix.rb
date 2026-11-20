@@ -140,6 +140,10 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_sin_sugerencias
   end
 
+  def procesar_mensaje_sugerencia_juntarse(_usuario, _mensaje)
+    GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_otro_usuario
+  end
+
   def procesar_mensaje_novedades(_usuario, _mensaje)
     tipos = TIPOS_NOVEDADES.to_h { |tipo, nombre| [callback_novedades(tipo), nombre] }
     GeneradorMensajesConOpciones.generar_mensaje_pregunta_tipo_novedades(tipos)
