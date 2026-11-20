@@ -49,6 +49,15 @@ describe 'ConectorApi' do
     expect(stub).to have_been_requested
   end
 
+  it 'deberia enviar el user handle del usuario a la api al guardarlo' do
+    stub = stub_request(:put, "#{url_base}/usuarios/123")
+           .with(body: { estado: 'registrando', user_handle: 'ana' })
+
+    conector_api.guardar_usuario(Usuario.new(123, :registrando, 'ana'))
+
+    expect(stub).to have_been_requested
+  end
+
   it 'deberia enviar los datos de registro y el estado del usuario a la api' do
     body_esperado = { nombre: 'Dalmiro', apellido: 'Correa', email: 'dal@test.com', estado: 'disponible' }
     stub = stub_request(:patch, "#{url_base}/usuarios/123").with(body: body_esperado)

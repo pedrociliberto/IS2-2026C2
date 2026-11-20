@@ -53,8 +53,9 @@ class ConectorApi
   end
 
   def guardar_usuario(usuario)
-    logger.info("Guardando usuario con chat_id: #{usuario.chat_id} y estado: #{usuario.estado}")
-    request(:put, "usuarios/#{usuario.chat_id}", { estado: usuario.estado.to_s })
+    logger.info("Guardando usuario #{usuario.user_handle} con chat_id: #{usuario.chat_id} y estado: #{usuario.estado}")
+    request(:put, "usuarios/#{usuario.chat_id}",
+            { estado: usuario.estado.to_s, user_handle: usuario.user_handle }.compact)
   end
 
   def registrar_datos_usuario(usuario, datos_registro)
