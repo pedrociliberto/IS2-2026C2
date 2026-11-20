@@ -33,6 +33,7 @@ class SistemaFiuFlix
     usuario = @conector_api.recuperar_usuario_con_chat_id(chat_id)
     return procesar_mensaje_de_bienvenida(chat_id, user_handle) if es_primer_mensaje?(usuario)
 
+    usuario = sincronizar_user_handle(usuario, user_handle)
     procesar_mensaje_de(usuario, mensaje)
   rescue ApiDesconectadaError
     GeneradorMensajes.generar_mensaje_error_inesperado
@@ -79,6 +80,14 @@ class SistemaFiuFlix
     end
 
     send(metodo, usuario, mensaje)
+  end
+
+  def sincronizar_user_handle(usuario, user_handle)
+    return usuario if usuario.user_handle == user_handle
+
+    usuario_actualizado = Usuario.new(usuario.chat_id, usuario.estado, user_handle)
+    @conector_api.guardar_usuario(usuario_actualizado)
+    usuario_actualizado
   end
 
   def procesar_mensaje_de_bienvenida(chat_id, user_handle)
