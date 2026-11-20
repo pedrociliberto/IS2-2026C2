@@ -496,11 +496,11 @@ end
 
 get '/sugerencias/juntarse' do
   logger.debug("GET /sugerencias/juntarse: #{params}")
-  contenido = sistema_fiuflix.obtener_sugerencia_para_juntarse(params[:email],
+  resultado = sistema_fiuflix.obtener_sugerencia_para_juntarse(params[:email],
                                                                params[:user_handle])
 
   status :ok
-  { sugerencia: contenido.titulo }.to_json
+  { sugerencia: resultado.pelicula.titulo, vio_contenido: resultado.vio_contenido }.to_json
 end
 
 helpers do

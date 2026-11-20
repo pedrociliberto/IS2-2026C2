@@ -67,7 +67,7 @@ Característica: US 11 - Solicitud de sugerencias para juntarte con alguien
       Entonces se le sugiere únicamente "El Padrino"
 
   Regla: Si el otro usuario no vio contenido o no tiene likes de películas, se sugiere la última película subida
-    @wip
+
     Escenario: SJ6 - Si el otro usuario no vio nada todavía se informa y se sugiere la última película cargada
       Dado que hoy es "12/11/2026"
       Y que existe la película "El Padrino" de género "Drama" con identificador "PELI001" que se agregó en la fecha "10/11/2026"
