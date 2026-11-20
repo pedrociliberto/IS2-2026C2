@@ -10,7 +10,7 @@ Característica: US 11 - Solicitud de sugerencias para juntarte con alguien
     Y que existe un usuario registrado en el sistema con mail "ana@mail.com" y usuario de Telegram "@ana"
 
   Regla: Se recomienda una única película del género más likeado por el otro usuario (calificaciones 4 o 5 en películas vistas)
-    @wip
+
     Escenario: SJ1 - Se sugiere una película del género con más likes del otro usuario
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Forrest Gump" de género "Drama" con identificador "PELI002"

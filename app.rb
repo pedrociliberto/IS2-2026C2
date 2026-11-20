@@ -494,6 +494,15 @@ rescue UsuarioNoRegistradoError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 
+get '/sugerencias/juntarse' do
+  logger.debug("GET /sugerencias/juntarse: #{params}")
+  contenido = sistema_fiuflix.obtener_sugerencia_para_juntarse(params[:email],
+                                                               params[:user_handle])
+
+  status :ok
+  { sugerencia: contenido.titulo }.to_json
+end
+
 helpers do
   def datos_novedad(novedad)
     datos = { titulo: novedad.titulo }
