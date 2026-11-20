@@ -299,15 +299,15 @@ describe 'ConectorApi' do
     stub_request(:get, "#{url_base}/sugerencias/juntarse")
       .with(query: { email: 'usuario@example.com', user_handle: 'ana' })
       .to_return(status: 200,
-                 body: { sugerencias: ['Harry Potter'], vio_contenido: true }.to_json,
+                 body: { sugerencia: 'Harry Potter', vio_contenido: true }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
     stub_request(:get, "#{url_base}/usuarios/123")
       .to_return(status: 200,
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    sugerencias = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'ana')
+    sugerencia = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'ana')
 
-    expect(sugerencias).to eq(['Harry Potter'])
+    expect(sugerencia).to eq('Harry Potter')
   end
 end

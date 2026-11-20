@@ -97,7 +97,12 @@ class ConectorApi
   end
 
   def obtener_sugerencia_juntarse_para(usuario, user_handle)
-    obtener_sugerencias_para(usuario, 'sugerencias/juntarse', 'juntarse', { user_handle: user_handle })
+    logger.info("Obteniendo sugerencia 'juntarse' con #{user_handle} para el usuario con chat_id: #{usuario.chat_id}")
+    email = recuperar_datos_usuario(usuario).email
+    respuesta = request(:get, 'sugerencias/juntarse', { email: email, user_handle: user_handle })
+    return respuesta.body['sugerencia'] if respuesta.status == OK_STATUS
+
+    manejar_error_api(respuesta.body['error'])
   end
 
   def obtener_novedades_para(usuario, tipo)
@@ -110,10 +115,10 @@ class ConectorApi
 
   private
 
-  def obtener_sugerencias_para(usuario, endpoint, tipo_sugerencia, parametros = {})
+  def obtener_sugerencias_para(usuario, endpoint, tipo_sugerencia)
     logger.info("Obteniendo sugerencia '#{tipo_sugerencia}' para el usuario con chat_id: #{usuario.chat_id}")
     email = recuperar_datos_usuario(usuario).email
-    respuesta = request(:get, endpoint, { email: email }.merge(parametros))
+    respuesta = request(:get, endpoint, { email: email })
     return respuesta.body['sugerencias'] if respuesta.status == OK_STATUS
 
     manejar_error_api(respuesta.body['error'])
