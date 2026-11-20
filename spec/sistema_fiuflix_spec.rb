@@ -180,7 +180,7 @@ describe 'SistemaFiuFlix' do
 
       👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido
 
-      😉 Hoy elige... Ideal para tu próxima cita - PRÓXIMAMENTE
+      😉 Hoy elige... Ideal para tu próxima cita
     TEXT
 
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)

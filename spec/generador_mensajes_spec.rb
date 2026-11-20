@@ -72,7 +72,7 @@ describe 'GeneradorMensajes' do
 
       👀 Quiero salir de mi zona de confort: Ideal para descubrir nuevo contenido
 
-      😉 Hoy elige... Ideal para tu próxima cita - PRÓXIMAMENTE
+      😉 Hoy elige... Ideal para tu próxima cita
     TEXT
   end
 
