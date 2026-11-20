@@ -138,4 +138,9 @@ describe 'GeneradorMensajes' do
       ¡Recomendamos que revises la lista de sugerencias!
     TEXT
   end
+
+  it 'deberia generar mensaje de sugerencia para juntarse con un usuario no registrado' do
+    expect(GeneradorMensajes.generar_mensaje_sugerencia_juntarse_usuario_no_registrado.generar)
+      .to eq('Este usuario no se encuentra registrado. 😔')
+  end
 end

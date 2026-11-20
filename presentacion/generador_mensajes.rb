@@ -107,6 +107,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     TEXT
   end
 
+  def self.generar_mensaje_sugerencia_juntarse_usuario_no_registrado
+    new('Este usuario no se encuentra registrado. 😔')
+  end
+
   def self.generar_mensaje_sin_sugerencias
     new('No tengo nada para sugerirte hoy 😢')
   end
