@@ -20,4 +20,20 @@ describe 'SugerenciaJuntarse' do
 
     expect([peli_drama1, peli_drama2]).to include(sugerencia)
   end
+
+  it 'deberia sugerir una película sin contar calificaciones menores a 4 para elegir el género' do
+    catalogo = [peli_drama1, peli_drama2, peli_comedia]
+
+    otro_usuario = Usuario.new('maria@mail.com', Chat.new(456, '@maria'), 'Maria', 'Gomez')
+    contenidos_vistos = [peli_drama1, peli_drama2, peli_comedia]
+    calificaciones = [
+      Calificacion.new(otro_usuario, peli_drama1, 2),
+      Calificacion.new(otro_usuario, peli_drama2, 3),
+      Calificacion.new(otro_usuario, peli_comedia, 4)
+    ]
+
+    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+
+    expect(sugerencia).to eq(peli_comedia)
+  end
 end
