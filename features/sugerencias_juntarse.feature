@@ -47,7 +47,7 @@ Característica: US 11 - Solicitud de sugerencias para juntarte con alguien
       Y que "ana@mail.com" calificó el contenido "PELI002" con 4
       Cuando "juan@mail.com" pide una sugerencia de película de "@ana"
       Entonces se le sugiere únicamente "Toy Story"
-    @wip
+
     Escenario: SJ4 - En caso de empate entre géneros más likeados se elige cualquiera de ellos
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que existe la película "Toy Story" de género "Comedia" con identificador "PELI002"
