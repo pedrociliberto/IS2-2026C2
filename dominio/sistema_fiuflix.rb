@@ -146,7 +146,9 @@ class SistemaFiuFlix
     user_handle = mensaje[USER_HANDLE_REGEX, 1]
     return GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_otro_usuario if user_handle.nil?
 
-    titulo, = @conector_api.obtener_sugerencia_juntarse_para(usuario, user_handle)
+    titulo, vio_contenido = @conector_api.obtener_sugerencia_juntarse_para(usuario, user_handle)
+    return GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_peliculas_vistas(titulo) unless vio_contenido
+
     GeneradorMensajes.generar_mensaje_sugerencia_juntarse(user_handle, titulo)
   rescue UsuarioNoRegistradoError
     GeneradorMensajes.generar_mensaje_sugerencia_juntarse_usuario_no_registrado

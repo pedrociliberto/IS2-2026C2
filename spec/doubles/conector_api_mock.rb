@@ -10,6 +10,8 @@ class ConectorApiMock
   SUGERNECIA_DEFAULT_SALIR_DE_CONFORT = SUGERENCIA_TRIPLE_DEFAILT
   SUGERENCIA_DEFAULT_JUNTARSE = ['Harry Potter', true].freeze
   USER_HANDLE_NO_REGISTRADO = 'NoRegistrado'.freeze
+  USER_HANDLE_SIN_CONTENIDO_VISTO = 'nuevo'.freeze
+  SUGERENCIA_JUNTARSE_SIN_CONTENIDO_VISTO = ['El Señor de los Anillos', false].freeze
   NOVEDADES_DEFAULT = {
     'peliculas' => [{ 'titulo' => 'Inception' }, { 'titulo' => 'Interstellar' }],
     'series' => [{ 'titulo' => 'Dark', 'nombre_episodio' => 'Verdades', 'episodio' => 1, 'temporada' => 2 },
@@ -61,6 +63,7 @@ class ConectorApiMock
 
   def obtener_sugerencia_juntarse_para(_usuario, user_handle)
     raise UsuarioNoRegistradoError, 'El usuario no está registrado' if user_handle == USER_HANDLE_NO_REGISTRADO
+    return SUGERENCIA_JUNTARSE_SIN_CONTENIDO_VISTO if user_handle == USER_HANDLE_SIN_CONTENIDO_VISTO
 
     SUGERENCIA_DEFAULT_JUNTARSE
   end

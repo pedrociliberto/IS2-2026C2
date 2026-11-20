@@ -338,4 +338,17 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq('Este usuario no se encuentra registrado. 😔')
   end
+
+  it 'deberia responder con la ultima pelicula cuando el otro usuario no vio contenido' do
+    procesar_registro
+    mensaje = 'Sugerime lo que quiera @nuevo...'
+    respuesta_esperada = <<~TEXT
+      El usuario no ha visto ninguna película. 🤭 De todos modos, te recomendamos la última película añadida a FiuFlix:
+      - El Señor de los Anillos
+
+      ¡Que la disfrutes 🥰!
+    TEXT
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
+  end
 end
