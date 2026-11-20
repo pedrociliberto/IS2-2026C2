@@ -36,7 +36,7 @@ Característica: US 11 - Solicitud de sugerencias para juntarte con alguien
       Y que "ana@mail.com" calificó el contenido "PELI003" con 4
       Cuando "juan@mail.com" pide una sugerencia de película de "@ana"
       Entonces se le sugiere únicamente "Alien"
-    @wip
+
     Escenario: SJ3 - Los likes en series o miniseries no cuentan para elegir el género favorito de películas
       Dado que existe la serie "Breaking Bad" de género "Drama" con identificador "SERIE001" y episodio "EP001"
       Y que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
