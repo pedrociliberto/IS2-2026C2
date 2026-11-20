@@ -978,7 +978,7 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias).to be_empty
   end
 
-  xit 'deberia contar series y miniseries vistas al elegir el género menos ' \
+  it 'deberia contar series y miniseries vistas al elegir el género menos ' \
   'visto para salir de confort' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)

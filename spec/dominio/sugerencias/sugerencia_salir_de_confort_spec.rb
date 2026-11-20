@@ -58,4 +58,13 @@ describe 'SugerenciaSalirDeConfort' do
 
     expect(sugerencias).to be_empty
   end
+
+  it 'deberia contar series y miniseries vistas al calcular el género menos visto' do
+    serie_comedia = Serie.new('SERIE001', 'Friends', 'Comedia', 1994)
+    sugerencia = SugerenciaSalirDeConfort.new([peli_drama1, peli_drama2, peli_comedia,
+                                               serie_comedia, miniserie_comedia],
+                                              [peli_drama1, serie_comedia, miniserie_comedia])
+
+    expect(sugerencia.sugerir).to eq([peli_drama2])
+  end
 end

@@ -13,7 +13,7 @@ class SugerenciaSalirDeConfort < Sugerencia
   private
 
   def vistas_por_genero
-    obtener_peliculas_vistas.group_by(&:genero).transform_values(&:size)
+    @contenidos_vistos.group_by(&:genero).transform_values(&:size)
   end
 
   def obtener_peliculas(contenido)
@@ -24,11 +24,7 @@ class SugerenciaSalirDeConfort < Sugerencia
     obtener_peliculas(@contenidos)
   end
 
-  def obtener_peliculas_vistas
-    obtener_peliculas(@contenidos_vistos)
-  end
-
   def obtener_peliculas_no_vistas
-    filtrar_no_vistos(obtener_peliculas_catalogo, obtener_peliculas_vistas)
+    filtrar_no_vistos(obtener_peliculas_catalogo, @contenidos_vistos)
   end
 end
