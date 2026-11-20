@@ -17,12 +17,12 @@ class SugerenciaJuntarse < Sugerencia
   private
 
   def obtener_peliculas(contenidos)
-    contenidos.select { |contenido| contenido.tipo == Pelicula::TIPO }
+    contenidos.select { |c| c.is_a?(Pelicula) }
   end
 
   def obtener_genero_mas_likeado
     likes_peliculas = @calificaciones.select do |calificacion|
-      calificacion.contenido.tipo == Pelicula::TIPO &&
+      calificacion.contenido.is_a?(Pelicula) &&
         calificacion.puntaje >= PUNTAJE_MINIMO_LIKE
     end
 

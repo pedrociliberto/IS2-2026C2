@@ -1053,4 +1053,20 @@ describe 'SistemaFiuFlix' do
     sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
     expect(sugerencia.titulo).to eq('Alien')
   end
+
+  it 'deberia sugerir una película sin contar likes de series o miniseries para elegir el género' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    datos_serie_drama = DatosContenido.new('SERIE001', 'Breaking Bad', 'Drama', 2008)
+    sistema.cargar_episodio_de_serie(datos_serie_drama, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Toy Story', 'Comedia', 1995)
+    sistema.registrar_visualizacion('maria@mail.com', 'EP001')
+    sistema.calificar('maria@mail.com', 'EP001', 5)
+    sistema.registrar_visualizacion('maria@mail.com', 'PELI002')
+    sistema.calificar('maria@mail.com', 'PELI002', 4)
+
+    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(sugerencia.titulo).to eq('Toy Story')
+  end
 end
