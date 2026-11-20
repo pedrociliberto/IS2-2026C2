@@ -67,4 +67,15 @@ describe 'SugerenciaSalirDeConfort' do
 
     expect(sugerencia.sugerir).to eq([peli_drama2])
   end
+
+  it 'no deberia considerar como nunca visto un género visto en una serie o miniserie' do
+    serie_terror = Serie.new('SERIE001', 'The Walking Dead', 'Terror', 2010)
+    miniserie_accion = Miniserie.new('MINI001', 'Band of Brothers', 'Acción', 2001)
+    sugerencia = SugerenciaSalirDeConfort.new(
+      [peli_drama1, peli_comedia, peli_terror, peli_accion, serie_terror, miniserie_accion],
+      [peli_drama1, serie_terror, miniserie_accion]
+    )
+
+    expect(sugerencia.sugerir).to eq([peli_comedia])
+  end
 end
