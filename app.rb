@@ -177,6 +177,14 @@ post '/reset' do
   status :ok
 end
 
+post '/reset/fecha' do
+  logger.debug("POST /reset/fecha: #{@params}")
+  validar_test_features
+  actualizar_proveedor_fecha(ProveedorFecha.new)
+
+  status :ok
+end
+
 get '/usuarios' do
   logger.debug("GET /usuarios: #{@params}")
   validar_test_features

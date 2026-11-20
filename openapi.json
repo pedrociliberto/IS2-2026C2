@@ -129,6 +129,21 @@
                 }
             }
         },
+        "/reset/fecha": {
+            "post": {
+                "summary": "Resetear la fecha del sistema (solo local/test)",
+                "description": "Restaura la fecha del sistema a la fecha real sin borrar los datos de la base. Solo habilitado en entornos locales o de test.",
+                "tags": ["sistema"],
+                "responses": {
+                    "200": {
+                        "description": "Fecha del sistema reseteada con éxito"
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
         "/clima": {
             "post": {
                 "summary": "Configurar estado del clima (solo local/test)",
