@@ -1020,7 +1020,7 @@ describe 'SistemaFiuFlix' do
     expect(sugerencias.map(&:titulo)).to eq(['Toy Story'])
   end
 
-  it 'deberia sugerir una película del género con más likes del otro usuario' do
+  it 'deberia obtener sugerencia para juntarse del género con más likes del otro usuario' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
     sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
@@ -1037,7 +1037,8 @@ describe 'SistemaFiuFlix' do
     expect(['El Padrino', 'Forrest Gump']).to include(sugerencia.titulo)
   end
 
-  it 'deberia sugerir una película sin contar calificaciones menores a 4 para elegir el género' do
+  it 'deberia obtener sugerencia para juntarse sin contar calificaciones ' \
+  'menores a 4 para elegir el género' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
     sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
@@ -1054,7 +1055,8 @@ describe 'SistemaFiuFlix' do
     expect(sugerencia.titulo).to eq('Alien')
   end
 
-  it 'deberia sugerir una película sin contar likes de series o miniseries para elegir el género' do
+  it 'deberia obtener sugerencia para juntarse sin contar likes de ' \
+  'series o miniseries para elegir el género' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
     sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     datos_serie_drama = DatosContenido.new('SERIE001', 'Breaking Bad', 'Drama', 2008)
@@ -1070,7 +1072,7 @@ describe 'SistemaFiuFlix' do
     expect(sugerencia.titulo).to eq('Toy Story')
   end
 
-  it 'deberia sugerir una película de cualquier género ganador si están empatados' do
+  it 'deberia obtener sugerencia para juntarse de cualquier género ganador si están empatados' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
     sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
