@@ -108,7 +108,7 @@ class SistemaFiuFlix
 
   def procesar_mensaje_segun_intencion(usuario, mensaje)
     procesamiento = @proveedor_ia.interpretar_intencion(mensaje)
-    send(procesamiento, usuario)
+    send(procesamiento, usuario, mensaje)
   end
 
   def procesar_mensaje_calificando(usuario, _mensaje)
@@ -116,11 +116,11 @@ class SistemaFiuFlix
     nil
   end
 
-  def procesar_mensaje_tipos_de_sugerencias(_usuario)
+  def procesar_mensaje_tipos_de_sugerencias(_usuario, _mensaje)
     GeneradorMensajes.generar_mensaje_tipos_de_sugerencias
   end
 
-  def procesar_mensaje_sugerencia_solo_quiero_distender(usuario)
+  def procesar_mensaje_sugerencia_solo_quiero_distender(usuario, _mensaje)
     # Nota: No hubo que modelar contenidos a nivel bot dado que solo se maneja su título,
     # de forma que modelarlos como un string es suficiente para un bot "tonto" como este.
     sugerencias = @conector_api.obtener_sugerencia_solo_quiero_distender_para(usuario)
@@ -131,7 +131,7 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_sin_sugerencias
   end
 
-  def procesar_mensaje_sugerencia_salir_de_confort(usuario)
+  def procesar_mensaje_sugerencia_salir_de_confort(usuario, _mensaje)
     sugerencias = @conector_api.obtener_sugerencia_salir_de_confort_para(usuario)
     return GeneradorMensajes.generar_mensaje_sin_sugerencias if sugerencias.empty?
 
@@ -140,7 +140,7 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_sin_sugerencias
   end
 
-  def procesar_mensaje_novedades(_usuario)
+  def procesar_mensaje_novedades(_usuario, _mensaje)
     tipos = TIPOS_NOVEDADES.to_h { |tipo, nombre| [callback_novedades(tipo), nombre] }
     GeneradorMensajesConOpciones.generar_mensaje_pregunta_tipo_novedades(tipos)
   end
@@ -149,7 +149,7 @@ class SistemaFiuFlix
     [PREFIJO_CALLBACK_NOVEDADES, tipo].join(SEPARADOR_CALLBACK_DATA)
   end
 
-  def procesar_mensaje_saludo(usuario)
+  def procesar_mensaje_saludo(usuario, _mensaje)
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
     GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
   end
