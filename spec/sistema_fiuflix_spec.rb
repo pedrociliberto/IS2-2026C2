@@ -331,4 +331,11 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
+
+  it 'deberia responder que el usuario no esta registrado cuando se pide una sugerencia para juntarse con el' do
+    procesar_registro
+    mensaje = 'Sugerime lo que quiera @NoRegistrado...'
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq('Este usuario no se encuentra registrado. 😔')
+  end
 end

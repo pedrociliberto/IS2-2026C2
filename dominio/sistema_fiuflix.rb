@@ -148,6 +148,8 @@ class SistemaFiuFlix
 
     sugerencia = @conector_api.obtener_sugerencia_juntarse_para(usuario, user_handle)
     GeneradorMensajes.generar_mensaje_sugerencia_juntarse(user_handle, sugerencia)
+  rescue UsuarioNoRegistradoError
+    GeneradorMensajes.generar_mensaje_sugerencia_juntarse_usuario_no_registrado
   end
 
   def procesar_mensaje_novedades(_usuario, _mensaje)

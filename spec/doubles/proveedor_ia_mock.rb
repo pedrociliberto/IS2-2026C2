@@ -9,7 +9,8 @@ class ProveedorIAMock
   MENSAJE_SUGERENCIA_SOLO_QUIERO_DISTENDER = 'Quiero distenderme'.freeze
   MENSAJE_SUGERENCIA_SALIR_DE_CONFORT = 'Quiero salir de mi zona de confort'.freeze
   MENSAJES_SUGERENCIA_JUNTARSE = ['¡Hoy mis sugerencias las elige mi pareja!',
-                                  'Quiero que hoy elija @juan, porque tenemos un plan.'].freeze
+                                  'Quiero que hoy elija @juan, porque tenemos un plan.',
+                                  'Sugerime lo que quiera @NoRegistrado...'].freeze
   MENSAJE_NOVEDADES = 'Quiero ver las novedades'.freeze
 
   def parsear_datos_registro(mensaje)

@@ -9,6 +9,7 @@ class ConectorApiMock
   SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = SUGERENCIA_TRIPLE_DEFAILT
   SUGERNECIA_DEFAULT_SALIR_DE_CONFORT = SUGERENCIA_TRIPLE_DEFAILT
   SUGERENCIA_DEFAULT_JUNTARSE = 'Harry Potter'.freeze
+  USER_HANDLE_NO_REGISTRADO = 'NoRegistrado'.freeze
   NOVEDADES_DEFAULT = {
     'peliculas' => [{ 'titulo' => 'Inception' }, { 'titulo' => 'Interstellar' }],
     'series' => [{ 'titulo' => 'Dark', 'nombre_episodio' => 'Verdades', 'episodio' => 1, 'temporada' => 2 },
@@ -58,7 +59,9 @@ class ConectorApiMock
     SUGERNECIA_DEFAULT_SALIR_DE_CONFORT
   end
 
-  def obtener_sugerencia_juntarse_para(_usuario, _user_handle)
+  def obtener_sugerencia_juntarse_para(_usuario, user_handle)
+    raise UsuarioNoRegistradoError, 'El usuario no está registrado' if user_handle == USER_HANDLE_NO_REGISTRADO
+
     SUGERENCIA_DEFAULT_JUNTARSE
   end
 
