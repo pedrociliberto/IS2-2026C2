@@ -500,7 +500,7 @@ get '/sugerencias/juntarse' do
                                                                params[:user_handle])
 
   status :ok
-  { sugerencia: resultado.pelicula.titulo, vio_contenido: resultado.vio_contenido }.to_json
+  { sugerencia: resultado.pelicula&.titulo, vio_contenido: resultado.vio_contenido }.to_json
 end
 
 helpers do

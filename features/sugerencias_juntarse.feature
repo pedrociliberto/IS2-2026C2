@@ -85,7 +85,7 @@ Característica: US 11 - Solicitud de sugerencias para juntarte con alguien
       Entonces se le sugiere únicamente "Toy Story"
 
   Regla: Si no hay películas en el catálogo no se recomienda nada
-    @wip
+
     Escenario: SJ8 - Sin películas cargadas en el sistema no se sugiere ninguna película
       Dado que existe la serie "Friends" de género "Comedia" con identificador "SERIE001"
       Cuando "juan@mail.com" pide una sugerencia de película de "@ana"
