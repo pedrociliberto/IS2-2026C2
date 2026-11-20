@@ -122,4 +122,13 @@ describe 'GeneradorMensajes' do
       ¡Que la disfrutes 🥰!
     TEXT
   end
+
+  it 'deberia generar mensaje de sugerencia para juntarse cuando el otro usuario no vio ninguna pelicula' do
+    expect(GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_peliculas_vistas('El Señor de los Anillos').generar).to eq(<<~TEXT)
+      El usuario no ha visto ninguna película. 🤭 De todos modos, te recomendamos la última película añadida a FiuFlix:
+      - El Señor de los Anillos
+
+      ¡Que la disfrutes 🥰!
+    TEXT
+  end
 end

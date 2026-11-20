@@ -91,6 +91,15 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     TEXT
   end
 
+  def self.generar_mensaje_sugerencia_juntarse_sin_peliculas_vistas(titulo)
+    new(<<~TEXT)
+      El usuario no ha visto ninguna película. 🤭 De todos modos, te recomendamos la última película añadida a FiuFlix:
+      - #{titulo}
+
+      ¡Que la disfrutes 🥰!
+    TEXT
+  end
+
   def self.generar_mensaje_sin_sugerencias
     new('No tengo nada para sugerirte hoy 😢')
   end
