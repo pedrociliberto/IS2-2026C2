@@ -57,7 +57,7 @@ Característica: US 11 - Solicitud de sugerencias para juntarte con alguien
       Y que "ana@mail.com" calificó el contenido "PELI002" con 5
       Cuando "juan@mail.com" pide una sugerencia de película de "@ana"
       Entonces se le sugiere cualquiera de las películas de los géneros empatados
-    @wip
+
     Escenario: SJ5 - Se sugiere la película aunque el usuario consultado o el solicitante ya la hayan visto
       Dado que existe la película "El Padrino" de género "Drama" con identificador "PELI001"
       Y que "ana@mail.com" vio el contenido "PELI001"
