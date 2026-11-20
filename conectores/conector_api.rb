@@ -40,7 +40,8 @@ class ConectorApi
     respuesta = request(:get, "usuarios/#{chat_id}/chat")
     return nil if respuesta.status != OK_STATUS
 
-    Usuario.new(respuesta.body['chat_id'], respuesta.body['estado'].to_sym)
+    Usuario.new(respuesta.body['chat_id'], respuesta.body['estado'].to_sym,
+                respuesta.body['user_handle'])
   end
 
   def recuperar_datos_usuario(usuario)

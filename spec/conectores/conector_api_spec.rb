@@ -30,6 +30,17 @@ describe 'ConectorApi' do
     expect(usuario.estado).to eq(:registrando)
   end
 
+  it 'deberia devolver el usuario con su user handle cuando existe en la api' do
+    stub_request(:get, "#{url_base}/usuarios/123/chat")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', user_handle: 'ana' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    usuario = conector_api.recuperar_usuario_con_chat_id(123)
+
+    expect(usuario.user_handle).to eq('ana')
+  end
+
   it 'deberia enviar el estado del usuario a la api al guardarlo' do
     stub = stub_request(:put, "#{url_base}/usuarios/123").with(body: { estado: 'registrando' })
 
