@@ -99,4 +99,19 @@ describe 'SugerenciaJuntarse' do
 
     expect(resultado.pelicula).to eq(peli_comedia)
   end
+
+  it 'deberia sugerir la última película subida si el otro usuario vio contenido ' \
+  'pero no tiene likes de películas' do
+    catalogo = [peli_drama1, peli_comedia]
+
+    otro_usuario = Usuario.new('maria@mail.com', Chat.new(456, '@maria'), 'Maria', 'Gomez')
+    contenidos_vistos = [peli_drama1]
+    calificaciones = [
+      Calificacion.new(otro_usuario, peli_drama1, 2)
+    ]
+
+    resultado = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+
+    expect(resultado.pelicula).to eq(peli_comedia)
+  end
 end
