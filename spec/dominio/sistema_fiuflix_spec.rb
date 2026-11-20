@@ -1019,4 +1019,21 @@ describe 'SistemaFiuFlix' do
 
     expect(sugerencias.map(&:titulo)).to eq(['Toy Story'])
   end
+
+  xit 'deberia sugerir una película del género con más likes del otro usuario' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
+    sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
+    sistema.cargar_pelicula('PELI003', 'Toy Story', 'Comedia', 1995)
+    sistema.registrar_visualizacion('maria@mail.com', 'PELI001')
+    sistema.calificar('maria@mail.com', 'PELI001', 5)
+    sistema.registrar_visualizacion('maria@mail.com', 'PELI002')
+    sistema.calificar('maria@mail.com', 'PELI002', 4)
+    sistema.registrar_visualizacion('maria@mail.com', 'PELI003')
+    sistema.calificar('maria@mail.com', 'PELI003', 5)
+
+    sugerencia = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
+    expect(['El Padrino', 'Forrest Gump']).to include(sugerencia.titulo)
+  end
 end

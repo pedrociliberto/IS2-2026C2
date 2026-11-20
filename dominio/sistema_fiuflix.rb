@@ -169,6 +169,8 @@ class SistemaFiuFlix
     SugerenciaSalirDeConfort.sugerir(contenidos, vistos)
   end
 
+  def obtener_sugerencia_para_juntarse(email, user_handle_otro_usuario) end
+
   private
 
   def fecha_actual
