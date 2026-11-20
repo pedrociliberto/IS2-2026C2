@@ -1,9 +1,11 @@
 require_relative '../../../dominio/sugerencias/sugerencia_juntarse'
 
 describe 'SugerenciaJuntarse' do
-  let(:peli_drama1) { Pelicula.new('PELI001', 'El Padrino', 'Drama', 1972, Date.new(2020, 1, 1)) }
+  let(:peli_drama1) { Pelicula.new('PELI001', 'El Padrino', 'Drama', 1972, Date.new(2020, 11, 10)) }
   let(:peli_drama2) { Pelicula.new('PELI002', 'Forrest Gump', 'Drama', 1994, Date.new(2020, 1, 1)) }
-  let(:peli_comedia) { Pelicula.new('PELI003', 'Toy Story', 'Comedia', 1995, Date.new(2020, 1, 1)) }
+  let(:peli_comedia) do
+    Pelicula.new('PELI003', 'Toy Story', 'Comedia', 1995, Date.new(2020, 11, 11))
+  end
   let(:serie_drama) { Serie.new('SERIE001', 'Breaking Bad', 'Drama', 2008) }
   let(:episodio) { Episodio.new('EP001', 1, 'Pilot', 1, Date.new(2020, 1, 1)) }
 
@@ -84,5 +86,17 @@ describe 'SugerenciaJuntarse' do
     sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
 
     expect(sugerencia).to eq(peli_drama1)
+  end
+
+  it 'deberia sugerir la última película subida si el otro usuario no vio contenido' do
+    catalogo = [peli_drama1, peli_comedia]
+
+    _otro_usuario = Usuario.new('maria@mail.com', Chat.new(456, '@maria'), 'Maria', 'Gomez')
+    contenidos_vistos = []
+    calificaciones = []
+
+    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+
+    expect(sugerencia).to eq(peli_comedia)
   end
 end

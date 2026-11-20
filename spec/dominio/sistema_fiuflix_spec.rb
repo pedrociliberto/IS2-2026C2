@@ -1110,7 +1110,7 @@ describe 'SistemaFiuFlix' do
                                              proveedor_fecha))
   end
 
-  xit 'deberia obtener sugerencia para juntarse aunque el otro usuario no haya ' \
+  it 'deberia obtener sugerencia para juntarse aunque el otro usuario no haya ' \
   'visto nada aun, obteniendo la ultima pelicula cargada' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
     sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')

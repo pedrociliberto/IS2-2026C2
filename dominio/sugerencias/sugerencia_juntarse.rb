@@ -11,6 +11,8 @@ class SugerenciaJuntarse < Sugerencia
   def sugerir
     peliculas = obtener_peliculas(@contenidos)
     genero_ganador = obtener_genero_mas_likeado
+    return ultima_pelicula_cargada(peliculas) if genero_ganador.nil?
+
     peliculas.select { |pelicula| pelicula.genero == genero_ganador }.sample
   end
 
@@ -29,5 +31,9 @@ class SugerenciaJuntarse < Sugerencia
     likes_peliculas.group_by { |calificacion| calificacion.contenido.genero }
                    .max_by { |_genero, califs| califs.size }
                    &.first
+  end
+
+  def ultima_pelicula_cargada(peliculas)
+    peliculas.max_by(&:fecha_carga)
   end
 end
