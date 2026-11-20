@@ -3,7 +3,7 @@ require_relative '../../dominio/novedad'
 class ConectorApiMock
   EMAIL_VALIDO_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
-  attr_reader :calificaciones, :reenvios_de_solicitud
+  attr_reader :calificaciones, :reenvios_de_solicitud, :usuarios_guardados
 
   SUGERENCIA_TRIPLE_DEFAILT = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
   SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = SUGERENCIA_TRIPLE_DEFAILT
@@ -20,6 +20,7 @@ class ConectorApiMock
     @datos_usuario = {}
     @calificaciones = []
     @reenvios_de_solicitud = []
+    @usuarios_guardados = []
   end
 
   def recuperar_usuario_con_chat_id(chat_id)
@@ -31,6 +32,7 @@ class ConectorApiMock
   end
 
   def guardar_usuario(usuario)
+    @usuarios_guardados << usuario
     @usuarios[usuario.chat_id] = usuario
   end
 

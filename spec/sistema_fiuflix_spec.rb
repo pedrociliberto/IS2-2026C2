@@ -34,6 +34,17 @@ describe 'SistemaFiuFlix' do
     expect(conector_api.recuperar_usuario_con_chat_id(1).user_handle).to eq('ana')
   end
 
+  it 'no deberia guardar al usuario registrado cuando su user handle coincide con el guardado' do
+    sistema_fiuflix.manejar_mensaje(1, 'Hola, buenas tardes', 'ana')
+    sistema_fiuflix.manejar_mensaje(1, 'usuario@ejemplo.com Juan Pérez', 'ana')
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    cantidad_de_guardados = conector_api.usuarios_guardados.size
+
+    sistema_fiuflix.manejar_mensaje(1, 'Hola', 'ana')
+
+    expect(conector_api.usuarios_guardados.size).to eq(cantidad_de_guardados)
+  end
+
   it 'deberia actualizar el user handle de un usuario registrado cuando difiere del guardado' do
     procesar_registro
     sistema_fiuflix.manejar_mensaje(1, 'Hola', 'ana')
