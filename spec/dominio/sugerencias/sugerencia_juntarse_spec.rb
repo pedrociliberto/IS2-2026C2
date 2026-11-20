@@ -1,0 +1,23 @@
+require_relative '../../../dominio/sugerencias/sugerencia_juntarse'
+
+describe 'SugerenciaJuntarse' do
+  let(:peli_drama1) { Pelicula.new('PELI001', 'El Padrino', 'Drama', 1972, Date.new(2020, 1, 1)) }
+  let(:peli_drama2) { Pelicula.new('PELI002', 'Forrest Gump', 'Drama', 1994, Date.new(2020, 1, 1)) }
+  let(:peli_comedia) { Pelicula.new('PELI003', 'Toy Story', 'Comedia', 1995, Date.new(2020, 1, 1)) }
+
+  it 'deberia sugerir una película del género más likeado por el otro usuario' do
+    catalogo = [peli_drama1, peli_drama2, peli_comedia]
+
+    otro_usuario = Usuario.new('maria@mail.com', Chat.new(456, '@maria'), 'Maria', 'Gomez')
+    contenidos_vistos = [peli_drama1, peli_drama2, peli_comedia]
+    calificaciones = [
+      Calificacion.new(otro_usuario, peli_drama1, 5),
+      Calificacion.new(otro_usuario, peli_drama2, 4),
+      Calificacion.new(otro_usuario, peli_comedia, 5)
+    ]
+
+    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+
+    expect([peli_drama1, peli_drama2]).to include(sugerencia)
+  end
+end
