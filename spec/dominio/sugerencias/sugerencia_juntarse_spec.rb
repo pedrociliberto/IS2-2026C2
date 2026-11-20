@@ -4,6 +4,8 @@ describe 'SugerenciaJuntarse' do
   let(:peli_drama1) { Pelicula.new('PELI001', 'El Padrino', 'Drama', 1972, Date.new(2020, 1, 1)) }
   let(:peli_drama2) { Pelicula.new('PELI002', 'Forrest Gump', 'Drama', 1994, Date.new(2020, 1, 1)) }
   let(:peli_comedia) { Pelicula.new('PELI003', 'Toy Story', 'Comedia', 1995, Date.new(2020, 1, 1)) }
+  let(:serie_drama) { Serie.new('SERIE001', 'Breaking Bad', 'Drama', 2008) }
+  let(:episodio) { Episodio.new('EP001', 1, 'Pilot', 1, Date.new(2020, 1, 1)) }
 
   it 'deberia sugerir una película del género más likeado por el otro usuario' do
     catalogo = [peli_drama1, peli_drama2, peli_comedia]
@@ -29,6 +31,22 @@ describe 'SugerenciaJuntarse' do
     calificaciones = [
       Calificacion.new(otro_usuario, peli_drama1, 2),
       Calificacion.new(otro_usuario, peli_drama2, 3),
+      Calificacion.new(otro_usuario, peli_comedia, 4)
+    ]
+
+    sugerencia = SugerenciaJuntarse.sugerir(catalogo, contenidos_vistos, calificaciones)
+
+    expect(sugerencia).to eq(peli_comedia)
+  end
+
+  it 'deberia sugerir una película sin contar likes en series o miniseries para elegir el género' do
+    serie_drama.agregar_episodio(episodio)
+
+    catalogo = [serie_drama, peli_drama1, peli_comedia]
+    otro_usuario = Usuario.new('maria@mail.com', Chat.new(456, '@maria'), 'Maria', 'Gomez')
+    contenidos_vistos = [serie_drama, peli_comedia]
+    calificaciones = [
+      Calificacion.new(otro_usuario, episodio, 5),
       Calificacion.new(otro_usuario, peli_comedia, 4)
     ]
 
