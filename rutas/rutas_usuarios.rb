@@ -66,3 +66,15 @@ get '/usuarios/:chat_id/chat' do |chat_id|
   status :ok
   { chat_id: chat.chat_id, estado: chat.estado, user_handle: chat.user_handle }.to_json
 end
+
+post '/mi-lista' do
+  logger.debug("POST /mi-lista: #{@params}")
+  contenido = sistema_usuarios.agregar_a_mi_lista(@params[:email], @params[:nombre_contenido])
+
+  status STATUS_CREATED
+  { titulo: contenido.titulo }.to_json
+rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
+rescue ContenidoYaEnMiListaError => e
+  halt STATUS_CONFLICT, { error: e.message, titulo: e.contenido.titulo }.to_json
+end
