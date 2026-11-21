@@ -77,6 +77,13 @@ def construir_sistema_catalogo
                       settings.proveedor_fecha)
 end
 
+def construir_sistema_visualizaciones
+  SistemaVisualizaciones.new(settings.repositorio_usuarios, settings.repositorio_contenidos,
+                             settings.repositorio_visualizaciones,
+                             settings.repositorio_solicitudes_calificacion,
+                             settings.conector_telegram)
+end
+
 def actualizar_proveedor_fecha(proveedor_fecha)
   Sinatra::Application.set :proveedor_fecha, proveedor_fecha
   Sinatra::Application.set :sistema_fiuflix, construir_sistema_fiuflix
@@ -121,6 +128,7 @@ configure do
   set :sistema_fiuflix, construir_sistema_fiuflix
   set :sistema_usuarios, construir_sistema_usuarios
   set :sistema_catalogo, construir_sistema_catalogo
+  set :sistema_visualizaciones, construir_sistema_visualizaciones
   settings.logger.info('Iniciando sistema...')
 end
 
@@ -158,6 +166,10 @@ end
 
 def sistema_catalogo
   settings.sistema_catalogo
+end
+
+def sistema_visualizaciones
+  settings.sistema_visualizaciones
 end
 
 options '*' do
@@ -370,7 +382,7 @@ end
 
 post '/visualizaciones' do
   logger.debug("POST /visualizaciones: #{@params}")
-  sistema_fiuflix.registrar_visualizacion(@params[:email], @params[:id_contenido])
+  sistema_visualizaciones.registrar_visualizacion(@params[:email], @params[:id_contenido])
 
   status STATUS_CREATED
   { email: @params[:email], id_contenido: @params[:id_contenido] }.to_json
@@ -396,9 +408,9 @@ get '/visualizaciones' do
   logger.debug("GET /visualizaciones: #{params}")
   validar_test_features
   visualizaciones = if params[:email]
-                      sistema_fiuflix.visualizaciones_de(params[:email])
+                      sistema_visualizaciones.visualizaciones_de(params[:email])
                     else
-                      sistema_fiuflix.visualizaciones
+                      sistema_visualizaciones.visualizaciones
                     end
 
   status :ok

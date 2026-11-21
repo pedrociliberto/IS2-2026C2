@@ -16,14 +16,6 @@ class SistemaFiuFlix
     @conector_clima = conectores.clima
   end
 
-  def registrar_visualizacion(email, id_contenido)
-    usuario = @repositorio_usuarios.buscar_por_email(email)
-    contenido = @repositorio_contenidos.buscar_contenido_o_episodio(id_contenido)
-    visualizacion = Visualizacion.new(usuario, contenido)
-    enviar_solicitud_de_calificacion(usuario, contenido)
-    @repositorio_visualizaciones.save(visualizacion)
-  end
-
   def calificar(email, id_contenido, puntaje)
     usuario = recuperar_usuario(email)
     contenido = recuperar_contenido(id_contenido)
@@ -51,15 +43,6 @@ class SistemaFiuFlix
     usuario = recuperar_usuario(email)
     recuperar_contenido(id_contenido)
     @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
-  end
-
-  def visualizaciones_de(email)
-    usuario = recuperar_usuario(email)
-    @repositorio_visualizaciones.buscar_por_usuario(usuario)
-  end
-
-  def visualizaciones
-    @repositorio_visualizaciones.all
   end
 
   def reenviar_solicitud_de_calificacion_pendiente(chat_id)
@@ -129,35 +112,15 @@ class SistemaFiuFlix
       raise(ContenidoNoExisteError)
   end
 
-  def guardar_usuario(usuario)
-    @repositorio_usuarios.save(usuario)
-  end
-
-  def enviar_solicitud_de_calificacion(usuario, contenido)
-    pendientes = obtener_solicitudes_de_calificacion_pendientes_para(usuario)
-    return if hay_solicitud_pendiente_con_identificador?(pendientes, contenido.identificador)
-
-    solicitud_calificacion = SolicitudCalificacion.new(usuario, contenido)
-    @repositorio_solicitudes_calificacion.save(solicitud_calificacion)
-    return unless pendientes.empty?
-
-    enviar_solicitud(solicitud_calificacion)
-  end
-
   def eliminar_solicitud_de_calificacion(solicitud)
     @repositorio_solicitudes_calificacion.destroy(solicitud)
     pendientes = obtener_solicitudes_de_calificacion_pendientes_para(solicitud.usuario)
     actualizar_estado(solicitud.usuario, :disponible) if pendientes.empty?
   end
 
-  def enviar_solicitud(solicitud)
-    solicitud.enviar_notificacion(@conector_telegram)
-    actualizar_estado(solicitud.usuario, :calificando)
-  end
-
   def actualizar_estado(usuario, estado)
     usuario.actualizar_estado(estado)
-    guardar_usuario(usuario)
+    @repositorio_usuarios.save(usuario)
   end
 
   def sugerir_para(usuario)
@@ -182,9 +145,5 @@ class SistemaFiuFlix
   def obtener_solicitudes_de_calificacion_pendientes_para(usuario)
     @repositorio_solicitudes_calificacion
       .recuperar_por_usuario_en_orden_de_creacion(usuario)
-  end
-
-  def hay_solicitud_pendiente_con_identificador?(pendientes, identificador)
-    pendientes.any? { |solicitud| solicitud.contenido.identificador == identificador }
   end
 end
