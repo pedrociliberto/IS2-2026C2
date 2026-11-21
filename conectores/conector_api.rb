@@ -22,7 +22,8 @@ class ConectorApi
     'No se pudieron obtener sugerencias' => SugerenciasNoDisponiblesError,
     'No hay novedades del tipo pedido' => SinNovedadesError,
     'No existe una solicitud de calificación para ese usuario y contenido' => SolicitudCalificacionNoEncontradaError,
-    'El usuario no está registrado' => UsuarioNoRegistradoError
+    'El usuario no está registrado' => UsuarioNoRegistradoError,
+    'El contenido no existe' => ContenidoNoExisteError
   }.freeze
 
   MSJ_ERROR_CONEXION_API = 'La API no responde o está desconectada'.freeze

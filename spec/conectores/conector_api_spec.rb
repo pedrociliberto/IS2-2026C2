@@ -359,4 +359,19 @@ describe 'ConectorApi' do
     expect(titulo).to eq('El Padrino')
     expect(stub).to have_been_requested
   end
+
+  it 'deberia lanzar ContenidoNoExisteError cuando el contenido a agregar a Mi Lista no existe' do
+    stub_request(:post, "#{url_base}/mi-lista")
+      .to_return(status: 404,
+                 body: { error: 'El contenido no existe' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    expect do
+      conector_api.agregar_a_mi_lista(Usuario.new(123, :disponible), 'Contenido no existente')
+    end.to raise_error(ContenidoNoExisteError)
+  end
 end
