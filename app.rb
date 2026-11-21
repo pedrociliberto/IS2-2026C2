@@ -358,6 +358,14 @@ rescue DebeSerEpisodioError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
+post '/mi-lista' do
+  logger.debug("POST /mi-lista: #{@params}")
+  contenido = sistema_fiuflix.agregar_a_mi_lista(@params[:email], @params[:nombre_contenido])
+
+  status STATUS_CREATED
+  { titulo: contenido.titulo }.to_json
+end
+
 get '/visualizaciones' do
   logger.debug("GET /visualizaciones: #{params}")
   validar_test_features

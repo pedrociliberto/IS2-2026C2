@@ -69,6 +69,7 @@ class SistemaFiuFlix
     mi_lista = @repositorio_mi_lista.buscar_por_usuario(usuario)
     mi_lista.agregar(contenido)
     @repositorio_mi_lista.save(mi_lista)
+    contenido
   end
 
   def visualizaciones_de(email)

@@ -21,7 +21,6 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
       Entonces la solicitud falla indicando que el usuario no está registrado
 
   Regla: Se pueden agregar películas, series y miniseries existentes en el sistema por su nombre, pero no episodios
-    @wip
     Esquema del escenario: ML2 - Incorporación exitosa de una película, serie o miniserie a Mi Lista
       Cuando "juan@mail.com" solicita agregar "<nombre_contenido>" a su lista
       Entonces la solicitud se completa con un mensaje de éxito
