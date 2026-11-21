@@ -5,4 +5,8 @@ class MiLista
     @usuario = usuario
     @contenidos = []
   end
+
+  def agregar(contenido)
+    @contenidos << contenido
+  end
 end
