@@ -161,6 +161,8 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista(titulo)
   rescue ContenidoNoExisteError
     GeneradorMensajes.generar_mensaje_contenido_no_disponible_para_mi_lista
+  rescue ContenidoYaEnMiListaError => e
+    GeneradorMensajes.generar_mensaje_contenido_ya_en_mi_lista(e.titulo)
   end
 
   def procesar_mensaje_novedades(_usuario, _mensaje)

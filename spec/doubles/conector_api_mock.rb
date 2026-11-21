@@ -28,6 +28,7 @@ class ConectorApiMock
     @calificaciones = []
     @reenvios_de_solicitud = []
     @usuarios_guardados = []
+    @mi_lista = []
   end
 
   def recuperar_usuario_con_chat_id(chat_id)
@@ -74,7 +75,9 @@ class ConectorApiMock
 
   def agregar_a_mi_lista(_usuario, nombre_contenido)
     raise ContenidoNoExisteError, 'El contenido no existe' if nombre_contenido == CONTENIDO_NO_EXISTENTE
+    raise ContenidoYaEnMiListaError, nombre_contenido if @mi_lista.include?(nombre_contenido)
 
+    @mi_lista << nombre_contenido
     nombre_contenido
   end
 
