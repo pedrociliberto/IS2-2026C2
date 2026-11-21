@@ -1,5 +1,7 @@
 require 'sinatra'
 
+MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
+
 get '/usuarios' do
   logger.debug("GET /usuarios: #{@params}")
   validar_test_features

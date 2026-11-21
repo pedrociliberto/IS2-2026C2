@@ -6,12 +6,7 @@ require 'uuid'
 require_relative './config/configuration'
 require_relative './lib/version'
 require_relative './config/middleware'
-require_relative './rutas/rutas_usuarios'
-require_relative './rutas/rutas_catalogo'
-require_relative './rutas/rutas_visualizaciones'
-require_relative './rutas/rutas_calificaciones'
-require_relative './rutas/rutas_reportes'
-require_relative './rutas/rutas_sugerencias'
+Dir[File.join(__dir__, 'rutas', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'conectores', '**', '*.rb')].each { |file| require file }
@@ -20,11 +15,6 @@ CARPETA_VISTAS = 'vistas'.freeze
 FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
 
 MSJ_DE_ERROR_CHAT_ID_INVALIDO = 'chat_id debe ser un número'.freeze
-MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
-MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO = 'contenido no encontrado'.freeze
-MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE = 'No se pudo procesar el lote completo de contenidos'.freeze
-MSJ_DE_ERROR_CALIFICACION_NO_ENCONTRADA = 'calificación no encontrada'.freeze
-MSJ_DE_ERROR_TIPO_INCORRECTO = 'El tipo de contenido no coincide con la ruta utilizada'.freeze
 MSJ_DE_ERROR_FECHA_INVALIDA = 'La fecha debe tener el formato dd/mm/aaaa'.freeze
 MSJ_DE_ERROR_INTERNO = 'Error interno del servidor'.freeze
 FORMATO_FECHA = '%d/%m/%Y'.freeze

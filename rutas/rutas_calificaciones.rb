@@ -1,5 +1,7 @@
 require 'sinatra'
 
+MSJ_DE_ERROR_CALIFICACION_NO_ENCONTRADA = 'calificación no encontrada'.freeze
+
 post '/usuarios/:chat_id/solicitudes-calificacion/pendiente' do |chat_id|
   logger.debug("POST /usuarios/#{chat_id}/solicitudes-calificacion/pendiente")
   chat_id = pasar_a_entero(chat_id)
