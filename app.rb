@@ -364,6 +364,8 @@ post '/mi-lista' do
 
   status STATUS_CREATED
   { titulo: contenido.titulo }.to_json
+rescue ContenidoNoExisteError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
 end
 
 get '/visualizaciones' do

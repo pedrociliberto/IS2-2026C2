@@ -46,7 +46,7 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
       Cuando "juan@mail.com" solicita agregar "Pilot" a su lista
       Entonces la solicitud falla indicando que solo se pueden agregar películas, series o miniseries
       Y la lista de "juan@mail.com" no contiene "Pilot"
-    @wip
+      
     Escenario: ML5 - Falla la incorporación si el contenido no existe en el sistema
       Cuando "juan@mail.com" solicita agregar "Contenido Inexistente" a su lista
       Entonces la solicitud falla indicando que el contenido no existe en el sistema
