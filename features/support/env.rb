@@ -33,6 +33,8 @@ def usar_conectores_mock
   Sinatra::Application.set :sistema_visualizaciones, SistemaVisualizaciones.new(settings.repositorio_usuarios, settings.repositorio_contenidos,
                                                                                 settings.repositorio_visualizaciones, settings.repositorio_solicitudes_calificacion,
                                                                                 conector_telegram)
+  Sinatra::Application.set :sistema_calificaciones, SistemaCalificaciones.new(settings.repositorio_usuarios, settings.repositorio_contenidos, settings.repositorio_solicitudes_calificacion,
+                                                                              settings.repositorio_calificaciones, conector_telegram)
   Sinatra::Application.set :sistema_fiuflix, SistemaFiuFlix.new(
                                                                 RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats, settings.repositorio_mi_lista),
                                                                 RepositoriosContenido.new(settings.repositorio_contenidos,

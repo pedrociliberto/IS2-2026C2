@@ -84,6 +84,12 @@ def construir_sistema_visualizaciones
                              settings.conector_telegram)
 end
 
+def construir_sistema_calificaciones
+  SistemaCalificaciones.new(settings.repositorio_usuarios, settings.repositorio_contenidos,
+                            settings.repositorio_solicitudes_calificacion,
+                            settings.repositorio_calificaciones, settings.conector_telegram)
+end
+
 def actualizar_proveedor_fecha(proveedor_fecha)
   Sinatra::Application.set :proveedor_fecha, proveedor_fecha
   Sinatra::Application.set :sistema_fiuflix, construir_sistema_fiuflix
@@ -129,6 +135,7 @@ configure do
   set :sistema_usuarios, construir_sistema_usuarios
   set :sistema_catalogo, construir_sistema_catalogo
   set :sistema_visualizaciones, construir_sistema_visualizaciones
+  set :sistema_calificaciones, construir_sistema_calificaciones
   settings.logger.info('Iniciando sistema...')
 end
 
@@ -170,6 +177,10 @@ end
 
 def sistema_visualizaciones
   settings.sistema_visualizaciones
+end
+
+def sistema_calificaciones
+  settings.sistema_calificaciones
 end
 
 options '*' do
@@ -298,7 +309,7 @@ end
 post '/usuarios/:chat_id/solicitudes-calificacion/pendiente' do |chat_id|
   logger.debug("POST /usuarios/#{chat_id}/solicitudes-calificacion/pendiente")
   chat_id = pasar_a_entero(chat_id)
-  solicitud = sistema_fiuflix.reenviar_solicitud_de_calificacion_pendiente(chat_id)
+  solicitud = sistema_calificaciones.reenviar_solicitud_de_calificacion_pendiente(chat_id)
 
   status :ok
   { chat_id:, id_contenido: solicitud.contenido.identificador }.to_json
@@ -423,7 +434,7 @@ end
 
 post '/calificaciones' do
   logger.debug("POST /calificaciones: #{@params}")
-  sistema_fiuflix.calificar(@params[:email], @params[:id_contenido], @params[:puntaje])
+  sistema_calificaciones.calificar(@params[:email], @params[:id_contenido], @params[:puntaje])
 
   status STATUS_CREATED
   { email: @params[:email], id_contenido: @params[:id_contenido],
@@ -439,13 +450,13 @@ get '/calificaciones' do
   validar_test_features
   if params[:id_contenido].nil?
     status :ok
-    return sistema_fiuflix.calificaciones_de(params[:email]).map do |calificacion|
+    return sistema_calificaciones.calificaciones_de(params[:email]).map do |calificacion|
       { email: calificacion.usuario.email, id_contenido: calificacion.contenido.identificador,
         puntaje: calificacion.puntaje }
     end.to_json
   end
 
-  calificacion = sistema_fiuflix.calificacion_de(params[:email], params[:id_contenido])
+  calificacion = sistema_calificaciones.calificacion_de(params[:email], params[:id_contenido])
   responder_error(MSJ_DE_ERROR_CALIFICACION_NO_ENCONTRADA, STATUS_NOT_FOUND) if calificacion.nil?
 
   status :ok

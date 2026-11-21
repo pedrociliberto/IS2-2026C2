@@ -1,5 +1,4 @@
 require_relative 'errores/errores_contenido'
-require_relative 'errores/errores_calificacion'
 require_relative 'agrupadores/repositorios_usuario'
 require_relative 'agrupadores/repositorios_contenido'
 require_relative 'agrupadores/conectores_fiuflix'
@@ -10,48 +9,8 @@ class SistemaFiuFlix
     @repositorio_chats = repositorios_usuario.chats
     @repositorio_contenidos = repositorios_contenido.contenidos
     @repositorio_visualizaciones = repositorios_contenido.visualizaciones
-    @repositorio_solicitudes_calificacion = repositorios_contenido.solicitudes_calificacion
     @repositorio_calificaciones = repositorios_contenido.calificaciones
-    @conector_telegram = conectores.telegram
     @conector_clima = conectores.clima
-  end
-
-  def calificar(email, id_contenido, puntaje)
-    usuario = recuperar_usuario(email)
-    contenido = recuperar_contenido(id_contenido)
-    solicitud = @repositorio_solicitudes_calificacion.buscar_por_usuario_y_contenido(usuario,
-                                                                                     id_contenido)
-    raise SolicitudCalificacionNoExisteError if solicitud.nil?
-
-    calificacion = @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
-    if calificacion.nil?
-      calificacion = Calificacion.new(usuario, contenido, puntaje)
-    else
-      calificacion.cambiar_puntaje(puntaje)
-    end
-    @repositorio_calificaciones.save(calificacion)
-    eliminar_solicitud_de_calificacion(solicitud)
-    calificacion
-  end
-
-  def calificaciones_de(email)
-    usuario = recuperar_usuario(email)
-    @repositorio_calificaciones.buscar_por_usuario(usuario)
-  end
-
-  def calificacion_de(email, id_contenido)
-    usuario = recuperar_usuario(email)
-    recuperar_contenido(id_contenido)
-    @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
-  end
-
-  def reenviar_solicitud_de_calificacion_pendiente(chat_id)
-    usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id) || raise(UsuarioNoRegistradoError)
-    solicitud = obtener_solicitudes_de_calificacion_pendientes_para(usuario).first
-    raise SinSolicitudesCalificacionPendientesError if solicitud.nil?
-
-    solicitud.enviar_notificacion(@conector_telegram)
-    solicitud
   end
 
   def armar_reporte_para(id_contenido)
@@ -112,17 +71,6 @@ class SistemaFiuFlix
       raise(ContenidoNoExisteError)
   end
 
-  def eliminar_solicitud_de_calificacion(solicitud)
-    @repositorio_solicitudes_calificacion.destroy(solicitud)
-    pendientes = obtener_solicitudes_de_calificacion_pendientes_para(solicitud.usuario)
-    actualizar_estado(solicitud.usuario, :disponible) if pendientes.empty?
-  end
-
-  def actualizar_estado(usuario, estado)
-    usuario.actualizar_estado(estado)
-    @repositorio_usuarios.save(usuario)
-  end
-
   def sugerir_para(usuario)
     contenidos = @repositorio_contenidos.all
     vistos = contenidos_vistos_por(usuario, contenidos)
@@ -140,10 +88,5 @@ class SistemaFiuFlix
     return ids_vistos.include?(contenido.identificador) if contenido.tipo == Pelicula::TIPO
 
     contenido.episodios.any? { |e| ids_vistos.include?(e.identificador) }
-  end
-
-  def obtener_solicitudes_de_calificacion_pendientes_para(usuario)
-    @repositorio_solicitudes_calificacion
-      .recuperar_por_usuario_en_orden_de_creacion(usuario)
   end
 end
