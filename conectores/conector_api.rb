@@ -9,6 +9,7 @@ URL_BASE_API = ENV['URL_BASE_API'].freeze
 API_KEY_API  = ENV['API_KEY_API'].freeze
 OK_STATUS = 200
 STATUS_CREATED = 201
+STATUS_CONFLICT = 409
 
 class ConectorApi
   include SemanticLogger::Loggable
@@ -112,6 +113,7 @@ class ConectorApi
     email = recuperar_datos_usuario(usuario).email
     respuesta = request(:post, 'mi-lista', { email: email, nombre_contenido: nombre_contenido })
     return respuesta.body['titulo'] if respuesta.status == STATUS_CREATED
+    raise ContenidoYaEnMiListaError, respuesta.body['titulo'] if respuesta.status == STATUS_CONFLICT
 
     manejar_error_api(respuesta.body['error'])
   end

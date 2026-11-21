@@ -8,3 +8,12 @@ class SinNovedadesError < StandardError; end
 class SolicitudCalificacionNoEncontradaError < StandardError; end
 class UsuarioNoRegistradoError < StandardError; end
 class ContenidoNoExisteError < StandardError; end
+
+class ContenidoYaEnMiListaError < StandardError
+  attr_reader :titulo
+
+  def initialize(titulo)
+    @titulo = titulo
+    super('El contenido ya se encuentra en tu lista')
+  end
+end

@@ -374,4 +374,19 @@ describe 'ConectorApi' do
       conector_api.agregar_a_mi_lista(Usuario.new(123, :disponible), 'Contenido no existente')
     end.to raise_error(ContenidoNoExisteError)
   end
+
+  it 'deberia lanzar ContenidoYaEnMiListaError con el titulo cuando el contenido ya estaba en Mi Lista' do
+    stub_request(:post, "#{url_base}/mi-lista")
+      .to_return(status: 409,
+                 body: { error: 'El contenido ya se encuentra en tu lista', titulo: 'El Padrino' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    expect do
+      conector_api.agregar_a_mi_lista(Usuario.new(123, :disponible), 'El PaDrInO')
+    end.to raise_error(an_instance_of(ContenidoYaEnMiListaError).and(having_attributes(titulo: 'El Padrino')))
+  end
 end
