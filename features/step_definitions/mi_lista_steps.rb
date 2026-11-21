@@ -83,9 +83,9 @@ Entonces('la solicitud falla indicando que el contenido no existe en el sistema'
   esperar_rechazo(404, MENSAJES_VISUALIZACION[:contenido_inexistente])
 end
 
-Entonces('se informa que el contenido ya se encuentra en su lista') do
+Entonces('se informa que {string} ya se encuentra en su lista') do |titulo|
   esperar_rechazo(409, MENSAJES_MI_LISTA[:ya_en_lista])
-  expect(cuerpo_de_respuesta['titulo']).not_to be_nil
+  expect(cuerpo_de_respuesta['titulo']).to eq(titulo)
 end
 
 Entonces('la lista de {string} contiene {string}') do |email, titulo|

@@ -58,8 +58,8 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
 
     Escenario: ML6 - Agregar un contenido que ya está en Mi Lista no lo duplica y avisa al usuario
       Dado que "juan@mail.com" tiene "Inception" en su lista
-      Cuando "juan@mail.com" solicita agregar "Inception" a su lista
-      Entonces se informa que el contenido ya se encuentra en su lista
+      Cuando "juan@mail.com" solicita agregar "INCEPTION" a su lista
+      Entonces se informa que "Inception" ya se encuentra en su lista
       Y la lista de "juan@mail.com" contiene "Inception" una única vez
 
   Regla: Cada usuario tiene su propia lista sin tope de contenidos
