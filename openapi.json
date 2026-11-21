@@ -358,7 +358,8 @@
                             "schema": {
                                 "type": "object",
                                 "properties": {
-                                    "estado": { "type": "string", "example": "registrando" }
+                                    "estado": { "type": "string", "example": "registrando" },
+                                    "user_handle": { "type": "string", "nullable": true, "example": "juanperez" }
                                 },
                                 "required": ["estado"]
                             }
@@ -374,7 +375,8 @@
                                     "type": "object",
                                     "properties": {
                                         "chat_id": { "type": "integer", "example": 8849573741 },
-                                        "estado": { "type": "string", "example": "registrando" }
+                                        "estado": { "type": "string", "example": "registrando" },
+                                        "user_handle": { "type": "string", "nullable": true, "example": "juanperez" }
                                     }
                                 }
                             }
@@ -431,7 +433,8 @@
                                     "type": "object",
                                     "properties": {
                                         "chat_id": { "type": "integer", "example": 8849573741 },
-                                        "estado": { "type": "string", "example": "registrando" }
+                                        "estado": { "type": "string", "example": "registrando" },
+                                        "user_handle": { "type": "string", "nullable": true, "example": "juanperez" }
                                     }
                                 }
                             }
@@ -1303,6 +1306,57 @@
                 }
             }
         },
+        "/sugerencias/juntarse": {
+            "get": {
+                "summary": "Obtener sugerencia para juntarse con otro usuario",
+                "description": "Sugiere una película para ver entre dos usuarios registrados a partir del email del solicitante y el user_handle del otro usuario, indicando además si el otro usuario ya vio el contenido.",
+                "tags": ["sugerencias"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario que pide la sugerencia",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    },
+                    {
+                        "name": "user_handle",
+                        "in": "query",
+                        "required": true,
+                        "description": "Handle de Telegram del usuario con quien juntarse",
+                        "schema": { "type": "string", "example": "maria_g" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Película sugerida y estado de visualización del otro usuario",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseSugerenciaJuntarse" }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Parámetros inválidos (no añadir el otro usuario)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "ArgumentError" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/novedades/peliculas": {
             "get": {
                 "summary": "Obtener las novedades de películas",
@@ -1684,6 +1738,20 @@
                         "type": "array",
                         "items": { "type": "string" },
                         "example": ["El Padrino", "Forrest Gump", "Titanic"]
+                    }
+                }
+            },
+            "ResponseSugerenciaJuntarse": {
+                "type": "object",
+                "properties": {
+                    "sugerencia": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "Inception"
+                    },
+                    "vio_contenido": {
+                        "type": "boolean",
+                        "example": false
                     }
                 }
             },
