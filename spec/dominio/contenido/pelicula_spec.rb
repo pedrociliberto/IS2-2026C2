@@ -82,4 +82,10 @@ describe 'Pelicula' do
     reporte_esperado = ReporteLikesDislikes.new(pelicula, 1, 0)
     expect(pelicula.reportar_likes_dislikes(repositorio_calificaciones)).to eq(reporte_esperado)
   end
+
+  it 'deberia llamarse igual a un nombre sin distinguir mayusculas y minusculas' do
+    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
+
+    expect(pelicula.se_llama_case_insensitive?('iNcEpTiOn')).to be(true)
+  end
 end

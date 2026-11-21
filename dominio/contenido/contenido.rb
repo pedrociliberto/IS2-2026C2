@@ -21,6 +21,10 @@ class Contenido
     titulo == otro.titulo && genero == otro.genero
   end
 
+  def se_llama_case_insensitive?(nombre)
+    titulo.casecmp?(nombre)
+  end
+
   def completar_con_catalogo(id_externo, conector_catalogo)
     return unless @id_externo.nil?
 
