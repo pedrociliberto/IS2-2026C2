@@ -47,17 +47,14 @@ class ReporteLikesDislikes
   def self.contar_likes(puntajes)
     puntajes.count { |puntaje| puntaje >= UMBRAL_MINIMO_LIKE }
   end
-  private_class_method :contar_likes
 
   def self.contar_dislikes(puntajes)
     puntajes.count { |puntaje| puntaje <= UMBRAL_MAXIMO_DISLIKE }
   end
-  private_class_method :contar_dislikes
 
   def self.por_usuario(calificaciones)
     calificaciones.group_by { |calificacion| calificacion.usuario.email }.values
   end
-  private_class_method :por_usuario
 
   def self.puntaje_en_serie(serie, calificaciones_usuario)
     episodios_calificados = calificaciones_usuario.map(&:contenido)
@@ -67,23 +64,22 @@ class ReporteLikesDislikes
     end
     promedio_redondeado(validas) if validas.any?
   end
-  private_class_method :puntaje_en_serie
 
   def self.puntaje_en_miniserie(miniserie, calificaciones_usuario)
     return unless califico_porcentaje_minimo?(miniserie, calificaciones_usuario)
 
     promedio_redondeado(calificaciones_usuario)
   end
-  private_class_method :puntaje_en_miniserie
 
   def self.califico_porcentaje_minimo?(miniserie, calificaciones_usuario)
     calificaciones_usuario.size >=
       miniserie.episodios.size * PORCENTAJE_MINIMO_CALIFICADO_MINISERIE
   end
-  private_class_method :califico_porcentaje_minimo?
 
   def self.promedio_redondeado(calificaciones)
     (calificaciones.sum(&:puntaje).to_f / calificaciones.size).round
   end
-  private_class_method :promedio_redondeado
+
+  private_class_method :contar_likes, :contar_dislikes, :por_usuario, :puntaje_en_serie,
+                       :puntaje_en_miniserie, :califico_porcentaje_minimo?, :promedio_redondeado
 end
