@@ -52,7 +52,6 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
       Y la lista de "juan@mail.com" no contiene "Contenido Inexistente"
 
   Regla: Si el contenido ya está en Mi Lista, no se duplica y se informa al usuario
-    @wip
     Escenario: ML6 - Agregar un contenido que ya está en Mi Lista no lo duplica y avisa al usuario
       Dado que "juan@mail.com" tiene "Inception" en su lista
       Cuando "juan@mail.com" solicita agregar "Inception" a su lista

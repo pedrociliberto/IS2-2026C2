@@ -30,6 +30,7 @@ API_KEY_VALIDA = ENV['API_KEY'].freeze
 STATUS_CREATED = 201
 STATUS_BAD_REQUEST = 400
 STATUS_NOT_FOUND = 404
+STATUS_CONFLICT = 409
 STATUS_FORBIDDEN = 403
 STATUS_INTERNAL_SERVER_ERROR = 500
 
@@ -366,6 +367,8 @@ post '/mi-lista' do
   { titulo: contenido.titulo }.to_json
 rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
+rescue ContenidoYaEnMiListaError => e
+  halt STATUS_CONFLICT, { error: e.message, titulo: e.contenido.titulo }.to_json
 end
 
 get '/visualizaciones' do
