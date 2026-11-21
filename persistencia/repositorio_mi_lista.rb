@@ -40,10 +40,15 @@ class RepositorioMiLista < AbstractRepository
   private
 
   def guardar_contenidos(mi_lista)
-    mi_lista.contenidos.each do |contenido|
+    contenidos_sin_guardar(mi_lista).each do |contenido|
       items.insert(mi_lista_id: mi_lista.id, id_contenido: contenido.identificador,
                    created_on: Date.today)
     end
+  end
+
+  def contenidos_sin_guardar(mi_lista)
+    guardados = items.where(mi_lista_id: mi_lista.id).select_map(:id_contenido)
+    mi_lista.contenidos.reject { |contenido| guardados.include?(contenido.identificador) }
   end
 
   def cargar_contenidos(mi_lista)

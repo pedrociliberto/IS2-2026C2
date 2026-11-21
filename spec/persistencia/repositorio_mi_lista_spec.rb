@@ -38,4 +38,15 @@ describe 'RepositorioMiLista', :integration do
 
     expect(recuperada.contenidos.map(&:identificador)).to eq(['PELI001'])
   end
+
+  it 'no deberia duplicar contenidos al guardar la lista mas de una vez' do
+    mi_lista = MiLista.new(usuario)
+    mi_lista.agregar(pelicula)
+    repositorio.save(mi_lista)
+    repositorio.save(mi_lista)
+
+    recuperada = repositorio.buscar_por_usuario(usuario)
+
+    expect(recuperada.contenidos.map(&:identificador)).to eq(['PELI001'])
+  end
 end
