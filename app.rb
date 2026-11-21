@@ -8,6 +8,7 @@ require_relative './lib/version'
 require_relative './config/middleware'
 require_relative './rutas/rutas_usuarios'
 require_relative './rutas/rutas_catalogo'
+require_relative './rutas/rutas_visualizaciones'
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'conectores', '**', '*.rb')].each { |file| require file }
@@ -257,18 +258,6 @@ rescue UsuarioNoRegistradoError, SinSolicitudesCalificacionPendientesError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 
-post '/visualizaciones' do
-  logger.debug("POST /visualizaciones: #{@params}")
-  sistema_visualizaciones.registrar_visualizacion(@params[:email], @params[:id_contenido])
-
-  status STATUS_CREATED
-  { email: @params[:email], id_contenido: @params[:id_contenido] }.to_json
-rescue ContenidoNoExisteError, UsuarioNoRegistradoError => e
-  responder_error(e.message, STATUS_NOT_FOUND)
-rescue DebeSerEpisodioError => e
-  responder_error(e.message, STATUS_BAD_REQUEST)
-end
-
 post '/mi-lista' do
   logger.debug("POST /mi-lista: #{@params}")
   contenido = sistema_usuarios.agregar_a_mi_lista(@params[:email], @params[:nombre_contenido])
@@ -279,23 +268,6 @@ rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 rescue ContenidoYaEnMiListaError => e
   halt STATUS_CONFLICT, { error: e.message, titulo: e.contenido.titulo }.to_json
-end
-
-get '/visualizaciones' do
-  logger.debug("GET /visualizaciones: #{params}")
-  validar_test_features
-  visualizaciones = if params[:email]
-                      sistema_visualizaciones.visualizaciones_de(params[:email])
-                    else
-                      sistema_visualizaciones.visualizaciones
-                    end
-
-  status :ok
-  visualizaciones.map do |visualizacion|
-    { email: visualizacion.usuario.email, id_contenido: visualizacion.contenido.identificador }
-  end.to_json
-rescue UsuarioNoRegistradoError => e
-  responder_error(e.message, STATUS_NOT_FOUND)
 end
 
 post '/calificaciones' do
