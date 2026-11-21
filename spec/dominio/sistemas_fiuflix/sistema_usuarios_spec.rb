@@ -142,7 +142,7 @@ describe 'SistemaUsuarios' do
     mi_lista.agregar(pelicula)
     repositorio_mi_lista.save(mi_lista)
 
-    expect(sistema.mi_lista_de('juan@mail.com').contenidos).to eq([pelicula])
+    expect(sistema.obtener_lista_de('juan@mail.com').contenidos).to eq([pelicula])
   end
 
   it 'deberia agregar un contenido a la lista del usuario' do
@@ -152,7 +152,7 @@ describe 'SistemaUsuarios' do
 
     sistema.agregar_a_mi_lista('juan@mail.com', 'Inception')
 
-    expect(sistema.mi_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
+    expect(sistema.obtener_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
   end
 
   it 'deberia agregar un contenido a la lista sin distinguir mayusculas y minusculas' do
@@ -162,7 +162,7 @@ describe 'SistemaUsuarios' do
 
     sistema.agregar_a_mi_lista('juan@mail.com', 'iNcEpTiOn')
 
-    expect(sistema.mi_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
+    expect(sistema.obtener_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
   end
 
   it 'deberia fallar al agregar a la lista un contenido inexistente' do
