@@ -1,3 +1,5 @@
+require_relative 'errores/errores_mi_lista'
+
 class MiLista
   attr_reader :usuario, :contenidos, :updated_on, :created_on
   attr_accessor :id
@@ -8,6 +10,14 @@ class MiLista
   end
 
   def agregar(contenido)
+    raise ContenidoYaEnMiListaError if contiene?(contenido)
+
     @contenidos << contenido
+  end
+
+  private
+
+  def contiene?(contenido)
+    @contenidos.any? { |guardado| guardado.identificador == contenido.identificador }
   end
 end
