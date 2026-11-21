@@ -1206,4 +1206,12 @@ describe 'SistemaFiuFlix' do
       sistema.agregar_a_mi_lista('juan@mail.com', 'Inexistente')
     end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
   end
+
+  it 'deberia fallar al agregar a la lista si el usuario no esta registrado' do
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    expect do
+      sistema.agregar_a_mi_lista('nuevo@mail.com', 'Inception')
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
 end
