@@ -23,7 +23,6 @@ post '/miniseries/episodios' do
 end
 
 get '/peliculas/:identificador' do |identificador|
-  logger.debug("GET /peliculas/#{identificador}: #{@params}")
   contenido = procesar_obtencion_contenido(identificador, 'peliculas')
 
   status :ok
@@ -38,7 +37,6 @@ get '/peliculas/:identificador' do |identificador|
 end
 
 get '/series/:identificador' do |identificador|
-  logger.debug("GET /series/#{identificador}: #{@params}")
   contenido = procesar_obtencion_contenido(identificador, 'series')
 
   status :ok
@@ -59,7 +57,6 @@ get '/series/:identificador' do |identificador|
 end
 
 get '/miniseries/:identificador' do |identificador|
-  logger.debug("GET /miniseries/#{identificador}: #{@params}")
   contenido = procesar_obtencion_contenido(identificador, 'miniseries')
 
   status :ok
@@ -105,4 +102,73 @@ get '/novedades/miniseries' do
   { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
 rescue SinNovedadesError => e
   responder_error(e.message, STATUS_NOT_FOUND)
+end
+
+helpers do # Helpers para procesamiento de contenido
+  def procesar_obtencion_contenido(identificador, tipo_contenido)
+    logger.debug("GET /#{tipo_contenido}/#{identificador}: #{@params}")
+    validar_test_features
+    contenido = sistema_catalogo.buscar_contenido(identificador)
+    responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
+    unless coincide_tipo_contenido?(contenido, tipo_contenido)
+      responder_error(MSJ_DE_ERROR_TIPO_INCORRECTO,
+                      STATUS_BAD_REQUEST)
+    end
+    contenido
+  end
+
+  def coincide_tipo_contenido?(contenido, tipo_contenido)
+    contenido.tipo == tipo_contenido.chomp('s')
+  end
+
+  def datos_contenido(item)
+    DatosContenido.new(item[:id_serie], item[:titulo_serie], item[:genero],
+                       item[:anio_episodio], item[:id_omdb])
+  end
+
+  def datos_episodio(item)
+    DatosEpisodio.new(item[:id_episodio], item[:numero_episodio],
+                      item[:nombre_capitulo], item[:temporada])
+  end
+end
+
+helpers do # Helpers para procesamiento de lotes de contenido
+  def procesar_lote
+    total_esperado = @params[:total]
+    items = @params[:contenidos] || []
+    errores = []
+    exitosos = 0
+
+    items.each do |item|
+      yield item
+      exitosos += 1
+    rescue StandardError => e
+      errores << e.message
+    end
+
+    if errores.empty? && exitosos == total_esperado
+      status STATUS_CREATED
+      { procesados: exitosos, total: total_esperado }.to_json
+    else
+      status STATUS_BAD_REQUEST
+      {
+        error: errores.first || MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE,
+        errores: errores,
+        procesados: exitosos,
+        total: total_esperado
+      }.to_json
+    end
+  end
+end
+
+helpers do # Helpers para procesamiento de novedades
+  def datos_novedad(novedad)
+    datos = { titulo: novedad.titulo }
+    if novedad.is_a?(NovedadEpisodio)
+      datos.merge!(nombre_episodio: novedad.nombre_episodio,
+                   episodio: novedad.episodio,
+                   temporada: novedad.temporada)
+    end
+    datos.compact
+  end
 end
