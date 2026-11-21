@@ -148,4 +148,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista('El Padrino').generar)
       .to eq('¡Buenísimo 😝! El Padrino fue agregada a tu lista 🚀')
   end
+
+  it 'deberia generar mensaje de contenido que ya estaba en Mi Lista' do
+    expect(GeneradorMensajes.generar_mensaje_contenido_ya_en_mi_lista('El Padrino').generar)
+      .to eq('¡El Padrino ya fue agregada a tu lista anteriormente ☝️🤓! ¡Que la disfrutes!')
+  end
 end
