@@ -169,4 +169,13 @@ describe 'ProveedorIA' do
     expect(a_request(:post, "#{base_url}/models/#{modelo}:generateContent")
       .with { |request| request.body.include?('procesar_mensaje_agregar_a_mi_lista') }).to have_been_made
   end
+
+  it 'deberia extraer el nombre del contenido a agregar a Mi Lista' do
+    stub_request_gemini(base_url, modelo, api_key, { 'nombre_contenido' => 'El Padrino' })
+
+    proveedor_ia = ProveedorIA.new(base_url)
+    nombre_contenido = proveedor_ia.extraer_nombre_contenido('Quiero agregar El Padrino a mi lista')
+
+    expect(nombre_contenido).to eq('El Padrino')
+  end
 end

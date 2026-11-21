@@ -45,6 +45,13 @@ class ProveedorIA
     resultado['intencion'].to_sym
   end
 
+  def extraer_nombre_contenido(mensaje)
+    logger.info('Consultando IA para extraer el nombre del contenido...')
+
+    resultado = consultar_modelo(mensaje, instruccion_nombre_contenido, schema_nombre_contenido)
+    resultado['nombre_contenido']&.strip
+  end
+
   private
 
   def instruccion_registro
@@ -116,6 +123,31 @@ class ProveedorIA
       },
       required: %w[intencion],
       propertyOrdering: %w[intencion]
+    }
+  end
+
+  def instruccion_nombre_contenido
+    <<~INSTRUCCION
+      Eres un extractor del nombre de un contenido para la plataforma FiuFlix.
+      El usuario pide agregar una película, serie o miniserie a su lista.
+
+      Extrae únicamente el nombre del contenido que quiere agregar.
+
+      Reglas:
+      - Extrae el nombre tal cual aparece en el mensaje, sin corregirlo ni cambiar mayúsculas y minúsculas.
+      - No incluyas comillas ni palabras que no formen parte del nombre (por ejemplo "agregá", "a mi lista").
+      - Si el mensaje no nombra ningún contenido, devuelve null. Nunca inventes un nombre.
+    INSTRUCCION
+  end
+
+  def schema_nombre_contenido
+    {
+      type: 'OBJECT',
+      properties: {
+        nombre_contenido: { type: 'STRING', nullable: true }
+      },
+      required: %w[nombre_contenido],
+      propertyOrdering: %w[nombre_contenido]
     }
   end
 
