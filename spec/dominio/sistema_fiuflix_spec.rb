@@ -1198,4 +1198,12 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema.mi_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
   end
+
+  it 'deberia fallar al agregar a la lista un contenido inexistente' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+
+    expect do
+      sistema.agregar_a_mi_lista('juan@mail.com', 'Inexistente')
+    end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
+  end
 end

@@ -67,7 +67,8 @@ class SistemaFiuFlix
     usuario = recuperar_usuario(email)
     contenido = @repositorio_contenidos.all.find do |c|
       c.se_llama_case_insensitive?(nombre_contenido)
-    end
+    end || raise(ContenidoNoExisteError)
+
     mi_lista = @repositorio_mi_lista.buscar_por_usuario(usuario)
     mi_lista.agregar(contenido)
     @repositorio_mi_lista.save(mi_lista)
