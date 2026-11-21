@@ -1,16 +1,15 @@
-require_relative 'errores/errores_contenido'
-require_relative 'agrupadores/repositorios_usuario'
-require_relative 'agrupadores/repositorios_contenido'
-require_relative 'agrupadores/conectores_fiuflix'
+require_relative '../errores/errores_contenido'
+require_relative '../agrupadores/repositorios_usuario'
+require_relative '../agrupadores/repositorios_contenido'
 
-class SistemaFiuFlix
-  def initialize(repositorios_usuario, repositorios_contenido, conectores)
+class SistemaSugerencias
+  def initialize(repositorios_usuario, repositorios_contenido, conector_clima)
     @repositorio_usuarios = repositorios_usuario.usuarios
     @repositorio_chats = repositorios_usuario.chats
     @repositorio_contenidos = repositorios_contenido.contenidos
     @repositorio_visualizaciones = repositorios_contenido.visualizaciones
     @repositorio_calificaciones = repositorios_contenido.calificaciones
-    @conector_clima = conectores.clima
+    @conector_clima = conector_clima
   end
 
   def obtener_sugerencias_para_distenderse(email)

@@ -54,16 +54,11 @@ def construir_repositorios_contenido
                             settings.repositorio_calificaciones)
 end
 
-def construir_conectores_fiuflix
-  ConectoresFiuflix.new(settings.conector_catalogo, settings.conector_telegram,
-                        settings.conector_clima, settings.proveedor_fecha)
-end
-
-def construir_sistema_fiuflix
-  SistemaFiuFlix.new(
+def construir_sistema_sugerencias
+  SistemaSugerencias.new(
     construir_repositorios_usuario,
     construir_repositorios_contenido,
-    construir_conectores_fiuflix
+    settings.conector_clima
   )
 end
 
@@ -96,13 +91,12 @@ end
 
 def actualizar_proveedor_fecha(proveedor_fecha)
   Sinatra::Application.set :proveedor_fecha, proveedor_fecha
-  Sinatra::Application.set :sistema_fiuflix, construir_sistema_fiuflix
   Sinatra::Application.set :sistema_catalogo, construir_sistema_catalogo
 end
 
 def actualizar_conector_clima(conector_clima)
   Sinatra::Application.set :conector_clima, conector_clima
-  Sinatra::Application.set :sistema_fiuflix, construir_sistema_fiuflix
+  Sinatra::Application.set :sistema_sugerencias, construir_sistema_sugerencias
 end
 
 configure do
@@ -135,7 +129,7 @@ configure do
   set :repositorio_solicitudes_calificacion,
       RepositorioSolicitudesCalificacion.new(settings.repositorio_usuarios,
                                              settings.repositorio_contenidos)
-  set :sistema_fiuflix, construir_sistema_fiuflix
+  set :sistema_sugerencias, construir_sistema_sugerencias
   set :sistema_usuarios, construir_sistema_usuarios
   set :sistema_catalogo, construir_sistema_catalogo
   set :sistema_visualizaciones, construir_sistema_visualizaciones
@@ -168,8 +162,8 @@ error StandardError do
   { error: MSJ_DE_ERROR_INTERNO }.to_json
 end
 
-def sistema_fiuflix
-  settings.sistema_fiuflix
+def sistema_sugerencias
+  settings.sistema_sugerencias
 end
 
 def sistema_usuarios
@@ -545,7 +539,7 @@ end
 
 get '/sugerencias/distender' do
   logger.debug("GET /sugerencias/distender: #{params}")
-  contenidos = sistema_fiuflix.obtener_sugerencias_para_distenderse(params[:email])
+  contenidos = sistema_sugerencias.obtener_sugerencias_para_distenderse(params[:email])
 
   status :ok
   { sugerencias: contenidos.map(&:titulo) }.to_json
@@ -555,7 +549,7 @@ end
 
 get '/sugerencias/salir-de-confort' do
   logger.debug("GET /sugerencias/salir-de-confort: #{params}")
-  contenidos = sistema_fiuflix.obtener_sugerencias_salir_de_confort(params[:email])
+  contenidos = sistema_sugerencias.obtener_sugerencias_salir_de_confort(params[:email])
 
   status :ok
   { sugerencias: contenidos.map(&:titulo) }.to_json
@@ -565,8 +559,8 @@ end
 
 get '/sugerencias/juntarse' do
   logger.debug("GET /sugerencias/juntarse: #{params}")
-  resultado = sistema_fiuflix.obtener_sugerencia_para_juntarse(params[:email],
-                                                               params[:user_handle])
+  resultado = sistema_sugerencias.obtener_sugerencia_para_juntarse(params[:email],
+                                                                   params[:user_handle])
 
   status :ok
   { sugerencia: resultado.pelicula&.titulo, vio_contenido: resultado.vio_contenido }.to_json

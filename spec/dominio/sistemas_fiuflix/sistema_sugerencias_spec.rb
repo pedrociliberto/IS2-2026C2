@@ -1,8 +1,8 @@
-Dir[File.join(__dir__, '../../conectores/**/*.rb')].each { |file| require file }
-Dir[File.join(__dir__, '../../dominio/**/*.rb')].each { |file| require file }
-Dir[File.join(__dir__, '../doubles/**/*.rb')].each { |file| require file }
+Dir[File.join(__dir__, '../../../conectores/**/*.rb')].each { |file| require file }
+Dir[File.join(__dir__, '../../../dominio/**/*.rb')].each { |file| require file }
+Dir[File.join(__dir__, '../../doubles/**/*.rb')].each { |file| require file }
 
-describe 'SistemaFiuFlix' do
+describe 'SistemaSugerencias' do
   let(:repositorio_chats) { RepositorioChatsMock.new }
   let(:repositorio_usuarios) { RepositorioUsuariosMock.new(repositorio_chats) }
   let(:repositorio_contenidos) { RepositorioContenidosMock.new }
@@ -33,14 +33,13 @@ describe 'SistemaFiuFlix' do
                               conector_telegram)
   end
   let(:sistema) do
-    SistemaFiuFlix.new(RepositoriosUsuario.new(repositorio_usuarios, repositorio_chats,
-                                               repositorio_mi_lista),
-                       RepositoriosContenido.new(repositorio_contenidos,
-                                                 repositorio_visualizaciones,
-                                                 repositorio_solicitudes_calificacion,
-                                                 repositorio_calificaciones),
-                       ConectoresFiuflix.new(conector_catalogo, conector_telegram, conector_clima,
-                                             proveedor_fecha))
+    SistemaSugerencias.new(RepositoriosUsuario.new(repositorio_usuarios, repositorio_chats,
+                                                   repositorio_mi_lista),
+                           RepositoriosContenido.new(repositorio_contenidos,
+                                                     repositorio_visualizaciones,
+                                                     repositorio_solicitudes_calificacion,
+                                                     repositorio_calificaciones),
+                           conector_clima)
   end
 
   it 'deberia obtener sugerencia para distenderse solo con dramas si está lloviendo' do
@@ -420,18 +419,6 @@ describe 'SistemaFiuFlix' do
 
     resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
     expect(resultado.pelicula.titulo).to eq('El Padrino')
-  end
-
-  def actualizar_fecha(fecha)
-    proveedor_fecha = ProveedorFechaMock.new(fecha)
-    SistemaFiuFlix.new(RepositoriosUsuario.new(repositorio_usuarios, repositorio_chats,
-                                               repositorio_mi_lista),
-                       RepositoriosContenido.new(repositorio_contenidos,
-                                                 repositorio_visualizaciones,
-                                                 repositorio_solicitudes_calificacion,
-                                                 repositorio_calificaciones),
-                       ConectoresFiuflix.new(conector_catalogo, conector_telegram, conector_clima,
-                                             proveedor_fecha))
   end
 
   def catalogo_con_fecha(fecha)
