@@ -1180,4 +1180,13 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema.mi_lista_de('juan@mail.com').contenidos).to eq([pelicula])
   end
+
+  it 'deberia agregar un contenido a la lista del usuario' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
+
+    sistema.agregar_a_mi_lista('juan@mail.com', 'Inception')
+
+    expect(sistema.mi_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
+  end
 end

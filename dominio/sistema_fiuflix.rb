@@ -63,6 +63,14 @@ class SistemaFiuFlix
     @repositorio_mi_lista.buscar_por_usuario(usuario)
   end
 
+  def agregar_a_mi_lista(email, nombre_contenido)
+    usuario = recuperar_usuario(email)
+    contenido = @repositorio_contenidos.buscar_por_titulo(nombre_contenido)
+    mi_lista = @repositorio_mi_lista.buscar_por_usuario(usuario)
+    mi_lista.agregar(contenido)
+    @repositorio_mi_lista.save(mi_lista)
+  end
+
   def visualizaciones_de(email)
     usuario = recuperar_usuario(email)
     @repositorio_visualizaciones.buscar_por_usuario(usuario)
