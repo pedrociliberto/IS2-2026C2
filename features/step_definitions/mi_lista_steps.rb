@@ -1,5 +1,4 @@
 MENSAJES_MI_LISTA = {
-  solo_obras: 'Solo se pueden agregar películas, series o miniseries',
   ya_en_lista: 'El contenido ya se encuentra en tu lista'
 }.freeze
 
@@ -78,12 +77,6 @@ end
 
 Entonces('todas las solicitudes se completan con un mensaje de éxito') do
   expect(@respuestas.map(&:status)).to all(eq(201))
-end
-
-Entonces(
-  'la solicitud falla indicando que solo se pueden agregar películas, series o miniseries'
-) do
-  esperar_rechazo(400, MENSAJES_MI_LISTA[:solo_obras])
 end
 
 Entonces('la solicitud falla indicando que el contenido no existe en el sistema') do
