@@ -6,6 +6,7 @@ require 'uuid'
 require_relative './config/configuration'
 require_relative './lib/version'
 require_relative './config/middleware'
+require_relative './rutas/rutas_usuarios'
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'conectores', '**', '*.rb')].each { |file| require file }
@@ -242,71 +243,6 @@ post '/reset/clima' do
   actualizar_conector_clima(conector_clima_por_defecto)
 
   status :ok
-end
-
-get '/usuarios' do
-  logger.debug("GET /usuarios: #{@params}")
-  validar_test_features
-  usuarios = sistema_usuarios.usuarios
-  respuesta = []
-  usuarios.map { |u| respuesta << { email: u.email, id: u.id } }
-  status 200
-  json(respuesta)
-end
-
-post '/usuarios/:chat_id' do |chat_id|
-  logger.debug("POST /usuarios/#{chat_id}: #{@params}")
-  chat_id = pasar_a_entero(chat_id)
-  usuario = sistema_usuarios.crear_usuario(@params[:email], chat_id,
-                                           @params[:nombre], @params[:apellido])
-
-  status :created
-  { id: usuario.id, email: usuario.email }.to_json
-end
-
-put '/usuarios/:chat_id' do |chat_id|
-  logger.debug("PUT /usuarios/#{chat_id}: #{@params}")
-  chat_id = pasar_a_entero(chat_id)
-  chat = sistema_usuarios.guardar_chat(chat_id, @params[:estado].to_sym, @params[:user_handle])
-
-  status :ok
-  { chat_id: chat.chat_id, estado: chat.estado, user_handle: chat.user_handle }.to_json
-end
-
-patch '/usuarios/:chat_id' do |chat_id|
-  logger.debug("PATCH /usuarios/#{chat_id}: #{@params}")
-  chat_id = pasar_a_entero(chat_id)
-  sistema_usuarios.registrar_usuario(chat_id, @params[:nombre], @params[:apellido],
-                                     @params[:email], @params[:estado])
-
-  status :ok
-  {}.to_json
-rescue StandardError => e
-  responder_error(e.message, STATUS_BAD_REQUEST)
-end
-
-get '/usuarios/:chat_id' do |chat_id|
-  chat_id = pasar_a_entero(chat_id)
-  usuario = sistema_usuarios.buscar_usuario(chat_id)
-  responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, STATUS_NOT_FOUND) if usuario.nil?
-
-  status :ok
-  {
-    chat_id: usuario.chat.chat_id,
-    estado: usuario.chat.estado,
-    nombre: usuario.nombre,
-    apellido: usuario.apellido,
-    email: usuario.email
-  }.to_json
-end
-
-get '/usuarios/:chat_id/chat' do |chat_id|
-  chat_id = pasar_a_entero(chat_id)
-  chat = sistema_usuarios.buscar_chat(chat_id)
-  responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, STATUS_NOT_FOUND) if chat.nil?
-
-  status :ok
-  { chat_id: chat.chat_id, estado: chat.estado, user_handle: chat.user_handle }.to_json
 end
 
 post '/usuarios/:chat_id/solicitudes-calificacion/pendiente' do |chat_id|
