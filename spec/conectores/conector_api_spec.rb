@@ -342,4 +342,21 @@ describe 'ConectorApi' do
       conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'pedro')
     end.to raise_error(UsuarioNoRegistradoError)
   end
+
+  it 'deberia agregar un contenido a Mi Lista y devolver su titulo' do
+    stub = stub_request(:post, "#{url_base}/mi-lista")
+           .with(body: { email: 'usuario@example.com', nombre_contenido: 'el padrino' })
+           .to_return(status: 201,
+                      body: { titulo: 'El Padrino' }.to_json,
+                      headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    titulo = conector_api.agregar_a_mi_lista(Usuario.new(123, :disponible), 'el padrino')
+
+    expect(titulo).to eq('El Padrino')
+    expect(stub).to have_been_requested
+  end
 end

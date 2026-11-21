@@ -106,6 +106,15 @@ class ConectorApi
     manejar_error_api(respuesta.body['error'])
   end
 
+  def agregar_a_mi_lista(usuario, nombre_contenido)
+    logger.info("Agregando '#{nombre_contenido}' a Mi Lista del usuario con chat_id: #{usuario.chat_id}")
+    email = recuperar_datos_usuario(usuario).email
+    respuesta = request(:post, 'mi-lista', { email: email, nombre_contenido: nombre_contenido })
+    return respuesta.body['titulo'] if respuesta.status == STATUS_CREATED
+
+    manejar_error_api(respuesta.body['error'])
+  end
+
   def obtener_novedades_para(usuario, tipo)
     logger.info("Obteniendo novedades de #{tipo} para el usuario con chat_id: #{usuario.chat_id}")
     respuesta = request(:get, "novedades/#{tipo}")
