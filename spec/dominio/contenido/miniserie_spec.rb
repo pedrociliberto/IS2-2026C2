@@ -1,5 +1,5 @@
 require_relative '../../../dominio/contenido/contenido_episodico/miniserie'
-require_relative '../../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../../dominio/contenido/episodio'
 require_relative '../../../dominio/usuario'
 require_relative '../../../dominio/chat'
 require_relative '../../../dominio/calificacion'

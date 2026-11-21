@@ -1,6 +1,6 @@
 require_relative '../../../dominio/contenido/contenido_episodico/serie'
 require_relative '../../../dominio/contenido/datos_contenido'
-require_relative '../../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../../dominio/contenido/episodio'
 require_relative '../../../dominio/errores/errores_contenido'
 require_relative '../../doubles/repositorio_contenidos_mock'
 require_relative '../../../dominio/usuario'

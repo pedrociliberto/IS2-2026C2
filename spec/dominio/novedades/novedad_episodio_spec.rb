@@ -1,7 +1,7 @@
 require 'date'
 require_relative '../../../dominio/novedades/novedad_episodio'
 require_relative '../../../dominio/contenido/contenido_episodico/serie'
-require_relative '../../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../../dominio/contenido/episodio'
 
 describe 'NovedadEpisodio' do
   it 'deberia exponer el titulo de su serie y los datos del episodio' do

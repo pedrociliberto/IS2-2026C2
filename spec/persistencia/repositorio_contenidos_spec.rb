@@ -2,7 +2,7 @@ require 'integration_helper'
 require_relative '../../dominio/contenido/pelicula'
 require_relative '../../dominio/contenido/contenido_episodico/serie'
 require_relative '../../dominio/contenido/contenido_episodico/miniserie'
-require_relative '../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../dominio/contenido/episodio'
 require_relative '../../persistencia/repositorio_contenidos'
 
 describe 'RepositorioContenidos', :integration do

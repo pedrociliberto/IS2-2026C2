@@ -2,7 +2,7 @@ require 'date'
 require_relative '../../../dominio/novedades/novedades_contenido_episodico'
 require_relative '../../../dominio/contenido/contenido_episodico/serie'
 require_relative '../../../dominio/contenido/contenido_episodico/miniserie'
-require_relative '../../../dominio/contenido/contenido_episodico/episodio'
+require_relative '../../../dominio/contenido/episodio'
 
 describe 'NovedadesContenidoEpisodico' do
   it 'deberia obtener el episodio cargado mas recientemente de una serie' do
