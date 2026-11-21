@@ -34,4 +34,14 @@ describe 'MiLista' do
       mi_lista.agregar(misma_pelicula)
     end.to raise_error(ContenidoYaEnMiListaError, 'El contenido ya se encuentra en tu lista')
   end
+
+  it 'deberia informar el contenido que ya tiene al fallar' do
+    mi_lista = MiLista.new(usuario)
+    mi_lista.agregar(pelicula)
+
+    expect do
+      mi_lista.agregar(pelicula)
+    end.to raise_error(an_instance_of(ContenidoYaEnMiListaError)
+                         .and(having_attributes(contenido: pelicula)))
+  end
 end

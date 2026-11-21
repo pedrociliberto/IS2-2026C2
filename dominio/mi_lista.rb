@@ -10,7 +10,7 @@ class MiLista
   end
 
   def agregar(contenido)
-    raise ContenidoYaEnMiListaError if contiene?(contenido)
+    raise ContenidoYaEnMiListaError, contenido if contiene?(contenido)
 
     @contenidos << contenido
   end
