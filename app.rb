@@ -72,9 +72,15 @@ def construir_sistema_usuarios
                       settings.repositorio_mi_lista, settings.repositorio_contenidos)
 end
 
+def construir_sistema_catalogo
+  SistemaCatalogo.new(settings.repositorio_contenidos, settings.conector_catalogo,
+                      settings.proveedor_fecha)
+end
+
 def actualizar_proveedor_fecha(proveedor_fecha)
   Sinatra::Application.set :proveedor_fecha, proveedor_fecha
   Sinatra::Application.set :sistema_fiuflix, construir_sistema_fiuflix
+  Sinatra::Application.set :sistema_catalogo, construir_sistema_catalogo
 end
 
 def actualizar_conector_clima(conector_clima)
@@ -114,6 +120,7 @@ configure do
                                              settings.repositorio_contenidos)
   set :sistema_fiuflix, construir_sistema_fiuflix
   set :sistema_usuarios, construir_sistema_usuarios
+  set :sistema_catalogo, construir_sistema_catalogo
   settings.logger.info('Iniciando sistema...')
 end
 
@@ -147,6 +154,10 @@ end
 
 def sistema_usuarios
   settings.sistema_usuarios
+end
+
+def sistema_catalogo
+  settings.sistema_catalogo
 end
 
 options '*' do
@@ -286,22 +297,22 @@ end
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   procesar_lote do |item|
-    sistema_fiuflix.cargar_pelicula(item[:id_pelicula], item[:titulo],
-                                    item[:genero], item[:anio], item[:id_omdb])
+    sistema_catalogo.cargar_pelicula(item[:id_pelicula], item[:titulo],
+                                     item[:genero], item[:anio], item[:id_omdb])
   end
 end
 
 post '/series/episodios' do
   logger.debug("POST /series/episodios: #{@params}")
   procesar_lote do |item|
-    sistema_fiuflix.cargar_episodio_de_serie(datos_contenido(item), datos_episodio(item))
+    sistema_catalogo.cargar_episodio_de_serie(datos_contenido(item), datos_episodio(item))
   end
 end
 
 post '/miniseries/episodios' do
   logger.debug("POST /miniseries/episodios: #{@params}")
   procesar_lote do |item|
-    sistema_fiuflix.cargar_episodio_de_miniserie(datos_contenido(item), datos_episodio(item))
+    sistema_catalogo.cargar_episodio_de_miniserie(datos_contenido(item), datos_episodio(item))
   end
 end
 
@@ -472,7 +483,7 @@ end
 
 get '/novedades/peliculas' do
   logger.debug("GET /novedades/peliculas: #{params}")
-  novedades = sistema_fiuflix.novedades_para(Pelicula::TIPO)
+  novedades = sistema_catalogo.novedades_para(Pelicula::TIPO)
 
   status :ok
   { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
@@ -482,7 +493,7 @@ end
 
 get '/novedades/series' do
   logger.debug("GET /novedades/series: #{params}")
-  novedades = sistema_fiuflix.novedades_para(Serie::TIPO)
+  novedades = sistema_catalogo.novedades_para(Serie::TIPO)
 
   status :ok
   { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
@@ -492,7 +503,7 @@ end
 
 get '/novedades/miniseries' do
   logger.debug("GET /novedades/miniseries: #{params}")
-  novedades = sistema_fiuflix.novedades_para(Miniserie::TIPO)
+  novedades = sistema_catalogo.novedades_para(Miniserie::TIPO)
 
   status :ok
   { novedades: novedades.map { |novedad| datos_novedad(novedad) } }.to_json
@@ -579,7 +590,7 @@ helpers do
   def procesar_obtencion_contenido(identificador, tipo_contenido)
     logger.debug("GET /#{tipo_contenido}/#{identificador}: #{@params}")
     validar_test_features
-    contenido = sistema_fiuflix.buscar_contenido(identificador)
+    contenido = sistema_catalogo.buscar_contenido(identificador)
     responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
     unless coincide_tipo_contenido?(contenido, tipo_contenido)
       responder_error(MSJ_DE_ERROR_TIPO_INCORRECTO,

@@ -3,8 +3,6 @@ require_relative 'errores/errores_calificacion'
 require_relative 'agrupadores/repositorios_usuario'
 require_relative 'agrupadores/repositorios_contenido'
 require_relative 'agrupadores/conectores_fiuflix'
-require_relative 'novedades/novedades_peliculas'
-require_relative 'novedades/novedades_contenido_episodico'
 
 class SistemaFiuFlix
   def initialize(repositorios_usuario, repositorios_contenido, conectores)
@@ -14,10 +12,8 @@ class SistemaFiuFlix
     @repositorio_visualizaciones = repositorios_contenido.visualizaciones
     @repositorio_solicitudes_calificacion = repositorios_contenido.solicitudes_calificacion
     @repositorio_calificaciones = repositorios_contenido.calificaciones
-    @conector_catalogo = conectores.catalogo
     @conector_telegram = conectores.telegram
     @conector_clima = conectores.clima
-    @proveedor_fecha = conectores.fecha
   end
 
   def registrar_visualizacion(email, id_contenido)
@@ -75,41 +71,9 @@ class SistemaFiuFlix
     solicitud
   end
 
-  def buscar_contenido(identificador)
-    @repositorio_contenidos.buscar_por_identificador(identificador)
-  end
-
-  def cargar_episodio_de_serie(datos_serie, datos_episodio)
-    serie = Serie.obtener_para(datos_serie, @repositorio_contenidos)
-    serie.completar_con_catalogo(datos_serie.id_externo, @conector_catalogo)
-    episodio = Episodio.crear_para(datos_episodio, fecha_actual, @repositorio_contenidos)
-    cargar_episodio(serie, episodio)
-  end
-
-  def cargar_episodio_de_miniserie(datos_miniserie, datos_episodio)
-    miniserie = Miniserie.obtener_para(datos_miniserie, @repositorio_contenidos)
-    episodio = Episodio.crear_para(DatosEpisodio.new(datos_episodio.identificador,
-                                                     datos_episodio.numero,
-                                                     datos_episodio.nombre, nil),
-                                   fecha_actual, @repositorio_contenidos)
-    cargar_episodio(miniserie, episodio)
-  end
-
-  def cargar_pelicula(identificador, titulo, genero, anio, id_externo = nil)
-    datos = DatosContenido.new(identificador, titulo, genero, anio, id_externo)
-    pelicula = Pelicula.crear_para(datos, fecha_actual, @repositorio_contenidos)
-    pelicula.completar_con_catalogo(id_externo, @conector_catalogo)
-    guardar_contenido(pelicula)
-  end
-
   def armar_reporte_para(id_contenido)
     contenido = recuperar_contenido(id_contenido)
     contenido.reportar_likes_dislikes(@repositorio_calificaciones)
-  end
-
-  def novedades_para(tipo)
-    contenidos = @repositorio_contenidos.obtener_por_tipo(tipo)
-    clases_de_novedades.fetch(tipo).new(contenidos).obtener
   end
 
   def armar_reporte
@@ -143,23 +107,8 @@ class SistemaFiuFlix
 
   private
 
-  def fecha_actual
-    @proveedor_fecha.hoy
-  end
-
-  def clases_de_novedades
-    { Pelicula::TIPO => NovedadesPeliculas,
-      Serie::TIPO => NovedadesContenidoEpisodico,
-      Miniserie::TIPO => NovedadesContenidoEpisodico }
-  end
-
   def orden_de_tipos_en_reporte
     [Pelicula::TIPO, Serie::TIPO, Miniserie::TIPO]
-  end
-
-  def cargar_episodio(contenido, episodio)
-    contenido.agregar_episodio(episodio)
-    guardar_contenido(contenido)
   end
 
   def recuperar_usuario(email)
@@ -182,10 +131,6 @@ class SistemaFiuFlix
 
   def guardar_usuario(usuario)
     @repositorio_usuarios.save(usuario)
-  end
-
-  def guardar_contenido(contenido)
-    @repositorio_contenidos.save(contenido)
   end
 
   def enviar_solicitud_de_calificacion(usuario, contenido)
