@@ -10,6 +10,7 @@ require_relative './rutas/rutas_usuarios'
 require_relative './rutas/rutas_catalogo'
 require_relative './rutas/rutas_visualizaciones'
 require_relative './rutas/rutas_calificaciones'
+require_relative './rutas/rutas_reportes'
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'conectores', '**', '*.rb')].each { |file| require file }
@@ -258,21 +259,6 @@ rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 rescue ContenidoYaEnMiListaError => e
   halt STATUS_CONFLICT, { error: e.message, titulo: e.contenido.titulo }.to_json
-end
-
-get '/reportes' do
-  logger.debug("GET /reportes: #{params}")
-  status :ok
-  if params[:id_contenido].nil?
-    reportes = sistema_reportes.armar_reporte
-    return reportes.map { |reporte| datos_reporte(reporte) }.to_json
-  end
-
-  datos_reporte(sistema_reportes.armar_reporte_para(params[:id_contenido])).to_json
-rescue ContenidoNoExisteError => e
-  responder_error(e.message, STATUS_NOT_FOUND)
-rescue ReporteSoloDeObrasError => e
-  responder_error(e.message, STATUS_BAD_REQUEST)
 end
 
 post '/clima' do
