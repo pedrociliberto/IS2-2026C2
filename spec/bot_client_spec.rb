@@ -458,4 +458,14 @@ describe 'BotClient' do
 
     BotClient.new(token).run_once
   end
+
+  it 'deberia responder que el contenido fue agregado a Mi Lista' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    when_i_send_text(token, 'Quiero agregar El Padrino a mi lista')
+    then_i_get_text(token, '¡Buenísimo 😝! El Padrino fue agregada a tu lista 🚀')
+
+    BotClient.new(token).run_once
+  end
 end
