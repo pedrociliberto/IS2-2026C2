@@ -97,8 +97,7 @@ class SistemaFiuFlix
 
   def reenviar_solicitud_de_calificacion_pendiente(chat_id)
     usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id) || raise(UsuarioNoRegistradoError)
-    solicitud = @repositorio_solicitudes_calificacion
-                .recuperar_por_usuario_en_orden_de_creacion(usuario).first
+    solicitud = obtener_solicitudes_de_calificacion_pendientes_para(usuario).first
     raise SinSolicitudesCalificacionPendientesError if solicitud.nil?
 
     solicitud.enviar_notificacion(@conector_telegram)
@@ -175,25 +174,24 @@ class SistemaFiuFlix
 
   def obtener_sugerencias_para_distenderse(email)
     usuario = recuperar_usuario(email)
-    vistos = contenidos_vistos_por(usuario, @repositorio_contenidos.all)
-    SugerenciaDistender.sugerir(@repositorio_contenidos.all, vistos,
-                                @conector_clima.lloviendo?)
+    sugerir_para(usuario) do |contenidos, vistos|
+      SugerenciaDistender.sugerir(contenidos, vistos, @conector_clima.lloviendo?)
+    end
   end
 
   def obtener_sugerencias_salir_de_confort(email)
     usuario = recuperar_usuario(email)
-    contenidos = @repositorio_contenidos.all
-    vistos = contenidos_vistos_por(usuario, contenidos)
-    SugerenciaSalirDeConfort.sugerir(contenidos, vistos)
+    sugerir_para(usuario) do |contenidos, vistos|
+      SugerenciaSalirDeConfort.sugerir(contenidos, vistos)
+    end
   end
 
-  def obtener_sugerencia_para_juntarse(email, user_handle_otro_usuario)
-    recuperar_usuario(email)
+  def obtener_sugerencia_para_juntarse(_email, user_handle_otro_usuario)
     otro_usuario = recuperar_usuario_por_user_handle(user_handle_otro_usuario)
-    contenidos = @repositorio_contenidos.all
-    vistos = contenidos_vistos_por(otro_usuario, contenidos)
-    calificaciones = @repositorio_calificaciones.buscar_por_usuario(otro_usuario)
-    SugerenciaJuntarse.sugerir(contenidos, vistos, calificaciones)
+    sugerir_para(otro_usuario) do |contenidos, vistos|
+      calificaciones = @repositorio_calificaciones.buscar_por_usuario(otro_usuario)
+      SugerenciaJuntarse.sugerir(contenidos, vistos, calificaciones)
+    end
   end
 
   private
@@ -271,7 +269,13 @@ class SistemaFiuFlix
 
   def actualizar_estado(usuario, estado)
     usuario.actualizar_estado(estado)
-    @repositorio_usuarios.save(usuario)
+    guardar_usuario(usuario)
+  end
+
+  def sugerir_para(usuario)
+    contenidos = @repositorio_contenidos.all
+    vistos = contenidos_vistos_por(usuario, contenidos)
+    yield(contenidos, vistos)
   end
 
   def contenidos_vistos_por(usuario, contenidos)
