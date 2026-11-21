@@ -366,4 +366,12 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar)
       .to eq('¡Buenísimo 😝! El Padrino fue agregada a tu lista 🚀')
   end
+
+  it 'deberia responder que solo se puede agregar contenido disponible cuando el contenido no existe' do
+    procesar_registro
+    mensaje = 'Quiero agregar Contenido no existente a mi lista'
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar)
+      .to eq('¡Solo podés agregar a tu lista contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
+  end
 end

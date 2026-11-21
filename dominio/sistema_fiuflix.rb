@@ -159,6 +159,8 @@ class SistemaFiuFlix
     nombre_contenido = @proveedor_ia.extraer_nombre_contenido(mensaje)
     titulo = @conector_api.agregar_a_mi_lista(usuario, nombre_contenido)
     GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista(titulo)
+  rescue ContenidoNoExisteError
+    GeneradorMensajes.generar_mensaje_contenido_no_disponible_para_mi_lista
   end
 
   def procesar_mensaje_novedades(_usuario, _mensaje)

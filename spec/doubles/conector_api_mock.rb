@@ -14,6 +14,7 @@ class ConectorApiMock
   SUGERENCIA_JUNTARSE_SIN_CONTENIDO_VISTO = ['El Señor de los Anillos', false].freeze
   USER_HANDLE_SIN_PELICULAS_EN_CATALOGO = 'sinpeliculas'.freeze
   SUGERENCIA_JUNTARSE_SIN_PELICULAS_EN_CATALOGO = [nil, false].freeze
+  CONTENIDO_NO_EXISTENTE = 'Contenido no existente'.freeze
   NOVEDADES_DEFAULT = {
     'peliculas' => [{ 'titulo' => 'Inception' }, { 'titulo' => 'Interstellar' }],
     'series' => [{ 'titulo' => 'Dark', 'nombre_episodio' => 'Verdades', 'episodio' => 1, 'temporada' => 2 },
@@ -72,6 +73,8 @@ class ConectorApiMock
   end
 
   def agregar_a_mi_lista(_usuario, nombre_contenido)
+    raise ContenidoNoExisteError, 'El contenido no existe' if nombre_contenido == CONTENIDO_NO_EXISTENTE
+
     nombre_contenido
   end
 
