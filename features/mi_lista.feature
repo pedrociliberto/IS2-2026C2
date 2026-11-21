@@ -59,7 +59,6 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
       Y la lista de "juan@mail.com" contiene "Inception" una única vez
 
   Regla: Cada usuario tiene su propia lista sin tope de contenidos
-    @wip
     Escenario: ML7 - La lista de cada usuario es independiente
       Dado que existe un usuario registrado en el sistema con mail "ana@mail.com"
       Y que "juan@mail.com" tiene "Inception" en su lista
