@@ -71,6 +71,10 @@ class ConectorApiMock
     SUGERENCIA_DEFAULT_JUNTARSE
   end
 
+  def agregar_a_mi_lista(_usuario, nombre_contenido)
+    nombre_contenido
+  end
+
   def obtener_novedades_para(_usuario, tipo)
     NOVEDADES_DEFAULT.fetch(tipo).map { |datos| Novedad.new(datos) }
   end

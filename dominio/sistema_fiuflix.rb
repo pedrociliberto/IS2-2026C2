@@ -155,6 +155,12 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_sugerencia_juntarse_usuario_no_registrado
   end
 
+  def procesar_mensaje_agregar_a_mi_lista(usuario, mensaje)
+    nombre_contenido = @proveedor_ia.extraer_nombre_contenido(mensaje)
+    titulo = @conector_api.agregar_a_mi_lista(usuario, nombre_contenido)
+    GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista(titulo)
+  end
+
   def procesar_mensaje_novedades(_usuario, _mensaje)
     tipos = TIPOS_NOVEDADES.to_h { |tipo, nombre| [callback_novedades(tipo), nombre] }
     GeneradorMensajesConOpciones.generar_mensaje_pregunta_tipo_novedades(tipos)

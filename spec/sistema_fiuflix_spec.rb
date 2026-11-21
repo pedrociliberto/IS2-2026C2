@@ -358,4 +358,12 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq('No tengo nada para sugerirte hoy 😢')
   end
+
+  it 'deberia responder que el contenido fue agregado a Mi Lista' do
+    procesar_registro
+    mensaje = 'Quiero agregar El Padrino a mi lista'
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar)
+      .to eq('¡Buenísimo 😝! El Padrino fue agregada a tu lista 🚀')
+  end
 end

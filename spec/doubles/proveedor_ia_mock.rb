@@ -14,6 +14,7 @@ class ProveedorIAMock
                                   'Sugerime lo que quiera @nuevo...',
                                   'Sugerime lo que quiera @sinpeliculas...'].freeze
   MENSAJE_NOVEDADES = 'Quiero ver las novedades'.freeze
+  MENSAJE_AGREGAR_A_MI_LISTA_REGEX = /\AQuiero agregar (.+) a mi lista\z/
 
   def parsear_datos_registro(mensaje)
     raise DatosRegistroNoReconocidosError if MENSAJES_NO_REGISTRO.include?(mensaje.strip)
@@ -35,8 +36,14 @@ class ProveedorIAMock
       :procesar_mensaje_sugerencia_juntarse
     when MENSAJE_NOVEDADES
       :procesar_mensaje_novedades
+    when MENSAJE_AGREGAR_A_MI_LISTA_REGEX
+      :procesar_mensaje_agregar_a_mi_lista
     else
       :procesar_mensaje_saludo
     end
+  end
+
+  def extraer_nombre_contenido(mensaje)
+    mensaje.strip[MENSAJE_AGREGAR_A_MI_LISTA_REGEX, 1]
   end
 end
