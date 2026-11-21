@@ -5,7 +5,7 @@ MENSAJES_MI_LISTA = {
 
 # TODO: reemplazar por GET al endpoint US13
 def titulos_en_mi_lista(email)
-  sistema = Sinatra::Application.settings.sistema_fiuflix
+  sistema = Sinatra::Application.settings.sistema_usuarios
   sistema.mi_lista_de(email).contenidos.map(&:titulo)
 end
 

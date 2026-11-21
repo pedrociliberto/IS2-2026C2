@@ -15,6 +15,10 @@ describe 'SistemaFiuFlix' do
   let(:repositorio_calificaciones) { RepositorioCalificacionesMock.new }
   let(:repositorio_solicitudes_calificacion) { RepositorioSolicitudesCalificacionMock.new }
   let(:repositorio_mi_lista) { RepositorioMiListaMock.new }
+  let(:sistema_usuarios) do
+    SistemaUsuarios.new(repositorio_usuarios, repositorio_chats, repositorio_mi_lista,
+                        repositorio_contenidos)
+  end
   let(:sistema) do
     SistemaFiuFlix.new(RepositoriosUsuario.new(repositorio_usuarios, repositorio_chats,
                                                repositorio_mi_lista),
@@ -24,130 +28,6 @@ describe 'SistemaFiuFlix' do
                                                  repositorio_calificaciones),
                        ConectoresFiuflix.new(conector_catalogo, conector_telegram, conector_clima,
                                              proveedor_fecha))
-  end
-
-  it 'deberia encontrar a un usuario registrado por su chat_id' do
-    usuario = sistema.crear_usuario('juan@test.com', 123, 'Juan', 'Perez')
-
-    expect(sistema.buscar_usuario(123)).to eq(usuario)
-  end
-
-  it 'deberia crear al usuario con su chat' do
-    usuario = sistema.crear_usuario('juan@test.com', 123, 'Juan', 'Perez')
-
-    expect(usuario.chat).to eq(repositorio_chats.buscar_por_chat_id(123))
-  end
-
-  it 'deberia guardar un chat nuevo con su estado' do
-    sistema.guardar_chat(123, :registrando)
-    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:registrando)
-  end
-
-  it 'deberia actualizar el estado de un chat existente' do
-    sistema.guardar_chat(123, :registrando)
-
-    sistema.guardar_chat(123, :disponible)
-
-    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:disponible)
-  end
-
-  it 'deberia registrar al usuario y actualizar el estado del chat' do
-    sistema.guardar_chat(123, :registrando)
-
-    sistema.registrar_usuario(123, 'Tobias', 'Fontana', 'test@test.com', :disponible)
-
-    usuario = repositorio_usuarios.buscar_por_chat_id(123)
-    expect(usuario).to have_attributes(nombre: 'Tobias', apellido: 'Fontana',
-                                       email: 'test@test.com')
-    expect(repositorio_chats.buscar_por_chat_id(123).estado).to eq(:disponible)
-  end
-
-  it 'deberia buscar un chat por su chat_id' do
-    sistema.guardar_chat(123, :registrando)
-    expect(sistema.buscar_chat(123).estado).to eq(:registrando)
-  end
-
-  it 'deberia fallar registro cuando el email no tiene arroba' do
-    sistema.guardar_chat(123, :registrando)
-
-    expect do
-      sistema.registrar_usuario(123, 'Juan', 'Perez', 'juan.perezgmail.com', :disponible)
-    end.to raise_error('Formato de correo electrónico inválido')
-  end
-
-  it 'deberia fallar registro cuando el email no tiene dominio' do
-    sistema.guardar_chat(123, :registrando)
-
-    expect do
-      sistema.registrar_usuario(123, 'Juan', 'Perez', 'juan.perez@', :disponible)
-    end.to raise_error('Formato de correo electrónico inválido')
-  end
-
-  it 'deberia fallar registro cuando el email no tiene nombre de usuario' do
-    sistema.guardar_chat(123, :registrando)
-
-    expect do
-      sistema.registrar_usuario(123, 'Juan', 'Perez', '@gmail.com', :disponible)
-    end.to raise_error('Formato de correo electrónico inválido')
-  end
-
-  it 'deberia fallar registro cuando el nombre está vacío' do
-    sistema.guardar_chat(123, :registrando)
-
-    expect do
-      sistema.registrar_usuario(123, '', 'Perez', 'juan.perez@gmail.com', :disponible)
-    end.to raise_error('El nombre debe ser una cadena válida')
-  end
-
-  it 'deberia fallar registro cuando el apellido está vacío' do
-    sistema.guardar_chat(123, :registrando)
-
-    expect do
-      sistema.registrar_usuario(123, 'Juan', '', 'juan.perez@gmail.com', :disponible)
-    end.to raise_error('El apellido debe ser una cadena válida')
-  end
-
-  it 'deberia fallar registro cuando el nombre contiene únicamente espacios en blanco' do
-    sistema.guardar_chat(123, :registrando)
-
-    expect do
-      sistema.registrar_usuario(123, '   ', 'Perez', 'juan.perez@gmail.com', :disponible)
-    end.to raise_error('El nombre debe ser una cadena válida')
-  end
-
-  it 'deberia fallar registro cuando el nombre contiene números' do
-    sistema.guardar_chat(123, :registrando)
-
-    expect do
-      sistema.registrar_usuario(123, 'Juan123', 'Perez', 'juan.perez@gmail.com', :disponible)
-    end.to raise_error('Ni el nombre ni el apellido pueden contener números')
-  end
-
-  it 'deberia fallar registro cuando el apellido contiene números' do
-    sistema.guardar_chat(123, :registrando)
-
-    expect do
-      sistema.registrar_usuario(123, 'Juan', 'Perez2', 'juan.perez@gmail.com', :disponible)
-    end.to raise_error('Ni el nombre ni el apellido pueden contener números')
-  end
-
-  it 'deberia fallar registro cuando el correo electrónico ya está registrado' do
-    sistema.guardar_chat(123, :registrando)
-    sistema.registrar_usuario(123, 'Juan', 'Perez', 'juan.perez@gmail.com', :disponible)
-    sistema.guardar_chat(456, :registrando)
-    expect do
-      sistema.registrar_usuario(456, 'Juan', 'Perez', 'juan.perez@gmail.com', :disponible)
-    end.to raise_error('El correo electrónico ya está registrado')
-  end
-
-  it 'deberia fallar registro cuando el correo electrónico ya está ' \
-   'registrado en diferente combinación de mayúsculas y minúsculas' do
-    sistema.guardar_chat(123, :registrando)
-    sistema.registrar_usuario(123, 'Juan', 'Perez', 'juan.perez@gmail.com', :disponible)
-    sistema.guardar_chat(456, :registrando)
-    expect do
-      sistema.registrar_usuario(456, 'Juan', 'Perez', 'JUAN.PEREZ@GMAIL.COM', :disponible)
-    end.to raise_error('El correo electrónico ya está registrado')
   end
 
   it 'deberia cargar una película' do
@@ -350,7 +230,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia registrar la visualización de una película' do
-    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    usuario = sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
@@ -360,7 +240,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia devolver las visualizaciones de un usuario por su mail' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
 
@@ -370,8 +250,8 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia devolver las visualizaciones de todos los usuarios' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
-    sistema.crear_usuario('ana@mail.com', 456, 'Ana', 'Gomez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('ana@mail.com', 456, 'Ana', 'Gomez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
     sistema.registrar_visualizacion('ana@mail.com', 'PELI001')
@@ -383,14 +263,14 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia rechazar el registro de visualización si el contenido no existe' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     expect do
       sistema.registrar_visualizacion('juan@mail.com', 'PELI999')
     end.to raise_error(ContenidoNoExisteError)
   end
 
   it 'deberia rechazar el registro de visualizacion si es una serie/miniserie completa' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
     expect do
       sistema.registrar_visualizacion('juan@mail.com', 'SER001')
@@ -399,14 +279,14 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia rechazar el registro de visualizacion si el mail esta vacio' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     expect do
       sistema.registrar_visualizacion('', 'PELI001')
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
 
   it 'deberia rechazar el registro de visualizacion si el identificador de contenido esta vacio' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     expect do
       sistema.registrar_visualizacion('juan@mail.com', '')
     end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
@@ -420,7 +300,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia actualizar el estado del usuario a calificando al enviarle una solicitud' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
@@ -429,17 +309,17 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'no deberia reenviar solicitudes de calificacion al buscar un chat' do
-    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    usuario = sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
 
-    sistema.buscar_chat(123)
+    sistema_usuarios.buscar_chat(123)
 
     expect(conector_telegram.solicitudes[usuario.email]['PELI001']).to eq(1)
   end
 
   it 'deberia reenviar la solicitud de calificacion pendiente del usuario con el chat_id' do
-    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    usuario = sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
 
@@ -455,7 +335,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia rechazar reenviar la solicitud de calificacion si no hay solicitudes pendientes' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
 
     expect do
       sistema.reenviar_solicitud_de_calificacion_pendiente(123)
@@ -464,7 +344,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia registrar la calificacion de un contenido visto por el usuario' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
 
@@ -488,7 +368,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia rechazar la calificacion de un contenido que no existe' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
 
     expect do
       sistema.calificar('juan@mail.com', 'CONT999', 5)
@@ -496,7 +376,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia rechazar buscar la calificacion de un contenido que no existe' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
 
     expect do
       sistema.calificacion_de('juan@mail.com', 'CONT999')
@@ -504,7 +384,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia solicitar calificar un contenido ya calificado al volver a verlo' do
-    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    usuario = sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
     sistema.calificar('juan@mail.com', 'PELI001', 4)
@@ -515,7 +395,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia reemplazar la calificacion anterior al volver a calificar un contenido' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
     sistema.calificar('juan@mail.com', 'PELI001', 4)
@@ -526,7 +406,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia devolver una unica calificacion por contenido al volver a calificarlo' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
     sistema.calificar('juan@mail.com', 'PELI001', 4)
@@ -538,7 +418,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia eliminar la solicitud de calificacion al calificar el contenido' do
-    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    usuario = sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
 
@@ -550,7 +430,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia guardar sin enviar la solicitud de calificacion si hay otra pendiente' do
-    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    usuario = sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.cargar_pelicula('PELI002', 'Interstellar', 'Ciencia ficción', 2014)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
@@ -566,7 +446,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia enviar la siguiente solicitud de calificacion pendiente al reenviar' do
-    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    usuario = sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.cargar_pelicula('PELI002', 'Interstellar', 'Ciencia ficción', 2014)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
@@ -579,7 +459,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia actualizar el estado del usuario a disponible al calificar su ultima solicitud' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
 
@@ -589,7 +469,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia mantener al usuario calificando si le quedan solicitudes pendientes' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.cargar_pelicula('PELI002', 'Interstellar', 'Ciencia ficción', 2014)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
@@ -601,7 +481,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia rechazar la calificacion de un contenido si no hay una solicitud pendiente' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     expect do
       sistema.calificar('juan@mail.com', 'PELI001', 4)
@@ -610,7 +490,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia retornar un reporte de un contenido con calificaciones' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
     sistema.calificar('juan@mail.com', 'PELI001', 4)
@@ -642,7 +522,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia obtener sugerencia para distenderse solo con dramas si está lloviendo' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
@@ -656,7 +536,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia no ofrecer sugerencias para distenderse sin dramas si está lloviendo' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI004', 'Inception', 'Ciencia ficción', 2010)
     sistema.cargar_pelicula('PELI005', 'The Dark Knight', 'Acción', 2008)
 
@@ -667,7 +547,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia ofrecer sugerencias para distenderse de otros géneros si no está lloviendo' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI004', 'Inception', 'Ciencia ficción', 2010)
     sistema.cargar_pelicula('PELI005', 'The Dark Knight', 'Acción', 2008)
@@ -679,7 +559,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia no ofrecer sugerencias para distenderse de dramas si no está lloviendo' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
@@ -691,7 +571,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia ofrecer sugerencias con 3 películas si hay suficientes disponibles' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
@@ -706,7 +586,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia ofrecer sugerencias completando con series si hay menos de 3 películas disponibles' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     datos_serie_drama = DatosContenido.new('SER001', 'The Crown', 'Drama', 2016)
@@ -721,7 +601,7 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia ofrecer sugerencias completando con miniseries si hay menos de 3 películas ' \
   'y series disponibles' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     datos_serie_drama = DatosContenido.new('SER001', 'The Crown', 'Drama', 2016)
     sistema.cargar_episodio_de_serie(datos_serie_drama, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
@@ -737,7 +617,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia ofrecer sugerencias con menos de 3 contenidos si no hay suficientes disponibles' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     datos_serie_drama = DatosContenido.new('SER001', 'The Crown', 'Drama', 2016)
     sistema.cargar_episodio_de_serie(datos_serie_drama, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
@@ -756,7 +636,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia obtener combinaciones variadas de 3 contenidos para distenderse' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     (1..5).each do |i|
       sistema.cargar_pelicula("PELI00#{i}", "Drama #{i}", 'Drama', 2000 + i)
     end
@@ -771,7 +651,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia no ofrecer sugerencias de peliculas ya vistas por el usuario' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
@@ -784,7 +664,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia no ofrecer sugerencias de series ya vistas por el usuario' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     datos_serie_drama = DatosContenido.new('SER001', 'The Crown', 'Drama', 2016)
@@ -798,7 +678,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia no ofrecer sugerencias de miniseries ya vistas por el usuario' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     datos_miniserie_drama = DatosContenido.new('MINI001', 'Chernobyl', 'Drama', 2019)
@@ -813,7 +693,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia no ofrecer sugerencias de contenidos si el usuario ya vio todos los disponibles' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
@@ -915,7 +795,7 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia obtener sugerencia para salir de zona de confort con peliculas de un género que
   nunca vio' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
@@ -929,7 +809,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia sugerir para salir de zona de confort a lo sumo 3 películas' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
@@ -941,7 +821,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'no se sugiere para salir de zona de confort el contenido que no es película' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_episodio_de_serie(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     sistema.cargar_pelicula('PELI003', 'Titanic', 'Drama', 1997)
@@ -955,7 +835,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia sugerir el contenido que menos vio, si vio todos los géneros' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Titanic', 'Drama', 1997)
     sistema.cargar_pelicula('PELI003', 'Toy Story', 'Comedia', 1995)
@@ -971,7 +851,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia dar una sugerencia vacia cuando no hay contenido que no haya visto' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.registrar_visualizacion('juan@mail.com', 'PELI001')
 
@@ -982,7 +862,7 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia contar series y miniseries vistas al elegir el género menos ' \
   'visto para salir de confort' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Titanic', 'Drama', 1997)
     sistema.cargar_pelicula('PELI003', 'Toy Story', 'Comedia', 1995)
@@ -1002,7 +882,7 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia sugerir el género no visto aunque haya series y miniseries vistas de otros géneros' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Toy Story', 'Comedia', 1995)
     sistema.cargar_pelicula('PELI003', 'Pulp Fiction', 'Crimen', 1994)
@@ -1023,8 +903,8 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia obtener sugerencia para juntarse del género con más likes del otro usuario' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Forrest Gump', 'Drama', 1994)
     sistema.cargar_pelicula('PELI003', 'Toy Story', 'Comedia', 1995)
@@ -1041,8 +921,8 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia obtener sugerencia para juntarse sin contar calificaciones ' \
   'menores a 4 para elegir el género' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Superbad', 'Comedia', 2007)
     sistema.cargar_pelicula('PELI003', 'Alien', 'Terror', 1979)
@@ -1059,8 +939,8 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia obtener sugerencia para juntarse sin contar likes de ' \
   'series o miniseries para elegir el género' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     datos_serie_drama = DatosContenido.new('SERIE001', 'Breaking Bad', 'Drama', 2008)
     sistema.cargar_episodio_de_serie(datos_serie_drama, DatosEpisodio.new('EP001', 1, 'Pilot', 1))
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
@@ -1075,8 +955,8 @@ describe 'SistemaFiuFlix' do
   end
 
   it 'deberia obtener sugerencia para juntarse de cualquier género ganador si están empatados' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.cargar_pelicula('PELI002', 'Toy Story', 'Comedia', 1995)
     sistema.registrar_visualizacion('maria@mail.com', 'PELI001')
@@ -1090,8 +970,8 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia obtener sugerencia para juntarse aunque cualquiera de los usuarios ' \
   'haya visto la película' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema.registrar_visualizacion('maria@mail.com', 'PELI001')
     sistema.calificar('maria@mail.com', 'PELI001', 5)
@@ -1115,8 +995,8 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia obtener sugerencia para juntarse aunque el otro usuario no haya ' \
   'visto nada aun, obteniendo la ultima pelicula cargada' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema = actualizar_fecha(Date.new(2026, 11, 10))
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema = actualizar_fecha(Date.new(2026, 11, 11))
@@ -1129,8 +1009,8 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia obtener sugerencia para juntarse aunque el otro usuario haya visto contenido ' \
   'pero no tenga likes de películas, obteniendo la ultima pelicula cargada' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
     sistema = actualizar_fecha(Date.new(2026, 11, 10))
     sistema.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)
     sistema = actualizar_fecha(Date.new(2026, 11, 11))
@@ -1145,16 +1025,16 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia obtener sugerencia para juntarse sin película si el sistema ' \
   'no tiene películas cargadas' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
 
     resultado = sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@maria')
     expect(resultado.pelicula).to be_nil
   end
 
   it 'deberia fallar al obtener sugerencia para juntarse si no se especifica el otro usuario' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
 
     expect do
       sistema.obtener_sugerencia_para_juntarse('juan@mail.com', nil)
@@ -1163,55 +1043,11 @@ describe 'SistemaFiuFlix' do
 
   it 'deberia fallar al obtener sugerencia para juntarse si el otro usuario ' \
   'no se encuentra en el sistema' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
-    sistema.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
+    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez', '@juan')
+    sistema_usuarios.crear_usuario('maria@mail.com', 456, 'Maria', 'Gomez', '@maria')
 
     expect do
       sistema.obtener_sugerencia_para_juntarse('juan@mail.com', '@pedro')
     end.to raise_error(UsuarioNoRegistradoError)
-  end
-
-  it 'deberia devolver la lista de un usuario' do
-    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
-    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
-    mi_lista = MiLista.new(usuario)
-    mi_lista.agregar(pelicula)
-    repositorio_mi_lista.save(mi_lista)
-
-    expect(sistema.mi_lista_de('juan@mail.com').contenidos).to eq([pelicula])
-  end
-
-  it 'deberia agregar un contenido a la lista del usuario' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
-    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
-
-    sistema.agregar_a_mi_lista('juan@mail.com', 'Inception')
-
-    expect(sistema.mi_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
-  end
-
-  it 'deberia agregar un contenido a la lista sin distinguir mayusculas y minusculas' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
-    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
-
-    sistema.agregar_a_mi_lista('juan@mail.com', 'iNcEpTiOn')
-
-    expect(sistema.mi_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
-  end
-
-  it 'deberia fallar al agregar a la lista un contenido inexistente' do
-    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
-
-    expect do
-      sistema.agregar_a_mi_lista('juan@mail.com', 'Inexistente')
-    end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
-  end
-
-  it 'deberia fallar al agregar a la lista si el usuario no esta registrado' do
-    sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
-
-    expect do
-      sistema.agregar_a_mi_lista('nuevo@mail.com', 'Inception')
-    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
 end

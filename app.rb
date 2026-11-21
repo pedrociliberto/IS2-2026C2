@@ -67,6 +67,11 @@ def construir_sistema_fiuflix
   )
 end
 
+def construir_sistema_usuarios
+  SistemaUsuarios.new(settings.repositorio_usuarios, settings.repositorio_chats,
+                      settings.repositorio_mi_lista, settings.repositorio_contenidos)
+end
+
 def actualizar_proveedor_fecha(proveedor_fecha)
   Sinatra::Application.set :proveedor_fecha, proveedor_fecha
   Sinatra::Application.set :sistema_fiuflix, construir_sistema_fiuflix
@@ -108,6 +113,7 @@ configure do
       RepositorioSolicitudesCalificacion.new(settings.repositorio_usuarios,
                                              settings.repositorio_contenidos)
   set :sistema_fiuflix, construir_sistema_fiuflix
+  set :sistema_usuarios, construir_sistema_usuarios
   settings.logger.info('Iniciando sistema...')
 end
 
@@ -137,6 +143,10 @@ end
 
 def sistema_fiuflix
   settings.sistema_fiuflix
+end
+
+def sistema_usuarios
+  settings.sistema_usuarios
 end
 
 options '*' do
@@ -200,7 +210,7 @@ end
 get '/usuarios' do
   logger.debug("GET /usuarios: #{@params}")
   validar_test_features
-  usuarios = sistema_fiuflix.usuarios
+  usuarios = sistema_usuarios.usuarios
   respuesta = []
   usuarios.map { |u| respuesta << { email: u.email, id: u.id } }
   status 200
@@ -210,8 +220,8 @@ end
 post '/usuarios/:chat_id' do |chat_id|
   logger.debug("POST /usuarios/#{chat_id}: #{@params}")
   chat_id = pasar_a_entero(chat_id)
-  usuario = sistema_fiuflix.crear_usuario(@params[:email], chat_id,
-                                          @params[:nombre], @params[:apellido])
+  usuario = sistema_usuarios.crear_usuario(@params[:email], chat_id,
+                                           @params[:nombre], @params[:apellido])
 
   status :created
   { id: usuario.id, email: usuario.email }.to_json
@@ -220,7 +230,7 @@ end
 put '/usuarios/:chat_id' do |chat_id|
   logger.debug("PUT /usuarios/#{chat_id}: #{@params}")
   chat_id = pasar_a_entero(chat_id)
-  chat = sistema_fiuflix.guardar_chat(chat_id, @params[:estado].to_sym, @params[:user_handle])
+  chat = sistema_usuarios.guardar_chat(chat_id, @params[:estado].to_sym, @params[:user_handle])
 
   status :ok
   { chat_id: chat.chat_id, estado: chat.estado, user_handle: chat.user_handle }.to_json
@@ -229,8 +239,8 @@ end
 patch '/usuarios/:chat_id' do |chat_id|
   logger.debug("PATCH /usuarios/#{chat_id}: #{@params}")
   chat_id = pasar_a_entero(chat_id)
-  sistema_fiuflix.registrar_usuario(chat_id, @params[:nombre], @params[:apellido],
-                                    @params[:email], @params[:estado])
+  sistema_usuarios.registrar_usuario(chat_id, @params[:nombre], @params[:apellido],
+                                     @params[:email], @params[:estado])
 
   status :ok
   {}.to_json
@@ -240,7 +250,7 @@ end
 
 get '/usuarios/:chat_id' do |chat_id|
   chat_id = pasar_a_entero(chat_id)
-  usuario = sistema_fiuflix.buscar_usuario(chat_id)
+  usuario = sistema_usuarios.buscar_usuario(chat_id)
   responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, STATUS_NOT_FOUND) if usuario.nil?
 
   status :ok
@@ -255,7 +265,7 @@ end
 
 get '/usuarios/:chat_id/chat' do |chat_id|
   chat_id = pasar_a_entero(chat_id)
-  chat = sistema_fiuflix.buscar_chat(chat_id)
+  chat = sistema_usuarios.buscar_chat(chat_id)
   responder_error(MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO, STATUS_NOT_FOUND) if chat.nil?
 
   status :ok
@@ -361,7 +371,7 @@ end
 
 post '/mi-lista' do
   logger.debug("POST /mi-lista: #{@params}")
-  contenido = sistema_fiuflix.agregar_a_mi_lista(@params[:email], @params[:nombre_contenido])
+  contenido = sistema_usuarios.agregar_a_mi_lista(@params[:email], @params[:nombre_contenido])
 
   status STATUS_CREATED
   { titulo: contenido.titulo }.to_json

@@ -10,7 +10,6 @@ class SistemaFiuFlix
   def initialize(repositorios_usuario, repositorios_contenido, conectores)
     @repositorio_usuarios = repositorios_usuario.usuarios
     @repositorio_chats = repositorios_usuario.chats
-    @repositorio_mi_lista = repositorios_usuario.mi_lista
     @repositorio_contenidos = repositorios_contenido.contenidos
     @repositorio_visualizaciones = repositorios_contenido.visualizaciones
     @repositorio_solicitudes_calificacion = repositorios_contenido.solicitudes_calificacion
@@ -58,20 +57,6 @@ class SistemaFiuFlix
     @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
   end
 
-  def mi_lista_de(email)
-    usuario = recuperar_usuario(email)
-    @repositorio_mi_lista.buscar_por_usuario(usuario)
-  end
-
-  def agregar_a_mi_lista(email, nombre_contenido)
-    usuario = recuperar_usuario(email)
-    contenido = recuperar_contenido_por_nombre_case_insensitive(nombre_contenido)
-    mi_lista = @repositorio_mi_lista.buscar_por_usuario(usuario)
-    mi_lista.agregar(contenido)
-    @repositorio_mi_lista.save(mi_lista)
-    contenido
-  end
-
   def visualizaciones_de(email)
     usuario = recuperar_usuario(email)
     @repositorio_visualizaciones.buscar_por_usuario(usuario)
@@ -81,17 +66,6 @@ class SistemaFiuFlix
     @repositorio_visualizaciones.all
   end
 
-  def guardar_chat(chat_id, estado, user_handle = nil)
-    chat = recuperar_chat(chat_id)
-    chat.actualizar_estado(estado)
-    chat.actualizar_user_handle(user_handle) unless user_handle.nil?
-    @repositorio_chats.save(chat)
-  end
-
-  def buscar_chat(chat_id)
-    @repositorio_chats.buscar_por_chat_id(chat_id)
-  end
-
   def reenviar_solicitud_de_calificacion_pendiente(chat_id)
     usuario = @repositorio_usuarios.buscar_por_chat_id(chat_id) || raise(UsuarioNoRegistradoError)
     solicitud = obtener_solicitudes_de_calificacion_pendientes_para(usuario).first
@@ -99,30 +73,6 @@ class SistemaFiuFlix
 
     solicitud.enviar_notificacion(@conector_telegram)
     solicitud
-  end
-
-  def registrar_usuario(chat_id, nombre, apellido, email, estado)
-    chat = recuperar_chat(chat_id)
-    chat.actualizar_estado(estado)
-    usuario = Usuario.crear_para(email, chat, nombre, apellido, @repositorio_usuarios)
-    guardar_usuario(usuario)
-  end
-
-  def crear_usuario(email, chat_id, nombre, apellido, user_handle = nil)
-    chat = recuperar_chat(chat_id)
-    chat.actualizar_user_handle(user_handle) unless user_handle.nil?
-    usuario = Usuario.crear_para(email, chat, nombre, apellido,
-                                 @repositorio_usuarios)
-    guardar_usuario(usuario)
-    usuario
-  end
-
-  def buscar_usuario(chat_id)
-    @repositorio_usuarios.buscar_por_chat_id(chat_id)
-  end
-
-  def usuarios
-    @repositorio_usuarios.all
   end
 
   def buscar_contenido(identificador)
@@ -212,10 +162,6 @@ class SistemaFiuFlix
     guardar_contenido(contenido)
   end
 
-  def recuperar_chat(chat_id)
-    @repositorio_chats.buscar_por_chat_id(chat_id) || Chat.new(chat_id)
-  end
-
   def recuperar_usuario(email)
     @repositorio_usuarios.buscar_por_email(email) || raise(UsuarioNoRegistradoError)
   end
@@ -291,12 +237,6 @@ class SistemaFiuFlix
   def obtener_solicitudes_de_calificacion_pendientes_para(usuario)
     @repositorio_solicitudes_calificacion
       .recuperar_por_usuario_en_orden_de_creacion(usuario)
-  end
-
-  def recuperar_contenido_por_nombre_case_insensitive(nombre_contenido)
-    @repositorio_contenidos.all.find do |c|
-      c.se_llama_case_insensitive?(nombre_contenido)
-    end || raise(ContenidoNoExisteError)
   end
 
   def hay_solicitud_pendiente_con_identificador?(pendientes, identificador)
