@@ -10,6 +10,7 @@ class SistemaFiuFlix
   def initialize(repositorios_usuario, repositorios_contenido, conectores)
     @repositorio_usuarios = repositorios_usuario.usuarios
     @repositorio_chats = repositorios_usuario.chats
+    @repositorio_mi_lista = repositorios_usuario.mi_lista
     @repositorio_contenidos = repositorios_contenido.contenidos
     @repositorio_visualizaciones = repositorios_contenido.visualizaciones
     @repositorio_solicitudes_calificacion = repositorios_contenido.solicitudes_calificacion
@@ -55,6 +56,11 @@ class SistemaFiuFlix
     usuario = recuperar_usuario(email)
     recuperar_contenido(id_contenido)
     @repositorio_calificaciones.buscar_por_usuario_y_contenido(usuario, id_contenido)
+  end
+
+  def mi_lista_de(email)
+    usuario = recuperar_usuario(email)
+    @repositorio_mi_lista.buscar_por_usuario(usuario)
   end
 
   def visualizaciones_de(email)

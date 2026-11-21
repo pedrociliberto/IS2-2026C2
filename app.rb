@@ -42,7 +42,8 @@ def conector_clima_por_defecto
 end
 
 def construir_repositorios_usuario
-  RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats)
+  RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats,
+                          settings.repositorio_mi_lista)
 end
 
 def construir_repositorios_contenido
@@ -92,6 +93,8 @@ configure do
   set :repositorio_chats, RepositorioChats.new
   set :repositorio_usuarios, RepositorioUsuarios.new(settings.repositorio_chats)
   set :repositorio_contenidos, RepositorioContenidos.new
+  set :repositorio_mi_lista, RepositorioMiLista.new(settings.repositorio_usuarios,
+                                                    settings.repositorio_contenidos)
   set :conector_catalogo, ConectorCatalogo.new(ENV['OMDB_API_KEY'])
   set :repositorio_visualizaciones, RepositorioVisualizaciones.new(settings.repositorio_usuarios,
                                                                    settings.repositorio_contenidos)
