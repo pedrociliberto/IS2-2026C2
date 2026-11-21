@@ -14,7 +14,6 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
     Y que existe el capítulo "CAP101" número 1 "1:23:45" de la miniserie "Chernobyl" con identificador "MINI001"
 
   Regla: Solo los usuarios registrados pueden agregar contenido a Mi Lista
-    @wip
     Escenario: ML1 - Un usuario no registrado no puede agregar contenido a Mi Lista
       Dado que "nuevo@mail.com" no está registrado como usuario del sistema
       Cuando "nuevo@mail.com" solicita agregar "Inception" a su lista
