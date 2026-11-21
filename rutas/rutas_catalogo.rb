@@ -23,6 +23,7 @@ post '/miniseries/episodios' do
 end
 
 get '/peliculas/:identificador' do |identificador|
+  logger.debug("GET /peliculas/#{identificador}: #{@params}")
   contenido = procesar_obtencion_contenido(identificador, 'peliculas')
 
   status :ok
@@ -37,6 +38,7 @@ get '/peliculas/:identificador' do |identificador|
 end
 
 get '/series/:identificador' do |identificador|
+  logger.debug("GET /series/#{identificador}: #{@params}")
   contenido = procesar_obtencion_contenido(identificador, 'series')
 
   status :ok
@@ -57,6 +59,7 @@ get '/series/:identificador' do |identificador|
 end
 
 get '/miniseries/:identificador' do |identificador|
+  logger.debug("GET /miniseries/#{identificador}: #{@params}")
   contenido = procesar_obtencion_contenido(identificador, 'miniseries')
 
   status :ok
