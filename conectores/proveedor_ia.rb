@@ -16,10 +16,12 @@ class ProveedorIA
   PROCESAMIENTO_SALIR_DE_CONFORT = :procesar_mensaje_sugerencia_salir_de_confort
   PROCESAMIENTO_JUNTARSE = :procesar_mensaje_sugerencia_juntarse
   PROCESAMIENTO_NOVEDADES = :procesar_mensaje_novedades
+  PROCESAMIENTO_AGREGAR_A_MI_LISTA = :procesar_mensaje_agregar_a_mi_lista
   PROCESAMIENTO_SALUDO = :procesar_mensaje_saludo
   PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS, PROCESAMIENTO_SOLO_QUIERO_DISTENDER,
                               PROCESAMIENTO_SALIR_DE_CONFORT, PROCESAMIENTO_JUNTARSE,
-                              PROCESAMIENTO_NOVEDADES, PROCESAMIENTO_SALUDO].freeze
+                              PROCESAMIENTO_NOVEDADES, PROCESAMIENTO_AGREGAR_A_MI_LISTA,
+                              PROCESAMIENTO_SALUDO].freeze
 
   def initialize(url_base = URL_BASE_IA)
     @cliente = Faraday.new(url: url_base) do |f|
@@ -92,6 +94,7 @@ class ProveedorIA
       - "#{PROCESAMIENTO_SALIR_DE_CONFORT}": el usuario pide una recomendación o sugerencia de contenido porque quiere salir de su zona de confort, descubrir algo nuevo, ver algo diferente o arriesgarse a ver algo que normalmente no elegiría (por ejemplo: "Quiero salir de mi zona de confort", "Sugerime algo que normalmente no vería", "Quiero ver algo diferente").
       - "#{PROCESAMIENTO_JUNTARSE}": el usuario pide una sugerencia de contenido para ver con otra persona y quiere que la elija o se base en los gustos de esa persona, la mencione o no con su usuario de Telegram (por ejemplo: "Quiero que hoy elija @juan, porque tenemos un plan", "Sugerime lo que quiera @ana", "¡Hoy mis sugerencias las elige mi pareja!").
       - "#{PROCESAMIENTO_NOVEDADES}": el usuario quiere conocer las novedades, los últimos estrenos o el contenido agregado recientemente al catálogo (por ejemplo: "¿Qué novedades hay?", "¿Qué hay de nuevo?", "Quiero ver lo último que agregaron").
+      - "#{PROCESAMIENTO_AGREGAR_A_MI_LISTA}": el usuario quiere agregar o guardar una película, serie o miniserie en su lista, nombrando el contenido (por ejemplo: "Quiero agregar El Padrino a mi lista", "Agregá Breaking Bad a mi lista", "Guardame Chernobyl en mi lista").
       - "#{PROCESAMIENTO_SALUDO}": cualquier otro mensaje (saludos, preguntas generales, agradecimientos, etc.).
 
       Reglas:
