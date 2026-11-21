@@ -31,7 +31,6 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
         | Inception        |
         | Breaking Bad     |
         | Chernobyl        |
-    @wip
     Esquema del escenario: ML3 - El agregado de contenido es insensible a mayúsculas y minúsculas en el nombre del contenido
       Cuando "juan@mail.com" solicita agregar "<nombre_pedido>" a su lista
       Entonces la solicitud se completa con un mensaje de éxito
