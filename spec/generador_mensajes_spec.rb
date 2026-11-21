@@ -153,4 +153,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_contenido_ya_en_mi_lista('El Padrino').generar)
       .to eq('¡El Padrino ya fue agregada a tu lista anteriormente ☝️🤓! ¡Que la disfrutes!')
   end
+
+  it 'deberia generar mensaje de contenido no disponible para Mi Lista' do
+    expect(GeneradorMensajes.generar_mensaje_contenido_no_disponible_para_mi_lista.generar)
+      .to eq('¡Solo podés agregar a tu lista contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
+  end
 end
