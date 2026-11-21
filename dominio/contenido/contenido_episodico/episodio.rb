@@ -1,10 +1,9 @@
+require_relative '../contenido'
 require_relative '../../errores/errores_contenido'
 
-class Episodio
-  attr_reader :identificador, :numero, :nombre, :temporada, :fecha_carga, :created_on, :updated_on
-  attr_accessor :id, :titulo_completo, :contenido_id
-
-  IDENTIFICADOR_VALIDO_REGEX = /\A[A-Za-z0-9]+\z/
+class Episodio < Contenido
+  attr_reader :numero, :nombre, :temporada, :fecha_carga
+  attr_accessor :titulo_completo, :contenido_id
 
   def self.crear_para(datos_episodio, fecha_carga, repositorio_contenidos)
     en_uso = repositorio_contenidos.identificador_en_uso?(datos_episodio.identificador)
@@ -15,8 +14,8 @@ class Episodio
   end
 
   def initialize(identificador, numero, nombre, temporada, fecha_carga)
-    validar_campos(identificador, numero, nombre)
-    @identificador = identificador
+    validar_datos_obligatorios(numero, nombre)
+    super(identificador)
     @numero = numero
     @nombre = nombre
     @temporada = temporada
@@ -40,17 +39,6 @@ class Episodio
   end
 
   private
-
-  def validar_campos(identificador, numero, nombre)
-    validar_datos_obligatorios(numero, nombre)
-    validar_identificador(identificador)
-  end
-
-  def validar_identificador(identificador)
-    return if identificador =~ IDENTIFICADOR_VALIDO_REGEX
-
-    raise IdentificadorInvalidoError
-  end
 
   def validar_datos_obligatorios(numero, nombre)
     return unless numero.nil? || nombre.nil? || nombre.strip.empty?

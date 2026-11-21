@@ -65,10 +65,7 @@ class SistemaFiuFlix
 
   def agregar_a_mi_lista(email, nombre_contenido)
     usuario = recuperar_usuario(email)
-    contenido = @repositorio_contenidos.all.find do |c|
-      c.se_llama_case_insensitive?(nombre_contenido)
-    end || raise(ContenidoNoExisteError)
-
+    contenido = recuperar_contenido_por_nombre_case_insensitive(nombre_contenido)
     mi_lista = @repositorio_mi_lista.buscar_por_usuario(usuario)
     mi_lista.agregar(contenido)
     @repositorio_mi_lista.save(mi_lista)
@@ -294,6 +291,12 @@ class SistemaFiuFlix
   def obtener_solicitudes_de_calificacion_pendientes_para(usuario)
     @repositorio_solicitudes_calificacion
       .recuperar_por_usuario_en_orden_de_creacion(usuario)
+  end
+
+  def recuperar_contenido_por_nombre_case_insensitive(nombre_contenido)
+    @repositorio_contenidos.all.find do |c|
+      c.se_llama_case_insensitive?(nombre_contenido)
+    end || raise(ContenidoNoExisteError)
   end
 
   def hay_solicitud_pendiente_con_identificador?(pendientes, identificador)

@@ -1,7 +1,7 @@
-require_relative '../contenido'
+require_relative '../contenido_catalogo'
 require_relative '../../errores/errores_contenido'
 
-class ContenidoEpisodico < Contenido
+class ContenidoEpisodico < ContenidoCatalogo
   attr_reader :episodios
 
   def self.obtener_para(datos_contenido, repositorio_contenidos)
@@ -36,6 +36,10 @@ class ContenidoEpisodico < Contenido
   end
 
   private
+
+  def formatear_titulo_episodio(_episodio)
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
+  end
 
   def tiene_episodio?(identificador)
     @episodios.any? { |episodio| episodio.identificador == identificador }

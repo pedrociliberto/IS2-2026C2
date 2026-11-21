@@ -1,8 +1,8 @@
-require_relative './contenido'
+require_relative './contenido_catalogo'
 require_relative '../errores/errores_contenido'
 require_relative '../reportes/reporte_likes_dislikes'
 
-class Pelicula < Contenido
+class Pelicula < ContenidoCatalogo
   TIPO = 'pelicula'.freeze
 
   attr_reader :fecha_carga
