@@ -126,6 +126,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new('Actualmente no tenemos novedades de este tipo de contenido. 😔')
   end
 
+  def self.generar_mensaje_contenido_agregado_a_mi_lista(titulo)
+    new("¡Buenísimo 😝! #{titulo} fue agregada a tu lista 🚀")
+  end
+
   def self.generar_mensaje_con_listado(encabezado, items, cierre: nil)
     listado = items.each_with_index.map { |item, i| "#{i + 1}. #{item}" }.join("\n")
     partes = [encabezado, listado]

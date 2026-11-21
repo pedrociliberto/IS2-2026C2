@@ -143,4 +143,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_sugerencia_juntarse_usuario_no_registrado.generar)
       .to eq('Este usuario no se encuentra registrado. 😔')
   end
+
+  it 'deberia generar mensaje de contenido agregado a Mi Lista' do
+    expect(GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista('El Padrino').generar)
+      .to eq('¡Buenísimo 😝! El Padrino fue agregada a tu lista 🚀')
+  end
 end
