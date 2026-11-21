@@ -43,40 +43,6 @@ describe 'SistemaFiuFlix' do
                                              proveedor_fecha))
   end
 
-  it 'deberia retornar un reporte de un contenido con calificaciones' do
-    sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
-    sistema_catalogo.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
-    sistema_visualizaciones.registrar_visualizacion('juan@mail.com', 'PELI001')
-    sistema_calificaciones.calificar('juan@mail.com', 'PELI001', 4)
-
-    reporte = sistema.armar_reporte_para('PELI001')
-    reporte_esperado = ReporteLikesDislikes.new(sistema_catalogo.buscar_contenido('PELI001'), 1, 0)
-    expect(reporte).to eq(reporte_esperado)
-  end
-
-  it 'deberia rechazar armar el reporte de un capitulo' do
-    sistema_catalogo.cargar_episodio_de_serie(datos_serie,
-                                              DatosEpisodio.new('EP001', 1, 'Pilot', 1))
-
-    expect do
-      sistema.armar_reporte_para('EP001')
-    end.to raise_error(ReporteSoloDeObrasError,
-                       'El reporte es solo de películas, series y miniseries')
-  end
-
-  it 'deberia armar el reporte de todos los contenidos ordenado por tipo' do
-    datos_miniserie = DatosContenido.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
-    sistema_catalogo.cargar_episodio_de_miniserie(datos_miniserie,
-                                                  DatosEpisodio.new('MEP001', 1, 'Aperturas', nil))
-    sistema_catalogo.cargar_episodio_de_serie(datos_serie,
-                                              DatosEpisodio.new('EP001', 1, 'Pilot', 1))
-    sistema_catalogo.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
-
-    reportes = sistema.armar_reporte
-
-    expect(reportes.map(&:identificador_contenido)).to eq(%w[PELI001 SER001 MINI001])
-  end
-
   it 'deberia obtener sugerencia para distenderse solo con dramas si está lloviendo' do
     sistema_usuarios.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     sistema_catalogo.cargar_pelicula('PELI001', 'El Padrino', 'Drama', 1972)

@@ -13,18 +13,6 @@ class SistemaFiuFlix
     @conector_clima = conectores.clima
   end
 
-  def armar_reporte_para(id_contenido)
-    contenido = recuperar_contenido(id_contenido)
-    contenido.reportar_likes_dislikes(@repositorio_calificaciones)
-  end
-
-  def armar_reporte
-    contenidos_por_tipo = @repositorio_contenidos.all.group_by(&:tipo)
-    orden_de_tipos_en_reporte
-      .flat_map { |tipo| contenidos_por_tipo.fetch(tipo, []) }
-      .map { |contenido| contenido.reportar_likes_dislikes(@repositorio_calificaciones) }
-  end
-
   def obtener_sugerencias_para_distenderse(email)
     usuario = recuperar_usuario(email)
     sugerir_para(usuario) do |contenidos, vistos|
@@ -49,10 +37,6 @@ class SistemaFiuFlix
 
   private
 
-  def orden_de_tipos_en_reporte
-    [Pelicula::TIPO, Serie::TIPO, Miniserie::TIPO]
-  end
-
   def recuperar_usuario(email)
     @repositorio_usuarios.buscar_por_email(email) || raise(UsuarioNoRegistradoError)
   end
@@ -64,11 +48,6 @@ class SistemaFiuFlix
     chat = @repositorio_chats.buscar_por_user_handle(handle_normalizado) ||
            raise(UsuarioNoRegistradoError)
     @repositorio_usuarios.buscar_por_chat_id(chat.chat_id)
-  end
-
-  def recuperar_contenido(identificador)
-    @repositorio_contenidos.buscar_contenido_o_episodio(identificador) ||
-      raise(ContenidoNoExisteError)
   end
 
   def sugerir_para(usuario)

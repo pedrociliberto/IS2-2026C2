@@ -90,6 +90,10 @@ def construir_sistema_calificaciones
                             settings.repositorio_calificaciones, settings.conector_telegram)
 end
 
+def construir_sistema_reportes
+  SistemaReportes.new(settings.repositorio_contenidos, settings.repositorio_calificaciones)
+end
+
 def actualizar_proveedor_fecha(proveedor_fecha)
   Sinatra::Application.set :proveedor_fecha, proveedor_fecha
   Sinatra::Application.set :sistema_fiuflix, construir_sistema_fiuflix
@@ -136,6 +140,7 @@ configure do
   set :sistema_catalogo, construir_sistema_catalogo
   set :sistema_visualizaciones, construir_sistema_visualizaciones
   set :sistema_calificaciones, construir_sistema_calificaciones
+  set :sistema_reportes, construir_sistema_reportes
   settings.logger.info('Iniciando sistema...')
 end
 
@@ -181,6 +186,10 @@ end
 
 def sistema_calificaciones
   settings.sistema_calificaciones
+end
+
+def sistema_reportes
+  settings.sistema_reportes
 end
 
 options '*' do
@@ -470,11 +479,11 @@ get '/reportes' do
   logger.debug("GET /reportes: #{params}")
   status :ok
   if params[:id_contenido].nil?
-    reportes = sistema_fiuflix.armar_reporte
+    reportes = sistema_reportes.armar_reporte
     return reportes.map { |reporte| datos_reporte(reporte) }.to_json
   end
 
-  datos_reporte(sistema_fiuflix.armar_reporte_para(params[:id_contenido])).to_json
+  datos_reporte(sistema_reportes.armar_reporte_para(params[:id_contenido])).to_json
 rescue ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 rescue ReporteSoloDeObrasError => e
