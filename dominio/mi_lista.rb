@@ -1,5 +1,6 @@
 class MiLista
-  attr_reader :usuario, :contenidos
+  attr_reader :usuario, :contenidos, :updated_on, :created_on
+  attr_accessor :id
 
   def initialize(usuario)
     @usuario = usuario
