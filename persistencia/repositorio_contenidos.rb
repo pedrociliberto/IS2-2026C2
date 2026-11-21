@@ -23,13 +23,6 @@ class RepositorioContenidos < AbstractRepository
     load_object(fila)
   end
 
-  def buscar_por_titulo(titulo)
-    fila = dataset.where(titulo:).first
-    return nil if fila.nil?
-
-    load_object(fila)
-  end
-
   def identificador_en_uso?(identificador)
     !dataset.where(identificador:).empty? || @repositorio_episodios.existe?(identificador)
   end

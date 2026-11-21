@@ -168,14 +168,4 @@ describe 'RepositorioContenidos', :integration do
     expect(miniseries.map(&:identificador)).to eq(['MINI001'])
     expect(miniseries.first.episodios.map(&:identificador)).to eq(['CAP101'])
   end
-
-  it 'deberia buscar un contenido por su título' do
-    repositorio.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
-                                  Date.new(2020, 1, 1)))
-    repositorio.save(Serie.new('SER001', 'El Mentalista', 'Policial', 2008))
-
-    contenido = repositorio.buscar_por_titulo('El Mentalista')
-
-    expect(contenido).to have_attributes(identificador: 'SER001')
-  end
 end
