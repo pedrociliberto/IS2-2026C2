@@ -63,6 +63,10 @@
         {
             "name": "novedades",
             "description": "Último contenido incorporado al catálogo"
+        },
+        {
+            "name": "mi-lista",
+            "description": "Operaciones sobre Mi Lista de cada usuario"
         }
     ],
     "paths": {
@@ -970,6 +974,48 @@
                 }
             }
         },
+        "/mi-lista": {
+            "post": {
+                "summary": "Agregar un contenido a Mi Lista",
+                "description": "Agrega una película, serie o miniserie a la lista del usuario, buscándola por su nombre sin distinguir mayúsculas y minúsculas. Devuelve el título tal como está cargado en el catálogo. Los episodios no se pueden agregar: se responden como contenido inexistente.",
+                "tags": ["mi-lista"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": { "$ref": "#/components/schemas/RequestAgregarAMiLista" }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Contenido agregado a la lista",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response201AgregarAMiLista" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado, o contenido inexistente en el catálogo (incluye episodios)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El contenido no existe" }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "El contenido ya estaba en la lista del usuario",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response409AgregarAMiLista" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/visualizaciones": {
             "post": {
                 "summary": "Registrar visualización de contenido",
@@ -1703,6 +1749,27 @@
             "Response200Calificaciones": {
                 "type": "array",
                 "items": { "$ref": "#/components/schemas/ResponseCalificacion" }
+            },
+            "RequestAgregarAMiLista": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "nombre_contenido": { "type": "string", "example": "el padrino" }
+                },
+                "required": ["email", "nombre_contenido"]
+            },
+            "Response201AgregarAMiLista": {
+                "type": "object",
+                "properties": {
+                    "titulo": { "type": "string", "example": "El Padrino" }
+                }
+            },
+            "Response409AgregarAMiLista": {
+                "type": "object",
+                "properties": {
+                    "error": { "type": "string", "example": "El contenido ya se encuentra en tu lista" },
+                    "titulo": { "type": "string", "example": "El Padrino" }
+                }
             },
             "ResponseReporte": {
                 "type": "object",
