@@ -14,12 +14,14 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
     Y que existe el capítulo "CAP101" número 1 "1:23:45" de la miniserie "Chernobyl" con identificador "MINI001"
 
   Regla: Solo los usuarios registrados pueden agregar contenido a Mi Lista
+
     Escenario: ML1 - Un usuario no registrado no puede agregar contenido a Mi Lista
       Dado que "nuevo@mail.com" no está registrado como usuario del sistema
       Cuando "nuevo@mail.com" solicita agregar "Inception" a su lista
       Entonces la solicitud falla indicando que el usuario no está registrado
 
   Regla: Se pueden agregar películas, series y miniseries existentes en el sistema por su nombre, pero no episodios
+
     Esquema del escenario: ML2 - Incorporación exitosa de una película, serie o miniserie a Mi Lista
       Cuando "juan@mail.com" solicita agregar "<nombre_contenido>" a su lista
       Entonces la solicitud se completa con un mensaje de éxito
@@ -30,6 +32,7 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
         | Inception        |
         | Breaking Bad     |
         | Chernobyl        |
+
     Esquema del escenario: ML3 - El agregado de contenido es insensible a mayúsculas y minúsculas en el nombre del contenido
       Cuando "juan@mail.com" solicita agregar "<nombre_pedido>" a su lista
       Entonces la solicitud se completa con un mensaje de éxito
@@ -40,6 +43,7 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
         | inception     |
         | INCEPTION     |
         | iNcEpTiOn     |
+
     @wip
     Escenario: ML4 - No se pueden agregar episodios a Mi Lista
       Cuando "juan@mail.com" solicita agregar "Pilot" a su lista
@@ -52,6 +56,7 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
       Y la lista de "juan@mail.com" no contiene "Contenido Inexistente"
 
   Regla: Si el contenido ya está en Mi Lista, no se duplica y se informa al usuario
+
     Escenario: ML6 - Agregar un contenido que ya está en Mi Lista no lo duplica y avisa al usuario
       Dado que "juan@mail.com" tiene "Inception" en su lista
       Cuando "juan@mail.com" solicita agregar "Inception" a su lista
@@ -59,6 +64,7 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
       Y la lista de "juan@mail.com" contiene "Inception" una única vez
 
   Regla: Cada usuario tiene su propia lista sin tope de contenidos
+
     Escenario: ML7 - La lista de cada usuario es independiente
       Dado que existe un usuario registrado en el sistema con mail "ana@mail.com"
       Y que "juan@mail.com" tiene "Inception" en su lista
@@ -66,7 +72,7 @@ Característica: US 12 - Incorporación de contenido a Mi Lista
       Entonces la solicitud se completa con un mensaje de éxito
       Y la lista de "ana@mail.com" contiene "El Padrino"
       Y la lista de "juan@mail.com" sigue conteniendo "Inception"
-    @wip
+      
     Escenario: ML8 - Un usuario puede agregar múltiples contenidos sin límite de cantidad
       Dado que existen 15 películas adicionales registradas en el sistema
       Cuando "juan@mail.com" solicita agregar las 15 películas a su lista
