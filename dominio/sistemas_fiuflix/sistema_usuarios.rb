@@ -11,6 +11,7 @@ class SistemaUsuarios
 
   def consultar_mi_lista_de(email)
     _usuario = recuperar_usuario(email)
+    []
   end
 
   def obtener_lista_de(email)

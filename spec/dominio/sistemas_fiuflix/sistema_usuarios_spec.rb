@@ -187,4 +187,9 @@ describe 'SistemaUsuarios' do
       sistema.consultar_mi_lista_de('no_registrado@gmail.com')
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
+
+  it 'deberia retornar una lista vacia cuando el usuario no tiene contenidos agregados' do
+    sistema.crear_usuario('no_contenidos@gmail.com', 123, 'No', 'Contenidos')
+    expect(sistema.consultar_mi_lista_de('no_contenidos@gmail.com')).to be_empty
+  end
 end
