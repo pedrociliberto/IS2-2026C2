@@ -82,4 +82,12 @@ describe 'MiLista' do
 
     expect(mi_lista.obtener_contenidos).to be_empty
   end
+
+  it 'deberia fallar al eliminar un contenido que no tiene' do
+    mi_lista = MiLista.new(usuario)
+
+    expect do
+      mi_lista.eliminar('Inception')
+    end.to raise_error(ContenidoNoEstaEnMiListaError, 'El contenido no se encuentra en tu lista')
+  end
 end

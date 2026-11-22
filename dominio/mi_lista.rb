@@ -17,6 +17,8 @@ class MiLista
 
   def eliminar(nombre_contenido)
     contenido = @contenidos.find { |c| c.se_llama_case_insensitive?(nombre_contenido) }
+    raise ContenidoNoEstaEnMiListaError if contenido.nil?
+
     @contenidos.delete(contenido)
   end
 
