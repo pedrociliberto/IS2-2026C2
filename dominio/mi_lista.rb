@@ -16,7 +16,8 @@ class MiLista
   end
 
   def eliminar(nombre_contenido)
-    @contenidos.delete_if { |guardado| guardado.titulo == nombre_contenido }
+    contenido = @contenidos.find { |guardado| guardado.titulo == nombre_contenido }
+    @contenidos.delete(contenido)
   end
 
   def obtener_contenidos
