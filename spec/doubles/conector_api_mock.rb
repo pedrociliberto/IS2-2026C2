@@ -28,7 +28,7 @@ class ConectorApiMock
     @calificaciones = []
     @reenvios_de_solicitud = []
     @usuarios_guardados = []
-    @mi_lista = []
+    @mi_lista = Hash.new { |h, k| h[k] = [] }
   end
 
   def recuperar_usuario_con_chat_id(chat_id)
@@ -73,12 +73,18 @@ class ConectorApiMock
     SUGERENCIA_DEFAULT_JUNTARSE
   end
 
-  def agregar_a_mi_lista(_usuario, nombre_contenido)
+  def agregar_a_mi_lista(usuario, nombre_contenido)
     raise ContenidoNoExisteError, 'El contenido no existe' if nombre_contenido == CONTENIDO_NO_EXISTENTE
-    raise ContenidoYaEnMiListaError, nombre_contenido if @mi_lista.include?(nombre_contenido)
 
-    @mi_lista << nombre_contenido
+    lista = @mi_lista[usuario.chat_id]
+    raise ContenidoYaEnMiListaError, nombre_contenido if lista.include?(nombre_contenido)
+
+    lista << nombre_contenido
     nombre_contenido
+  end
+
+  def obtener_mi_lista_para(usuario)
+    @mi_lista[usuario.chat_id].dup
   end
 
   def obtener_novedades_para(_usuario, tipo)

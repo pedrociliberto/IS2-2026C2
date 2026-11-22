@@ -15,6 +15,19 @@ class ProveedorIAMock
                                   'Sugerime lo que quiera @sinpeliculas...'].freeze
   MENSAJE_NOVEDADES = 'Quiero ver las novedades'.freeze
   MENSAJE_AGREGAR_A_MI_LISTA_REGEX = /\AQuiero agregar (.+) a mi lista\z/
+  MENSAJE_CONSULTAR_MI_LISTA = '¿Qué tengo en mi lista?'.freeze
+
+  INTENCIONES = [
+    [/\A¿Qué tipos de sugerencias ofrecen\?\z/, :procesar_mensaje_tipos_de_sugerencias],
+    [/\AQuiero distenderme\z/, :procesar_mensaje_sugerencia_solo_quiero_distender],
+    [/\AQuiero salir de mi zona de confort\z/, :procesar_mensaje_sugerencia_salir_de_confort],
+    [/\A¡Hoy mis sugerencias las elige mi pareja!\z/, :procesar_mensaje_sugerencia_juntarse],
+    [/\AQuiero que hoy elija @juan, porque tenemos un plan\.\z/, :procesar_mensaje_sugerencia_juntarse],
+    [/\ASugerime lo que quiera @(NoRegistrado|nuevo|sinpeliculas)\.\.\.\z/, :procesar_mensaje_sugerencia_juntarse],
+    [/\AQuiero ver las novedades\z/, :procesar_mensaje_novedades],
+    [MENSAJE_AGREGAR_A_MI_LISTA_REGEX, :procesar_mensaje_agregar_a_mi_lista],
+    [/\A¿Qué tengo en mi lista\?\z/, :procesar_mensaje_consultar_mi_lista]
+  ].freeze
 
   def parsear_datos_registro(mensaje)
     raise DatosRegistroNoReconocidosError if MENSAJES_NO_REGISTRO.include?(mensaje.strip)
@@ -25,22 +38,9 @@ class ProveedorIAMock
   end
 
   def interpretar_intencion(mensaje)
-    case mensaje.strip
-    when MENSAJE_TIPOS_DE_SUGERENCIAS
-      :procesar_mensaje_tipos_de_sugerencias
-    when MENSAJE_SUGERENCIA_SOLO_QUIERO_DISTENDER
-      :procesar_mensaje_sugerencia_solo_quiero_distender
-    when MENSAJE_SUGERENCIA_SALIR_DE_CONFORT
-      :procesar_mensaje_sugerencia_salir_de_confort
-    when *MENSAJES_SUGERENCIA_JUNTARSE
-      :procesar_mensaje_sugerencia_juntarse
-    when MENSAJE_NOVEDADES
-      :procesar_mensaje_novedades
-    when MENSAJE_AGREGAR_A_MI_LISTA_REGEX
-      :procesar_mensaje_agregar_a_mi_lista
-    else
-      :procesar_mensaje_saludo
-    end
+    texto = mensaje.strip
+    _, intencion = INTENCIONES.find { |patron, _| patron.match?(texto) }
+    intencion || :procesar_mensaje_saludo
   end
 
   def extraer_nombre_contenido(mensaje)
