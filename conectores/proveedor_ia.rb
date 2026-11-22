@@ -18,11 +18,13 @@ class ProveedorIA
   PROCESAMIENTO_NOVEDADES = :procesar_mensaje_novedades
   PROCESAMIENTO_AGREGAR_A_MI_LISTA = :procesar_mensaje_agregar_a_mi_lista
   PROCESAMIENTO_CONSULTAR_MI_LISTA = :procesar_mensaje_consultar_mi_lista
+  PROCESAMIENTO_ELIMINAR_DE_MI_LISTA = :procesar_mensaje_eliminar_de_mi_lista
   PROCESAMIENTO_SALUDO = :procesar_mensaje_saludo
   PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS, PROCESAMIENTO_SOLO_QUIERO_DISTENDER,
                               PROCESAMIENTO_SALIR_DE_CONFORT, PROCESAMIENTO_JUNTARSE,
                               PROCESAMIENTO_NOVEDADES, PROCESAMIENTO_AGREGAR_A_MI_LISTA,
-                              PROCESAMIENTO_CONSULTAR_MI_LISTA, PROCESAMIENTO_SALUDO].freeze
+                              PROCESAMIENTO_CONSULTAR_MI_LISTA, PROCESAMIENTO_ELIMINAR_DE_MI_LISTA,
+                              PROCESAMIENTO_SALUDO].freeze
 
   def initialize(url_base = URL_BASE_IA)
     @cliente = Faraday.new(url: url_base) do |f|
@@ -104,6 +106,7 @@ class ProveedorIA
       - "#{PROCESAMIENTO_NOVEDADES}": el usuario quiere conocer las novedades, los últimos estrenos o el contenido agregado recientemente al catálogo (por ejemplo: "¿Qué novedades hay?", "¿Qué hay de nuevo?", "Quiero ver lo último que agregaron").
       - "#{PROCESAMIENTO_AGREGAR_A_MI_LISTA}": el usuario quiere agregar o guardar una película, serie o miniserie en su lista, nombrando el contenido (por ejemplo: "Quiero agregar El Padrino a mi lista", "Agregá Breaking Bad a mi lista", "Guardame Chernobyl en mi lista").
       - "#{PROCESAMIENTO_CONSULTAR_MI_LISTA}": el usuario quiere consultar o ver los contenidos que ya agregó a su lista (por ejemplo: "Quiero ver mi lista", "Mostrame lo que agregué a mi lista", "¿Qué hay en mi lista?").
+      - "#{PROCESAMIENTO_ELIMINAR_DE_MI_LISTA}": el usuario quiere eliminar, sacar o quitar una película, serie o miniserie de su lista, nombre o no el contenido (por ejemplo: "Ya vi Inception, sacala de mi lista", "Eliminá El Padrino de mi lista", "Quiero sacar algo de mi lista").
       - "#{PROCESAMIENTO_SALUDO}": cualquier otro mensaje (saludos, preguntas generales, agradecimientos, etc.).
 
       Reglas:
