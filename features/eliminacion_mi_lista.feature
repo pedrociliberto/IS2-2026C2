@@ -21,7 +21,7 @@ Característica: US 14 - Eliminación de contenido de Mi Lista
       Entonces la solicitud falla indicando que el usuario no está registrado
 
   Regla: Si el contenido está en Mi Lista, se elimina y se notifica al usuario
-  
+
     Esquema del escenario: EL2 - Eliminación exitosa de una película, serie o miniserie de Mi Lista
       Dado que "juan@mail.com" tiene "<nombre_contenido>" en su lista
       Cuando "juan@mail.com" solicita eliminar "<nombre_contenido>" de su lista
@@ -33,7 +33,7 @@ Característica: US 14 - Eliminación de contenido de Mi Lista
         | Inception        |
         | Breaking Bad     |
         | Chernobyl        |
-    @wip
+        
     Esquema del escenario: EL3 - La eliminación es insensible a mayúsculas y minúsculas en el nombre del contenido
       Dado que "juan@mail.com" tiene "Inception" en su lista
       Cuando "juan@mail.com" solicita eliminar "<nombre_pedido>" de su lista
