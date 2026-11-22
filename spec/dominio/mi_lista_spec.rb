@@ -73,4 +73,13 @@ describe 'MiLista' do
 
     expect(mi_lista.eliminar('Inception')).to eq(pelicula)
   end
+
+  it 'deberia eliminar un contenido sin distinguir mayusculas y minusculas' do
+    mi_lista = MiLista.new(usuario)
+    mi_lista.agregar(pelicula)
+
+    mi_lista.eliminar('iNcEpTiOn')
+
+    expect(mi_lista.obtener_contenidos).to be_empty
+  end
 end

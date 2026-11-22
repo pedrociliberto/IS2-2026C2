@@ -16,7 +16,7 @@ class MiLista
   end
 
   def eliminar(nombre_contenido)
-    contenido = @contenidos.find { |guardado| guardado.titulo == nombre_contenido }
+    contenido = @contenidos.find { |c| c.se_llama_case_insensitive?(nombre_contenido) }
     @contenidos.delete(contenido)
   end
 
