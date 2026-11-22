@@ -45,7 +45,7 @@ Característica: US 14 - Eliminación de contenido de Mi Lista
         | inception     |
         | INCEPTION     |
         | iNcEpTiOn     |
-    @wip
+
     Escenario: EL4 - Un contenido eliminado se puede volver a agregar a Mi Lista
       Dado que "juan@mail.com" tiene "Inception" en su lista
       Y que "juan@mail.com" eliminó "Inception" de su lista
