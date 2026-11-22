@@ -446,4 +446,11 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, 'Quiero eliminar El Padrino de mi lista').generar)
       .to eq('Ese contenido no se encuentra en tu lista 🤔 ¡Revisá el nombre e intentá de nuevo!')
   end
+
+  it 'deberia responder que no se indico el contenido cuando quiere eliminar de Mi Lista sin nombrarlo' do
+    procesar_registro
+
+    expect(sistema_fiuflix.manejar_mensaje(1, 'Quiero sacar algo de mi lista').generar)
+      .to eq('No indicaste qué contenido querés eliminar 😅 ¡Decime el nombre y lo saco de tu lista!')
+  end
 end

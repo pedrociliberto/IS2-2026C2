@@ -174,6 +174,8 @@ class SistemaFiuFlix
 
   def procesar_mensaje_eliminar_de_mi_lista(usuario, mensaje)
     nombre_contenido = @proveedor_ia.extraer_nombre_contenido(mensaje)
+    return GeneradorMensajes.generar_mensaje_contenido_a_eliminar_no_indicado if nombre_contenido.nil?
+
     titulo = @conector_api.eliminar_de_mi_lista(usuario, nombre_contenido)
     GeneradorMensajes.generar_mensaje_contenido_eliminado_de_mi_lista(titulo)
   rescue ContenidoNoEstaEnMiListaError

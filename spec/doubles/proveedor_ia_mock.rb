@@ -28,7 +28,8 @@ class ProveedorIAMock
     [/\AQuiero ver las novedades\z/, :procesar_mensaje_novedades],
     [MENSAJE_AGREGAR_A_MI_LISTA_REGEX, :procesar_mensaje_agregar_a_mi_lista],
     [/\A¿Qué tengo en mi lista\?\z/, :procesar_mensaje_consultar_mi_lista],
-    [MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX, :procesar_mensaje_eliminar_de_mi_lista]
+    [MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX, :procesar_mensaje_eliminar_de_mi_lista],
+    [/\AQuiero sacar algo de mi lista\z/, :procesar_mensaje_eliminar_de_mi_lista]
   ].freeze
 
   def parsear_datos_registro(mensaje)
