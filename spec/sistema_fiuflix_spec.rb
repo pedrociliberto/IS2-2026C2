@@ -400,4 +400,12 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, '¿Qué tengo en mi lista?').generar)
       .to eq(respuesta_esperada)
   end
+
+  it 'deberia responder que no tiene contenidos agregados cuando consulta Mi Lista vacia' do
+    procesar_registro
+    mensaje = '¿Qué tengo en mi lista?'
+
+    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar)
+      .to eq('Todavía no tenés contenidos agregados a tu lista. 📭')
+  end
 end

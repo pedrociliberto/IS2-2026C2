@@ -167,6 +167,7 @@ class SistemaFiuFlix
 
   def procesar_mensaje_consultar_mi_lista(usuario, _mensaje)
     contenidos = @conector_api.obtener_mi_lista_para(usuario)
+    return GeneradorMensajes.generar_mensaje_mi_lista_vacia if contenidos.empty?
 
     GeneradorMensajes.generar_mensaje_mi_lista(contenidos)
   end
