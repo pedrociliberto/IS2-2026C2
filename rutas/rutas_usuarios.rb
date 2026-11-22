@@ -90,3 +90,13 @@ rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
 rescue ContenidoYaEnMiListaError => e
   halt STATUS_CONFLICT, { error: e.message, titulo: e.contenido.titulo }.to_json
 end
+
+get '/mi-lista/:email' do |email|
+  logger.debug("GET /mi-lista/#{email}: #{@params}")
+  lista = sistema_usuarios.consultar_mi_lista(email)
+
+  status :ok
+  { lista: lista.map(&:titulo) }.to_json
+rescue UsuarioNoRegistradoError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
+end
