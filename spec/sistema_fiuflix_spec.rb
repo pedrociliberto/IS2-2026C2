@@ -425,4 +425,10 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(2, '¿Qué tengo en mi lista?').generar)
       .to eq(respuesta_esperada)
   end
+
+  it 'deberia pedir que se registre cuando un usuario no registrado consulta Mi Lista' do
+    respuesta = sistema_fiuflix.manejar_mensaje(1, '¿Qué tengo en mi lista?')
+
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_bienvenida.generar)
+  end
 end
