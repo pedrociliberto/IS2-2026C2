@@ -477,4 +477,14 @@ describe 'BotClient' do
 
     BotClient.new(token).run_once
   end
+
+  it 'deberia avisar cuando el usuario consulta Mi Lista y esta vacia' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    when_i_send_text(token, '¿Qué tengo en mi lista?')
+    then_i_get_text(token, 'Todavía no tenés contenidos agregados a tu lista. 📭')
+
+    BotClient.new(token).run_once
+  end
 end
