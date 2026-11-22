@@ -192,4 +192,15 @@ describe 'SistemaUsuarios' do
     sistema.crear_usuario('no_contenidos@gmail.com', 123, 'No', 'Contenidos')
     expect(sistema.consultar_mi_lista_de('no_contenidos@gmail.com')).to be_empty
   end
+
+  it 'deberia retornar el contenido que el usuario posee en su lista' do
+    sistema.crear_usuario('usuario_con_contenidos@gmail.com', 123, 'Con', 'Contenidos')
+    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
+    repositorio_contenidos.save(pelicula)
+    sistema.agregar_a_mi_lista('usuario_con_contenidos@gmail.com', 'Inception')
+
+    lista = sistema.consultar_mi_lista_de('usuario_con_contenidos@gmail.com')
+    expect(lista.size).to eq(1)
+    expect(lista.first.titulo).to eq('Inception')
+  end
 end
