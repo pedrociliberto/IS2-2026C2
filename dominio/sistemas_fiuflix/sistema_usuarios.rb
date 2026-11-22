@@ -9,6 +9,10 @@ class SistemaUsuarios
     @repositorio_contenidos = repositorio_contenidos
   end
 
+  def consultar_mi_lista_de(email)
+    _usuario = recuperar_usuario(email)
+  end
+
   def obtener_lista_de(email)
     usuario = recuperar_usuario(email)
     @repositorio_mi_lista.buscar_por_usuario(usuario)

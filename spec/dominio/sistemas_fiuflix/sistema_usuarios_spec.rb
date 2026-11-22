@@ -181,4 +181,10 @@ describe 'SistemaUsuarios' do
       sistema.agregar_a_mi_lista('nuevo@mail.com', 'Inception')
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
+
+  it 'deberia retornar un error al consultar la lista de un usuario no registrado' do
+    expect do
+      sistema.consultar_mi_lista_de('no_registrado@gmail.com')
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
 end

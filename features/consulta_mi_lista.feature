@@ -15,7 +15,7 @@ Característica: US 13 - Consulta de Mi Lista
     Y que existe el capítulo "CAP101" número 1 "1:23:45" de la miniserie "Chernobyl" con identificador "MINI001"
 
   Regla: Solo los usuarios registrados pueden consultar Mi Lista
-    @wip
+  
     Escenario: CL1 - Un usuario no registrado no puede consultar Mi Lista
       Dado que "nuevo@mail.com" no está registrado como usuario del sistema
       Cuando "nuevo@mail.com" consulta su lista
