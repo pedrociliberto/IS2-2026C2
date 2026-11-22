@@ -6,7 +6,6 @@ require 'uuid'
 require_relative './config/configuration'
 require_relative './lib/version'
 require_relative './config/middleware'
-Dir[File.join(__dir__, 'rutas', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'persistencia', '**', '*.rb')].each { |file| require file }
 Dir[File.join(__dir__, 'conectores', '**', '*.rb')].each { |file| require file }
@@ -36,53 +35,6 @@ def conector_clima_por_defecto
   else
     ConectorClima.new
   end
-end
-
-def construir_repositorios_usuario
-  RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats,
-                          settings.repositorio_mi_lista)
-end
-
-def construir_repositorios_contenido
-  RepositoriosContenido.new(settings.repositorio_contenidos,
-                            settings.repositorio_visualizaciones,
-                            settings.repositorio_solicitudes_calificacion,
-                            settings.repositorio_calificaciones)
-end
-
-def construir_sistema_sugerencias
-  SistemaSugerencias.new(
-    construir_repositorios_usuario,
-    construir_repositorios_contenido,
-    settings.conector_clima
-  )
-end
-
-def construir_sistema_usuarios
-  SistemaUsuarios.new(settings.repositorio_usuarios, settings.repositorio_chats,
-                      settings.repositorio_mi_lista, settings.repositorio_contenidos)
-end
-
-def construir_sistema_catalogo
-  SistemaCatalogo.new(settings.repositorio_contenidos, settings.conector_catalogo,
-                      settings.proveedor_fecha)
-end
-
-def construir_sistema_visualizaciones
-  SistemaVisualizaciones.new(settings.repositorio_usuarios, settings.repositorio_contenidos,
-                             settings.repositorio_visualizaciones,
-                             settings.repositorio_solicitudes_calificacion,
-                             settings.conector_telegram)
-end
-
-def construir_sistema_calificaciones
-  SistemaCalificaciones.new(settings.repositorio_usuarios, settings.repositorio_contenidos,
-                            settings.repositorio_solicitudes_calificacion,
-                            settings.repositorio_calificaciones, settings.conector_telegram)
-end
-
-def construir_sistema_reportes
-  SistemaReportes.new(settings.repositorio_contenidos, settings.repositorio_calificaciones)
 end
 
 def actualizar_proveedor_fecha(proveedor_fecha)
@@ -125,14 +77,10 @@ configure do
   set :repositorio_solicitudes_calificacion,
       RepositorioSolicitudesCalificacion.new(settings.repositorio_usuarios,
                                              settings.repositorio_contenidos)
-  set :sistema_sugerencias, construir_sistema_sugerencias
-  set :sistema_usuarios, construir_sistema_usuarios
-  set :sistema_catalogo, construir_sistema_catalogo
-  set :sistema_visualizaciones, construir_sistema_visualizaciones
-  set :sistema_calificaciones, construir_sistema_calificaciones
-  set :sistema_reportes, construir_sistema_reportes
   settings.logger.info('Iniciando sistema...')
 end
+
+Dir[File.join(__dir__, 'rutas', '**', '*.rb')].each { |file| require file }
 
 def habilitar_cors(response)
   response.headers['Access-Control-Allow-Origin'] = '*'
@@ -156,30 +104,6 @@ error StandardError do
   logger.error("Error inesperado: #{excepcion.class} - #{excepcion.message}")
   status STATUS_INTERNAL_SERVER_ERROR
   { error: MSJ_DE_ERROR_INTERNO }.to_json
-end
-
-def sistema_sugerencias
-  settings.sistema_sugerencias
-end
-
-def sistema_usuarios
-  settings.sistema_usuarios
-end
-
-def sistema_catalogo
-  settings.sistema_catalogo
-end
-
-def sistema_visualizaciones
-  settings.sistema_visualizaciones
-end
-
-def sistema_calificaciones
-  settings.sistema_calificaciones
-end
-
-def sistema_reportes
-  settings.sistema_reportes
 end
 
 options '*' do
@@ -262,6 +186,9 @@ post '/fecha' do
 rescue Date::Error
   responder_error(MSJ_DE_ERROR_FECHA_INVALIDA, STATUS_BAD_REQUEST)
 end
+
+# Importante:
+# Los endpoints de funcionalidad de la aplicación se encuentran en el directorio rutas.
 
 helpers do
   def pasar_a_entero(posible_entero)

@@ -1,5 +1,29 @@
 require 'sinatra'
 
+def construir_repositorios_contenido_sugerencias
+  RepositoriosContenido.new(settings.repositorio_contenidos,
+                            settings.repositorio_visualizaciones,
+                            settings.repositorio_solicitudes_calificacion,
+                            settings.repositorio_calificaciones)
+end
+
+def construir_sistema_sugerencias
+  SistemaSugerencias.new(
+    RepositoriosUsuario.new(settings.repositorio_usuarios, settings.repositorio_chats,
+                            settings.repositorio_mi_lista),
+    construir_repositorios_contenido_sugerencias,
+    settings.conector_clima
+  )
+end
+
+configure do
+  set :sistema_sugerencias, construir_sistema_sugerencias
+end
+
+def sistema_sugerencias
+  settings.sistema_sugerencias
+end
+
 get '/sugerencias/distender' do
   logger.debug("GET /sugerencias/distender: #{params}")
   contenidos = sistema_sugerencias.obtener_sugerencias_para_distenderse(params[:email])

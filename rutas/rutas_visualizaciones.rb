@@ -1,5 +1,17 @@
 require 'sinatra'
 
+configure do
+  set :sistema_visualizaciones,
+      SistemaVisualizaciones.new(settings.repositorio_usuarios, settings.repositorio_contenidos,
+                                 settings.repositorio_visualizaciones,
+                                 settings.repositorio_solicitudes_calificacion,
+                                 settings.conector_telegram)
+end
+
+def sistema_visualizaciones
+  settings.sistema_visualizaciones
+end
+
 post '/visualizaciones' do
   logger.debug("POST /visualizaciones: #{@params}")
   sistema_visualizaciones.registrar_visualizacion(@params[:email], @params[:id_contenido])

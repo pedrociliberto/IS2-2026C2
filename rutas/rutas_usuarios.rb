@@ -2,6 +2,16 @@ require 'sinatra'
 
 MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
 
+configure do
+  set :sistema_usuarios,
+      SistemaUsuarios.new(settings.repositorio_usuarios, settings.repositorio_chats,
+                          settings.repositorio_mi_lista, settings.repositorio_contenidos)
+end
+
+def sistema_usuarios
+  settings.sistema_usuarios
+end
+
 get '/usuarios' do
   logger.debug("GET /usuarios: #{@params}")
   validar_test_features

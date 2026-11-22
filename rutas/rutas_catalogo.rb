@@ -4,6 +4,16 @@ MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO = 'contenido no encontrado'.freeze
 MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE = 'No se pudo procesar el lote completo de contenidos'.freeze
 MSJ_DE_ERROR_TIPO_INCORRECTO = 'El tipo de contenido no coincide con la ruta utilizada'.freeze
 
+configure do
+  set :sistema_catalogo,
+      SistemaCatalogo.new(settings.repositorio_contenidos, settings.conector_catalogo,
+                          settings.proveedor_fecha)
+end
+
+def sistema_catalogo
+  settings.sistema_catalogo
+end
+
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
   procesar_lote do |item|

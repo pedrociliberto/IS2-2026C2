@@ -2,6 +2,17 @@ require 'sinatra'
 
 MSJ_DE_ERROR_CALIFICACION_NO_ENCONTRADA = 'calificación no encontrada'.freeze
 
+configure do
+  set :sistema_calificaciones,
+      SistemaCalificaciones.new(settings.repositorio_usuarios, settings.repositorio_contenidos,
+                                settings.repositorio_solicitudes_calificacion,
+                                settings.repositorio_calificaciones, settings.conector_telegram)
+end
+
+def sistema_calificaciones
+  settings.sistema_calificaciones
+end
+
 post '/usuarios/:chat_id/solicitudes-calificacion/pendiente' do |chat_id|
   logger.debug("POST /usuarios/#{chat_id}/solicitudes-calificacion/pendiente")
   chat_id = pasar_a_entero(chat_id)

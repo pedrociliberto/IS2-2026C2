@@ -1,5 +1,14 @@
 require 'sinatra'
 
+configure do
+  set :sistema_reportes,
+      SistemaReportes.new(settings.repositorio_contenidos, settings.repositorio_calificaciones)
+end
+
+def sistema_reportes
+  settings.sistema_reportes
+end
+
 get '/reportes' do
   logger.debug("GET /reportes: #{params}")
   status :ok
