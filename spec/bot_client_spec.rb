@@ -487,4 +487,27 @@ describe 'BotClient' do
 
     BotClient.new(token).run_once
   end
+
+  def agregar_contenido_a_mi_lista(token, titulo)
+    when_i_send_text(token, "Quiero agregar #{titulo} a mi lista")
+    then_i_get_text(token, "¡Buenísimo 😝! #{titulo} fue agregada a tu lista 🚀")
+    BotClient.new(token).run_once
+  end
+
+  it 'deberia responder con los contenidos guardados al consultar Mi Lista' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+    agregar_contenido_a_mi_lista(token, 'El Padrino')
+    agregar_contenido_a_mi_lista(token, 'Inception')
+
+    respuesta_esperada = <<~TEXT.strip
+      📋 Estos son los contenidos guardados en tu lista:
+      1. El Padrino
+      2. Inception
+    TEXT
+
+    when_i_send_text(token, '¿Qué tengo en mi lista?')
+    then_i_get_text(token, respuesta_esperada)
+    BotClient.new(token).run_once
+  end
 end
