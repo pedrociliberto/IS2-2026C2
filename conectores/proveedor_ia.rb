@@ -134,13 +134,13 @@ class ProveedorIA
   def instruccion_nombre_contenido
     <<~INSTRUCCION
       Eres un extractor del nombre de un contenido para la plataforma FiuFlix.
-      El usuario pide agregar una película, serie o miniserie a su lista.
+      El usuario pide agregar una película, serie o miniserie a su lista, o eliminarla de ella.
 
-      Extrae únicamente el nombre del contenido que quiere agregar.
+      Extrae únicamente el nombre del contenido que quiere agregar o eliminar.
 
       Reglas:
       - Extrae el nombre tal cual aparece en el mensaje, sin corregirlo ni cambiar mayúsculas y minúsculas.
-      - No incluyas comillas ni palabras que no formen parte del nombre (por ejemplo "agregá", "a mi lista").
+      - No incluyas comillas ni palabras que no formen parte del nombre (por ejemplo "agregá", "sacala", "a mi lista", "de mi lista").
       - Si el mensaje no nombra ningún contenido, devuelve null. Nunca inventes un nombre.
     INSTRUCCION
   end
