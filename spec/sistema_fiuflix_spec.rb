@@ -408,4 +408,21 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar)
       .to eq('Todavía no tenés contenidos agregados a tu lista. 📭')
   end
+
+  it 'deberia devolver solo los contenidos de Mi Lista del usuario que consulta' do
+    procesar_registro
+    sistema_fiuflix.manejar_mensaje(1, 'Quiero agregar Inception a mi lista')
+
+    sistema_fiuflix.manejar_mensaje(2, 'Hola, buenas tardes')
+    sistema_fiuflix.manejar_mensaje(2, 'ana@ejemplo.com Ana Gómez')
+    sistema_fiuflix.manejar_mensaje(2, 'Quiero agregar El Padrino a mi lista')
+
+    respuesta_esperada = <<~TEXT
+      📋 Estos son los contenidos guardados en tu lista:
+      1. El Padrino
+    TEXT
+
+    expect(sistema_fiuflix.manejar_mensaje(2, '¿Qué tengo en mi lista?').generar)
+      .to eq(respuesta_esperada)
+  end
 end
