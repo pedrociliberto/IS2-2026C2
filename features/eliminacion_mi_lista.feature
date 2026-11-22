@@ -65,7 +65,7 @@ Característica: US 14 - Eliminación de contenido de Mi Lista
     Escenario: EL6 - Eliminar un contenido de una lista vacía falla indicando que no se encuentra en la lista
       Cuando "juan@mail.com" solicita eliminar "Inception" de su lista
       Entonces la solicitud falla indicando que el contenido no se encuentra en su lista
-    @wip
+
     Escenario: EL7 - Eliminar un contenido que no existe en el sistema falla indicando que no se encuentra en la lista
       Cuando "juan@mail.com" solicita eliminar "Contenido Inexistente" de su lista
       Entonces la solicitud falla indicando que el contenido no se encuentra en su lista
