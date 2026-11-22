@@ -50,4 +50,11 @@ describe 'MiLista' do
 
     expect(mi_lista.obtener_contenidos).to be_empty
   end
+
+  it 'deberia retornar el contenido que posee en su lista' do
+    mi_lista = MiLista.new(usuario)
+    mi_lista.agregar(pelicula)
+
+    expect(mi_lista.obtener_contenidos).to eq([pelicula])
+  end
 end

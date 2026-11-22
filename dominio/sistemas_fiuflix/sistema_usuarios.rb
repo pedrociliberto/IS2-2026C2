@@ -12,11 +12,7 @@ class SistemaUsuarios
   def consultar_mi_lista_de(email)
     usuario = recuperar_usuario(email)
     lista = @repositorio_mi_lista.buscar_por_usuario(usuario)
-    mi_lista = lista.obtener_contenidos
-
-    return lista.contenidos if mi_lista.empty?
-
-    mi_lista
+    lista.obtener_contenidos
   end
 
   def obtener_lista_de(email)

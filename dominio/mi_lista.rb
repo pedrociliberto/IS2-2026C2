@@ -16,7 +16,7 @@ class MiLista
   end
 
   def obtener_contenidos
-    []
+    @contenidos
   end
 
   private
