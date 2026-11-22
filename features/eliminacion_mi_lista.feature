@@ -14,7 +14,7 @@ Característica: US 14 - Eliminación de contenido de Mi Lista
     Y que existe el capítulo "CAP101" número 1 "1:23:45" de la miniserie "Chernobyl" con identificador "MINI001"
 
   Regla: Solo los usuarios registrados pueden eliminar contenido de Mi Lista
-    @wip
+
     Escenario: EL1 - Un usuario no registrado no puede eliminar contenido de Mi Lista
       Dado que "nuevo@mail.com" no está registrado como usuario del sistema
       Cuando "nuevo@mail.com" solicita eliminar "Inception" de su lista
