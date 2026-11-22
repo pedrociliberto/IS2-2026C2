@@ -172,4 +172,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_mi_lista_vacia.generar)
       .to eq('Todavía no tenés contenidos agregados a tu lista. 📭')
   end
+
+  it 'deberia generar mensaje de contenido eliminado de Mi Lista' do
+    expect(GeneradorMensajes.generar_mensaje_contenido_eliminado_de_mi_lista('Inception').generar)
+      .to eq('¡Listo 🗑️! Inception fue eliminada de tu lista')
+  end
 end

@@ -138,6 +138,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new('¡Solo podés agregar a tu lista contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
   end
 
+  def self.generar_mensaje_contenido_eliminado_de_mi_lista(titulo)
+    new("¡Listo 🗑️! #{titulo} fue eliminada de tu lista")
+  end
+
   def self.generar_mensaje_mi_lista(contenidos)
     generar_mensaje_con_listado(
       '📋 Estos son los contenidos guardados en tu lista:',
