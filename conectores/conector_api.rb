@@ -24,7 +24,8 @@ class ConectorApi
     'No hay novedades del tipo pedido' => SinNovedadesError,
     'No existe una solicitud de calificación para ese usuario y contenido' => SolicitudCalificacionNoEncontradaError,
     'El usuario no está registrado' => UsuarioNoRegistradoError,
-    'El contenido no existe' => ContenidoNoExisteError
+    'El contenido no existe' => ContenidoNoExisteError,
+    'El contenido no se encuentra en tu lista' => ContenidoNoEstaEnMiListaError
   }.freeze
 
   MSJ_ERROR_CONEXION_API = 'La API no responde o está desconectada'.freeze
@@ -122,7 +123,9 @@ class ConectorApi
     logger.info("Eliminando '#{nombre_contenido}' de Mi Lista del usuario con chat_id: #{usuario.chat_id}")
     email = recuperar_datos_usuario(usuario).email
     respuesta = request(:delete, 'mi-lista', { email: email, nombre_contenido: nombre_contenido })
-    respuesta.body['titulo']
+    return respuesta.body['titulo'] if respuesta.status == OK_STATUS
+
+    manejar_error_api(respuesta.body['error'])
   end
 
   def obtener_mi_lista_para(usuario)

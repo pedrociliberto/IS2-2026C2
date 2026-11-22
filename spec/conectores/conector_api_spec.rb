@@ -455,4 +455,20 @@ describe 'ConectorApi' do
     expect(titulo).to eq('Inception')
     expect(stub).to have_been_requested
   end
+
+  it 'deberia lanzar ContenidoNoEstaEnMiListaError cuando el contenido a eliminar no esta en Mi Lista' do
+    stub_request(:delete, "#{url_base}/mi-lista")
+      .with(query: { email: 'usuario@example.com', nombre_contenido: 'El Padrino' })
+      .to_return(status: 404,
+                 body: { error: 'El contenido no se encuentra en tu lista' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    expect do
+      conector_api.eliminar_de_mi_lista(Usuario.new(123, :disponible), 'El Padrino')
+    end.to raise_error(ContenidoNoEstaEnMiListaError)
+  end
 end

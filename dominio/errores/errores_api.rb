@@ -8,6 +8,7 @@ class SinNovedadesError < StandardError; end
 class SolicitudCalificacionNoEncontradaError < StandardError; end
 class UsuarioNoRegistradoError < StandardError; end
 class ContenidoNoExisteError < StandardError; end
+class ContenidoNoEstaEnMiListaError < StandardError; end
 
 class ContenidoYaEnMiListaError < StandardError
   attr_reader :titulo
