@@ -975,6 +975,39 @@
             }
         },
         "/mi-lista": {
+            "get": {
+                "summary": "Consultar Mi Lista",
+                "description": "Devuelve los títulos de los contenidos guardados en la lista del usuario. Si la lista está vacía devuelve una lista vacía.",
+                "tags": ["mi-lista"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario registrado",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Contenidos de la lista del usuario (puede estar vacía)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response200ConsultarMiLista" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            },
             "post": {
                 "summary": "Agregar un contenido a Mi Lista",
                 "description": "Agrega una película, serie o miniserie a la lista del usuario, buscándola por su nombre sin distinguir mayúsculas y minúsculas. Devuelve el título tal como está cargado en el catálogo. Los episodios no se pueden agregar: se responden como contenido inexistente.",
@@ -1762,6 +1795,16 @@
                 "type": "object",
                 "properties": {
                     "titulo": { "type": "string", "example": "El Padrino" }
+                }
+            },
+            "Response200ConsultarMiLista": {
+                "type": "object",
+                "properties": {
+                    "contenidos": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "example": ["El Padrino", "Breaking Bad", "Chernobyl"]
+                    }
                 }
             },
             "Response409AgregarAMiLista": {
