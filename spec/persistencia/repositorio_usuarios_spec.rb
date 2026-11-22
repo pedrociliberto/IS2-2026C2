@@ -1,7 +1,11 @@
 require 'integration_helper'
 require_relative '../../dominio/chat'
+require_relative '../../dominio/contenido/pelicula'
+require_relative '../../dominio/mi_lista'
 require_relative '../../dominio/usuario'
 require_relative '../../persistencia/repositorio_chats'
+require_relative '../../persistencia/repositorio_contenidos'
+require_relative '../../persistencia/repositorio_mi_lista'
 require_relative '../../persistencia/repositorio_usuarios'
 
 describe 'RepositorioUsuarios', :integration do

@@ -23,6 +23,10 @@ class RepositorioMiLista < AbstractRepository
     load_object(fila)
   end
 
+  def borrar_por_usuario(usuario)
+    dataset.where(usuario_id: usuario.id).delete
+  end
+
   protected
 
   def load_object(fila)
