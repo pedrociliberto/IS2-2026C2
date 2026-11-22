@@ -422,4 +422,20 @@ describe 'ConectorApi' do
 
     expect(contenidos).to eq([])
   end
+
+  it 'deberia lanzar UsuarioNoRegistradoError cuando el usuario no esta registrado al consultar Mi Lista' do
+    stub_request(:get, "#{url_base}/mi-lista")
+      .with(query: { email: 'usuario@example.com' })
+      .to_return(status: 404,
+                 body: { error: 'El usuario no está registrado' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    expect do
+      conector_api.obtener_mi_lista_para(Usuario.new(123, :disponible))
+    end.to raise_error(UsuarioNoRegistradoError)
+  end
 end
