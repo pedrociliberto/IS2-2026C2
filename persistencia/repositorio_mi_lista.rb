@@ -44,10 +44,16 @@ class RepositorioMiLista < AbstractRepository
   private
 
   def guardar_contenidos(mi_lista)
+    borrar_contenidos_eliminados(mi_lista)
     contenidos_sin_guardar(mi_lista).each do |contenido|
       items.insert(mi_lista_id: mi_lista.id, id_contenido: contenido.identificador,
                    created_on: Date.today)
     end
+  end
+
+  def borrar_contenidos_eliminados(mi_lista)
+    vigentes = mi_lista.contenidos.map(&:identificador)
+    items.where(mi_lista_id: mi_lista.id).exclude(id_contenido: vigentes).delete
   end
 
   def contenidos_sin_guardar(mi_lista)

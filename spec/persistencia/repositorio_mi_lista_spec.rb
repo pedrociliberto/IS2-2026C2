@@ -50,6 +50,18 @@ describe 'RepositorioMiLista', :integration do
     expect(recuperada.contenidos.map(&:identificador)).to eq(['PELI001'])
   end
 
+  it 'deberia borrar los contenidos eliminados al guardar la lista' do
+    mi_lista = MiLista.new(usuario)
+    mi_lista.agregar(pelicula)
+    repositorio.save(mi_lista)
+    mi_lista.eliminar('Inception')
+    repositorio.save(mi_lista)
+
+    recuperada = repositorio.buscar_por_usuario(usuario)
+
+    expect(recuperada.contenidos).to be_empty
+  end
+
   it 'deberia borrar la lista de un usuario' do
     mi_lista = MiLista.new(usuario)
     mi_lista.agregar(pelicula)
