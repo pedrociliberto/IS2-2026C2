@@ -383,4 +383,21 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar)
       .to eq('¡El Padrino ya fue agregada a tu lista anteriormente ☝️🤓! ¡Que la disfrutes!')
   end
+
+  it 'deberia responder con el listado de contenidos guardados en Mi Lista' do
+    procesar_registro
+    sistema_fiuflix.manejar_mensaje(1, 'Quiero agregar Inception a mi lista')
+    sistema_fiuflix.manejar_mensaje(1, 'Quiero agregar Breaking Bad a mi lista')
+    sistema_fiuflix.manejar_mensaje(1, 'Quiero agregar Chernobyl a mi lista')
+
+    respuesta_esperada = <<~TEXT
+      📋 Estos son los contenidos guardados en tu lista:
+      1. Inception
+      2. Breaking Bad
+      3. Chernobyl
+    TEXT
+
+    expect(sistema_fiuflix.manejar_mensaje(1, '¿Qué tengo en mi lista?').generar)
+      .to eq(respuesta_esperada)
+  end
 end

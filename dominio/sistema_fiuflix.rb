@@ -165,6 +165,12 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_contenido_ya_en_mi_lista(e.titulo)
   end
 
+  def procesar_mensaje_consultar_mi_lista(usuario, _mensaje)
+    contenidos = @conector_api.obtener_mi_lista_para(usuario)
+
+    GeneradorMensajes.generar_mensaje_mi_lista(contenidos)
+  end
+
   def procesar_mensaje_novedades(_usuario, _mensaje)
     tipos = TIPOS_NOVEDADES.to_h { |tipo, nombre| [callback_novedades(tipo), nombre] }
     GeneradorMensajesConOpciones.generar_mensaje_pregunta_tipo_novedades(tipos)
