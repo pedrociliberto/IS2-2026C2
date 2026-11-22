@@ -221,4 +221,12 @@ describe 'SistemaUsuarios' do
       sistema.eliminar_de_mi_lista('nuevo@mail.com', 'Inception')
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
+
+  it 'deberia fallar al eliminar de la lista un contenido que no esta en ella' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+
+    expect do
+      sistema.eliminar_de_mi_lista('juan@mail.com', 'Inception')
+    end.to raise_error(ContenidoNoEstaEnMiListaError, 'El contenido no se encuentra en tu lista')
+  end
 end
