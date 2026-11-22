@@ -135,16 +135,6 @@ describe 'SistemaUsuarios' do
     end.to raise_error('El correo electrónico ya está registrado')
   end
 
-  it 'deberia devolver la lista de un usuario' do
-    usuario = sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
-    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
-    mi_lista = MiLista.new(usuario)
-    mi_lista.agregar(pelicula)
-    repositorio_mi_lista.save(mi_lista)
-
-    expect(sistema.obtener_lista_de('juan@mail.com').contenidos).to eq([pelicula])
-  end
-
   it 'deberia agregar un contenido a la lista del usuario' do
     sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
     repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
@@ -152,7 +142,7 @@ describe 'SistemaUsuarios' do
 
     sistema.agregar_a_mi_lista('juan@mail.com', 'Inception')
 
-    expect(sistema.obtener_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
+    expect(sistema.consultar_mi_lista_de('juan@mail.com').map(&:titulo)).to eq(['Inception'])
   end
 
   it 'deberia agregar un contenido a la lista sin distinguir mayusculas y minusculas' do
@@ -162,7 +152,7 @@ describe 'SistemaUsuarios' do
 
     sistema.agregar_a_mi_lista('juan@mail.com', 'iNcEpTiOn')
 
-    expect(sistema.obtener_lista_de('juan@mail.com').contenidos.map(&:titulo)).to eq(['Inception'])
+    expect(sistema.consultar_mi_lista_de('juan@mail.com').map(&:titulo)).to eq(['Inception'])
   end
 
   it 'deberia fallar al agregar a la lista un contenido inexistente' do

@@ -15,11 +15,6 @@ class SistemaUsuarios
     lista.obtener_contenidos
   end
 
-  def obtener_lista_de(email)
-    usuario = recuperar_usuario(email)
-    @repositorio_mi_lista.buscar_por_usuario(usuario)
-  end
-
   def agregar_a_mi_lista(email, nombre_contenido)
     usuario = recuperar_usuario(email)
     contenido = recuperar_contenido_por_nombre_case_insensitive(nombre_contenido)

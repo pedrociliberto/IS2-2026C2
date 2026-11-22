@@ -1,6 +1,5 @@
 # language: es
 
-
 Característica: US 13 - Consulta de Mi Lista
   Como usuario registrado
   Quiero poder consultar el listado de contenidos guardados en Mi Lista

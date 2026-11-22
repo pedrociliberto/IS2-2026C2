@@ -2,10 +2,10 @@ MENSAJES_MI_LISTA = {
   ya_en_lista: 'El contenido ya se encuentra en tu lista'
 }.freeze
 
-# TODO: reemplazar por GET al endpoint US13
 def titulos_en_mi_lista(email)
-  sistema = Sinatra::Application.settings.sistema_usuarios
-  sistema.obtener_lista_de(email).contenidos.map(&:titulo)
+  @response = Faraday.get('/mi-lista', { email: }, HEADERS_JSON)
+  expect(@response.status).to eq(200)
+  JSON.parse(@response.body)['contenidos']
 end
 
 def agregar_a_mi_lista(email, nombre_contenido)
