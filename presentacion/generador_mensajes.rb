@@ -145,6 +145,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     )
   end
 
+  def self.generar_mensaje_mi_lista_vacia
+    new('Todavía no tenés contenidos agregados a tu lista. 📭')
+  end
+
   def self.generar_mensaje_con_listado(encabezado, items, cierre: nil)
     listado = items.each_with_index.map { |item, i| "#{i + 1}. #{item}" }.join("\n")
     partes = [encabezado, listado]

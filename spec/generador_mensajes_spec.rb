@@ -167,4 +167,9 @@ describe 'GeneradorMensajes' do
       3. Chernobyl
     TEXT
   end
+
+  it 'deberia generar mensaje cuando Mi Lista esta vacia' do
+    expect(GeneradorMensajes.generar_mensaje_mi_lista_vacia.generar)
+      .to eq('Todavía no tenés contenidos agregados a tu lista. 📭')
+  end
 end
