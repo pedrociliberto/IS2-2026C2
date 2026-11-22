@@ -44,4 +44,10 @@ describe 'MiLista' do
     end.to raise_error(an_instance_of(ContenidoYaEnMiListaError)
                          .and(having_attributes(contenido: pelicula)))
   end
+
+  it 'deberia retornar una lista vacia cuando no tiene contenidos agregados' do
+    mi_lista = MiLista.new(usuario)
+
+    expect(mi_lista.obtener_contenidos).to be_empty
+  end
 end

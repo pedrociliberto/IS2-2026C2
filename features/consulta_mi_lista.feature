@@ -23,12 +23,11 @@ Característica: US 13 - Consulta de Mi Lista
 
 
   Regla: Si la lista está vacía se devuelve vacía y se notifica al usuario
-    @wip
+
     Escenario: CL2 - Consultar una lista vacía devuelve una lista vacía y lo notifica
       Cuando "juan@mail.com" consulta su lista
       Entonces la consulta se completa con una lista vacía
       Y se le notifica que no tiene contenidos agregados a su lista
-
 
   Regla: Se devuelve toda la lista del usuario, con películas, series y miniseries
     @wip

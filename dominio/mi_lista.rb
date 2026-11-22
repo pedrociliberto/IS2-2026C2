@@ -15,6 +15,10 @@ class MiLista
     @contenidos << contenido
   end
 
+  def obtener_contenidos
+    []
+  end
+
   private
 
   def contiene?(contenido)
