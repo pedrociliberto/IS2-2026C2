@@ -91,6 +91,13 @@ rescue ContenidoYaEnMiListaError => e
   halt STATUS_CONFLICT, { error: e.message, titulo: e.contenido.titulo }.to_json
 end
 
+delete '/mi-lista' do
+  logger.debug("DELETE /mi-lista: #{params}")
+  contenido = sistema_usuarios.eliminar_de_mi_lista(params[:email], params[:nombre_contenido])
+  status :ok
+  { titulo: contenido.titulo }.to_json
+end
+
 get '/mi-lista' do
   logger.debug("GET /mi-lista: #{params}")
   lista = sistema_usuarios.consultar_mi_lista_de(params[:email])

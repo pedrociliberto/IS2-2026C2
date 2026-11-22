@@ -21,7 +21,7 @@ Característica: US 14 - Eliminación de contenido de Mi Lista
       Entonces la solicitud falla indicando que el usuario no está registrado
 
   Regla: Si el contenido está en Mi Lista, se elimina y se notifica al usuario
-    @wip
+  
     Esquema del escenario: EL2 - Eliminación exitosa de una película, serie o miniserie de Mi Lista
       Dado que "juan@mail.com" tiene "<nombre_contenido>" en su lista
       Cuando "juan@mail.com" solicita eliminar "<nombre_contenido>" de su lista

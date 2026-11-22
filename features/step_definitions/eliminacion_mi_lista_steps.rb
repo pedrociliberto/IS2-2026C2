@@ -1,5 +1,6 @@
 def eliminar_de_mi_lista(email, nombre_contenido)
-  @response = Faraday.delete('/mi-lista', { email:, nombre_contenido: }, HEADERS_JSON)
+  ruta = "/mi-lista?#{URI.encode_www_form(email:, nombre_contenido:)}"
+  @response = Faraday.delete(ruta, nil, HEADERS_JSON)
 end
 
 Dado('que {string} eliminó {string} de su lista') do |email, nombre_contenido|
