@@ -146,6 +146,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new('Ese contenido no se encuentra en tu lista 🤔 ¡Revisá el nombre e intentá de nuevo!')
   end
 
+  def self.generar_mensaje_contenido_a_eliminar_no_indicado
+    new('No indicaste qué contenido querés eliminar 😅 ¡Decime el nombre y lo saco de tu lista!')
+  end
+
   def self.generar_mensaje_mi_lista(contenidos)
     generar_mensaje_con_listado(
       '📋 Estos son los contenidos guardados en tu lista:',

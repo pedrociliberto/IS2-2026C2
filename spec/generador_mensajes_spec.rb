@@ -182,4 +182,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_contenido_no_esta_en_mi_lista.generar)
       .to eq('Ese contenido no se encuentra en tu lista 🤔 ¡Revisá el nombre e intentá de nuevo!')
   end
+
+  it 'deberia generar mensaje cuando no se indica el contenido a eliminar de Mi Lista' do
+    expect(GeneradorMensajes.generar_mensaje_contenido_a_eliminar_no_indicado.generar)
+      .to eq('No indicaste qué contenido querés eliminar 😅 ¡Decime el nombre y lo saco de tu lista!')
+  end
 end
