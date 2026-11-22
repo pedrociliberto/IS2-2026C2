@@ -25,6 +25,13 @@ class SistemaUsuarios
     contenido
   end
 
+  def eliminar_de_mi_lista(email, nombre_contenido)
+    usuario = recuperar_usuario(email)
+    mi_lista = @repositorio_mi_lista.buscar_por_usuario(usuario)
+    mi_lista.eliminar(nombre_contenido)
+    @repositorio_mi_lista.save(mi_lista)
+  end
+
   def guardar_chat(chat_id, estado, user_handle = nil)
     chat = recuperar_chat(chat_id)
     chat.actualizar_estado(estado)
