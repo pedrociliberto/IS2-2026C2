@@ -215,4 +215,10 @@ describe 'SistemaUsuarios' do
 
     expect(eliminado.titulo).to eq('Inception')
   end
+
+  it 'deberia fallar al eliminar de la lista si el usuario no esta registrado' do
+    expect do
+      sistema.eliminar_de_mi_lista('nuevo@mail.com', 'Inception')
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
 end
