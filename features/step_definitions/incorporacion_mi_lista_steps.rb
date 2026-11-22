@@ -1,5 +1,6 @@
 MENSAJES_MI_LISTA = {
-  ya_en_lista: 'El contenido ya se encuentra en tu lista'
+  ya_en_lista: 'El contenido ya se encuentra en tu lista',
+  no_esta_en_lista: 'El contenido no se encuentra en tu lista'
 }.freeze
 
 def titulos_en_mi_lista(email)
