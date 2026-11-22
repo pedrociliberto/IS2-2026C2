@@ -204,4 +204,15 @@ describe 'SistemaUsuarios' do
 
     expect(sistema.consultar_mi_lista_de('juan@mail.com')).to be_empty
   end
+
+  it 'deberia devolver el contenido eliminado de la lista del usuario' do
+    sistema.crear_usuario('juan@mail.com', 123, 'Juan', 'Perez')
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                             Date.new(2020, 1, 1)))
+    sistema.agregar_a_mi_lista('juan@mail.com', 'Inception')
+
+    eliminado = sistema.eliminar_de_mi_lista('juan@mail.com', 'Inception')
+
+    expect(eliminado.titulo).to eq('Inception')
+  end
 end
