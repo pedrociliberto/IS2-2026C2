@@ -84,7 +84,10 @@ class ConectorApiMock
   end
 
   def eliminar_de_mi_lista(usuario, nombre_contenido)
-    @mi_lista[usuario.chat_id].delete(nombre_contenido)
+    lista = @mi_lista[usuario.chat_id]
+    raise ContenidoNoEstaEnMiListaError, 'El contenido no se encuentra en tu lista' unless lista.include?(nombre_contenido)
+
+    lista.delete(nombre_contenido)
   end
 
   def obtener_mi_lista_para(usuario)
