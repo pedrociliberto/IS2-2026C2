@@ -438,4 +438,21 @@ describe 'ConectorApi' do
       conector_api.obtener_mi_lista_para(Usuario.new(123, :disponible))
     end.to raise_error(UsuarioNoRegistradoError)
   end
+
+  it 'deberia eliminar un contenido de Mi Lista y devolver su titulo' do
+    stub = stub_request(:delete, "#{url_base}/mi-lista")
+           .with(query: { email: 'usuario@example.com', nombre_contenido: 'inception' })
+           .to_return(status: 200,
+                      body: { titulo: 'Inception' }.to_json,
+                      headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    titulo = conector_api.eliminar_de_mi_lista(Usuario.new(123, :disponible), 'inception')
+
+    expect(titulo).to eq('Inception')
+    expect(stub).to have_been_requested
+  end
 end

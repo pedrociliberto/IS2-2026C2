@@ -118,6 +118,13 @@ class ConectorApi
     manejar_error_api(respuesta.body['error'])
   end
 
+  def eliminar_de_mi_lista(usuario, nombre_contenido)
+    logger.info("Eliminando '#{nombre_contenido}' de Mi Lista del usuario con chat_id: #{usuario.chat_id}")
+    email = recuperar_datos_usuario(usuario).email
+    respuesta = request(:delete, 'mi-lista', { email: email, nombre_contenido: nombre_contenido })
+    respuesta.body['titulo']
+  end
+
   def obtener_mi_lista_para(usuario)
     logger.info("Obteniendo Mi Lista para el usuario con chat_id: #{usuario.chat_id}")
     email = recuperar_datos_usuario(usuario).email
