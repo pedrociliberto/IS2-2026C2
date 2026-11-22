@@ -389,4 +389,21 @@ describe 'ConectorApi' do
       conector_api.agregar_a_mi_lista(Usuario.new(123, :disponible), 'El PaDrInO')
     end.to raise_error(an_instance_of(ContenidoYaEnMiListaError).and(having_attributes(titulo: 'El Padrino')))
   end
+
+  it 'deberia obtener los contenidos de Mi Lista para el usuario' do
+    contenidos_esperados = ['Inception', 'Breaking Bad', 'Chernobyl']
+    stub_request(:get, "#{url_base}/mi-lista")
+      .with(query: { email: 'usuario@example.com' })
+      .to_return(status: 200,
+                 body: { contenidos: contenidos_esperados }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    contenidos = conector_api.obtener_mi_lista_para(Usuario.new(123, :disponible))
+
+    expect(contenidos).to eq(contenidos_esperados)
+  end
 end
