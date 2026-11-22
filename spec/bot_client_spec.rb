@@ -520,4 +520,13 @@ describe 'BotClient' do
     then_i_get_text(token, '¡Listo 🗑️! Inception fue eliminada de tu lista')
     BotClient.new(token).run_once
   end
+
+  it 'deberia responder que el contenido no se encuentra en Mi Lista al querer eliminarlo' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    when_i_send_text(token, 'Quiero eliminar El Padrino de mi lista')
+    then_i_get_text(token, 'Ese contenido no se encuentra en tu lista 🤔 ¡Revisá el nombre e intentá de nuevo!')
+    BotClient.new(token).run_once
+  end
 end
