@@ -431,4 +431,12 @@ describe 'SistemaFiuFlix' do
 
     expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_bienvenida.generar)
   end
+
+  it 'deberia responder que el contenido fue eliminado de Mi Lista' do
+    procesar_registro
+    sistema_fiuflix.manejar_mensaje(1, 'Quiero agregar Inception a mi lista')
+
+    expect(sistema_fiuflix.manejar_mensaje(1, 'Quiero eliminar Inception de mi lista').generar)
+      .to eq('¡Listo 🗑️! Inception fue eliminada de tu lista')
+  end
 end

@@ -83,6 +83,10 @@ class ConectorApiMock
     nombre_contenido
   end
 
+  def eliminar_de_mi_lista(usuario, nombre_contenido)
+    @mi_lista[usuario.chat_id].delete(nombre_contenido)
+  end
+
   def obtener_mi_lista_para(usuario)
     @mi_lista[usuario.chat_id].dup
   end

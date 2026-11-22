@@ -16,6 +16,7 @@ class ProveedorIAMock
   MENSAJE_NOVEDADES = 'Quiero ver las novedades'.freeze
   MENSAJE_AGREGAR_A_MI_LISTA_REGEX = /\AQuiero agregar (.+) a mi lista\z/
   MENSAJE_CONSULTAR_MI_LISTA = '¿Qué tengo en mi lista?'.freeze
+  MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX = /\AQuiero eliminar (.+) de mi lista\z/
 
   INTENCIONES = [
     [/\A¿Qué tipos de sugerencias ofrecen\?\z/, :procesar_mensaje_tipos_de_sugerencias],
@@ -26,7 +27,8 @@ class ProveedorIAMock
     [/\ASugerime lo que quiera @(NoRegistrado|nuevo|sinpeliculas)\.\.\.\z/, :procesar_mensaje_sugerencia_juntarse],
     [/\AQuiero ver las novedades\z/, :procesar_mensaje_novedades],
     [MENSAJE_AGREGAR_A_MI_LISTA_REGEX, :procesar_mensaje_agregar_a_mi_lista],
-    [/\A¿Qué tengo en mi lista\?\z/, :procesar_mensaje_consultar_mi_lista]
+    [/\A¿Qué tengo en mi lista\?\z/, :procesar_mensaje_consultar_mi_lista],
+    [MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX, :procesar_mensaje_eliminar_de_mi_lista]
   ].freeze
 
   def parsear_datos_registro(mensaje)
@@ -44,6 +46,7 @@ class ProveedorIAMock
   end
 
   def extraer_nombre_contenido(mensaje)
-    mensaje.strip[MENSAJE_AGREGAR_A_MI_LISTA_REGEX, 1]
+    texto = mensaje.strip
+    texto[MENSAJE_AGREGAR_A_MI_LISTA_REGEX, 1] || texto[MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX, 1]
   end
 end
