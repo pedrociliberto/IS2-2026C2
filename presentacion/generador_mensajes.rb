@@ -138,6 +138,13 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new('¡Solo podés agregar a tu lista contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
   end
 
+  def self.generar_mensaje_mi_lista(contenidos)
+    generar_mensaje_con_listado(
+      '📋 Estos son los contenidos guardados en tu lista:',
+      contenidos
+    )
+  end
+
   def self.generar_mensaje_con_listado(encabezado, items, cierre: nil)
     listado = items.each_with_index.map { |item, i| "#{i + 1}. #{item}" }.join("\n")
     partes = [encabezado, listado]

@@ -158,4 +158,13 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_contenido_no_disponible_para_mi_lista.generar)
       .to eq('¡Solo podés agregar a tu lista contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
   end
+
+  it 'deberia generar mensaje con los contenidos de Mi Lista' do
+    expect(GeneradorMensajes.generar_mensaje_mi_lista(['Inception', 'Breaking Bad', 'Chernobyl']).generar).to eq(<<~TEXT)
+      📋 Estos son los contenidos guardados en tu lista:
+      1. Inception
+      2. Breaking Bad
+      3. Chernobyl
+    TEXT
+  end
 end
