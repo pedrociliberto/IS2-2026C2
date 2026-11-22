@@ -61,7 +61,7 @@ Característica: US 14 - Eliminación de contenido de Mi Lista
       Cuando "juan@mail.com" solicita eliminar "Inception" de su lista
       Entonces la solicitud falla indicando que el contenido no se encuentra en su lista
       Y la lista de "juan@mail.com" sigue conteniendo "El Padrino"
-    @wip
+
     Escenario: EL6 - Eliminar un contenido de una lista vacía falla indicando que no se encuentra en la lista
       Cuando "juan@mail.com" solicita eliminar "Inception" de su lista
       Entonces la solicitud falla indicando que el contenido no se encuentra en su lista
