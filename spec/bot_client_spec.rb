@@ -468,4 +468,13 @@ describe 'BotClient' do
 
     BotClient.new(token).run_once
   end
+
+  it 'deberia pedir que se registre cuando un usuario no registrado consulta Mi Lista' do
+    token = 'fake_token'
+
+    when_i_send_text(token, '¿Qué tengo en mi lista?')
+    then_i_get_text(token, GeneradorMensajes.generar_mensaje_bienvenida.generar.strip)
+
+    BotClient.new(token).run_once
+  end
 end
