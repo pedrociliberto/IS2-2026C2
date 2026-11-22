@@ -57,4 +57,13 @@ describe 'MiLista' do
 
     expect(mi_lista.obtener_contenidos).to eq([pelicula])
   end
+
+  it 'deberia eliminar un contenido que tiene por su nombre' do
+    mi_lista = MiLista.new(usuario)
+    mi_lista.agregar(pelicula)
+
+    mi_lista.eliminar('Inception')
+
+    expect(mi_lista.obtener_contenidos).to be_empty
+  end
 end
