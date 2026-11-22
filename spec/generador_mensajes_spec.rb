@@ -177,4 +177,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_contenido_eliminado_de_mi_lista('Inception').generar)
       .to eq('¡Listo 🗑️! Inception fue eliminada de tu lista')
   end
+
+  it 'deberia generar mensaje de contenido que no se encuentra en Mi Lista' do
+    expect(GeneradorMensajes.generar_mensaje_contenido_no_esta_en_mi_lista.generar)
+      .to eq('Ese contenido no se encuentra en tu lista 🤔 ¡Revisá el nombre e intentá de nuevo!')
+  end
 end
