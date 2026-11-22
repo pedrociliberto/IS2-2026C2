@@ -55,7 +55,7 @@ Característica: US 14 - Eliminación de contenido de Mi Lista
 
 
   Regla: Si el contenido no está en Mi Lista o no existe en el sistema, no hay nada que eliminar y se notifica que no se encuentra en la lista
-    @wip
+
     Escenario: EL5 - Eliminar un contenido existente que no está en Mi Lista falla indicando que no se encuentra en la lista
       Dado que "juan@mail.com" tiene "El Padrino" en su lista
       Cuando "juan@mail.com" solicita eliminar "Inception" de su lista

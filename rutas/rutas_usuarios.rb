@@ -96,7 +96,7 @@ delete '/mi-lista' do
   contenido = sistema_usuarios.eliminar_de_mi_lista(params[:email], params[:nombre_contenido])
   status :ok
   { titulo: contenido.titulo }.to_json
-rescue UsuarioNoRegistradoError => e
+rescue UsuarioNoRegistradoError, ContenidoNoEstaEnMiListaError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 
