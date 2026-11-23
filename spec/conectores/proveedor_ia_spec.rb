@@ -211,4 +211,15 @@ describe 'ProveedorIA' do
     expect(a_request(:post, "#{base_url}/models/#{modelo}:generateContent")
       .with { |request| request.body.include?('eliminar') }).to have_been_made
   end
+
+  it 'deberia interpretar un mensaje desconocido como no entendido' do
+    stub_request_gemini(base_url, modelo, api_key, { 'intencion' => 'procesar_mensaje_no_entendido' })
+
+    proveedor_ia = ProveedorIA.new(base_url)
+    intencion = proveedor_ia.interpretar_intencion('Me compré unas zapatillas nuevas')
+
+    expect(intencion).to eq(:procesar_mensaje_no_entendido)
+    expect(a_request(:post, "#{base_url}/models/#{modelo}:generateContent")
+      .with { |request| request.body.include?('procesar_mensaje_no_entendido') }).to have_been_made
+  end
 end
