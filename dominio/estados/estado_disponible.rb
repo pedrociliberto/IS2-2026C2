@@ -48,4 +48,31 @@ class EstadoDisponible
   rescue UsuarioNoRegistradoError
     GeneradorMensajes.generar_mensaje_sugerencia_juntarse_usuario_no_registrado
   end
+
+  def procesar_mensaje_agregar_a_mi_lista(usuario, mensaje, conector_api, proveedor_ia)
+    nombre_contenido = proveedor_ia.extraer_nombre_contenido(mensaje)
+    titulo = conector_api.agregar_a_mi_lista(usuario, nombre_contenido)
+    GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista(titulo)
+  rescue ContenidoNoExisteError
+    GeneradorMensajes.generar_mensaje_contenido_no_disponible_para_mi_lista
+  rescue ContenidoYaEnMiListaError => e
+    GeneradorMensajes.generar_mensaje_contenido_ya_en_mi_lista(e.titulo)
+  end
+
+  def procesar_mensaje_consultar_mi_lista(usuario, _mensaje, conector_api, _proveedor_ia)
+    contenidos = conector_api.obtener_mi_lista_para(usuario)
+    return GeneradorMensajes.generar_mensaje_mi_lista_vacia if contenidos.empty?
+
+    GeneradorMensajes.generar_mensaje_mi_lista(contenidos)
+  end
+
+  def procesar_mensaje_eliminar_de_mi_lista(usuario, mensaje, conector_api, proveedor_ia)
+    nombre_contenido = proveedor_ia.extraer_nombre_contenido(mensaje)
+    return GeneradorMensajes.generar_mensaje_contenido_a_eliminar_no_indicado if nombre_contenido.nil?
+
+    titulo = conector_api.eliminar_de_mi_lista(usuario, nombre_contenido)
+    GeneradorMensajes.generar_mensaje_contenido_eliminado_de_mi_lista(titulo)
+  rescue ContenidoNoEstaEnMiListaError
+    GeneradorMensajes.generar_mensaje_contenido_no_esta_en_mi_lista
+  end
 end

@@ -28,4 +28,19 @@ describe EstadoDisponible do
     respuesta = estado.procesar(usuario, 'Sugerime lo que quiera @nuevo...', conector_api, proveedor_ia)
     expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_peliculas_vistas('El Señor de los Anillos').generar)
   end
+
+  it 'despacha la intencion de agregar a mi lista' do
+    respuesta = estado.procesar(usuario, 'Quiero agregar El Padrino a mi lista', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista('El Padrino').generar)
+  end
+
+  it 'despacha la intencion de consultar mi lista' do
+    respuesta = estado.procesar(usuario, '¿Qué tengo en mi lista?', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_mi_lista_vacia.generar)
+  end
+
+  it 'despacha la intencion de eliminar de mi lista' do
+    respuesta = estado.procesar(usuario, 'Quiero eliminar El Padrino de mi lista', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_contenido_no_esta_en_mi_lista.generar)
+  end
 end
