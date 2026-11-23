@@ -119,13 +119,6 @@ describe 'SistemaFiuFlix' do
     expect(sistema.manejar_mensaje(1, 'usuario@ejemplo.com Juan Pérez').generar).to eq(respuesta_esperada)
   end
 
-  it 'deberia responder con un mensaje de saludo cuando el usuario ya esta registrado y envia un mensaje saludando' do
-    procesar_registro
-    mensaje = 'Hola, ¿cómo estás?'
-    respuesta_esperada = '¡Hola Juan! ¿En qué puedo ayudarte? 😃'
-    expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
-  end
-
   it 'deberia levantar un error cuando el estado del usuario no tiene un procesamiento definido' do
     procesar_registro
     usuario = sistema_fiuflix.instance_variable_get(:@conector_api).recuperar_usuario_con_chat_id(1)

@@ -53,10 +53,6 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_error_inesperado.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
-  it 'deberia generar mensaje de saludo' do
-    expect(GeneradorMensajes.generar_mensaje_saludo('Juan').generar).to eq('¡Hola Juan! ¿En qué puedo ayudarte? 😃')
-  end
-
   it 'deberia generar mensaje de confirmacion de calificacion con puntaje' do
     expect(GeneradorMensajes.generar_mensaje_confirmacion_calificacion(4).generar)
       .to eq('Gracias por tu calificación de 4 ⭐, ¡tu opinión es muy importante para nosotros!')
@@ -186,5 +182,20 @@ describe 'GeneradorMensajes' do
   it 'deberia generar mensaje cuando no se indica el contenido a eliminar de Mi Lista' do
     expect(GeneradorMensajes.generar_mensaje_contenido_a_eliminar_no_indicado.generar)
       .to eq('No indicaste qué contenido querés eliminar 😅 ¡Decime el nombre y lo saco de tu lista!')
+  end
+
+  it 'deberia generar mensaje de saludo con la lista de acciones' do
+    expect(GeneradorMensajes.generar_mensaje_saludo('Juan').generar).to eq(<<~TEXT)
+      ¡Hola Juan! 😃 ¡Que bueno verte por acá! 🎬🍿
+
+      En FiuFlix te podemos ayudar con estas cosas:
+
+      ✨ *Sugerencias*: te recomiendo qué ver
+      🆕 *Novedades*: te traigo lo último en pelis, series y miniseries
+      📋 *Mi lista*: podés agregar o quitar contenido, y chusmearla por si querés elegir algo de ahí
+      ⭐ *Calificar*: cada contenido que veas lo podrás puntuar, nos interesa tu opinión
+
+      ¿Con qué querés arrancar hoy? 🚀
+    TEXT
   end
 end
