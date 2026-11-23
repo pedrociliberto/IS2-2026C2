@@ -529,4 +529,26 @@ describe 'BotClient' do
     then_i_get_text(token, 'Ese contenido no se encuentra en tu lista 🤔 ¡Revisá el nombre e intentá de nuevo!')
     BotClient.new(token).run_once
   end
+
+  it 'deberia responder con el saludo y la lista de acciones cuando un usuario registrado saluda' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    respuesta_esperada = <<~TEXT.strip
+      ¡Hola Juan! 😃 ¡Que bueno verte por acá! 🎬🍿
+
+      En FiuFlix te podemos ayudar con estas cosas:
+
+      ✨ *Sugerencias*: te recomiendo qué ver
+      🆕 *Novedades*: te traigo lo último en pelis, series y miniseries
+      📋 *Mi lista*: podés agregar o quitar contenido, y chusmearla por si querés elegir algo de ahí
+      ⭐ *Calificar*: cada contenido que veas lo podrás puntuar, nos interesa tu opinión
+
+      ¿Con qué querés arrancar hoy? 🚀
+    TEXT
+
+    when_i_send_text(token, 'Buenas tardes, ¿cómo estás?')
+    then_i_get_text(token, respuesta_esperada)
+    BotClient.new(token).run_once
+  end
 end
