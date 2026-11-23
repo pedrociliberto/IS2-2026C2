@@ -196,6 +196,10 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
   end
 
+  def procesar_mensaje_no_entendido(_usuario, _mensaje)
+    GeneradorMensajes.generar_mensaje_no_entendido
+  end
+
   def enviar_solicitud_de_calificacion_desde_conector(chat_id)
     @conector_api.reenviar_solicitud_de_calificacion(chat_id)
   end

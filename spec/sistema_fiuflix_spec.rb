@@ -465,4 +465,15 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.manejar_mensaje(1, 'Buenas tardes, ¿cómo estás?').generar).to eq(respuesta_esperada)
   end
+
+  it 'deberia responder que no entendio cuando un usuario registrado envia un mensaje desconocido' do
+    procesar_registro
+
+    respuesta_esperada = <<~TEXT
+      ¡Ups! No te entendí 😅
+      Saludame (por ejemplo, decime "¡Hola!" 👋) y te cuento todo lo que puedo hacer por vos 🎬🍿
+    TEXT
+
+    expect(sistema_fiuflix.manejar_mensaje(1, 'Me compré unas zapatillas nuevas').generar).to eq(respuesta_esperada)
+  end
 end
