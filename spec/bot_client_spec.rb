@@ -48,17 +48,18 @@ def when_i_send_keyboard_updates(token, message_text, inline_selection)
     .to_return(body: body.to_json, status: 200, headers: { 'Content-Length' => 3 })
 end
 
-def then_i_get_text(token, message_text)
+def then_i_get_text(token, message_text, parse_mode: nil)
   body = { "ok": true,
            "result": { "message_id": 12,
                        "from": { "id": 715_612_264, "is_bot": true, "first_name": 'fiuba-memo2-prueba', "username": 'fiuba_memo2_bot' },
                        "chat": { "id": 141_733_544, "first_name": 'Emilio', "last_name": 'Gutter', "username": 'egutter', "type": 'private' },
                        "date": 1_557_782_999, "text": message_text } }
 
+  expected_body = { 'chat_id' => '141733544', 'text' => message_text }
+  expected_body['parse_mode'] = parse_mode if parse_mode
+
   stub_request(:post, "https://api.telegram.org/bot#{token}/sendMessage")
-    .with(
-      body: { 'chat_id' => '141733544', 'text' => message_text }
-    )
+    .with(body: expected_body)
     .to_return(status: 200, body: body.to_json, headers: {})
 end
 
@@ -548,7 +549,7 @@ describe 'BotClient' do
     TEXT
 
     when_i_send_text(token, 'Buenas tardes, ¿cómo estás?')
-    then_i_get_text(token, respuesta_esperada)
+    then_i_get_text(token, respuesta_esperada, parse_mode: 'Markdown')
     BotClient.new(token).run_once
   end
 
