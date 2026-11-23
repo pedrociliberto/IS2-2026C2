@@ -1,7 +1,12 @@
 require_relative 'generador_mensajes_abstracto'
 
 class GeneradorMensajes < GeneradorMensajesAbstracto
-  attr_reader :texto
+  attr_reader :texto, :parse_mode
+
+  def initialize(texto, parse_mode: nil)
+    super(texto)
+    @parse_mode = parse_mode
+  end
 
   def self.generar_mensaje_bienvenida
     new(<<~TEXT)
@@ -51,7 +56,7 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
   end
 
   def self.generar_mensaje_saludo(nombre)
-    new(<<~TEXT)
+    new(<<~TEXT, parse_mode: 'Markdown')
       ¡Hola #{nombre}! 😃 ¡Que bueno verte por acá! 🎬🍿
 
       En FiuFlix te podemos ayudar con estas cosas:

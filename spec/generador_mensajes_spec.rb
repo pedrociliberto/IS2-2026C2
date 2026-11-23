@@ -185,7 +185,10 @@ describe 'GeneradorMensajes' do
   end
 
   it 'deberia generar mensaje de saludo con la lista de acciones' do
-    expect(GeneradorMensajes.generar_mensaje_saludo('Juan').generar).to eq(<<~TEXT)
+    mensaje = GeneradorMensajes.generar_mensaje_saludo('Juan')
+
+    expect(mensaje.parse_mode).to eq('Markdown')
+    expect(mensaje.generar).to eq(<<~TEXT)
       ¡Hola Juan! 😃 ¡Que bueno verte por acá! 🎬🍿
 
       En FiuFlix te podemos ayudar con estas cosas:
