@@ -12,8 +12,10 @@ class EstadoRegistrando < Estado
     DatosRegistroNoReconocidosError => :generar_mensaje_error_registro_datos_no_reconocidos
   }.freeze
 
-  def to_s
-    'registrando'
+  NOMBRE_ESTADO = :registrando
+
+  def initialize
+    super(NOMBRE_ESTADO)
   end
 
   def procesar_mensaje(usuario, mensaje, conector_api, proveedor_ia)

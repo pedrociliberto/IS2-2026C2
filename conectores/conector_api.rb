@@ -4,9 +4,7 @@ require_relative '../dominio/novedad'
 require_relative '../dominio/usuario'
 require_relative '../dominio/datos_registro'
 require_relative '../dominio/errores/errores_api'
-require_relative '../dominio/estados/estado_registrando'
-require_relative '../dominio/estados/estado_disponible'
-require_relative '../dominio/estados/estado_calificando'
+require_relative '../dominio/estados/fabrica_estados'
 
 URL_BASE_API = ENV['URL_BASE_API'].freeze
 API_KEY_API  = ENV['API_KEY_API'].freeze
@@ -16,12 +14,6 @@ STATUS_CONFLICT = 409
 
 class ConectorApi
   include SemanticLogger::Loggable
-
-  ESTADOS = {
-    'registrando' => EstadoRegistrando,
-    'disponible' => EstadoDisponible,
-    'calificando' => EstadoCalificando
-  }.freeze
 
   ERRORES_API = {
     'Formato de correo electrónico inválido' => EmailInvalidoError,
@@ -53,7 +45,7 @@ class ConectorApi
     respuesta = request(:get, "usuarios/#{chat_id}/chat")
     return nil if respuesta.status != OK_STATUS
 
-    estado = ESTADOS.fetch(respuesta.body['estado']).new
+    estado = FabricaEstados.estado_para(respuesta.body['estado'].to_sym)
     Usuario.new(respuesta.body['chat_id'], estado,
                 respuesta.body['user_handle'])
   end

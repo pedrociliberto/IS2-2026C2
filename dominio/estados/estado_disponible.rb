@@ -7,8 +7,10 @@ class EstadoDisponible < Estado
   PREFIJO_CALLBACK_NOVEDADES = 'novedades'.freeze
   USER_HANDLE_REGEX = /@(\w+)/
 
-  def to_s
-    'disponible'
+  NOMBRE_ESTADO = :disponible
+
+  def initialize
+    super(NOMBRE_ESTADO)
   end
 
   def procesar_mensaje(usuario, mensaje, conector_api, proveedor_ia)

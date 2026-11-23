@@ -1,8 +1,10 @@
 require_relative 'estado'
 
 class EstadoCalificando < Estado
-  def to_s
-    'calificando'
+  NOMBRE_ESTADO = :calificando
+
+  def initialize
+    super(NOMBRE_ESTADO)
   end
 
   def procesar_mensaje(usuario, _mensaje, conector_api, _proveedor_ia)
