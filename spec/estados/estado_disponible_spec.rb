@@ -43,4 +43,21 @@ describe EstadoDisponible do
     respuesta = estado.procesar(usuario, 'Quiero eliminar El Padrino de mi lista', conector_api, proveedor_ia)
     expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_contenido_no_esta_en_mi_lista.generar)
   end
+
+  it 'despacha la intencion de consultar novedades' do
+    respuesta = estado.procesar(usuario, 'Quiero ver las novedades', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajesConOpciones.generar_mensaje_pregunta_tipo_novedades({ 'novedades:peliculas' => 'películas', 'novedades:series' => 'series',
+                                                                                                           'novedades:miniseries' => 'miniseries' }).generar)
+  end
+
+  it 'despacha la intencion de mensaje no entendido' do
+    respuesta = estado.procesar(usuario, 'Mensaje no reconocido', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_no_entendido.generar)
+  end
+
+  it 'despacha la intencion de saludo' do
+    conector_api.registrar_datos_usuario(usuario, DatosRegistro.new('Juan', 'Pérez', 'usuario@ejemplo.com'))
+    respuesta = estado.procesar(usuario, 'Hola', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajesMarkdown.generar_mensaje_saludo('Juan').generar)
+  end
 end

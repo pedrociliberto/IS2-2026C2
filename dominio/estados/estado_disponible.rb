@@ -1,6 +1,9 @@
 require_relative '../errores/errores_api'
 
 class EstadoDisponible
+  SEPARADOR_CALLBACK_DATA = ':'.freeze
+  TIPOS_NOVEDADES = { 'peliculas' => 'películas', 'series' => 'series', 'miniseries' => 'miniseries' }.freeze
+  PREFIJO_CALLBACK_NOVEDADES = 'novedades'.freeze
   USER_HANDLE_REGEX = /@(\w+)/
 
   def procesar(usuario, mensaje, conector_api, proveedor_ia)
@@ -74,5 +77,23 @@ class EstadoDisponible
     GeneradorMensajes.generar_mensaje_contenido_eliminado_de_mi_lista(titulo)
   rescue ContenidoNoEstaEnMiListaError
     GeneradorMensajes.generar_mensaje_contenido_no_esta_en_mi_lista
+  end
+
+  def procesar_mensaje_novedades(_usuario, _mensaje, _conector_api, _proveedor_ia)
+    tipos = TIPOS_NOVEDADES.to_h { |tipo, nombre| [callback_novedades(tipo), nombre] }
+    GeneradorMensajesConOpciones.generar_mensaje_pregunta_tipo_novedades(tipos)
+  end
+
+  def callback_novedades(tipo)
+    [PREFIJO_CALLBACK_NOVEDADES, tipo].join(SEPARADOR_CALLBACK_DATA)
+  end
+
+  def procesar_mensaje_saludo(usuario, _mensaje, conector_api, _proveedor_ia)
+    datos_usuario = conector_api.recuperar_datos_usuario(usuario)
+    GeneradorMensajesMarkdown.generar_mensaje_saludo(datos_usuario.nombre)
+  end
+
+  def procesar_mensaje_no_entendido(_usuario, _mensaje, _conector_api, _proveedor_ia)
+    GeneradorMensajes.generar_mensaje_no_entendido
   end
 end
