@@ -406,7 +406,7 @@ describe 'BotClient' do
   it 'no deberia responder nada si el usuario está en estado calificando' do
     token = 'fake_token'
 
-    conector_api.guardar_usuario(Usuario.new(141_733_544, :calificando))
+    conector_api.guardar_usuario(Usuario.new(141_733_544, EstadoCalificando.new))
     when_i_send_text(token, 'Hola, buenas tardes')
 
     expect(WebMock).not_to have_requested(:post, "https://api.telegram.org/bot#{token}/sendMessage")

@@ -10,4 +10,8 @@ class Usuario
   def actualizar_estado(nuevo_estado)
     @estado = nuevo_estado
   end
+
+  def procesar_mensaje_segun_estado(mensaje, conector_api, proveedor_ia)
+    @estado.procesar_mensaje(self, mensaje, conector_api, proveedor_ia)
+  end
 end

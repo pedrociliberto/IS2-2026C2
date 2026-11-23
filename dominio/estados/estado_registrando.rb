@@ -1,4 +1,9 @@
-class EstadoRegistrando
+require_relative '../errores/errores_api'
+require_relative '../errores/errores_ia'
+require_relative 'estado'
+require_relative 'estado_disponible'
+
+class EstadoRegistrando < Estado
   METODOS_ERROR = {
     EmailInvalidoError => :generar_mensaje_error_registro_email_invalido,
     NombreApellidoVacioError => :generar_mensaje_error_registro_nombre_apellido_vacio,
@@ -6,6 +11,10 @@ class EstadoRegistrando
     EmailYaRegistradoError => :generar_mensaje_error_registro_email_ya_registrado,
     DatosRegistroNoReconocidosError => :generar_mensaje_error_registro_datos_no_reconocidos
   }.freeze
+
+  def to_s
+    'registrando'
+  end
 
   def procesar_mensaje(usuario, mensaje, conector_api, proveedor_ia)
     datos_registro = proveedor_ia.parsear_datos_registro(mensaje)

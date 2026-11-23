@@ -27,7 +27,7 @@ describe 'ConectorApi' do
     usuario = conector_api.recuperar_usuario_con_chat_id(123)
 
     expect(usuario.chat_id).to eq(123)
-    expect(usuario.estado).to eq(:registrando)
+    expect(usuario.estado).to be_a(EstadoRegistrando)
   end
 
   it 'deberia devolver el usuario con su user handle cuando existe en la api' do
@@ -44,7 +44,7 @@ describe 'ConectorApi' do
   it 'deberia enviar el estado del usuario a la api al guardarlo' do
     stub = stub_request(:put, "#{url_base}/usuarios/123").with(body: { estado: 'registrando' })
 
-    conector_api.guardar_usuario(Usuario.new(123, :registrando))
+    conector_api.guardar_usuario(Usuario.new(123, EstadoRegistrando.new))
 
     expect(stub).to have_been_requested
   end
@@ -53,7 +53,7 @@ describe 'ConectorApi' do
     stub = stub_request(:put, "#{url_base}/usuarios/123")
            .with(body: { estado: 'registrando', user_handle: 'ana' })
 
-    conector_api.guardar_usuario(Usuario.new(123, :registrando, 'ana'))
+    conector_api.guardar_usuario(Usuario.new(123, EstadoRegistrando.new, 'ana'))
 
     expect(stub).to have_been_requested
   end
@@ -61,7 +61,7 @@ describe 'ConectorApi' do
   it 'deberia enviar los datos de registro y el estado del usuario a la api' do
     body_esperado = { nombre: 'Dalmiro', apellido: 'Correa', email: 'dal@test.com', estado: 'disponible' }
     stub = stub_request(:patch, "#{url_base}/usuarios/123").with(body: body_esperado)
-    usuario = Usuario.new(123, :disponible)
+    usuario = Usuario.new(123, EstadoDisponible.new)
     datos = DatosRegistro.new('Dalmiro', 'Correa', 'dal@test.com')
 
     conector_api.registrar_datos_usuario(usuario, datos)
@@ -75,7 +75,7 @@ describe 'ConectorApi' do
                  body: { nombre: 'Dalmiro', apellido: 'Correa', email: 'dal@test.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    datos = conector_api.recuperar_datos_usuario(Usuario.new(123, :disponible))
+    datos = conector_api.recuperar_datos_usuario(Usuario.new(123, EstadoDisponible.new))
 
     expect(datos.nombre).to eq('Dalmiro')
     expect(datos.apellido).to eq('Correa')
@@ -88,7 +88,7 @@ describe 'ConectorApi' do
                  body: { error: 'Formato de correo electrónico inválido' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    usuario = Usuario.new(123, :disponible)
+    usuario = Usuario.new(123, EstadoDisponible.new)
     datos = DatosRegistro.new('Dalmiro', 'Correa', 'correo_invalido')
 
     expect do
@@ -102,7 +102,7 @@ describe 'ConectorApi' do
                  body: { error: 'El nombre debe ser una cadena válida' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    usuario = Usuario.new(123, :disponible)
+    usuario = Usuario.new(123, EstadoDisponible.new)
     datos = DatosRegistro.new('', 'Correa', 'dal@test.com')
 
     expect do
@@ -116,7 +116,7 @@ describe 'ConectorApi' do
                  body: { error: 'Ni el nombre ni el apellido pueden contener números' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    usuario = Usuario.new(123, :disponible)
+    usuario = Usuario.new(123, EstadoDisponible.new)
     datos = DatosRegistro.new('Dalmiro1', 'Correa', 'dal@test.com')
 
     expect do
@@ -130,7 +130,7 @@ describe 'ConectorApi' do
                  body: { error: 'El correo electrónico ya está registrado' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    usuario = Usuario.new(123, :disponible)
+    usuario = Usuario.new(123, EstadoDisponible.new)
     datos = DatosRegistro.new('Dalmiro', 'Correa', 'dal@test.com')
 
     expect do
@@ -192,7 +192,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    usuario = Usuario.new(123, :disponible)
+    usuario = Usuario.new(123, EstadoDisponible.new)
     sugerencias = conector_api.obtener_sugerencia_solo_quiero_distender_para(usuario)
 
     expect(sugerencias).to eq(sugerencias_esperadas)
@@ -210,7 +210,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    usuario = Usuario.new(123, :disponible)
+    usuario = Usuario.new(123, EstadoDisponible.new)
     expect do
       conector_api.obtener_sugerencia_solo_quiero_distender_para(usuario)
     end.to raise_error(SugerenciasNoDisponiblesError)
@@ -222,7 +222,7 @@ describe 'ConectorApi' do
                  body: { novedades: [{ titulo: 'Inception' }, { titulo: 'Interstellar' }] }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    novedades = conector_api.obtener_novedades_para(Usuario.new(123, :disponible), 'peliculas')
+    novedades = conector_api.obtener_novedades_para(Usuario.new(123, EstadoDisponible.new), 'peliculas')
 
     expect(novedades.map(&:to_s)).to eq(%w[Inception Interstellar])
   end
@@ -233,7 +233,7 @@ describe 'ConectorApi' do
                  body: { novedades: [{ titulo: 'Dark', nombre_episodio: 'Verdades', episodio: 1, temporada: 2 }] }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    novedades = conector_api.obtener_novedades_para(Usuario.new(123, :disponible), 'series')
+    novedades = conector_api.obtener_novedades_para(Usuario.new(123, EstadoDisponible.new), 'series')
 
     expect(novedades.map(&:to_s)).to eq(['Episodio 1: Verdades - Temporada 2 - Dark'])
   end
@@ -244,7 +244,7 @@ describe 'ConectorApi' do
                  body: { novedades: [{ titulo: 'Chernobyl', nombre_episodio: '1:23:45', episodio: 1 }] }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    novedades = conector_api.obtener_novedades_para(Usuario.new(123, :disponible), 'miniseries')
+    novedades = conector_api.obtener_novedades_para(Usuario.new(123, EstadoDisponible.new), 'miniseries')
 
     expect(novedades.map(&:to_s)).to eq(['Episodio 1: 1:23:45 - Chernobyl'])
   end
@@ -256,7 +256,7 @@ describe 'ConectorApi' do
                  headers: { 'Content-Type' => 'application/json' })
 
     expect do
-      conector_api.obtener_novedades_para(Usuario.new(123, :disponible), 'peliculas')
+      conector_api.obtener_novedades_para(Usuario.new(123, EstadoDisponible.new), 'peliculas')
     end.to raise_error(SinNovedadesError)
   end
 
@@ -272,7 +272,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    sugerencias = conector_api.obtener_sugerencia_salir_de_confort_para(Usuario.new(123, :disponible))
+    sugerencias = conector_api.obtener_sugerencia_salir_de_confort_para(Usuario.new(123, EstadoDisponible.new))
 
     expect(sugerencias).to eq(sugerencias_esperadas)
   end
@@ -289,7 +289,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'dal@test.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    usuario = Usuario.new(123, :disponible)
+    usuario = Usuario.new(123, EstadoDisponible.new)
     expect do
       conector_api.obtener_sugerencia_salir_de_confort_para(usuario)
     end.to raise_error(SugerenciasNoDisponiblesError)
@@ -306,7 +306,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    titulo, = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'ana')
+    titulo, = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, EstadoDisponible.new), 'ana')
 
     expect(titulo).to eq('Harry Potter')
   end
@@ -322,7 +322,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    _titulo, vio_contenido = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'ana')
+    _titulo, vio_contenido = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, EstadoDisponible.new), 'ana')
 
     expect(vio_contenido).to be(false)
   end
@@ -339,7 +339,7 @@ describe 'ConectorApi' do
                  headers: { 'Content-Type' => 'application/json' })
 
     expect do
-      conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, :disponible), 'pedro')
+      conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, EstadoDisponible.new), 'pedro')
     end.to raise_error(UsuarioNoRegistradoError)
   end
 
@@ -354,7 +354,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    titulo = conector_api.agregar_a_mi_lista(Usuario.new(123, :disponible), 'el padrino')
+    titulo = conector_api.agregar_a_mi_lista(Usuario.new(123, EstadoDisponible.new), 'el padrino')
 
     expect(titulo).to eq('El Padrino')
     expect(stub).to have_been_requested
@@ -371,7 +371,7 @@ describe 'ConectorApi' do
                  headers: { 'Content-Type' => 'application/json' })
 
     expect do
-      conector_api.agregar_a_mi_lista(Usuario.new(123, :disponible), 'Contenido no existente')
+      conector_api.agregar_a_mi_lista(Usuario.new(123, EstadoDisponible.new), 'Contenido no existente')
     end.to raise_error(ContenidoNoExisteError)
   end
 
@@ -386,7 +386,7 @@ describe 'ConectorApi' do
                  headers: { 'Content-Type' => 'application/json' })
 
     expect do
-      conector_api.agregar_a_mi_lista(Usuario.new(123, :disponible), 'El PaDrInO')
+      conector_api.agregar_a_mi_lista(Usuario.new(123, EstadoDisponible.new), 'El PaDrInO')
     end.to raise_error(an_instance_of(ContenidoYaEnMiListaError).and(having_attributes(titulo: 'El Padrino')))
   end
 
@@ -402,7 +402,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    contenidos = conector_api.obtener_mi_lista_para(Usuario.new(123, :disponible))
+    contenidos = conector_api.obtener_mi_lista_para(Usuario.new(123, EstadoDisponible.new))
 
     expect(contenidos).to eq(contenidos_esperados)
   end
@@ -418,7 +418,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    contenidos = conector_api.obtener_mi_lista_para(Usuario.new(123, :disponible))
+    contenidos = conector_api.obtener_mi_lista_para(Usuario.new(123, EstadoDisponible.new))
 
     expect(contenidos).to eq([])
   end
@@ -435,7 +435,7 @@ describe 'ConectorApi' do
                  headers: { 'Content-Type' => 'application/json' })
 
     expect do
-      conector_api.obtener_mi_lista_para(Usuario.new(123, :disponible))
+      conector_api.obtener_mi_lista_para(Usuario.new(123, EstadoDisponible.new))
     end.to raise_error(UsuarioNoRegistradoError)
   end
 
@@ -450,7 +450,7 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    titulo = conector_api.eliminar_de_mi_lista(Usuario.new(123, :disponible), 'inception')
+    titulo = conector_api.eliminar_de_mi_lista(Usuario.new(123, EstadoDisponible.new), 'inception')
 
     expect(titulo).to eq('Inception')
     expect(stub).to have_been_requested
@@ -468,7 +468,7 @@ describe 'ConectorApi' do
                  headers: { 'Content-Type' => 'application/json' })
 
     expect do
-      conector_api.eliminar_de_mi_lista(Usuario.new(123, :disponible), 'El Padrino')
+      conector_api.eliminar_de_mi_lista(Usuario.new(123, EstadoDisponible.new), 'El Padrino')
     end.to raise_error(ContenidoNoEstaEnMiListaError)
   end
 end

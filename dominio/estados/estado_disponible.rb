@@ -1,10 +1,15 @@
 require_relative '../errores/errores_api'
+require_relative 'estado'
 
-class EstadoDisponible
+class EstadoDisponible < Estado
   SEPARADOR_CALLBACK_DATA = ':'.freeze
   TIPOS_NOVEDADES = { 'peliculas' => 'películas', 'series' => 'series', 'miniseries' => 'miniseries' }.freeze
   PREFIJO_CALLBACK_NOVEDADES = 'novedades'.freeze
   USER_HANDLE_REGEX = /@(\w+)/
+
+  def to_s
+    'disponible'
+  end
 
   def procesar_mensaje(usuario, mensaje, conector_api, proveedor_ia)
     procesamiento = proveedor_ia.interpretar_intencion(mensaje)
