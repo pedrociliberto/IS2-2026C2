@@ -29,7 +29,8 @@ class ProveedorIAMock
     [MENSAJE_AGREGAR_A_MI_LISTA_REGEX, :procesar_mensaje_agregar_a_mi_lista],
     [/\A¿Qué tengo en mi lista\?\z/, :procesar_mensaje_consultar_mi_lista],
     [MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX, :procesar_mensaje_eliminar_de_mi_lista],
-    [/\AQuiero sacar algo de mi lista\z/, :procesar_mensaje_eliminar_de_mi_lista]
+    [/\AQuiero sacar algo de mi lista\z/, :procesar_mensaje_eliminar_de_mi_lista],
+    [/\A(hola|buenas tardes|buen día|¿qué tal\?)/i, :procesar_mensaje_saludo]
   ].freeze
 
   def parsear_datos_registro(mensaje)
@@ -43,7 +44,7 @@ class ProveedorIAMock
   def interpretar_intencion(mensaje)
     texto = mensaje.strip
     _, intencion = INTENCIONES.find { |patron, _| patron.match?(texto) }
-    intencion || :procesar_mensaje_saludo
+    intencion || :procesar_mensaje_no_entendido
   end
 
   def extraer_nombre_contenido(mensaje)
