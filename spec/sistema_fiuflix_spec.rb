@@ -446,4 +446,23 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, 'Quiero sacar algo de mi lista').generar)
       .to eq('No indicaste qué contenido querés eliminar 😅 ¡Decime el nombre y lo saco de tu lista!')
   end
+
+  it 'deberia responder con el saludo y la lista de acciones cuando un usuario registrado saluda' do
+    procesar_registro
+
+    respuesta_esperada = <<~TEXT
+      ¡Hola Juan! 😃 ¡Que bueno verte por acá! 🎬🍿
+
+      En FiuFlix te podemos ayudar con estas cosas:
+
+      ✨ *Sugerencias*: te recomiendo qué ver
+      🆕 *Novedades*: te traigo lo último en pelis, series y miniseries
+      📋 *Mi lista*: podés agregar o quitar contenido, y chusmearla por si querés elegir algo de ahí
+      ⭐ *Calificar*: cada contenido que veas lo podrás puntuar, nos interesa tu opinión
+
+      ¿Con qué querés arrancar hoy? 🚀
+    TEXT
+
+    expect(sistema_fiuflix.manejar_mensaje(1, 'Buenas tardes, ¿cómo estás?').generar).to eq(respuesta_esperada)
+  end
 end
