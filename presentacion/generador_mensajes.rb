@@ -65,6 +65,13 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     TEXT
   end
 
+  def self.generar_mensaje_no_entendido
+    new(<<~TEXT)
+      ¡Ups! No te entendí 😅
+      Saludame (por ejemplo, decime "¡Hola!" 👋) y te cuento todo lo que puedo hacer por vos 🎬🍿
+    TEXT
+  end
+
   def self.generar_mensaje_tipos_de_sugerencias
     new(<<~TEXT)
       ¡En FiuFlix 🎬 tu entretenimiento es nuestra prioridad #1!

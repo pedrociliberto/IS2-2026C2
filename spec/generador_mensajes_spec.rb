@@ -198,4 +198,11 @@ describe 'GeneradorMensajes' do
       ¿Con qué querés arrancar hoy? 🚀
     TEXT
   end
+
+  it 'deberia generar mensaje cuando no entiende el mensaje del usuario' do
+    expect(GeneradorMensajes.generar_mensaje_no_entendido.generar).to eq(<<~TEXT)
+      ¡Ups! No te entendí 😅
+      Saludame (por ejemplo, decime "¡Hola!" 👋) y te cuento todo lo que puedo hacer por vos 🎬🍿
+    TEXT
+  end
 end
