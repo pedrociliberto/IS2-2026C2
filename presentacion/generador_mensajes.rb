@@ -1,12 +1,7 @@
 require_relative 'generador_mensajes_abstracto'
 
 class GeneradorMensajes < GeneradorMensajesAbstracto
-  attr_reader :texto, :parse_mode
-
-  def initialize(texto, parse_mode: nil)
-    super(texto)
-    @parse_mode = parse_mode
-  end
+  attr_reader :parse_mode
 
   def self.generar_mensaje_bienvenida
     new(<<~TEXT)
@@ -53,21 +48,6 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
 
   def self.generar_mensaje_error_inesperado
     new('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
-  end
-
-  def self.generar_mensaje_saludo(nombre)
-    new(<<~TEXT, parse_mode: 'Markdown')
-      ¡Hola #{nombre}! 😃 ¡Que bueno verte por acá! 🎬🍿
-
-      En FiuFlix te podemos ayudar con estas cosas:
-
-      ✨ *Sugerencias*: te recomiendo qué ver
-      🆕 *Novedades*: te traigo lo último en pelis, series y miniseries
-      📋 *Mi lista*: podés agregar o quitar contenido, y chusmearla por si querés elegir algo de ahí
-      ⭐ *Calificar*: cada contenido que veas lo podrás puntuar, nos interesa tu opinión
-
-      ¿Con qué querés arrancar hoy? 🚀
-    TEXT
   end
 
   def self.generar_mensaje_no_entendido

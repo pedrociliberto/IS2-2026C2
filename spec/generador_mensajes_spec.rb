@@ -184,24 +184,6 @@ describe 'GeneradorMensajes' do
       .to eq('No indicaste qué contenido querés eliminar 😅 ¡Decime el nombre y lo saco de tu lista!')
   end
 
-  it 'deberia generar mensaje de saludo con la lista de acciones' do
-    mensaje = GeneradorMensajes.generar_mensaje_saludo('Juan')
-
-    expect(mensaje.parse_mode).to eq('Markdown')
-    expect(mensaje.generar).to eq(<<~TEXT)
-      ¡Hola Juan! 😃 ¡Que bueno verte por acá! 🎬🍿
-
-      En FiuFlix te podemos ayudar con estas cosas:
-
-      ✨ *Sugerencias*: te recomiendo qué ver
-      🆕 *Novedades*: te traigo lo último en pelis, series y miniseries
-      📋 *Mi lista*: podés agregar o quitar contenido, y chusmearla por si querés elegir algo de ahí
-      ⭐ *Calificar*: cada contenido que veas lo podrás puntuar, nos interesa tu opinión
-
-      ¿Con qué querés arrancar hoy? 🚀
-    TEXT
-  end
-
   it 'deberia generar mensaje cuando no entiende el mensaje del usuario' do
     expect(GeneradorMensajes.generar_mensaje_no_entendido.generar).to eq(<<~TEXT)
       ¡Ups! No te entendí 😅

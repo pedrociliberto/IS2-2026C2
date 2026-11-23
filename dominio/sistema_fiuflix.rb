@@ -1,5 +1,6 @@
 require_relative '../presentacion/generador_mensajes'
 require_relative '../presentacion/generador_mensajes_con_opciones'
+require_relative '../presentacion/generador_mensajes_markdown'
 require_relative '../dominio/usuario'
 require_relative '../dominio/errores/errores_api'
 require_relative '../dominio/errores/errores_ia'
@@ -193,7 +194,7 @@ class SistemaFiuFlix
 
   def procesar_mensaje_saludo(usuario, _mensaje)
     datos_usuario = @conector_api.recuperar_datos_usuario(usuario)
-    GeneradorMensajes.generar_mensaje_saludo(datos_usuario.nombre)
+    GeneradorMensajesMarkdown.generar_mensaje_saludo(datos_usuario.nombre)
   end
 
   def procesar_mensaje_no_entendido(_usuario, _mensaje)

@@ -59,9 +59,7 @@ class Routes
   end
 
   def self.enviar_mensaje_texto(bot, chat_id, respuesta)
-    parametros = { chat_id: chat_id, text: respuesta.generar.strip }
-    parametros[:parse_mode] = respuesta.parse_mode if respuesta.parse_mode
-    bot.api.send_message(**parametros)
+    bot.api.send_message(**{ chat_id: chat_id, text: respuesta.generar.strip, parse_mode: respuesta.parse_mode }.compact)
   end
 
   def self.desactivar_botones(bot, message)
