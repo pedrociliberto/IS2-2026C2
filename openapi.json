@@ -1047,6 +1047,55 @@
                         }
                     }
                 }
+            },
+            "delete": {
+                "summary": "Eliminar un contenido de Mi Lista",
+                "description": "Elimina una película, serie o miniserie de la lista del usuario, buscándola por su nombre sin distinguir mayúsculas y minúsculas. Devuelve el título tal como está cargado en el catálogo. Si el contenido no está en la lista, no existe en el catálogo o es un episodio, se responde que no se encuentra en la lista. Un contenido eliminado se puede volver a agregar.",
+                "tags": ["mi-lista"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario registrado",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    },
+                    {
+                        "name": "nombre_contenido",
+                        "in": "query",
+                        "required": true,
+                        "description": "Nombre del contenido a eliminar (no distingue mayúsculas y minúsculas)",
+                        "schema": { "type": "string", "example": "inception" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Contenido eliminado de la lista",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response200EliminarDeMiLista" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado, o contenido que no se encuentra en la lista del usuario (incluye lista vacía, contenido inexistente y episodios)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "examples": {
+                                    "contenidoNoEnLista": {
+                                        "summary": "El contenido no está en la lista",
+                                        "value": { "error": "El contenido no se encuentra en tu lista" }
+                                    },
+                                    "usuarioNoRegistrado": {
+                                        "summary": "Usuario no registrado",
+                                        "value": { "error": "El usuario no está registrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         },
         "/visualizaciones": {
@@ -1795,6 +1844,12 @@
                 "type": "object",
                 "properties": {
                     "titulo": { "type": "string", "example": "El Padrino" }
+                }
+            },
+            "Response200EliminarDeMiLista": {
+                "type": "object",
+                "properties": {
+                    "titulo": { "type": "string", "example": "Inception" }
                 }
             },
             "Response200ConsultarMiLista": {
