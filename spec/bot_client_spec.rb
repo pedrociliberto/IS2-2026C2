@@ -551,4 +551,18 @@ describe 'BotClient' do
     then_i_get_text(token, respuesta_esperada)
     BotClient.new(token).run_once
   end
+
+  it 'deberia responder que no entendio cuando un usuario registrado envia un mensaje desconocido' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    respuesta_esperada = <<~TEXT.strip
+      ¡Ups! No te entendí 😅
+      Saludame (por ejemplo, decime "¡Hola!" 👋) y te cuento todo lo que puedo hacer por vos 🎬🍿
+    TEXT
+
+    when_i_send_text(token, 'Me compré unas zapatillas nuevas')
+    then_i_get_text(token, respuesta_esperada)
+    BotClient.new(token).run_once
+  end
 end
