@@ -12,7 +12,13 @@ describe EstadoRegistrando do
   it 'registra al usuario con datos validos y lo pasa a EstadoDisponible' do
     respuesta = estado.procesar(usuario, 'usuario@ejemplo.com Juan Pérez', conector_api, proveedor_ia)
 
-    expect(respuesta.generar).to eq('¡Has sido registrado exitosamente! 😃')
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_confirmacion_registro.generar)
     expect(usuario.estado).to eq(:disponible)
+  end
+
+  it 'devuelve error si falla parsear_datos_registro' do
+    respuesta = estado.procesar(usuario, '¿Qué películas tienen?', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_error_registro_datos_no_reconocidos.generar)
+    expect(usuario.estado).to be_a(described_class)
   end
 end
