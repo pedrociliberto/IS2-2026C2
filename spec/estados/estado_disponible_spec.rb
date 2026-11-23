@@ -13,4 +13,19 @@ describe EstadoDisponible do
     respuesta = estado.procesar(usuario, '¿Qué tipos de sugerencias ofrecen?', conector_api, proveedor_ia)
     expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_tipos_de_sugerencias.generar)
   end
+
+  it 'despacha la intencion de consultar sugerencia solo quiero distender' do
+    respuesta = estado.procesar(usuario, 'Quiero distenderme', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_sugerencia_solo_quiero_distender(['El Padrino', 'La Vida es Bella', 'El Pianista']).generar)
+  end
+
+  it 'despacha la intencion de consultar sugerencia salir de zona de confort' do
+    respuesta = estado.procesar(usuario, 'Quiero salir de mi zona de confort', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_sugerencia_salir_de_confort(['El Padrino', 'La Vida es Bella', 'El Pianista']).generar)
+  end
+
+  it 'despacha la intencion de consultar sugerencia juntarse con otro usuario' do
+    respuesta = estado.procesar(usuario, 'Sugerime lo que quiera @nuevo...', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_peliculas_vistas('El Señor de los Anillos').generar)
+  end
 end
