@@ -74,10 +74,15 @@ class ConectorTelegram
     <<~TEXT
       ¡@#{usuario_origen.chat.user_handle} te compartió un contenido 💌!
 
-      🍿 #{contenido.titulo}
-      📝 #{contenido.resumen}
+      🍿 #{contenido.titulo}#{linea_resumen(contenido)}
 
       Si te interesa, podés pedirme que agregue #{contenido.titulo} a tu lista 📋
     TEXT
+  end
+
+  def linea_resumen(contenido)
+    return '' if contenido.resumen.nil?
+
+    "\n📝 #{contenido.resumen}"
   end
 end
