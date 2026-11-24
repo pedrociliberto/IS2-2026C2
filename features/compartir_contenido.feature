@@ -26,7 +26,7 @@ Característica: US 23.1 - Compartir a otro usuario
     Escenario: CU2 - Quien recibe el contenido sabe quién se lo compartió
       Cuando "juan@mail.com" comparte "Inception" con "@ana"
       Entonces "@ana" recibe que el contenido se lo compartió "@juan"
-    @wip
+
     Escenario: CU3 - Compartir un contenido sin distinguir mayúsculas y minúsculas
       Cuando "juan@mail.com" comparte "iNcEpTiOn" con "@ana"
       Entonces "@ana" recibe el título "Inception" y el resumen "A thief who steals corporate secrets by entering people's dreams."
