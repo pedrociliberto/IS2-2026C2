@@ -49,7 +49,8 @@ Característica: US 23.2 - Compartir a otro usuario - decisión de agregar a Mi 
   Regla: Si quien recibe el contenido no elige ninguna opción, puede seguir usando el bot y decidir más tarde
 
     @wip
-    Escenario: CD6 - Escribir otro mensaje se responde con normalidad y no decide sobre el contenido compartido
-      Cuando "@ana" consulta su lista sin elegir ninguna opción
-      Entonces se le informa que todavía no tiene contenidos agregados a su lista
+    Escenario: CD6 - Consultar su lista sin elegir ninguna opción le muestra su lista y no decide sobre el contenido compartido
+      Dado que "ana@mail.com" tiene "Breaking Bad" en su lista
+      Cuando "ana@mail.com" consulta su lista
+      Entonces la consulta devuelve únicamente "Breaking Bad"
       Y "@ana" todavía puede elegir entre "Agregar" y "Ahora no" para "Inception"
