@@ -7,22 +7,10 @@ class RepositorioUsuarios < AbstractRepository
   def initialize(repositorio_chats)
     super()
     @repositorio_chats = repositorio_chats
-    @repositorio_mi_lista = RepositorioMiLista.new(self,
-                                                   RepositorioContenidos.new)
   end
 
   def save(usuario)
     @repositorio_chats.save(usuario.chat)
-    super
-  end
-
-  def destroy(usuario)
-    @repositorio_mi_lista.borrar_por_usuario(usuario)
-    super
-  end
-
-  def delete_all
-    @repositorio_mi_lista.delete_all
     super
   end
 

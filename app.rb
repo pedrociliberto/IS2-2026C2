@@ -140,6 +140,7 @@ post '/reset' do
   validar_test_features
 
   settings.repositorio_chats.delete_all
+  settings.repositorio_mi_lista.delete_all
   settings.repositorio_usuarios.delete_all
   settings.repositorio_contenidos.delete_all
   actualizar_conector_clima(conector_clima_por_defecto)
