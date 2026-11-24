@@ -27,7 +27,6 @@ Característica: US 23.2 - Compartir a otro usuario - decisión de agregar a Mi 
       Entonces "Inception" no se encuentra en la lista de "ana@mail.com"
       Y se le informa que puede buscar "Inception" luego en la plataforma
 
-    @wip
     Escenario: CD4 - Elegir "Agregar" con un contenido que ya estaba en su lista informa que ya fue agregado
       Dado que "ana@mail.com" ya tiene "Inception" en su lista
       Cuando "@ana" elige "Agregar" para "Inception"
