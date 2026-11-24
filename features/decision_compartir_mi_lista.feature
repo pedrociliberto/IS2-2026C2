@@ -17,7 +17,6 @@ Característica: US 23.2 - Compartir a otro usuario - decisión de agregar a Mi 
     Escenario: CD1 - Quien recibe un contenido compartido puede elegir entre agregarlo o no a su lista
       Entonces "@ana" recibe las opciones "Agregar" y "Ahora no" para "Inception"
 
-    @wip
     Escenario: CD2 - Elegir "Agregar" guarda el contenido compartido en su lista
       Cuando "@ana" elige "Agregar" para "Inception"
       Entonces "Inception" se encuentra en la lista de "ana@mail.com"
