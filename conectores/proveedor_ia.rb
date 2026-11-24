@@ -185,13 +185,16 @@ class ProveedorIA
     end
 
     procesar_respuesta_gemini(respuesta)
+  rescue Faraday::Error => e
+    logger.error("Error al conectar con la API de IA: #{e.message}")
+    raise IaNoDisponibleError, "Error al conectar con la API de IA: #{e.message}"
   end
 
   def procesar_respuesta_gemini(respuesta)
     unless respuesta.success?
       mensaje_error = respuesta.body.dig('error', 'message') || "HTTP #{respuesta.status}"
       logger.error("Error en la respuesta de la API de IA: #{mensaje_error}")
-      raise ArgumentError, "Error de la API de IA: #{mensaje_error}"
+      raise IaNoDisponibleError, "Error de la API de IA: #{mensaje_error}"
     end
 
     cuerpo = respuesta.body

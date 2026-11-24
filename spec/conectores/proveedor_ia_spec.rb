@@ -246,4 +246,25 @@ describe 'ProveedorIA' do
     expect(a_request(:post, "#{base_url}/models/#{modelo}:generateContent")
       .with { |request| request.body.include?('compartir') }).to have_been_made
   end
+
+  it 'deberia fallar indicando que la IA no esta disponible cuando la API de IA responde con error' do
+    stub_request(:post, "#{base_url}/models/#{modelo}:generateContent")
+      .to_return(
+        status: 503,
+        body: { 'error' => { 'message' => 'This model is currently experiencing high demand.' } }.to_json,
+        headers: { 'Content-Type' => 'application/json' }
+      )
+
+    proveedor_ia = ProveedorIA.new(base_url)
+
+    expect { proveedor_ia.interpretar_intencion('Hola') }.to raise_error(IaNoDisponibleError)
+  end
+
+  it 'deberia fallar indicando que la IA no esta disponible cuando no se puede conectar con la API de IA' do
+    stub_request(:post, "#{base_url}/models/#{modelo}:generateContent").to_timeout
+
+    proveedor_ia = ProveedorIA.new(base_url)
+
+    expect { proveedor_ia.interpretar_intencion('Hola') }.to raise_error(IaNoDisponibleError)
+  end
 end
