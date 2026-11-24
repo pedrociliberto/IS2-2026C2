@@ -50,6 +50,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
+  def self.generar_mensaje_mucha_demanda
+    new('¡Ups! Estamos con mucha demanda en este momento 😓, por favor intentá nuevamente en un ratito.')
+  end
+
   def self.generar_mensaje_no_entendido
     new(<<~TEXT)
       ¡Ups! No te entendí 😅

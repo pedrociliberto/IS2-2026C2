@@ -53,6 +53,11 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_error_inesperado.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
+  it 'deberia generar mensaje de mucha demanda' do
+    expect(GeneradorMensajes.generar_mensaje_mucha_demanda.generar)
+      .to eq('¡Ups! Estamos con mucha demanda en este momento 😓, por favor intentá nuevamente en un ratito.')
+  end
+
   it 'deberia generar mensaje de confirmacion de calificacion con puntaje' do
     expect(GeneradorMensajes.generar_mensaje_confirmacion_calificacion(4).generar)
       .to eq('Gracias por tu calificación de 4 ⭐, ¡tu opinión es muy importante para nosotros!')
