@@ -130,6 +130,12 @@ class ConectorApi
     manejar_error_api(respuesta.body['error'])
   end
 
+  def compartir_contenido(usuario, user_handle, nombre_contenido)
+    logger.info("Compartiendo '#{nombre_contenido}' con #{user_handle} desde el usuario con chat_id: #{usuario.chat_id}")
+    email = recuperar_datos_usuario(usuario).email
+    request(:post, 'compartir', { email: email, user_handle: user_handle, nombre_contenido: nombre_contenido })
+  end
+
   def obtener_mi_lista_para(usuario)
     logger.info("Obteniendo Mi Lista para el usuario con chat_id: #{usuario.chat_id}")
     email = recuperar_datos_usuario(usuario).email
