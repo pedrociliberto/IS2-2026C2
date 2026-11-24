@@ -247,4 +247,18 @@ describe 'SistemaUsuarios' do
     expect(conector_telegram).to have_received(:enviar_contenido_compartido).with(ana, juan,
                                                                                   pelicula)
   end
+
+  it 'deberia fallar al compartir con otro usuarioun contenido inexistente' do
+    conector_telegram = instance_double('ConectorTelegram', enviar_contenido_compartido: nil)
+    sistema_con_telegram = SistemaUsuarios.new(repositorio_usuarios, repositorio_chats,
+                                               repositorio_mi_lista, repositorio_contenidos,
+                                               conector_telegram)
+
+    sistema_con_telegram.crear_usuario('juan@mail.com', 1001, 'Juan', 'Perez', '@juan')
+    sistema_con_telegram.crear_usuario('ana@mail.com', 1002, 'Ana', 'Gomez', '@ana')
+
+    expect do
+      sistema_con_telegram.compartir_contenido('juan@mail.com', '@ana', 'Inception')
+    end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
+  end
 end
