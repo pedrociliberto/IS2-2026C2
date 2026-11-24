@@ -2,11 +2,12 @@ require_relative '../errores/errores_contenido'
 
 class SistemaUsuarios
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_mi_lista,
-                 repositorio_contenidos)
+                 repositorio_contenidos, conector_telegram = nil)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_chats = repositorio_chats
     @repositorio_mi_lista = repositorio_mi_lista
     @repositorio_contenidos = repositorio_contenidos
+    @conector_telegram = conector_telegram
   end
 
   def consultar_mi_lista_de(email)
@@ -30,6 +31,15 @@ class SistemaUsuarios
     mi_lista = @repositorio_mi_lista.buscar_por_usuario(usuario)
     contenido = mi_lista.eliminar(nombre_contenido)
     @repositorio_mi_lista.save(mi_lista)
+    contenido
+  end
+
+  def compartir_contenido(email, user_handle, nombre_contenido)
+    usuario_origen = recuperar_usuario(email)
+    usuario_destino = recuperar_usuario_por_user_handle(user_handle)
+    contenido = recuperar_contenido_por_nombre_case_insensitive(nombre_contenido)
+
+    @conector_telegram.enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
     contenido
   end
 
@@ -75,6 +85,18 @@ class SistemaUsuarios
 
   def recuperar_usuario(email)
     @repositorio_usuarios.buscar_por_email(email) || raise(UsuarioNoRegistradoError)
+  end
+
+  def recuperar_usuario_por_user_handle(user_handle)
+    handle_normalizado = Chat.normalizar_user_handle(user_handle)
+    chat = @repositorio_chats.buscar_por_user_handle(handle_normalizado)
+    raise UsuarioNoRegistradoError if chat.nil?
+
+    recuperar_usuario_por_chat_id(chat.chat_id)
+  end
+
+  def recuperar_usuario_por_chat_id(chat_id)
+    @repositorio_usuarios.buscar_por_chat_id(chat_id) || raise(UsuarioNoRegistradoError)
   end
 
   def recuperar_contenido_por_nombre_case_insensitive(nombre_contenido)

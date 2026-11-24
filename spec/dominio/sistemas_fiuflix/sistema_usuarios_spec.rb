@@ -229,4 +229,22 @@ describe 'SistemaUsuarios' do
       sistema.eliminar_de_mi_lista('juan@mail.com', 'Inception')
     end.to raise_error(ContenidoNoEstaEnMiListaError, 'El contenido no se encuentra en tu lista')
   end
+
+  it 'deberia compartir un contenido enviando la notificacion por Telegram al usuario destino' do
+    conector_telegram = instance_double('ConectorTelegram', enviar_contenido_compartido: nil)
+    sistema_con_telegram = SistemaUsuarios.new(repositorio_usuarios, repositorio_chats,
+                                               repositorio_mi_lista, repositorio_contenidos,
+                                               conector_telegram)
+
+    juan = sistema_con_telegram.crear_usuario('juan@mail.com', 1001, 'Juan', 'Perez', '@juan')
+    ana = sistema_con_telegram.crear_usuario('ana@mail.com', 1002, 'Ana', 'Gomez', '@ana')
+    pelicula = Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010, Date.new(2020, 1, 1))
+    repositorio_contenidos.save(pelicula)
+
+    resultado = sistema_con_telegram.compartir_contenido('juan@mail.com', '@ana', 'Inception')
+
+    expect(resultado).to eq(pelicula)
+    expect(conector_telegram).to have_received(:enviar_contenido_compartido).with(ana, juan,
+                                                                                  pelicula)
+  end
 end
