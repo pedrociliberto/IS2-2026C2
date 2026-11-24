@@ -15,7 +15,7 @@ describe 'SistemaCalificaciones' do
   let(:repositorio_mi_lista) { RepositorioMiListaMock.new }
   let(:sistema_usuarios) do
     SistemaUsuarios.new(repositorio_usuarios, repositorio_chats, repositorio_mi_lista,
-                        repositorio_contenidos)
+                        repositorio_contenidos, conector_telegram)
   end
   let(:sistema_catalogo) do
     SistemaCatalogo.new(repositorio_contenidos, conector_catalogo, proveedor_fecha)

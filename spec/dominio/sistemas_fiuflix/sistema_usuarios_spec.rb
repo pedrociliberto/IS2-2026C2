@@ -6,9 +6,10 @@ describe 'SistemaUsuarios' do
   let(:repositorio_usuarios) { RepositorioUsuariosMock.new(repositorio_chats) }
   let(:repositorio_contenidos) { RepositorioContenidosMock.new }
   let(:repositorio_mi_lista) { RepositorioMiListaMock.new }
+  let(:conector_telegram) { ConectorTelegramMock.new }
   let(:sistema) do
     SistemaUsuarios.new(repositorio_usuarios, repositorio_chats, repositorio_mi_lista,
-                        repositorio_contenidos)
+                        repositorio_contenidos, conector_telegram)
   end
 
   it 'deberia encontrar a un usuario registrado por su chat_id' do

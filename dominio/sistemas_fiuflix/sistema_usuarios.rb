@@ -2,7 +2,7 @@ require_relative '../errores/errores_contenido'
 
 class SistemaUsuarios
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_mi_lista,
-                 repositorio_contenidos, conector_telegram = nil)
+                 repositorio_contenidos, conector_telegram)
     @repositorio_usuarios = repositorio_usuarios
     @repositorio_chats = repositorio_chats
     @repositorio_mi_lista = repositorio_mi_lista
