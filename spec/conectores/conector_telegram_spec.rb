@@ -32,4 +32,31 @@ describe 'ConectorTelegram' do
     conector.enviar_solicitud_de_calificacion(usuario, contenido, opciones)
     expect(a_request(:post, 'https://api.telegram.org/bot1/sendMessage')).to have_been_made.once
   end
+
+  it 'deberia enviar un mensaje a Telegram con el titulo, resumen y remitente del contenido' do
+    chat_origen = Chat.new(111, '@juan')
+    usuario_origen = Usuario.new('juan@mail.com', chat_origen, 'Juan', 'Perez')
+    chat_destino = Chat.new(222, '@ana')
+    usuario_destino = Usuario.new('ana@mail.com', chat_destino, 'Ana', 'Gomez')
+    contenido = instance_double('ContenidoCatalogo', titulo: 'Inception',
+                                                     resumen: 'A thief who steals corporate ' \
+                                                     "secrets by entering people's dreams.")
+
+    texto_esperado = <<~TEXT
+      ¡@juan te compartió un contenido 💌!
+
+      🍿 Inception
+      📝 A thief who steals corporate secrets by entering people's dreams.
+
+      Si te interesa, podés pedirme que agregue Inception a tu lista 📋
+    TEXT
+
+    stub = stub_request(:post, 'https://api.telegram.org/bot1/sendMessage')
+           .with(body: { chat_id: 222, text: texto_esperado }.to_json)
+           .to_return(status: 200, body: { ok: true }.to_json)
+
+    conector.enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
+
+    expect(stub).to have_been_requested
+  end
 end

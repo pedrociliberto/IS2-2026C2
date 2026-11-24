@@ -28,6 +28,11 @@ class ConectorTelegram
     enviar_mensaje(usuario, texto, teclado)
   end
 
+  def enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
+    texto = generar_mensaje_contenido_compartido(usuario_origen, contenido)
+    enviar_mensaje(usuario_destino, texto)
+  end
+
   private
 
   def crear_cliente(url_base)
@@ -62,6 +67,17 @@ class ConectorTelegram
       Nos gustaría conocer tu opinión para poder ofrecerte una mejor experiencia 😊
 
       ¡Elegí un puntaje del 1 al 5!
+    TEXT
+  end
+
+  def generar_mensaje_contenido_compartido(usuario_origen, contenido)
+    <<~TEXT
+      ¡@#{usuario_origen.chat.user_handle} te compartió un contenido 💌!
+
+      🍿 #{contenido.titulo}
+      📝 #{contenido.resumen}
+
+      Si te interesa, podés pedirme que agregue #{contenido.titulo} a tu lista 📋
     TEXT
   end
 end
