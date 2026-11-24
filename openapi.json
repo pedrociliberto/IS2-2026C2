@@ -1098,6 +1098,49 @@
                 }
             }
         },
+        "/compartir": {
+            "post": {
+                "summary": "Compartir un contenido con otro usuario",
+                "description": "Envía por Telegram una notificación con el título, el resumen y el remitente de una película, serie o miniserie al usuario destinatario identificado por su user_handle. Busca el contenido sin distinguir mayúsculas y minúsculas. Los episodios no se pueden compartir: se responden como contenido inexistente.",
+                "tags": ["usuarios"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": { "$ref": "#/components/schemas/RequestCompartirContenido" }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Contenido compartido exitosamente por Telegram",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response201CompartirContenido" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario origen o destinatario no registrado, o contenido inexistente en el catálogo (incluye episodios)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "examples": {
+                                    "contenidoNoExiste": {
+                                        "summary": "Contenido no encontrado",
+                                        "value": { "error": "El contenido no existe" }
+                                    },
+                                    "usuarioNoRegistrado": {
+                                        "summary": "Usuario no registrado",
+                                        "value": { "error": "El usuario no está registrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/visualizaciones": {
             "post": {
                 "summary": "Registrar visualización de contenido",
@@ -1867,6 +1910,21 @@
                 "properties": {
                     "error": { "type": "string", "example": "El contenido ya se encuentra en tu lista" },
                     "titulo": { "type": "string", "example": "El Padrino" }
+                }
+            },
+            "RequestCompartirContenido": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "user_handle": { "type": "string", "example": "@ana" },
+                    "nombre_contenido": { "type": "string", "example": "Inception" }
+                },
+                "required": ["email", "user_handle", "nombre_contenido"]
+            },
+            "Response201CompartirContenido": {
+                "type": "object",
+                "properties": {
+                    "titulo": { "type": "string", "example": "Inception" }
                 }
             },
             "ResponseReporte": {
