@@ -299,4 +299,15 @@ describe 'SistemaCatalogo' do
 
     expect(novedad).to have_attributes(titulo: "The Queen's Gambit", nombre_episodio: 'Exchanges')
   end
+
+  it 'deberia cargar un episodio de una miniserie nueva con el resumen del catálogo' do
+    conector_catalogo.agregar_resumen('tt7366338', 'La historia del desastre nuclear de 1986')
+    datos = DatosContenido.new('MINI001', 'Chernobyl', 'Drama', 2019, 'tt7366338')
+
+    sistema.cargar_episodio_de_miniserie(datos, DatosEpisodio.new('MEP001', 1, '1:23:45', nil))
+
+    expect(repositorio_contenidos.buscar_por_identificador('MINI001')).to have_attributes(
+      id_externo: 'tt7366338', resumen: 'La historia del desastre nuclear de 1986'
+    )
+  end
 end

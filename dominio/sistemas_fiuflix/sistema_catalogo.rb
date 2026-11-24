@@ -21,6 +21,7 @@ class SistemaCatalogo
 
   def cargar_episodio_de_miniserie(datos_miniserie, datos_episodio)
     miniserie = Miniserie.obtener_para(datos_miniserie, @repositorio_contenidos)
+    miniserie.completar_con_catalogo(datos_miniserie.id_externo, @conector_catalogo)
     episodio = Episodio.crear_para(DatosEpisodio.new(datos_episodio.identificador,
                                                      datos_episodio.numero,
                                                      datos_episodio.nombre, nil),
