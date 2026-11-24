@@ -32,7 +32,7 @@ Característica: US 23.1 - Compartir a otro usuario
       Entonces "@ana" recibe el título "Inception" y el resumen "A thief who steals corporate secrets by entering people's dreams."
 
   Regla: No se pueden compartir capítulos
-    @wip
+
     Escenario: CU4 - Compartir el nombre de un capítulo falla indicando que el contenido no existe
       Dado que existe el capítulo "CAP001" número 1 "Pilot" de la temporada 1 de la serie "The Office" con identificador "SERIE002"
       Cuando "juan@mail.com" comparte "Pilot" con "@ana"
