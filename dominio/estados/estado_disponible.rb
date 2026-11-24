@@ -91,6 +91,13 @@ class EstadoDisponible < Estado
     [PREFIJO_CALLBACK_NOVEDADES, tipo].join(SEPARADOR_CALLBACK_DATA)
   end
 
+  def procesar_mensaje_compartir_contenido(usuario, mensaje, conector_api, proveedor_ia)
+    user_handle = mensaje[USER_HANDLE_REGEX, 1]
+    nombre_contenido = proveedor_ia.extraer_nombre_contenido(mensaje)
+    conector_api.compartir_contenido(usuario, user_handle, nombre_contenido)
+    nil
+  end
+
   def procesar_mensaje_saludo(usuario, _mensaje, conector_api, _proveedor_ia)
     datos_usuario = conector_api.recuperar_datos_usuario(usuario)
     GeneradorMensajesMarkdown.generar_mensaje_saludo(datos_usuario.nombre)

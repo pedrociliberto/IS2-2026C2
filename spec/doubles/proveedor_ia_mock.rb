@@ -17,6 +17,7 @@ class ProveedorIAMock
   MENSAJE_AGREGAR_A_MI_LISTA_REGEX = /\AQuiero agregar (.+) a mi lista\z/
   MENSAJE_CONSULTAR_MI_LISTA = '¿Qué tengo en mi lista?'.freeze
   MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX = /\AQuiero eliminar (.+) de mi lista\z/
+  MENSAJE_COMPARTIR_CONTENIDO_REGEX = /\AChe, avisale a @\w+ que vea (.+)\z/
 
   INTENCIONES = [
     [/\A¿Qué tipos de sugerencias ofrecen\?\z/, :procesar_mensaje_tipos_de_sugerencias],
@@ -30,6 +31,7 @@ class ProveedorIAMock
     [/\A¿Qué tengo en mi lista\?\z/, :procesar_mensaje_consultar_mi_lista],
     [MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX, :procesar_mensaje_eliminar_de_mi_lista],
     [/\AQuiero sacar algo de mi lista\z/, :procesar_mensaje_eliminar_de_mi_lista],
+    [MENSAJE_COMPARTIR_CONTENIDO_REGEX, :procesar_mensaje_compartir_contenido],
     [/\A(hola|buenas tardes|buen día|¿qué tal\?)/i, :procesar_mensaje_saludo]
   ].freeze
 
@@ -49,6 +51,7 @@ class ProveedorIAMock
 
   def extraer_nombre_contenido(mensaje)
     texto = mensaje.strip
-    texto[MENSAJE_AGREGAR_A_MI_LISTA_REGEX, 1] || texto[MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX, 1]
+    texto[MENSAJE_AGREGAR_A_MI_LISTA_REGEX, 1] || texto[MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX, 1] ||
+      texto[MENSAJE_COMPARTIR_CONTENIDO_REGEX, 1]
   end
 end

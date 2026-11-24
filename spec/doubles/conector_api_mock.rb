@@ -3,7 +3,7 @@ require_relative '../../dominio/novedad'
 class ConectorApiMock
   EMAIL_VALIDO_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
-  attr_reader :calificaciones, :reenvios_de_solicitud, :usuarios_guardados
+  attr_reader :calificaciones, :reenvios_de_solicitud, :usuarios_guardados, :contenidos_compartidos
 
   SUGERENCIA_TRIPLE_DEFAILT = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
   SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = SUGERENCIA_TRIPLE_DEFAILT
@@ -29,6 +29,11 @@ class ConectorApiMock
     @reenvios_de_solicitud = []
     @usuarios_guardados = []
     @mi_lista = Hash.new { |h, k| h[k] = [] }
+    @contenidos_compartidos = []
+  end
+
+  def compartir_contenido(_usuario, user_handle, nombre_contenido)
+    @contenidos_compartidos << { user_handle: user_handle, nombre_contenido: nombre_contenido }
   end
 
   def recuperar_usuario_con_chat_id(chat_id)

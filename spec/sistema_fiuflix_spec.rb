@@ -466,4 +466,14 @@ describe 'SistemaFiuFlix' do
 
     expect(sistema_fiuflix.manejar_mensaje(1, 'Me compré unas zapatillas nuevas').generar).to eq(respuesta_esperada)
   end
+
+  it 'deberia compartir el contenido con el otro usuario sin responder a quien lo comparte' do
+    procesar_registro
+
+    respuesta = sistema_fiuflix.manejar_mensaje(1, 'Che, avisale a @ana que vea Inception')
+
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    expect(respuesta).to be_nil
+    expect(conector_api.contenidos_compartidos).to eq([{ user_handle: 'ana', nombre_contenido: 'Inception' }])
+  end
 end
