@@ -1,6 +1,7 @@
 require_relative '../presentacion/generador_mensajes'
 require_relative '../dominio/usuario'
 require_relative '../dominio/errores/errores_api'
+require_relative '../dominio/errores/errores_ia'
 require_relative 'estados/estado_disponible'
 require_relative 'estados/estado_registrando'
 require_relative 'estados/estado_calificando'
@@ -22,6 +23,8 @@ class SistemaFiuFlix
     procesar_mensaje_de(usuario, mensaje)
   rescue ApiDesconectadaError
     GeneradorMensajes.generar_mensaje_error_inesperado
+  rescue IaNoDisponibleError
+    GeneradorMensajes.generar_mensaje_mucha_demanda
   end
 
   def procesar_calificacion(chat_id, callback_data)

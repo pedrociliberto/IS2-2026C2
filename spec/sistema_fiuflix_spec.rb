@@ -151,6 +151,16 @@ describe 'SistemaFiuFlix' do
     expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
+  it 'deberia responder con mensaje de mucha demanda si la IA no esta disponible al interpretar un mensaje' do
+    procesar_registro
+    proveedor_ia = sistema_fiuflix.instance_variable_get(:@proveedor_ia)
+    allow(proveedor_ia).to receive(:interpretar_intencion).and_raise(IaNoDisponibleError)
+
+    respuesta = sistema_fiuflix.manejar_mensaje(1, 'Che, avisale a @ana que vea Inception')
+
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_mucha_demanda.generar)
+  end
+
   it 'deberia responder mensaje con tipos de sugerencias cuando un usuario disponible los consulta' do
     procesar_registro
     mensaje = '¿Qué tipos de sugerencias ofrecen?'
