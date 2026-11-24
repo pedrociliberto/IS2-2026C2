@@ -12,12 +12,14 @@ class ConectorTelegramMock
     @opciones_de_calificacion[usuario.email] = opciones
   end
 
-  def enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
+  def enviar_contenido_compartido(usuario_destino, usuario_origen, contenido, opciones = [])
     handle_destino = "@#{usuario_destino.chat.user_handle}"
     @contenidos_compartidos[handle_destino] << {
       titulo: contenido.titulo,
       resumen: contenido.resumen,
-      compartido_por: "@#{usuario_origen.chat.user_handle}"
+      compartido_por: "@#{usuario_origen.chat.user_handle}",
+      email_destino: usuario_destino.email,
+      opciones:
     }
   end
 

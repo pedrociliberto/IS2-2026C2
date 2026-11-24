@@ -245,8 +245,8 @@ describe 'SistemaUsuarios' do
     resultado = sistema_con_telegram.compartir_contenido('juan@mail.com', '@ana', 'Inception')
 
     expect(resultado).to eq(pelicula)
-    expect(conector_telegram).to have_received(:enviar_contenido_compartido).with(ana, juan,
-                                                                                  pelicula)
+    expect(conector_telegram).to have_received(:enviar_contenido_compartido)
+      .with(ana, juan, pelicula, ['Agregar', 'Ahora no'])
   end
 
   it 'deberia compartir un contenido sin distinguir mayusculas y minusculas' do
@@ -263,8 +263,8 @@ describe 'SistemaUsuarios' do
     resultado = sistema_con_telegram.compartir_contenido('juan@mail.com', '@ana', 'inCEPtiOn')
 
     expect(resultado).to eq(pelicula)
-    expect(conector_telegram).to have_received(:enviar_contenido_compartido).with(ana, juan,
-                                                                                  pelicula)
+    expect(conector_telegram).to have_received(:enviar_contenido_compartido)
+      .with(ana, juan, pelicula, ['Agregar', 'Ahora no'])
   end
 
   it 'deberia fallar al compartir con otro usuarioun contenido inexistente' do

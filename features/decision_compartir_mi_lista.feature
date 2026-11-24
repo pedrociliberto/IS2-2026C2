@@ -14,7 +14,6 @@ Característica: US 23.2 - Compartir a otro usuario - decisión de agregar a Mi 
 
   Regla: Quien recibe el contenido elige si agregarlo a su lista mediante botones
 
-    @wip
     Escenario: CD1 - Quien recibe un contenido compartido puede elegir entre agregarlo o no a su lista
       Entonces "@ana" recibe las opciones "Agregar" y "Ahora no" para "Inception"
 
