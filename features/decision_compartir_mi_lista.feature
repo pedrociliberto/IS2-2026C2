@@ -22,7 +22,6 @@ Característica: US 23.2 - Compartir a otro usuario - decisión de agregar a Mi 
       Entonces "Inception" se encuentra en la lista de "ana@mail.com"
       Y se le informa que "Inception" fue agregada a su lista
 
-    @wip
     Escenario: CD3 - Elegir "Ahora no" no guarda el contenido e informa que puede buscarlo luego
       Cuando "@ana" elige "Ahora no" para "Inception"
       Entonces "Inception" no se encuentra en la lista de "ana@mail.com"
