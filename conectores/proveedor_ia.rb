@@ -19,13 +19,15 @@ class ProveedorIA
   PROCESAMIENTO_AGREGAR_A_MI_LISTA = :procesar_mensaje_agregar_a_mi_lista
   PROCESAMIENTO_CONSULTAR_MI_LISTA = :procesar_mensaje_consultar_mi_lista
   PROCESAMIENTO_ELIMINAR_DE_MI_LISTA = :procesar_mensaje_eliminar_de_mi_lista
+  PROCESAMIENTO_COMPARTIR_CONTENIDO = :procesar_mensaje_compartir_contenido
   PROCESAMIENTO_SALUDO = :procesar_mensaje_saludo
   PROCESAMIENTO_NO_ENTENDIDO = :procesar_mensaje_no_entendido
   PROCESAMIENTOS_INTENCION = [PROCESAMIENTO_TIPOS_DE_SUGERENCIAS, PROCESAMIENTO_SOLO_QUIERO_DISTENDER,
                               PROCESAMIENTO_SALIR_DE_CONFORT, PROCESAMIENTO_JUNTARSE,
                               PROCESAMIENTO_NOVEDADES, PROCESAMIENTO_AGREGAR_A_MI_LISTA,
                               PROCESAMIENTO_CONSULTAR_MI_LISTA, PROCESAMIENTO_ELIMINAR_DE_MI_LISTA,
-                              PROCESAMIENTO_SALUDO, PROCESAMIENTO_NO_ENTENDIDO].freeze
+                              PROCESAMIENTO_COMPARTIR_CONTENIDO, PROCESAMIENTO_SALUDO,
+                              PROCESAMIENTO_NO_ENTENDIDO].freeze
 
   def initialize(url_base = URL_BASE_IA)
     @cliente = Faraday.new(url: url_base) do |f|
@@ -108,6 +110,7 @@ class ProveedorIA
       - "#{PROCESAMIENTO_AGREGAR_A_MI_LISTA}": el usuario quiere agregar o guardar una película, serie o miniserie en su lista, nombrando el contenido (por ejemplo: "Quiero agregar El Padrino a mi lista", "Agregá Breaking Bad a mi lista", "Guardame Chernobyl en mi lista").
       - "#{PROCESAMIENTO_CONSULTAR_MI_LISTA}": el usuario quiere consultar o ver los contenidos que ya agregó a su lista (por ejemplo: "Quiero ver mi lista", "Mostrame lo que agregué a mi lista", "¿Qué hay en mi lista?").
       - "#{PROCESAMIENTO_ELIMINAR_DE_MI_LISTA}": el usuario quiere eliminar, sacar o quitar una película, serie o miniserie de su lista, nombre o no el contenido (por ejemplo: "Ya vi Inception, sacala de mi lista", "Eliminá El Padrino de mi lista", "Quiero sacar algo de mi lista").
+      - "#{PROCESAMIENTO_COMPARTIR_CONTENIDO}": el usuario quiere compartirle, recomendarle o avisarle a otro usuario de Telegram (mencionado con @) que vea una película, serie o miniserie concreta (por ejemplo: "Che, avisale a @ana que vea Inception", "Compartile Breaking Bad a @juan", "Recomendale Chernobyl a @ana").
       - "#{PROCESAMIENTO_SALUDO}": el usuario envía un saludo (por ejemplo: "Hola", "Buenas tardes", "¿Cómo estás?", "Buen día", "¿Qué tal?").
       - "#{PROCESAMIENTO_NO_ENTENDIDO}": cualquier otro mensaje que no corresponda a un saludo ni a ninguna de las intenciones anteriores (charla casual, temas ajenos a películas/series/miniseries, texto sin sentido, etc.).
 
@@ -116,6 +119,7 @@ class ProveedorIA
       - Si el usuario ya está pidiendo que le recomiendes o sugieras contenido para distenderse o según el clima/día, elige "#{PROCESAMIENTO_SOLO_QUIERO_DISTENDER}".
       - Si el usuario quiere salir de su zona de confort o descubrir algo nuevo, elige "#{PROCESAMIENTO_SALIR_DE_CONFORT}".
       - Si el usuario quiere que otra persona elija lo que va a ver, o pide una sugerencia en base a los gustos de otra persona, elige "#{PROCESAMIENTO_JUNTARSE}", aunque no indique su usuario de Telegram.
+      - Si el usuario nombra un contenido concreto para que lo vea otro usuario, elige "#{PROCESAMIENTO_COMPARTIR_CONTENIDO}" y no "#{PROCESAMIENTO_JUNTARSE}".
     INSTRUCCION
   end
 
