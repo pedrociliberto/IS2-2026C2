@@ -28,9 +28,14 @@ class ConectorTelegram
     enviar_mensaje(usuario, texto, teclado)
   end
 
-  def enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
+  BOTONES_CONTENIDO_COMPARTIDO = {
+    'Agregar' => { texto: '✅ Agregar', accion: 'agregar' },
+    'Ahora no' => { texto: '⏰ Ahora no', accion: 'ahora_no' }
+  }.freeze
+
+  def enviar_contenido_compartido(usuario_destino, usuario_origen, contenido, opciones = [])
     texto = generar_mensaje_contenido_compartido(usuario_origen, contenido)
-    enviar_mensaje(usuario_destino, texto)
+    enviar_mensaje(usuario_destino, texto, teclado_contenido_compartido(contenido, opciones))
   end
 
   private
@@ -78,6 +83,16 @@ class ConectorTelegram
 
       Si te interesa, podés pedirme que agregue #{contenido.titulo} a tu lista 📋
     TEXT
+  end
+
+  def teclado_contenido_compartido(contenido, opciones)
+    return nil if opciones.empty?
+
+    botones = opciones.map do |opcion|
+      boton = BOTONES_CONTENIDO_COMPARTIDO.fetch(opcion)
+      { text: boton[:texto], callback_data: "#{boton[:accion]}:#{contenido.titulo}" }
+    end
+    { inline_keyboard: [botones] }
   end
 
   def linea_resumen(contenido)

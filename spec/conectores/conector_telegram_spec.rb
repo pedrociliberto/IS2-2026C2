@@ -83,4 +83,27 @@ describe 'ConectorTelegram' do
 
     expect(stub).to have_been_requested
   end
+
+  it 'deberia enviar el contenido compartido con los botones de agregar o no a la lista' do
+    chat_origen = Chat.new(111, '@juan')
+    usuario_origen = Usuario.new('juan@mail.com', chat_origen, 'Juan', 'Perez')
+    chat_destino = Chat.new(222, '@ana')
+    usuario_destino = Usuario.new('ana@mail.com', chat_destino, 'Ana', 'Gomez')
+    contenido = instance_double('ContenidoCatalogo', titulo: 'Inception', resumen: nil)
+    teclado_esperado = {
+      inline_keyboard: [[
+        { text: '✅ Agregar', callback_data: 'agregar:Inception' },
+        { text: '⏰ Ahora no', callback_data: 'ahora_no:Inception' }
+      ]]
+    }
+
+    stub = stub_request(:post, 'https://api.telegram.org/bot1/sendMessage')
+           .with(body: hash_including(reply_markup: teclado_esperado))
+           .to_return(status: 200, body: { ok: true }.to_json)
+
+    conector.enviar_contenido_compartido(usuario_destino, usuario_origen, contenido,
+                                         ['Agregar', 'Ahora no'])
+
+    expect(stub).to have_been_requested
+  end
 end
