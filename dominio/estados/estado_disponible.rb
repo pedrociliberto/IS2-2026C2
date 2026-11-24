@@ -1,4 +1,7 @@
 require_relative '../errores/errores_api'
+require_relative '../../presentacion/generador_mensajes'
+require_relative '../../presentacion/generador_mensajes_con_opciones'
+require_relative '../../presentacion/generador_mensajes_markdown'
 require_relative 'estado'
 
 class EstadoDisponible < Estado
