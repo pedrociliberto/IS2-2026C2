@@ -22,7 +22,7 @@ Característica: US 23.1 - Compartir a otro usuario
         | Inception        | A thief who steals corporate secrets by entering people's dreams. |
         | Breaking Bad     | A chemistry teacher turns to manufacturing drugs.                  |
         | Chernobyl        | The story of the 1986 nuclear disaster.                            |
-    @wip
+
     Escenario: CU2 - Quien recibe el contenido sabe quién se lo compartió
       Cuando "juan@mail.com" comparte "Inception" con "@ana"
       Entonces "@ana" recibe que el contenido se lo compartió "@juan"

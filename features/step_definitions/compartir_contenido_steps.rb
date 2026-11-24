@@ -49,3 +49,10 @@ Entonces(
   expect(ultimo[:titulo]).to eq(titulo)
   expect(ultimo[:resumen]).to eq(resumen)
 end
+
+Entonces('{string} recibe que el contenido se lo compartió {string}') do |user_handle, remitente|
+  expect([200, 201]).to include(@response.status)
+  mensajes = conector_telegram_mock.contenidos_compartidos_para(user_handle)
+  expect(mensajes).not_to be_empty
+  expect(mensajes.last[:compartido_por]).to eq(remitente)
+end
