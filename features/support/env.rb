@@ -29,6 +29,9 @@ def usar_conectores_mock
   Sinatra::Application.set :conector_catalogo, conector_catalogo
   Sinatra::Application.set :conector_telegram, conector_telegram
   Sinatra::Application.set :conector_clima, conector_clima
+  Sinatra::Application.set :sistema_usuarios, SistemaUsuarios.new(settings.repositorio_usuarios, settings.repositorio_chats,
+                                                                settings.repositorio_mi_lista, settings.repositorio_contenidos,
+                                                                conector_telegram)
   Sinatra::Application.set :sistema_catalogo, SistemaCatalogo.new(settings.repositorio_contenidos, conector_catalogo, settings.proveedor_fecha)
   Sinatra::Application.set :sistema_visualizaciones, SistemaVisualizaciones.new(settings.repositorio_usuarios, settings.repositorio_contenidos,
                                                                                 settings.repositorio_visualizaciones, settings.repositorio_solicitudes_calificacion,

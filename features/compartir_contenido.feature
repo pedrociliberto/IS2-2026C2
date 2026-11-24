@@ -13,7 +13,7 @@ Característica: US 23.1 - Compartir a otro usuario
     Y que existe la miniserie "Chernobyl" con resumen "The story of the 1986 nuclear disaster."
 
   Regla: Se puede compartir una película, serie o miniserie, y quien la recibe obtiene su título y resumen
-    @wip
+
     Esquema del escenario: CU1 - Compartir un contenido le envía al otro usuario su título y resumen
       Cuando "juan@mail.com" comparte "<nombre_contenido>" con "@ana"
       Entonces "@ana" recibe el título "<nombre_contenido>" y el resumen "<resumen>"

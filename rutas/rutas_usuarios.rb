@@ -5,7 +5,8 @@ MSJ_DE_ERROR_USUARIO_NO_ENCONTRADO = 'usuario no encontrado'.freeze
 configure do
   set :sistema_usuarios,
       SistemaUsuarios.new(settings.repositorio_usuarios, settings.repositorio_chats,
-                          settings.repositorio_mi_lista, settings.repositorio_contenidos)
+                          settings.repositorio_mi_lista, settings.repositorio_contenidos,
+                          settings.conector_telegram)
 end
 
 def sistema_usuarios
@@ -107,5 +108,16 @@ get '/mi-lista' do
   status :ok
   { contenidos: lista.map(&:titulo) }.to_json
 rescue UsuarioNoRegistradoError => e
+  responder_error(e.message, STATUS_NOT_FOUND)
+end
+
+post '/compartir' do
+  logger.debug("POST /compartir: #{@params}")
+  contenido = sistema_usuarios.compartir_contenido(@params[:email], @params[:user_handle],
+                                                   @params[:nombre_contenido])
+
+  status STATUS_CREATED
+  { titulo: contenido.titulo }.to_json
+rescue UsuarioNoRegistradoError, ContenidoNoExisteError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
