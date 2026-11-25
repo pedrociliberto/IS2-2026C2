@@ -184,6 +184,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new('No ingresaste el otro usuario. 😔')
   end
 
+  def self.generar_mensaje_contenido_no_disponible_para_compartir
+    new('¡Solo podés compartir contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
+  end
+
   def self.generar_mensaje_con_listado(encabezado, items, cierre: nil)
     listado = items.each_with_index.map { |item, i| "#{i + 1}. #{item}" }.join("\n")
     partes = [encabezado, listado]

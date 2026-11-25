@@ -215,4 +215,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_compartir_sin_otro_usuario.generar)
       .to eq('No ingresaste el otro usuario. 😔')
   end
+
+  it 'deberia generar mensaje de error al compartir un contenido no disponible en FiuFlix' do
+    expect(GeneradorMensajes.generar_mensaje_contenido_no_disponible_para_compartir.generar)
+      .to eq('¡Solo podés compartir contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
+  end
 end
