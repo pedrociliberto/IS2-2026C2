@@ -50,7 +50,7 @@ patch '/usuarios/:chat_id' do |chat_id|
 
   status :ok
   {}.to_json
-rescue StandardError => e
+rescue RegistroUsuarioInvalidoError => e
   responder_error(e.message, STATUS_BAD_REQUEST)
 end
 

@@ -1,34 +1,36 @@
+class RegistroUsuarioInvalidoError < StandardError; end
+
 class UsuarioSinChatError < StandardError
   def initialize
     super('Un usuario no puede existir sin un chat')
   end
 end
 
-class MailFormatoInvalidoError < StandardError
+class MailFormatoInvalidoError < RegistroUsuarioInvalidoError
   def initialize
     super('Formato de correo electrónico inválido')
   end
 end
 
-class NombreVacioError < StandardError
+class NombreVacioError < RegistroUsuarioInvalidoError
   def initialize
     super('El nombre debe ser una cadena válida')
   end
 end
 
-class ApellidoVacioError < StandardError
+class ApellidoVacioError < RegistroUsuarioInvalidoError
   def initialize
     super('El apellido debe ser una cadena válida')
   end
 end
 
-class NombreApellidoConNumerosError < StandardError
+class NombreApellidoConNumerosError < RegistroUsuarioInvalidoError
   def initialize
     super('Ni el nombre ni el apellido pueden contener números')
   end
 end
 
-class EmailYaRegistradoError < StandardError
+class EmailYaRegistradoError < RegistroUsuarioInvalidoError
   def initialize
     super('El correo electrónico ya está registrado')
   end
