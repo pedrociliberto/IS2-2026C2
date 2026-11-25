@@ -295,4 +295,22 @@ describe 'SistemaUsuarios' do
       sistema_con_telegram.compartir_contenido('juan@mail.com', '@inexistente', 'Inception')
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
+
+  it '
+  deberia fallar al compartir cuando el chat destino existe pero no esta registrado como usuario
+  ' do
+    conector_telegram = instance_double('ConectorTelegram', enviar_contenido_compartido: nil)
+    sistema_con_telegram = SistemaUsuarios.new(repositorio_usuarios, repositorio_chats,
+                                               repositorio_mi_lista, repositorio_contenidos,
+                                               conector_telegram)
+
+    sistema_con_telegram.crear_usuario('juan@mail.com', 1001, 'Juan', 'Perez', '@juan')
+    sistema_con_telegram.guardar_chat(1002, :registrando, '@ana')
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                             Date.new(2020, 1, 1)))
+
+    expect do
+      sistema_con_telegram.compartir_contenido('juan@mail.com', '@ana', 'Inception')
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
+  end
 end
