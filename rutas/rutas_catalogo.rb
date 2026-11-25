@@ -159,7 +159,7 @@ helpers do # Helpers para procesamiento de lotes de contenido
     items.each do |item|
       yield item
       exitosos += 1
-    rescue StandardError => e
+    rescue ContenidoInvalidoError => e
       errores << e.message
     end
 
