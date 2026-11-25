@@ -176,6 +176,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new("¡@#{user_handle} recibió tu recomendación de #{titulo} correctamente! ¡Ojalá le guste! 😋🍿")
   end
 
+  def self.generar_mensaje_compartir_usuario_no_registrado
+    new('Este usuario no se encuentra registrado. 😔')
+  end
+
   def self.generar_mensaje_con_listado(encabezado, items, cierre: nil)
     listado = items.each_with_index.map { |item, i| "#{i + 1}. #{item}" }.join("\n")
     partes = [encabezado, listado]

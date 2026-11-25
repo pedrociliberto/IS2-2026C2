@@ -205,4 +205,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_contenido_compartido('messi', 'Inception').generar)
       .to eq('¡@messi recibió tu recomendación de Inception correctamente! ¡Ojalá le guste! 😋🍿')
   end
+
+  it 'deberia generar mensaje de error al compartir cuando el usuario destino no esta registrado' do
+    expect(GeneradorMensajes.generar_mensaje_compartir_usuario_no_registrado.generar)
+      .to eq('Este usuario no se encuentra registrado. 😔')
+  end
 end
