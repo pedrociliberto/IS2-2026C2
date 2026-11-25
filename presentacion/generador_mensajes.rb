@@ -141,6 +141,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new("¡#{titulo} ya fue agregada a tu lista anteriormente ☝️🤓! ¡Que la disfrutes!")
   end
 
+  def self.generar_mensaje_contenido_compartido_ahora_no(titulo)
+    new("¡Está bien 👌! Si más adelante te interesa, podés buscar #{titulo} en FiuFlix y agregarla a tu lista 📋")
+  end
+
   def self.generar_mensaje_contenido_no_disponible_para_mi_lista
     new('¡Solo podés agregar a tu lista contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
   end

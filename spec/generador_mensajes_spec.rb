@@ -195,4 +195,9 @@ describe 'GeneradorMensajes' do
       Saludame (por ejemplo, decime "¡Hola!" 👋) y te cuento todo lo que puedo hacer por vos 🎬🍿
     TEXT
   end
+
+  it 'deberia generar mensaje cuando no agrega a Mi Lista un contenido compartido' do
+    expect(GeneradorMensajes.generar_mensaje_contenido_compartido_ahora_no('Inception').generar)
+      .to eq('¡Está bien 👌! Si más adelante te interesa, podés buscar Inception en FiuFlix y agregarla a tu lista 📋')
+  end
 end
