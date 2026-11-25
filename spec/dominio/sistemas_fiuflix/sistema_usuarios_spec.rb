@@ -313,4 +313,22 @@ describe 'SistemaUsuarios' do
       sistema_con_telegram.compartir_contenido('juan@mail.com', '@ana', 'Inception')
     end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
+
+  it 'deberia fallar al compartir el nombre de un capitulo de una serie' do
+    conector_telegram = instance_double('ConectorTelegram', enviar_contenido_compartido: nil)
+    sistema_con_telegram = SistemaUsuarios.new(repositorio_usuarios, repositorio_chats,
+                                               repositorio_mi_lista, repositorio_contenidos,
+                                               conector_telegram)
+
+    sistema_con_telegram.crear_usuario('juan@mail.com', 1001, 'Juan', 'Perez', '@juan')
+    sistema_con_telegram.crear_usuario('ana@mail.com', 1002, 'Ana', 'Gomez', '@ana')
+    serie = Serie.new('SERIE002', 'The Office', 'Comedia', 2005)
+    serie.agregar_episodio(Episodio.new('CAP001', 1, 'Pilot', 1, Date.new(2020, 1, 1)))
+    repositorio_contenidos.save(serie)
+
+    expect do
+      sistema_con_telegram.compartir_contenido('juan@mail.com', '@ana', 'Pilot')
+    end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
+    expect(conector_telegram).not_to have_received(:enviar_contenido_compartido)
+  end
 end
