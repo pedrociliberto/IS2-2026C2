@@ -33,7 +33,11 @@ class ConectorApiMock
   end
 
   def compartir_contenido(_usuario, user_handle, nombre_contenido)
+    raise UsuarioNoRegistradoError, 'El usuario no está registrado' if user_handle == USER_HANDLE_NO_REGISTRADO
+    raise ContenidoNoExisteError, 'El contenido no existe' if nombre_contenido == CONTENIDO_NO_EXISTENTE
+
     @contenidos_compartidos << { user_handle: user_handle, nombre_contenido: nombre_contenido }
+    nombre_contenido
   end
 
   def recuperar_usuario_con_chat_id(chat_id)
