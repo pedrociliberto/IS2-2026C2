@@ -17,7 +17,7 @@ Característica: US 23.3 - Confirmación y errores
       Entonces se le informa a "juan@mail.com" que el contenido "Inception" fue enviado a "@ana"
 
   Regla: Se informa un error cuando no es posible compartir el contenido
-    @wip
+
     Escenario: CE2 - Si el usuario destinatario no está registrado, se le informa a quien comparte
       Cuando "juan@mail.com" comparte "Inception" con "@inexistente"
       Entonces se le informa a "juan@mail.com" que el usuario "@inexistente" no está registrado
