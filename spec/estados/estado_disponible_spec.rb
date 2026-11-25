@@ -76,4 +76,10 @@ describe EstadoDisponible do
     respuesta = estado.procesar_mensaje(usuario, 'Che, avisale a @NoRegistrado que vea Inception', conector_api, proveedor_ia)
     expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_compartir_usuario_no_registrado.generar)
   end
+
+  it 'despacha la intencion de compartir contenido cuando el contenido no existe' do
+    conector_api.guardar_usuario(Usuario.new(2, described_class.new, 'messi'))
+    respuesta = estado.procesar_mensaje(usuario, 'Che, avisale a @messi que vea Contenido no existente', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_contenido_no_disponible_para_compartir.generar)
+  end
 end

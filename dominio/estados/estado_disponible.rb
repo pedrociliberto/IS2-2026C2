@@ -103,6 +103,8 @@ class EstadoDisponible < Estado
     GeneradorMensajes.generar_mensaje_contenido_compartido(user_handle, titulo)
   rescue UsuarioNoRegistradoError
     GeneradorMensajes.generar_mensaje_compartir_usuario_no_registrado
+  rescue ContenidoNoExisteError
+    GeneradorMensajes.generar_mensaje_contenido_no_disponible_para_compartir
   end
 
   def procesar_mensaje_saludo(usuario, _mensaje, conector_api, _proveedor_ia)
