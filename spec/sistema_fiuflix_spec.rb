@@ -503,4 +503,15 @@ describe 'SistemaFiuFlix' do
 
     expect(respuesta.generar).to eq('¡Inception ya fue agregada a tu lista anteriormente ☝️🤓! ¡Que la disfrutes!')
   end
+
+  it 'no deberia agregar a Mi Lista el contenido compartido al elegir ahora no' do
+    procesar_registro
+
+    respuesta = sistema_fiuflix.procesar_decision_contenido_compartido(1, 'ahora_no:Inception')
+
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    expect(respuesta.generar)
+      .to eq('¡Está bien 👌! Si más adelante te interesa, podés buscar Inception en FiuFlix y agregarla a tu lista 📋')
+    expect(conector_api.obtener_mi_lista_para(Usuario.new(1, EstadoDisponible.new))).to be_empty
+  end
 end

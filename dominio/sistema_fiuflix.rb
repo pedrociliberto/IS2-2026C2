@@ -8,6 +8,7 @@ require_relative 'estados/estado_calificando'
 
 class SistemaFiuFlix
   SEPARADOR_CALLBACK_DATA = ':'.freeze
+  DECISION_AHORA_NO = 'ahora_no'.freeze
   TIPOS_NOVEDADES = { 'peliculas' => 'películas', 'series' => 'series', 'miniseries' => 'miniseries' }.freeze
 
   def initialize(conector_api, proveedor_ia)
@@ -57,7 +58,9 @@ class SistemaFiuFlix
   end
 
   def procesar_decision_contenido_compartido(chat_id, callback_data)
-    _, titulo = parsear_callback(callback_data)
+    decision, titulo = parsear_callback(callback_data)
+    return GeneradorMensajes.generar_mensaje_contenido_compartido_ahora_no(titulo) if decision == DECISION_AHORA_NO
+
     usuario = Usuario.new(chat_id, EstadoDisponible.new)
     titulo_agregado = @conector_api.agregar_a_mi_lista(usuario, titulo)
     GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista(titulo_agregado)
