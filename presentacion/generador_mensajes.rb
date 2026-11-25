@@ -180,6 +180,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new('Este usuario no se encuentra registrado. 😔')
   end
 
+  def self.generar_mensaje_compartir_sin_otro_usuario
+    new('No ingresaste el otro usuario. 😔')
+  end
+
   def self.generar_mensaje_con_listado(encabezado, items, cierre: nil)
     listado = items.each_with_index.map { |item, i| "#{i + 1}. #{item}" }.join("\n")
     partes = [encabezado, listado]

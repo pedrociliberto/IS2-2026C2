@@ -210,4 +210,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_compartir_usuario_no_registrado.generar)
       .to eq('Este usuario no se encuentra registrado. 😔')
   end
+
+  it 'deberia generar mensaje de error al compartir cuando no se ingresa el otro usuario' do
+    expect(GeneradorMensajes.generar_mensaje_compartir_sin_otro_usuario.generar)
+      .to eq('No ingresaste el otro usuario. 😔')
+  end
 end
