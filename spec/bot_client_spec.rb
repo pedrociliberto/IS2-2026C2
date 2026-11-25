@@ -599,4 +599,14 @@ describe 'BotClient' do
 
     expect(desactivar_botones).to have_been_requested
   end
+
+  it 'deberia confirmar al usuario que el contenido fue compartido' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+    conector_api.guardar_usuario(Usuario.new(2, EstadoDisponible.new, 'ana'))
+
+    when_i_send_text(token, 'Che, avisale a @ana que vea Inception')
+    then_i_get_text(token, '¡@ana recibió tu recomendación de Inception correctamente! ¡Ojalá le guste! 😋🍿')
+    BotClient.new(token).run_once
+  end
 end
