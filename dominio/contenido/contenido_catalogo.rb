@@ -41,6 +41,10 @@ class ContenidoCatalogo < Contenido
     false
   end
 
+  def fecha_carga
+    nil
+  end
+
   def visto_en?(_ids_vistos)
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end

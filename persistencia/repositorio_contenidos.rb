@@ -5,6 +5,12 @@ class RepositorioContenidos < AbstractRepository
   self.table_name = :contenidos
   self.model_class = 'Contenido'
 
+  CONSTRUCTOR_SEGUN_TIPO = {
+    Pelicula::TIPO => :instanciar_pelicula,
+    Serie::TIPO => :instanciar_serie,
+    Miniserie::TIPO => :instanciar_miniserie
+  }.freeze
+
   def initialize
     super
     @repositorio_episodios = RepositorioEpisodios.new
@@ -51,14 +57,23 @@ class RepositorioContenidos < AbstractRepository
   end
 
   def instanciar_contenido(fila)
-    clase = clase_segun_tipo(fila[:tipo])
-    args = [fila[:identificador], fila[:titulo], fila[:genero], fila[:anio]]
-    args << fila[:fecha_carga] if fila[:tipo] == Pelicula::TIPO
-    clase.new(*args)
+    send(CONSTRUCTOR_SEGUN_TIPO.fetch(fila[:tipo]), fila)
   end
 
-  def clase_segun_tipo(tipo)
-    { Pelicula::TIPO => Pelicula, Serie::TIPO => Serie, Miniserie::TIPO => Miniserie }.fetch(tipo)
+  def instanciar_pelicula(fila)
+    Pelicula.new(*datos_catalogo(fila), fila[:fecha_carga])
+  end
+
+  def instanciar_serie(fila)
+    Serie.new(*datos_catalogo(fila))
+  end
+
+  def instanciar_miniserie(fila)
+    Miniserie.new(*datos_catalogo(fila))
+  end
+
+  def datos_catalogo(fila)
+    [fila[:identificador], fila[:titulo], fila[:genero], fila[:anio]]
   end
 
   def guardar_episodios(contenido)
@@ -82,7 +97,7 @@ class RepositorioContenidos < AbstractRepository
       anio: contenido.anio,
       id_externo: contenido.id_externo,
       resumen: contenido.resumen,
-      fecha_carga: (contenido.fecha_carga if contenido.is_a?(Pelicula))
+      fecha_carga: contenido.fecha_carga
     }
   end
 end
