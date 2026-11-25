@@ -488,7 +488,7 @@ describe 'ConectorApi' do
   end
 
   it 'deberia compartir un contenido con otro usuario y devolver su titulo' do
-    stub = stub_request(:post, "#{url_base}/compartir")
+    stub = stub_request(:post, "#{url_base}/recomendaciones")
            .with(body: { email: 'usuario@example.com', user_handle: 'ana', nombre_contenido: 'Inception' })
            .to_return(status: 201,
                       body: { titulo: 'Inception' }.to_json,
@@ -505,7 +505,7 @@ describe 'ConectorApi' do
   end
 
   it 'deberia lanzar UsuarioNoRegistradoError cuando el usuario destinatario al compartir no esta registrado' do
-    stub_request(:post, "#{url_base}/compartir")
+    stub_request(:post, "#{url_base}/recomendaciones")
       .to_return(status: 404,
                  body: { error: 'El usuario no está registrado' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
@@ -520,7 +520,7 @@ describe 'ConectorApi' do
   end
 
   it 'deberia lanzar ContenidoNoExisteError cuando el contenido a compartir no existe' do
-    stub_request(:post, "#{url_base}/compartir")
+    stub_request(:post, "#{url_base}/recomendaciones")
       .to_return(status: 404,
                  body: { error: 'El contenido no existe' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
