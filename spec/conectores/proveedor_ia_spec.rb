@@ -269,4 +269,13 @@ describe 'ProveedorIA' do
 
     expect { proveedor_ia.interpretar_intencion('Hola') }.to raise_error(IaNoDisponibleError)
   end
+
+  it 'deberia fallar indicando que la respuesta de la IA vino vacia cuando no trae texto generado' do
+    stub_request(:post, "#{base_url}/models/#{modelo}:generateContent")
+      .to_return(status: 200, body: { candidates: [] }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    proveedor_ia = ProveedorIA.new(base_url)
+
+    expect { proveedor_ia.interpretar_intencion('Hola') }.to raise_error(RespuestaIaVaciaError)
+  end
 end

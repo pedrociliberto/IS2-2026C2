@@ -199,7 +199,7 @@ class ProveedorIA
 
     cuerpo = respuesta.body
     texto_generado = cuerpo.dig('candidates', 0, 'content', 'parts', 0, 'text')
-    raise ArgumentError, 'Respuesta vacía o bloqueada por políticas de seguridad' if texto_generado.nil?
+    raise RespuestaIaVaciaError, 'Respuesta vacía o bloqueada por políticas de seguridad' if texto_generado.nil?
 
     logger.info('Respuesta de la API de IA recibida correctamente.')
     JSON.parse(texto_generado)
