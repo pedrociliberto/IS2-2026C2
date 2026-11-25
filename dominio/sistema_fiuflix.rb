@@ -53,7 +53,7 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_novedades(TIPOS_NOVEDADES.fetch(tipo), novedades)
   rescue SinNovedadesError
     GeneradorMensajes.generar_mensaje_sin_novedades
-  rescue ApiDesconectadaError
+  rescue ApiDesconectadaError, ErrorInesperadoApiError
     GeneradorMensajes.generar_mensaje_error_inesperado
   end
 

@@ -290,6 +290,16 @@ describe 'SistemaFiuFlix' do
     expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
+  it 'deberia responder con error inesperado si la api devuelve un error desconocido al pedir novedades' do
+    conector = ConectorApiMock.new
+    allow(conector).to receive(:obtener_novedades_para).and_raise(ErrorInesperadoApiError)
+    sistema = SistemaFiuFlix.new(conector, ProveedorIAMock.new)
+
+    respuesta = sistema.procesar_novedades(1, 'novedades:peliculas')
+
+    expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+  end
+
   it 'deberia responder que no hay novedades cuando la api no tiene novedades del tipo pedido' do
     conector = ConectorApiMock.new
     allow(conector).to receive(:obtener_novedades_para).and_raise(SinNovedadesError)
