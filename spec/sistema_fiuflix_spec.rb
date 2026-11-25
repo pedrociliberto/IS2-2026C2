@@ -308,6 +308,16 @@ describe 'SistemaFiuFlix' do
     expect(conector_api.reenvios_de_solicitud).to eq([1])
   end
 
+  it 'deberia responder con error inesperado si la api devuelve un error desconocido al enviar la solicitud de calificacion pendiente' do
+    conector = ConectorApiMock.new
+    allow(conector).to receive(:reenviar_solicitud_de_calificacion).and_raise(ErrorInesperadoApiError)
+    sistema = SistemaFiuFlix.new(conector, ProveedorIAMock.new)
+
+    respuesta = sistema.enviar_solicitud_de_calificacion_pendiente(1)
+
+    expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+  end
+
   it 'deberia responder mensaje con sugerencias para "Salir de mi zona de confort" cuando un usuario disponible lo consulta' do
     procesar_registro
     mensaje = 'Quiero salir de mi zona de confort'

@@ -43,7 +43,7 @@ class SistemaFiuFlix
 
   def enviar_solicitud_de_calificacion_pendiente(chat_id)
     enviar_solicitud_de_calificacion_desde_conector(chat_id)
-  rescue ApiDesconectadaError
+  rescue ApiDesconectadaError, ErrorInesperadoApiError
     GeneradorMensajes.generar_mensaje_error_inesperado
   end
 
