@@ -180,12 +180,9 @@ end
 
 helpers do # Helpers para procesamiento de novedades
   def datos_novedad(novedad)
-    datos = { titulo: novedad.titulo }
-    if novedad.is_a?(NovedadEpisodio)
-      datos.merge!(nombre_episodio: novedad.nombre_episodio,
-                   episodio: novedad.episodio,
-                   temporada: novedad.temporada)
-    end
-    datos.compact
+    { titulo: novedad.titulo,
+      nombre_episodio: novedad.nombre_episodio,
+      episodio: novedad.episodio,
+      temporada: novedad.temporada }.compact
   end
 end

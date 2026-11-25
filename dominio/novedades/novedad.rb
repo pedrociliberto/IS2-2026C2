@@ -12,4 +12,16 @@ class Novedad
   def fecha_carga
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end
+
+  def nombre_episodio
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
+  end
+
+  def episodio
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
+  end
+
+  def temporada
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
+  end
 end
