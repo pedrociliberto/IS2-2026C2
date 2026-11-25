@@ -15,7 +15,6 @@ class BotClient
   def start
     @logger.info "Starting bot at version:#{Version.current}"
     @logger.info "username is #{@username}"
-    @logger.info "token is #{@token}"
     run_client do |bot|
       bot.listen do |message|
         correlation_id = correlation_id_de(message)
