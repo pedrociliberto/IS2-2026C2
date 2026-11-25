@@ -596,4 +596,21 @@ describe 'BotClient' do
 
     expect(desactivar_botones).to have_been_requested
   end
+
+  it 'no deberia agregar a Mi Lista el contenido compartido y deberia deshabilitar los botones al elegir ahora no' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    texto_compartido = "¡@juan te compartió un contenido 💌!\n\n🍿 Inception\n\n" \
+                       'Si te interesa, podés pedirme que agregue Inception a tu lista 📋'
+    when_i_send_keyboard_updates(token, texto_compartido, 'ahora_no:Inception')
+    then_i_get_text(token, '¡Está bien 👌! Si más adelante te interesa, podés buscar Inception en FiuFlix ' \
+                           'y agregarla a tu lista 📋')
+    desactivar_botones = stub_request(:post, "https://api.telegram.org/bot#{token}/editMessageReplyMarkup")
+                         .to_return(status: 200, body: { ok: true, result: true }.to_json, headers: {})
+
+    BotClient.new(token).run_once
+
+    expect(desactivar_botones).to have_been_requested
+  end
 end
