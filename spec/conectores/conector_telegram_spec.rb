@@ -52,7 +52,7 @@ describe 'ConectorTelegram' do
     TEXT
 
     stub = stub_request(:post, 'https://api.telegram.org/bot1/sendMessage')
-           .with(body: { chat_id: 222, text: texto_esperado }.to_json)
+           .with(body: hash_including(chat_id: 222, text: texto_esperado))
            .to_return(status: 200, body: { ok: true }.to_json)
 
     conector.enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
@@ -76,7 +76,7 @@ describe 'ConectorTelegram' do
     TEXT
 
     stub = stub_request(:post, 'https://api.telegram.org/bot1/sendMessage')
-           .with(body: { chat_id: 222, text: texto_esperado }.to_json)
+           .with(body: hash_including(chat_id: 222, text: texto_esperado))
            .to_return(status: 200, body: { ok: true }.to_json)
 
     conector.enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
@@ -101,8 +101,7 @@ describe 'ConectorTelegram' do
            .with(body: hash_including(reply_markup: teclado_esperado))
            .to_return(status: 200, body: { ok: true }.to_json)
 
-    conector.enviar_contenido_compartido(usuario_destino, usuario_origen, contenido,
-                                         ['Agregar', 'Ahora no'])
+    conector.enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
 
     expect(stub).to have_been_requested
   end

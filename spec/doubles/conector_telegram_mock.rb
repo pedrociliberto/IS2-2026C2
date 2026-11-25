@@ -1,4 +1,6 @@
 class ConectorTelegramMock
+  OPCIONES_CONTENIDO_COMPARTIDO = ['Agregar', 'Ahora no'].freeze
+
   attr_reader :solicitudes, :opciones_de_calificacion, :contenidos_compartidos
 
   def initialize
@@ -12,14 +14,14 @@ class ConectorTelegramMock
     @opciones_de_calificacion[usuario.email] = opciones
   end
 
-  def enviar_contenido_compartido(usuario_destino, usuario_origen, contenido, opciones = [])
+  def enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
     handle_destino = "@#{usuario_destino.chat.user_handle}"
     @contenidos_compartidos[handle_destino] << {
       titulo: contenido.titulo,
       resumen: contenido.resumen,
       compartido_por: "@#{usuario_origen.chat.user_handle}",
       email_destino: usuario_destino.email,
-      opciones:
+      opciones: OPCIONES_CONTENIDO_COMPARTIDO
     }
   end
 

@@ -7,6 +7,11 @@ class ConectorTelegram
   URL_BASE_API_TELEGRAM = ENV['URL_BASE_API_TELEGRAM']
   TELEGRAM_BOT_TOKEN = ENV['TELEGRAM_BOT_TOKEN']
 
+  BOTONES_CONTENIDO_COMPARTIDO = [
+    { texto: '✅ Agregar', accion: 'agregar' },
+    { texto: '⏰ Ahora no', accion: 'ahora_no' }
+  ].freeze
+
   def initialize(token = TELEGRAM_BOT_TOKEN, url_base = URL_BASE_API_TELEGRAM)
     @token = token
     @cliente = crear_cliente(url_base)
@@ -28,14 +33,9 @@ class ConectorTelegram
     enviar_mensaje(usuario, texto, teclado)
   end
 
-  BOTONES_CONTENIDO_COMPARTIDO = {
-    'Agregar' => { texto: '✅ Agregar', accion: 'agregar' },
-    'Ahora no' => { texto: '⏰ Ahora no', accion: 'ahora_no' }
-  }.freeze
-
-  def enviar_contenido_compartido(usuario_destino, usuario_origen, contenido, opciones = [])
+  def enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
     texto = generar_mensaje_contenido_compartido(usuario_origen, contenido)
-    enviar_mensaje(usuario_destino, texto, teclado_contenido_compartido(contenido, opciones))
+    enviar_mensaje(usuario_destino, texto, teclado_contenido_compartido(contenido))
   end
 
   private
@@ -85,11 +85,8 @@ class ConectorTelegram
     TEXT
   end
 
-  def teclado_contenido_compartido(contenido, opciones)
-    return nil if opciones.empty?
-
-    botones = opciones.map do |opcion|
-      boton = BOTONES_CONTENIDO_COMPARTIDO.fetch(opcion)
+  def teclado_contenido_compartido(contenido)
+    botones = BOTONES_CONTENIDO_COMPARTIDO.map do |boton|
       { text: boton[:texto], callback_data: "#{boton[:accion]}:#{contenido.titulo}" }
     end
     { inline_keyboard: [botones] }

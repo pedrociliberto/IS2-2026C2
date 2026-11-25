@@ -1,8 +1,6 @@
 require_relative '../errores/errores_contenido'
 
 class SistemaUsuarios
-  OPCIONES_CONTENIDO_COMPARTIDO = ['Agregar', 'Ahora no'].freeze
-
   def initialize(repositorio_usuarios, repositorio_chats, repositorio_mi_lista,
                  repositorio_contenidos, conector_telegram)
     @repositorio_usuarios = repositorio_usuarios
@@ -41,8 +39,7 @@ class SistemaUsuarios
     usuario_destino = recuperar_usuario_por_user_handle(user_handle)
     contenido = recuperar_contenido_por_nombre_case_insensitive(nombre_contenido)
 
-    @conector_telegram.enviar_contenido_compartido(usuario_destino, usuario_origen, contenido,
-                                                   OPCIONES_CONTENIDO_COMPARTIDO)
+    @conector_telegram.enviar_contenido_compartido(usuario_destino, usuario_origen, contenido)
     contenido
   end
 

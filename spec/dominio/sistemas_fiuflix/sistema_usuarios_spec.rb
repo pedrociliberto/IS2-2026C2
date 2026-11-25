@@ -246,7 +246,7 @@ describe 'SistemaUsuarios' do
 
     expect(resultado).to eq(pelicula)
     expect(conector_telegram).to have_received(:enviar_contenido_compartido)
-      .with(ana, juan, pelicula, ['Agregar', 'Ahora no'])
+      .with(ana, juan, pelicula)
   end
 
   it 'deberia compartir un contenido sin distinguir mayusculas y minusculas' do
@@ -264,7 +264,7 @@ describe 'SistemaUsuarios' do
 
     expect(resultado).to eq(pelicula)
     expect(conector_telegram).to have_received(:enviar_contenido_compartido)
-      .with(ana, juan, pelicula, ['Agregar', 'Ahora no'])
+      .with(ana, juan, pelicula)
   end
 
   it 'deberia fallar al compartir con otro usuario un contenido inexistente' do
