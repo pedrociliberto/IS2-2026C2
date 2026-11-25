@@ -61,6 +61,8 @@ class SistemaFiuFlix
     usuario = Usuario.new(chat_id, EstadoDisponible.new)
     titulo_agregado = @conector_api.agregar_a_mi_lista(usuario, titulo)
     GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista(titulo_agregado)
+  rescue ContenidoYaEnMiListaError => e
+    GeneradorMensajes.generar_mensaje_contenido_ya_en_mi_lista(e.titulo)
   end
 
   private

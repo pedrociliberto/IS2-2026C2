@@ -494,4 +494,13 @@ describe 'SistemaFiuFlix' do
 
     expect(respuesta.generar).to eq('¡Buenísimo 😝! Inception fue agregada a tu lista 🚀')
   end
+
+  it 'deberia informar que el contenido compartido ya estaba en Mi Lista al elegir agregar' do
+    procesar_registro
+    sistema_fiuflix.manejar_mensaje(1, 'Quiero agregar Inception a mi lista')
+
+    respuesta = sistema_fiuflix.procesar_decision_contenido_compartido(1, 'agregar:Inception')
+
+    expect(respuesta.generar).to eq('¡Inception ya fue agregada a tu lista anteriormente ☝️🤓! ¡Que la disfrutes!')
+  end
 end
