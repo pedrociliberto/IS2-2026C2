@@ -531,4 +531,12 @@ describe 'SistemaFiuFlix' do
 
     expect(respuesta.generar).to eq('No ingresaste el otro usuario. 😔')
   end
+
+  it 'deberia informar cuando el usuario destino al compartir no esta registrado' do
+    procesar_registro
+
+    respuesta = sistema_fiuflix.manejar_mensaje(1, 'Che, avisale a @NoRegistrado que vea Inception')
+
+    expect(respuesta.generar).to eq('Este usuario no se encuentra registrado. 😔')
+  end
 end
