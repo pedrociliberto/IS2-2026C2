@@ -138,6 +138,20 @@ describe 'ConectorApi' do
     end.to raise_error(EmailYaRegistradoError)
   end
 
+  it 'deberia lanzar ErrorInesperadoApiError cuando la api devuelve un error desconocido' do
+    stub_request(:patch, "#{url_base}/usuarios/123")
+      .to_return(status: 500,
+                 body: { error: 'Error interno del servidor' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    usuario = Usuario.new(123, EstadoDisponible.new)
+    datos = DatosRegistro.new('Dalmiro', 'Correa', 'dal@test.com')
+
+    expect do
+      conector_api.registrar_datos_usuario(usuario, datos)
+    end.to raise_error(ErrorInesperadoApiError)
+  end
+
   it 'deberia enviar el correlation id en el header cid de los pedidos a la api' do
     Thread.current[:cid] = 'cid:123-45'
     stub = stub_request(:get, "#{url_base}/usuarios/123/chat")

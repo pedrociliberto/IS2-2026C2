@@ -168,7 +168,7 @@ class ConectorApi
   end
 
   def manejar_error_api(mensaje_error)
-    error_clase = ERRORES_API[mensaje_error]
+    error_clase = ERRORES_API.fetch(mensaje_error, ErrorInesperadoApiError)
     raise error_clase, mensaje_error
   end
 
