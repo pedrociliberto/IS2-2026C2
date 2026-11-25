@@ -60,6 +60,20 @@ describe 'SistemaCatalogo' do
     expect(sistema.buscar_contenido('SER001').episodios.size).to eq(1)
   end
 
+  it 'deberia cargar los episodios validos de un lote de miniserie e informar los invalidos' do
+    datos_miniserie = DatosContenido.new('MINI001', 'Gambito de Dama', 'Drama', 2020)
+    datos_episodio = DatosEpisodio.new('MEP001', 1, 'Aperturas', nil)
+    lote = LoteContenidos.new(2)
+    lote.agregar(DatosCargaEpisodio.new(datos_miniserie, datos_episodio))
+    lote.agregar(DatosCargaEpisodio.new(datos_miniserie, datos_episodio))
+
+    resultado = sistema.cargar_lote_episodios_de_miniserie(lote)
+
+    expect(resultado).to have_attributes(procesados: 1, total_esperado: 2,
+                                         errores: [EpisodioYaRegistradoError.new.message])
+    expect(sistema.buscar_contenido('MINI001').episodios.size).to eq(1)
+  end
+
   it 'deberia buscar un contenido por su identificador' do
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
