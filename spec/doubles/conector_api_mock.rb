@@ -1,4 +1,5 @@
 require_relative '../../dominio/novedad'
+require_relative '../../dominio/sugerencia_juntarse'
 
 class ConectorApiMock
   EMAIL_VALIDO_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
@@ -8,12 +9,12 @@ class ConectorApiMock
   SUGERENCIA_TRIPLE_DEFAILT = ['El Padrino', 'La Vida es Bella', 'El Pianista'].freeze
   SUGERENCIA_DEFAULT_SOLO_QUIERO_DISTENDER = SUGERENCIA_TRIPLE_DEFAILT
   SUGERNECIA_DEFAULT_SALIR_DE_CONFORT = SUGERENCIA_TRIPLE_DEFAILT
-  SUGERENCIA_DEFAULT_JUNTARSE = ['Harry Potter', true].freeze
+  SUGERENCIA_DEFAULT_JUNTARSE = SugerenciaJuntarse.new('Harry Potter', true)
   USER_HANDLE_NO_REGISTRADO = 'NoRegistrado'.freeze
   USER_HANDLE_SIN_CONTENIDO_VISTO = 'nuevo'.freeze
-  SUGERENCIA_JUNTARSE_SIN_CONTENIDO_VISTO = ['El Señor de los Anillos', false].freeze
+  SUGERENCIA_JUNTARSE_SIN_CONTENIDO_VISTO = SugerenciaJuntarse.new('El Señor de los Anillos', false)
   USER_HANDLE_SIN_PELICULAS_EN_CATALOGO = 'sinpeliculas'.freeze
-  SUGERENCIA_JUNTARSE_SIN_PELICULAS_EN_CATALOGO = [nil, false].freeze
+  SUGERENCIA_JUNTARSE_SIN_PELICULAS_EN_CATALOGO = SugerenciaJuntarse.new(nil, false)
   CONTENIDO_NO_EXISTENTE = 'Contenido no existente'.freeze
   NOVEDADES_DEFAULT = {
     'peliculas' => [{ 'titulo' => 'Inception' }, { 'titulo' => 'Interstellar' }],

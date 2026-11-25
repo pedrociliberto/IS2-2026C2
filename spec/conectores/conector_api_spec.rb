@@ -321,9 +321,9 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    titulo, = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, EstadoDisponible.new), 'ana')
+    sugerencia = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, EstadoDisponible.new), 'ana')
 
-    expect(titulo).to eq('Harry Potter')
+    expect(sugerencia.titulo).to eq('Harry Potter')
   end
 
   it 'deberia indicar en la sugerencia para juntarse si el otro usuario no vio contenido' do
@@ -337,9 +337,9 @@ describe 'ConectorApi' do
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    _titulo, vio_contenido = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, EstadoDisponible.new), 'ana')
+    sugerencia = conector_api.obtener_sugerencia_juntarse_para(Usuario.new(123, EstadoDisponible.new), 'ana')
 
-    expect(vio_contenido).to be(false)
+    expect(sugerencia.otro_usuario_vio_contenido?).to be(false)
   end
 
   it 'deberia lanzar UsuarioNoRegistradoError cuando el otro usuario de la sugerencia para juntarse no esta registrado' do

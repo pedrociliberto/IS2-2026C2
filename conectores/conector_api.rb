@@ -1,6 +1,7 @@
 require 'faraday'
 require 'semantic_logger'
 require_relative '../dominio/novedad'
+require_relative '../dominio/sugerencia_juntarse'
 require_relative '../dominio/usuario'
 require_relative '../dominio/datos_registro'
 require_relative '../dominio/errores/errores_api'
@@ -106,7 +107,7 @@ class ConectorApi
     logger.info("Obteniendo sugerencia 'juntarse' con #{user_handle} para el usuario con chat_id: #{usuario.chat_id}")
     email = recuperar_datos_usuario(usuario).email
     respuesta = request(:get, 'sugerencias/juntarse', { email: email, user_handle: user_handle })
-    return respuesta.body['sugerencia'], respuesta.body['vio_contenido'] if respuesta.status == OK_STATUS
+    return SugerenciaJuntarse.new(respuesta.body['sugerencia'], respuesta.body['vio_contenido']) if respuesta.status == OK_STATUS
 
     manejar_error_api(respuesta.body['error'])
   end

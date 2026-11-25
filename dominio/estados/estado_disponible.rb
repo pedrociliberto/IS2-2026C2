@@ -49,11 +49,11 @@ class EstadoDisponible < Estado
     user_handle = mensaje[USER_HANDLE_REGEX, 1]
     return GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_otro_usuario if user_handle.nil?
 
-    titulo, vio_contenido = conector_api.obtener_sugerencia_juntarse_para(usuario, user_handle)
-    return GeneradorMensajes.generar_mensaje_sin_sugerencias if titulo.nil?
-    return GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_peliculas_vistas(titulo) unless vio_contenido
+    sugerencia = conector_api.obtener_sugerencia_juntarse_para(usuario, user_handle)
+    return GeneradorMensajes.generar_mensaje_sin_sugerencias unless sugerencia.hay_sugerencia?
+    return GeneradorMensajes.generar_mensaje_sugerencia_juntarse_sin_peliculas_vistas(sugerencia.titulo) unless sugerencia.otro_usuario_vio_contenido?
 
-    GeneradorMensajes.generar_mensaje_sugerencia_juntarse(user_handle, titulo)
+    GeneradorMensajes.generar_mensaje_sugerencia_juntarse(user_handle, sugerencia.titulo)
   rescue UsuarioNoRegistradoError
     GeneradorMensajes.generar_mensaje_sugerencia_juntarse_usuario_no_registrado
   end
