@@ -58,7 +58,7 @@ class SistemaFiuFlix
   end
 
   def procesar_decision_contenido_compartido(chat_id, callback_data)
-    decision, titulo = parsear_callback(callback_data)
+    decision, titulo = callback_data.split(SEPARADOR_CALLBACK_DATA, 2)
     return GeneradorMensajes.generar_mensaje_contenido_compartido_ahora_no(titulo) if decision == DECISION_AHORA_NO
 
     usuario = Usuario.new(chat_id, EstadoDisponible.new)

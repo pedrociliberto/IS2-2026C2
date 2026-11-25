@@ -514,4 +514,12 @@ describe 'SistemaFiuFlix' do
       .to eq('¡Está bien 👌! Si más adelante te interesa, podés buscar Inception en FiuFlix y agregarla a tu lista 📋')
     expect(conector_api.obtener_mi_lista_para(Usuario.new(1, EstadoDisponible.new))).to be_empty
   end
+
+  it 'deberia agregar a Mi Lista el contenido compartido con dos puntos en el titulo al elegir agregar' do
+    procesar_registro
+
+    respuesta = sistema_fiuflix.procesar_decision_contenido_compartido(1, 'agregar:Star Wars: Episode V')
+
+    expect(respuesta.generar).to eq('¡Buenísimo 😝! Star Wars: Episode V fue agregada a tu lista 🚀')
+  end
 end
