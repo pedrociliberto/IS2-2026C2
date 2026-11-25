@@ -618,4 +618,13 @@ describe 'BotClient' do
     then_i_get_text(token, 'No ingresaste el otro usuario. 😔')
     BotClient.new(token).run_once
   end
+
+  it 'deberia informar que el usuario destino no esta registrado al compartir' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    when_i_send_text(token, 'Che, avisale a @NoRegistrado que vea Inception')
+    then_i_get_text(token, 'Este usuario no se encuentra registrado. 😔')
+    BotClient.new(token).run_once
+  end
 end
