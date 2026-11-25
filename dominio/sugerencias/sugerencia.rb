@@ -17,6 +17,10 @@ class Sugerencia
 
   private
 
+  def seleccionar_peliculas(contenidos)
+    contenidos.select(&:pelicula?)
+  end
+
   def filtrar_no_vistos(contenidos, vistos)
     ids_vistos = vistos.to_set(&:identificador)
     contenidos.reject { |contenido| ids_vistos.include?(contenido.identificador) }

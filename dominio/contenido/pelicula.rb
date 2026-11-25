@@ -25,6 +25,10 @@ class Pelicula < ContenidoCatalogo
     true
   end
 
+  def pelicula?
+    true
+  end
+
   def visto_en?(ids_vistos)
     ids_vistos.include?(identificador)
   end

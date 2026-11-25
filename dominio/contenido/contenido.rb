@@ -18,6 +18,10 @@ class Contenido
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end
 
+  def pelicula?
+    false
+  end
+
   def reportar_likes_dislikes(_repositorio_calificaciones)
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end

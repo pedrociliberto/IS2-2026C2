@@ -17,7 +17,7 @@ class SugerenciaJuntarse < Sugerencia
   private
 
   def elegir_pelicula
-    peliculas = obtener_peliculas(@contenidos)
+    peliculas = seleccionar_peliculas(@contenidos)
     return nil if peliculas.empty?
 
     genero_ganador = obtener_genero_mas_likeado
@@ -26,13 +26,9 @@ class SugerenciaJuntarse < Sugerencia
     peliculas.select { |pelicula| pelicula.genero == genero_ganador }.sample
   end
 
-  def obtener_peliculas(contenidos)
-    contenidos.select { |c| c.is_a?(Pelicula) }
-  end
-
   def obtener_genero_mas_likeado
     likes_peliculas = @calificaciones.select do |calificacion|
-      calificacion.contenido.is_a?(Pelicula) &&
+      calificacion.contenido.pelicula? &&
         calificacion.puntaje >= PUNTAJE_MINIMO_LIKE
     end
 

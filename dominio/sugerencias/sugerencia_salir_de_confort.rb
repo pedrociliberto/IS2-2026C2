@@ -16,12 +16,8 @@ class SugerenciaSalirDeConfort < Sugerencia
     @contenidos_vistos.group_by(&:genero).transform_values(&:size)
   end
 
-  def obtener_peliculas(contenido)
-    contenido.select { |c| c.tipo == Pelicula::TIPO }
-  end
-
   def obtener_peliculas_catalogo
-    obtener_peliculas(@contenidos)
+    seleccionar_peliculas(@contenidos)
   end
 
   def obtener_peliculas_no_vistas
