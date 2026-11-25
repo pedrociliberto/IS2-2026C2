@@ -512,4 +512,15 @@ describe 'SistemaFiuFlix' do
 
     expect(respuesta.generar).to eq('¡Buenísimo 😝! Star Wars: Episode V fue agregada a tu lista 🚀')
   end
+
+  it 'deberia confirmar al usuario cuando comparte un contenido exitosamente' do
+    procesar_registro
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    conector_api.guardar_usuario(Usuario.new(2, EstadoDisponible.new, 'ana'))
+
+    respuesta = sistema_fiuflix.manejar_mensaje(1, 'Che, avisale a @ana que vea Inception')
+
+    expect(respuesta.generar)
+      .to eq('¡@ana recibió tu recomendación de Inception correctamente! ¡Ojalá le guste! 😋🍿')
+  end
 end
