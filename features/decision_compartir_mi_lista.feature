@@ -34,7 +34,6 @@ Característica: US 23.2 - Compartir a otro usuario - decisión de agregar a Mi 
 
   Regla: Cada contenido compartido se decide por separado
 
-    @wip
     Escenario: CD5 - Con dos contenidos compartidos, elegir "Agregar" en uno guarda solo ese contenido
       Dado que "juan@mail.com" compartió "Breaking Bad" con "@ana"
       Cuando "@ana" elige "Agregar" para "Inception"
