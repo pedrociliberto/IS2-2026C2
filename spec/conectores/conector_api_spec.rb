@@ -503,4 +503,19 @@ describe 'ConectorApi' do
       conector_api.compartir_contenido(Usuario.new(123, EstadoDisponible.new), 'inexistente', 'Inception')
     end.to raise_error(UsuarioNoRegistradoError)
   end
+
+  it 'deberia lanzar ContenidoNoExisteError cuando el contenido a compartir no existe' do
+    stub_request(:post, "#{url_base}/compartir")
+      .to_return(status: 404,
+                 body: { error: 'El contenido no existe' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{url_base}/usuarios/123")
+      .to_return(status: 200,
+                 body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    expect do
+      conector_api.compartir_contenido(Usuario.new(123, EstadoDisponible.new), 'ana', 'Contenido Inexistente')
+    end.to raise_error(ContenidoNoExisteError)
+  end
 end
