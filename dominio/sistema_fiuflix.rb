@@ -22,7 +22,7 @@ class SistemaFiuFlix
 
     usuario = sincronizar_user_handle(usuario, user_handle)
     procesar_mensaje_de(usuario, mensaje)
-  rescue ApiDesconectadaError
+  rescue ApiDesconectadaError, ErrorInesperadoApiError
     GeneradorMensajes.generar_mensaje_error_inesperado
   rescue IaNoDisponibleError
     GeneradorMensajes.generar_mensaje_mucha_demanda

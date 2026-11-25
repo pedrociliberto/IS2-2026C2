@@ -151,6 +151,16 @@ describe 'SistemaFiuFlix' do
     expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
+  it 'deberia responder con error inesperado si la api devuelve un error desconocido al manejar un mensaje' do
+    procesar_registro
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    allow(conector_api).to receive(:obtener_mi_lista_para).and_raise(ErrorInesperadoApiError)
+
+    respuesta = sistema_fiuflix.manejar_mensaje(1, '¿Qué tengo en mi lista?')
+
+    expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+  end
+
   it 'deberia responder con mensaje de mucha demanda si la IA no esta disponible al interpretar un mensaje' do
     procesar_registro
     proveedor_ia = sistema_fiuflix.instance_variable_get(:@proveedor_ia)
