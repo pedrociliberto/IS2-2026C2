@@ -36,6 +36,12 @@ class SistemaCatalogo
     guardar_contenido(pelicula)
   end
 
+  def cargar_lote_peliculas(lote)
+    cargar_lote(lote) do |datos|
+      cargar_pelicula(datos.identificador, datos.titulo, datos.genero, datos.anio, datos.id_externo)
+    end
+  end
+
   def novedades_para(tipo)
     contenidos = @repositorio_contenidos.obtener_por_tipo(tipo)
     clases_de_novedades.fetch(tipo).new(contenidos).obtener
@@ -45,6 +51,18 @@ class SistemaCatalogo
 
   def fecha_actual
     @proveedor_fecha.hoy
+  end
+
+  def cargar_lote(lote)
+    procesados = 0
+    errores = []
+    lote.each do |datos|
+      yield datos
+      procesados += 1
+    rescue ContenidoInvalidoError => e
+      errores << e.message
+    end
+    ResultadoCargaLote.new(procesados, lote.total_esperado, errores)
   end
 
   def clases_de_novedades

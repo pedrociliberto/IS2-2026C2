@@ -36,6 +36,18 @@ describe 'SistemaCatalogo' do
     )
   end
 
+  it 'deberia cargar las peliculas validas de un lote e informar el error de las invalidas' do
+    lote = LoteContenidos.new(2)
+    lote.agregar(DatosContenido.new('PELI001', 'Inception', 'Ciencia ficción', 2010))
+    lote.agregar(DatosContenido.new('PELI002', nil, 'Ciencia ficción', 2014))
+
+    resultado = sistema.cargar_lote_peliculas(lote)
+
+    expect(resultado).to have_attributes(procesados: 1, total_esperado: 2,
+                                         errores: [DatosObligatoriosFaltantesError.new.message])
+    expect(repositorio_contenidos.buscar_por_identificador('PELI001')).not_to be_nil
+  end
+
   it 'deberia buscar un contenido por su identificador' do
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 
