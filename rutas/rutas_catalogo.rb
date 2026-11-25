@@ -19,24 +19,20 @@ end
 
 post '/peliculas' do
   logger.debug("POST /peliculas: #{@params}")
-  procesar_lote do |item|
-    sistema_catalogo.cargar_pelicula(item[:id_pelicula], item[:titulo],
-                                     item[:genero], item[:anio], item[:id_omdb])
-  end
+  lote = armar_lote(contenidos.map { |item| datos_pelicula(item) })
+  responder_carga(sistema_catalogo.cargar_lote_peliculas(lote))
 end
 
 post '/series/episodios' do
   logger.debug("POST /series/episodios: #{@params}")
-  procesar_lote do |item|
-    sistema_catalogo.cargar_episodio_de_serie(datos_contenido(item), datos_episodio(item))
-  end
+  lote = armar_lote(contenidos.map { |item| datos_carga_episodio(item) })
+  responder_carga(sistema_catalogo.cargar_lote_episodios_de_serie(lote))
 end
 
 post '/miniseries/episodios' do
   logger.debug("POST /miniseries/episodios: #{@params}")
-  procesar_lote do |item|
-    sistema_catalogo.cargar_episodio_de_miniserie(datos_contenido(item), datos_episodio(item))
-  end
+  lote = armar_lote(contenidos.map { |item| datos_carga_episodio(item) })
+  responder_carga(sistema_catalogo.cargar_lote_episodios_de_miniserie(lote))
 end
 
 get '/peliculas/:identificador' do |identificador|
@@ -138,6 +134,10 @@ helpers do # Helpers para procesamiento de contenido
     contenido.tipo == tipo_contenido
   end
 
+  def contenidos
+    @params[:contenidos] || []
+  end
+
   def datos_contenido(item)
     DatosContenido.new(item[:id_serie], item[:titulo_serie], item[:genero],
                        item[:anio_episodio], item[:id_omdb])
@@ -150,30 +150,30 @@ helpers do # Helpers para procesamiento de contenido
 end
 
 helpers do # Helpers para procesamiento de lotes de contenido
-  def procesar_lote
-    total_esperado = @params[:total]
-    items = @params[:contenidos] || []
-    errores = []
-    exitosos = 0
+  def armar_lote(datos)
+    lote = LoteContenidos.new(@params[:total])
+    datos.each { |dato| lote.agregar(dato) }
+    lote
+  end
 
-    items.each do |item|
-      yield item
-      exitosos += 1
-    rescue ContenidoInvalidoError => e
-      errores << e.message
-    end
+  def datos_pelicula(item)
+    DatosContenido.new(item[:id_pelicula], item[:titulo], item[:genero], item[:anio],
+                       item[:id_omdb])
+  end
 
-    if errores.empty? && exitosos == total_esperado
+  def datos_carga_episodio(item)
+    DatosCargaEpisodio.new(datos_contenido(item), datos_episodio(item))
+  end
+
+  def responder_carga(resultado)
+    if resultado.completo?
       status STATUS_CREATED
-      { procesados: exitosos, total: total_esperado }.to_json
+      { procesados: resultado.procesados, total: resultado.total_esperado }.to_json
     else
       status STATUS_BAD_REQUEST
-      {
-        error: errores.first || MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE,
-        errores: errores,
-        procesados: exitosos,
-        total: total_esperado
-      }.to_json
+      { error: resultado.errores.first || MSJ_DE_ERROR_NO_SE_PUEDE_PROCESAR_LOTE,
+        errores: resultado.errores, procesados: resultado.procesados,
+        total: resultado.total_esperado }.to_json
     end
   end
 end
