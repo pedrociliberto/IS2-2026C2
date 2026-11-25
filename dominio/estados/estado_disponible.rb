@@ -101,6 +101,8 @@ class EstadoDisponible < Estado
     nombre_contenido = proveedor_ia.extraer_nombre_contenido(mensaje)
     titulo = conector_api.compartir_contenido(usuario, user_handle, nombre_contenido)
     GeneradorMensajes.generar_mensaje_contenido_compartido(user_handle, titulo)
+  rescue UsuarioNoRegistradoError
+    GeneradorMensajes.generar_mensaje_compartir_usuario_no_registrado
   end
 
   def procesar_mensaje_saludo(usuario, _mensaje, conector_api, _proveedor_ia)

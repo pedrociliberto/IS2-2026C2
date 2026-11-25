@@ -71,4 +71,9 @@ describe EstadoDisponible do
     respuesta = estado.procesar_mensaje(usuario, 'Quiero compartir Inception a un amigo', conector_api, proveedor_ia)
     expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_compartir_sin_otro_usuario.generar)
   end
+
+  it 'despacha la intencion de compartir contenido cuando el usuario destino no esta registrado' do
+    respuesta = estado.procesar_mensaje(usuario, 'Che, avisale a @NoRegistrado que vea Inception', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_compartir_usuario_no_registrado.generar)
+  end
 end
