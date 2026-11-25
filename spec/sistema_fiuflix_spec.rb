@@ -523,6 +523,16 @@ describe 'SistemaFiuFlix' do
     expect(respuesta.generar).to eq('¡Buenísimo 😝! Star Wars: Episode V fue agregada a tu lista 🚀')
   end
 
+  it 'deberia responder con error inesperado si la api esta desconectada al decidir sobre un contenido compartido' do
+    procesar_registro
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    allow(conector_api).to receive(:agregar_a_mi_lista).and_raise(ApiDesconectadaError)
+
+    respuesta = sistema_fiuflix.procesar_decision_contenido_compartido(1, 'agregar:Inception')
+
+    expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+  end
+
   it 'deberia confirmar al usuario cuando comparte un contenido exitosamente' do
     procesar_registro
     conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)

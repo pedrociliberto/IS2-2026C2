@@ -66,6 +66,8 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista(titulo_agregado)
   rescue ContenidoYaEnMiListaError => e
     GeneradorMensajes.generar_mensaje_contenido_ya_en_mi_lista(e.titulo)
+  rescue ApiDesconectadaError, ErrorInesperadoApiError
+    GeneradorMensajes.generar_mensaje_error_inesperado
   end
 
   private
