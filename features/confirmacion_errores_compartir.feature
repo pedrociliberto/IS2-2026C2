@@ -21,7 +21,7 @@ Característica: US 23.3 - Confirmación y errores
     Escenario: CE2 - Si el usuario destinatario no está registrado, se le informa a quien comparte
       Cuando "juan@mail.com" comparte "Inception" con "@inexistente"
       Entonces se le informa a "juan@mail.com" que el usuario "@inexistente" no está registrado
-    @wip
+
     Escenario: CE3 - Si el contenido no existe, se le informa a quien comparte
       Cuando "juan@mail.com" comparte "Contenido Inexistente" con "@ana"
       Entonces se le informa a "juan@mail.com" que el contenido no existe
