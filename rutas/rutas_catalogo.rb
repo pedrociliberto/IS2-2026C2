@@ -40,7 +40,7 @@ post '/miniseries/episodios' do
 end
 
 get '/peliculas/:identificador' do |identificador|
-  contenido = procesar_obtencion_contenido(identificador, 'peliculas')
+  contenido = procesar_obtencion_contenido(identificador, Pelicula::TIPO)
 
   status :ok
   {
@@ -54,7 +54,7 @@ get '/peliculas/:identificador' do |identificador|
 end
 
 get '/series/:identificador' do |identificador|
-  contenido = procesar_obtencion_contenido(identificador, 'series')
+  contenido = procesar_obtencion_contenido(identificador, Serie::TIPO)
 
   status :ok
   {
@@ -74,7 +74,7 @@ get '/series/:identificador' do |identificador|
 end
 
 get '/miniseries/:identificador' do |identificador|
-  contenido = procesar_obtencion_contenido(identificador, 'miniseries')
+  contenido = procesar_obtencion_contenido(identificador, Miniserie::TIPO)
 
   status :ok
   {
@@ -123,7 +123,7 @@ end
 
 helpers do # Helpers para procesamiento de contenido
   def procesar_obtencion_contenido(identificador, tipo_contenido)
-    logger.debug("GET /#{tipo_contenido}/#{identificador}: #{@params}")
+    logger.debug("GET #{request.path_info}: #{@params}")
     validar_test_features
     contenido = sistema_catalogo.buscar_contenido(identificador)
     responder_error(MSJ_DE_ERROR_CONTENIDO_NO_ENCONTRADO, STATUS_NOT_FOUND) if contenido.nil?
@@ -135,7 +135,7 @@ helpers do # Helpers para procesamiento de contenido
   end
 
   def coincide_tipo_contenido?(contenido, tipo_contenido)
-    contenido.tipo == tipo_contenido.chomp('s')
+    contenido.tipo == tipo_contenido
   end
 
   def datos_contenido(item)
