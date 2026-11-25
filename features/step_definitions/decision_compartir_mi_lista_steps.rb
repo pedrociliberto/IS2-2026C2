@@ -23,7 +23,7 @@ def elegir_opcion(user_handle, opcion, titulo)
 end
 
 Dado('que {string} compartió {string} con {string}') do |email, nombre_contenido, user_handle|
-  respuesta = Faraday.post('/compartir',
+  respuesta = Faraday.post('/recomendaciones',
                            { email:, user_handle:, nombre_contenido: }.to_json,
                            HEADERS_JSON)
   expect([200, 201]).to include(respuesta.status)

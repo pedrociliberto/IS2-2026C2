@@ -26,7 +26,7 @@ end
 
 helpers do
   def datos_reporte(reporte)
-    { tipo: reporte.tipo_contenido, identificador: reporte.identificador_contenido,
+    { tipo: reporte.tipo_contenido, id_contenido: reporte.identificador_contenido,
       titulo: reporte.titulo_contenido, likes: reporte.likes, dislikes: reporte.dislikes }
   end
 end

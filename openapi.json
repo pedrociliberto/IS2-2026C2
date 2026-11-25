@@ -609,7 +609,7 @@
                                 "schema": {
                                     "type": "object",
                                     "properties": {
-                                        "id": { "type": "string", "example": "PELI001" },
+                                        "id_contenido": { "type": "string", "example": "PELI001" },
                                         "tipo": { "type": "string", "example": "pelicula" },
                                         "titulo": { "type": "string", "example": "Inception" },
                                         "genero": { "type": "string", "example": "Ciencia ficción" },
@@ -756,7 +756,7 @@
                                 "schema": {
                                     "type": "object",
                                     "properties": {
-                                        "id": { "type": "string", "example": "SER001" },
+                                        "id_contenido": { "type": "string", "example": "SER001" },
                                         "tipo": { "type": "string", "example": "serie" },
                                         "titulo": { "type": "string", "example": "El Mentalista" },
                                         "genero": { "type": "string", "example": "Policial" },
@@ -919,7 +919,7 @@
                                 "schema": {
                                     "type": "object",
                                     "properties": {
-                                        "id": { "type": "string", "example": "MINI001" },
+                                        "id_contenido": { "type": "string", "example": "MINI001" },
                                         "tipo": { "type": "string", "example": "miniserie" },
                                         "titulo": { "type": "string", "example": "Gambito de Dama" },
                                         "genero": { "type": "string", "example": "Drama" },
@@ -1098,7 +1098,7 @@
                 }
             }
         },
-        "/compartir": {
+        "/recomendaciones": {
             "post": {
                 "summary": "Compartir un contenido con otro usuario",
                 "description": "Envía por Telegram una notificación con el título, el resumen y el remitente de una película, serie o miniserie al usuario destinatario identificado por su user_handle. Busca el contenido sin distinguir mayúsculas y minúsculas. Los episodios no se pueden compartir: se responden como contenido inexistente.",
@@ -1763,7 +1763,7 @@
             "Response200Pelicula": {
                 "type": "object",
                 "properties": {
-                    "id": { "type": "string", "example": "PELI001" },
+                    "id_contenido": { "type": "string", "example": "PELI001" },
                     "tipo": { "type": "string", "example": "pelicula" },
                     "titulo": { "type": "string", "example": "Inception" },
                     "genero": { "type": "string", "example": "Ciencia ficción" },
@@ -1774,7 +1774,7 @@
             "Response200Serie": {
                 "type": "object",
                 "properties": {
-                    "id": { "type": "string", "example": "SER001" },
+                    "id_contenido": { "type": "string", "example": "SER001" },
                     "tipo": { "type": "string", "example": "serie" },
                     "titulo": { "type": "string", "example": "El Mentalista" },
                     "genero": { "type": "string", "example": "Policial" },
@@ -1803,7 +1803,7 @@
             "Response200Miniserie": {
                 "type": "object",
                 "properties": {
-                    "id": { "type": "string", "example": "MINI001" },
+                    "id_contenido": { "type": "string", "example": "MINI001" },
                     "tipo": { "type": "string", "example": "miniserie" },
                     "titulo": { "type": "string", "example": "Gambito de Dama" },
                     "genero": { "type": "string", "example": "Drama" },
@@ -1931,7 +1931,7 @@
                 "type": "object",
                 "properties": {
                     "tipo": { "type": "string", "enum": ["pelicula", "serie", "miniserie"], "example": "pelicula" },
-                    "identificador": { "type": "string", "example": "PELI001" },
+                    "id_contenido": { "type": "string", "example": "PELI001" },
                     "titulo": { "type": "string", "example": "Inception" },
                     "likes": { "type": "integer", "example": 2 },
                     "dislikes": { "type": "integer", "example": 1 }

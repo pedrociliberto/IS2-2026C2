@@ -279,18 +279,19 @@ end
 Entonces('la película se registra exitosamente en el catálogo') do
   expect(@response.status).to eq(201)
   pelicula = obtener_pelicula(@pelicula[:id_pelicula])
-  expect(pelicula).to include('tipo' => 'pelicula', 'titulo' => @pelicula[:titulo],
+  expect(pelicula).to include('id_contenido' => @pelicula[:id_pelicula],
+                              'tipo' => 'pelicula', 'titulo' => @pelicula[:titulo],
                               'genero' => @pelicula[:genero], 'anio' => @pelicula[:anio])
 end
 
 Entonces('la serie {string} se registra en el catálogo') do |id_serie|
   expect(@response.status).to eq(201)
-  expect(obtener_serie(id_serie)['tipo']).to eq('serie')
+  expect(obtener_serie(id_serie)).to include('id_contenido' => id_serie, 'tipo' => 'serie')
 end
 
 Entonces('la miniserie {string} se registra en el catálogo') do |id_serie|
   expect(@response.status).to eq(201)
-  expect(obtener_miniserie(id_serie)['tipo']).to eq('miniserie')
+  expect(obtener_miniserie(id_serie)).to include('id_contenido' => id_serie, 'tipo' => 'miniserie')
 end
 
 Entonces(

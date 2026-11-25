@@ -111,8 +111,8 @@ rescue UsuarioNoRegistradoError => e
   responder_error(e.message, STATUS_NOT_FOUND)
 end
 
-post '/compartir' do
-  logger.debug("POST /compartir: #{@params}")
+post '/recomendaciones' do
+  logger.debug("POST /recomendaciones: #{@params}")
   contenido = sistema_usuarios.compartir_contenido(@params[:email], @params[:user_handle],
                                                    @params[:nombre_contenido])
 

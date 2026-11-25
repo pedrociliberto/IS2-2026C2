@@ -34,7 +34,7 @@ Dado('que existe la miniserie {string} con resumen {string}') do |titulo, resume
 end
 
 Cuando('{string} comparte {string} con {string}') do |email, nombre_contenido, user_handle|
-  @response = Faraday.post('/compartir',
+  @response = Faraday.post('/recomendaciones',
                            { email:, user_handle:, nombre_contenido: }.to_json,
                            HEADERS_JSON)
 end

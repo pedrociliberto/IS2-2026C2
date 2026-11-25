@@ -4,10 +4,12 @@ def calificar_contenido_para_reporte(email, id_contenido, puntaje)
 end
 
 # Convierte una fila de la tabla del Gherkin al formato del JSON del reporte:
-# 'título' pasa a :titulo y likes/dislikes pasan a numero.
+# 'título' pasa a :titulo, 'identificador' a :id_contenido y likes/dislikes pasan a numero.
+COLUMNAS_REPORTE = { 'título' => :titulo, 'identificador' => :id_contenido }.freeze
+
 def reporte_esperado(fila)
   fila.to_h do |columna, valor|
-    clave = columna == 'título' ? :titulo : columna.to_sym
+    clave = COLUMNAS_REPORTE.fetch(columna, columna.to_sym)
     valor = valor.to_i if %w[likes dislikes].include?(columna)
     [clave, valor]
   end
@@ -85,7 +87,7 @@ Entonces(
   'el reporte incluye el identificador {string}, el título {string} y {int} likes'
 ) do |identificador, titulo, likes|
   expect(@response.status).to eq(200)
-  expect(@respuesta_reporte[:identificador]).to eq(identificador)
+  expect(@respuesta_reporte[:id_contenido]).to eq(identificador)
   expect(@respuesta_reporte[:titulo]).to eq(titulo)
   expect(@respuesta_reporte[:likes]).to eq(likes)
 end

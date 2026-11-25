@@ -44,7 +44,7 @@ get '/peliculas/:identificador' do |identificador|
 
   status :ok
   {
-    id: contenido.identificador,
+    id_contenido: contenido.identificador,
     tipo: contenido.tipo,
     titulo: contenido.titulo,
     genero: contenido.genero,
@@ -58,7 +58,7 @@ get '/series/:identificador' do |identificador|
 
   status :ok
   {
-    id: contenido.identificador,
+    id_contenido: contenido.identificador,
     tipo: contenido.tipo,
     titulo: contenido.titulo,
     genero: contenido.genero,
@@ -78,7 +78,7 @@ get '/miniseries/:identificador' do |identificador|
 
   status :ok
   {
-    id: contenido.identificador,
+    id_contenido: contenido.identificador,
     tipo: contenido.tipo,
     titulo: contenido.titulo,
     genero: contenido.genero,

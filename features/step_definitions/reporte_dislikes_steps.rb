@@ -17,7 +17,7 @@ Entonces(
   'el reporte incluye el identificador {string}, el título {string}, {int} likes y {int} dislikes'
 ) do |identificador, titulo, likes, dislikes|
   expect(@response.status).to eq(200)
-  expect(@respuesta_reporte[:identificador]).to eq(identificador)
+  expect(@respuesta_reporte[:id_contenido]).to eq(identificador)
   expect(@respuesta_reporte[:titulo]).to eq(titulo)
   expect(@respuesta_reporte[:likes]).to eq(likes)
   expect(@respuesta_reporte[:dislikes]).to eq(dislikes)
