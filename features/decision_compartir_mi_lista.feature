@@ -43,7 +43,6 @@ Característica: US 23.2 - Compartir a otro usuario - decisión de agregar a Mi 
 
   Regla: Si quien recibe el contenido no elige ninguna opción, puede seguir usando el bot y decidir más tarde
 
-    @wip
     Escenario: CD6 - Consultar su lista sin elegir ninguna opción le muestra su lista y no decide sobre el contenido compartido
       Dado que "ana@mail.com" tiene "Breaking Bad" en su lista
       Cuando "ana@mail.com" consulta su lista
