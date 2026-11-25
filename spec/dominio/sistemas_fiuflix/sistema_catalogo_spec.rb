@@ -48,6 +48,18 @@ describe 'SistemaCatalogo' do
     expect(repositorio_contenidos.buscar_por_identificador('PELI001')).not_to be_nil
   end
 
+  it 'deberia cargar los episodios validos de un lote de serie e informar los invalidos' do
+    lote = LoteContenidos.new(2)
+    lote.agregar(DatosCargaEpisodio.new(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1)))
+    lote.agregar(DatosCargaEpisodio.new(datos_serie, DatosEpisodio.new('EP001', 1, 'Pilot', 1)))
+
+    resultado = sistema.cargar_lote_episodios_de_serie(lote)
+
+    expect(resultado).to have_attributes(procesados: 1, total_esperado: 2,
+                                         errores: [EpisodioYaRegistradoError.new.message])
+    expect(sistema.buscar_contenido('SER001').episodios.size).to eq(1)
+  end
+
   it 'deberia buscar un contenido por su identificador' do
     sistema.cargar_pelicula('PELI001', 'Inception', 'Ciencia ficción', 2010)
 

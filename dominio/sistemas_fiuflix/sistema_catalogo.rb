@@ -42,6 +42,12 @@ class SistemaCatalogo
     end
   end
 
+  def cargar_lote_episodios_de_serie(lote)
+    cargar_lote(lote) do |datos|
+      cargar_episodio_de_serie(datos.datos_contenido, datos.datos_episodio)
+    end
+  end
+
   def novedades_para(tipo)
     contenidos = @repositorio_contenidos.obtener_por_tipo(tipo)
     clases_de_novedades.fetch(tipo).new(contenidos).obtener
