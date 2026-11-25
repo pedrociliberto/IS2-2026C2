@@ -11,7 +11,7 @@ Característica: US 23.3 - Confirmación y errores
     Y que existe la película "Inception" con resumen "A thief who steals corporate secrets by entering people's dreams."
 
   Regla: Quien comparte recibe confirmación cuando el contenido se envía correctamente
-    @wip
+
     Escenario: CE1 - Quien comparte recibe confirmación de que el contenido fue enviado
       Cuando "juan@mail.com" comparte "Inception" con "@ana"
       Entonces se le informa a "juan@mail.com" que el contenido "Inception" fue enviado a "@ana"
