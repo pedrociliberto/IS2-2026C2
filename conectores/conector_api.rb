@@ -6,14 +6,14 @@ require_relative '../dominio/datos_registro'
 require_relative '../dominio/errores/errores_api'
 require_relative '../dominio/estados/fabrica_estados'
 
-URL_BASE_API = ENV['URL_BASE_API'].freeze
-API_KEY_API  = ENV['API_KEY_API'].freeze
-OK_STATUS = 200
-STATUS_CREATED = 201
-STATUS_CONFLICT = 409
-
 class ConectorApi
   include SemanticLogger::Loggable
+
+  URL_BASE_API = ENV['URL_BASE_API'].freeze
+  API_KEY_API  = ENV['API_KEY_API'].freeze
+  OK_STATUS = 200
+  STATUS_CREATED = 201
+  STATUS_CONFLICT = 409
 
   ERRORES_API = {
     'Formato de correo electrónico inválido' => EmailInvalidoError,
