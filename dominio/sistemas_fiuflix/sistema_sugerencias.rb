@@ -59,12 +59,6 @@ class SistemaSugerencias
     ids_vistos = @repositorio_visualizaciones.buscar_por_usuario(usuario)
                                              .map { |v| v.contenido.identificador }
                                              .to_set
-    contenidos.select { |c| contenido_visto?(c, ids_vistos) }
-  end
-
-  def contenido_visto?(contenido, ids_vistos)
-    return ids_vistos.include?(contenido.identificador) if contenido.tipo == Pelicula::TIPO
-
-    contenido.episodios.any? { |e| ids_vistos.include?(e.identificador) }
+    contenidos.select { |contenido| contenido.visto_en?(ids_vistos) }
   end
 end

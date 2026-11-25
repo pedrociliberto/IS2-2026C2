@@ -25,6 +25,10 @@ class Pelicula < ContenidoCatalogo
     true
   end
 
+  def visto_en?(ids_vistos)
+    ids_vistos.include?(identificador)
+  end
+
   def reportar_likes_dislikes(repositorio_calificaciones)
     calificaciones = repositorio_calificaciones.buscar_por_contenido(self)
     ReporteLikesDislikes.crear_para_pelicula(self, calificaciones)

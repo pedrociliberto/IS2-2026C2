@@ -35,6 +35,10 @@ class ContenidoEpisodico < ContenidoCatalogo
     true
   end
 
+  def visto_en?(ids_vistos)
+    @episodios.any? { |episodio| ids_vistos.include?(episodio.identificador) }
+  end
+
   private
 
   def formatear_titulo_episodio(_episodio)

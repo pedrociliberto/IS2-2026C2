@@ -40,6 +40,10 @@ class ContenidoCatalogo < Contenido
     false
   end
 
+  def visto_en?(_ids_vistos)
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
+  end
+
   private
 
   def validar_datos_obligatorios(titulo, genero, anio)
