@@ -200,4 +200,9 @@ describe 'GeneradorMensajes' do
     expect(GeneradorMensajes.generar_mensaje_contenido_compartido_ahora_no('Inception').generar)
       .to eq('¡Está bien 👌! Si más adelante te interesa, podés buscar Inception en FiuFlix y agregarla a tu lista 📋')
   end
+
+  it 'deberia generar mensaje de confirmacion de contenido compartido' do
+    expect(GeneradorMensajes.generar_mensaje_contenido_compartido('messi', 'Inception').generar)
+      .to eq('¡@messi recibió tu recomendación de Inception correctamente! ¡Ojalá le guste! 😋🍿')
+  end
 end

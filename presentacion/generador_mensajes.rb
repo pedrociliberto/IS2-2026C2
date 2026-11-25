@@ -172,6 +172,10 @@ class GeneradorMensajes < GeneradorMensajesAbstracto
     new('Todavía no tenés contenidos agregados a tu lista. 📭')
   end
 
+  def self.generar_mensaje_contenido_compartido(user_handle, titulo)
+    new("¡@#{user_handle} recibió tu recomendación de #{titulo} correctamente! ¡Ojalá le guste! 😋🍿")
+  end
+
   def self.generar_mensaje_con_listado(encabezado, items, cierre: nil)
     listado = items.each_with_index.map { |item, i| "#{i + 1}. #{item}" }.join("\n")
     partes = [encabezado, listado]
