@@ -470,7 +470,7 @@ describe 'SistemaSugerencias' do
 
     expect do
       sistema.obtener_sugerencia_para_juntarse('juan@mail.com', nil)
-    end.to raise_error(ArgumentError)
+    end.to raise_error(UserHandleFaltanteError)
   end
 
   it 'deberia fallar al obtener sugerencia para juntarse si el otro usuario ' \

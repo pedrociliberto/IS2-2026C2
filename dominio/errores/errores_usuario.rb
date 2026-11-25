@@ -39,3 +39,9 @@ class UsuarioNoRegistradoError < StandardError
     super('El usuario no está registrado')
   end
 end
+
+class UserHandleFaltanteError < StandardError
+  def initialize
+    super('Debe indicarse el usuario de Telegram del otro usuario')
+  end
+end

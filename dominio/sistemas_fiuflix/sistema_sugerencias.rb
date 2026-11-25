@@ -41,7 +41,7 @@ class SistemaSugerencias
   end
 
   def recuperar_usuario_por_user_handle(user_handle)
-    raise ArgumentError if user_handle.nil? || user_handle.strip.empty?
+    raise UserHandleFaltanteError if user_handle.nil? || user_handle.strip.empty?
 
     handle_normalizado = Chat.normalizar_user_handle(user_handle)
     chat = @repositorio_chats.buscar_por_user_handle(handle_normalizado) ||
