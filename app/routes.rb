@@ -41,6 +41,12 @@ class Routes
     bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.generar.strip)
   end
 
+  on_response_pattern(/te compartió un contenido/) do |bot, message|
+    desactivar_botones(bot, message)
+    respuesta = @sistema_fiuflix.procesar_decision_contenido_compartido(message.message.chat.id, message.data)
+    bot.api.send_message(chat_id: message.message.chat.id, text: respuesta.generar.strip)
+  end
+
   default do |bot, message|
     respuesta = @sistema_fiuflix.manejar_mensaje(message.chat.id, message.text, message.from.username)
     enviar_respuesta(bot, message.chat.id, respuesta) unless respuesta.nil?
