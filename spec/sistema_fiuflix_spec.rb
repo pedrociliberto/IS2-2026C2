@@ -109,10 +109,10 @@ describe 'SistemaFiuFlix' do
     expect(sistema_fiuflix.manejar_mensaje(1, mensaje).generar).to eq(respuesta_esperada)
   end
 
-  it 'deberia responder con un mensaje generico cuando ocurre un error inesperado luego de la bienvenida' do
-    proveedor_ia = ProveedorIAMock.new
-    allow(proveedor_ia).to receive(:parsear_datos_registro).and_raise(ArgumentError)
-    sistema = SistemaFiuFlix.new(ConectorApiMock.new, proveedor_ia)
+  it 'deberia responder con un mensaje generico cuando la api devuelve un error inesperado durante el registro' do
+    conector_api = ConectorApiMock.new
+    allow(conector_api).to receive(:registrar_datos_usuario).and_raise(ErrorInesperadoApiError)
+    sistema = SistemaFiuFlix.new(conector_api, ProveedorIAMock.new)
 
     sistema.manejar_mensaje(1, 'Hola, buenas tardes')
     respuesta_esperada = '¡Ups! Algo salió mal 😓, por favor intentá nuevamente.'

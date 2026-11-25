@@ -222,11 +222,11 @@ describe 'BotClient' do
     BotClient.new(token).run_once
   end
 
-  it 'deberia responder con un mensaje generico cuando ocurre un error inesperado' do
+  it 'deberia responder con un mensaje generico cuando la api devuelve un error inesperado durante el registro' do
     token = 'fake_token'
-    proveedor_ia = ProveedorIAMock.new
-    allow(proveedor_ia).to receive(:parsear_datos_registro).and_raise(ArgumentError)
-    Routes.sistema_fiuflix = SistemaFiuFlix.new(ConectorApiMock.new, proveedor_ia)
+    conector_api = ConectorApiMock.new
+    allow(conector_api).to receive(:registrar_datos_usuario).and_raise(ErrorInesperadoApiError)
+    Routes.sistema_fiuflix = SistemaFiuFlix.new(conector_api, ProveedorIAMock.new)
 
     procesar_mensaje_de_registro(token)
     when_i_send_text(token, 'juanperez@gmail.com Juan Pérez')
