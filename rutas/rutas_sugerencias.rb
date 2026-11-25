@@ -24,6 +24,7 @@ def sistema_sugerencias
   settings.sistema_sugerencias
 end
 
+# "Solo quiero 'distender'" es el nombre de la sugerencia, no un verbo.
 get '/sugerencias/distender' do
   logger.debug("GET /sugerencias/distender: #{params}")
   contenidos = sistema_sugerencias.obtener_sugerencias_para_distenderse(params[:email])
