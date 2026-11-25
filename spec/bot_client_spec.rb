@@ -609,4 +609,13 @@ describe 'BotClient' do
     then_i_get_text(token, '¡@ana recibió tu recomendación de Inception correctamente! ¡Ojalá le guste! 😋🍿')
     BotClient.new(token).run_once
   end
+
+  it 'deberia informar que falta el otro usuario al compartir sin indicarlo' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+
+    when_i_send_text(token, 'Quiero compartir Inception a un amigo')
+    then_i_get_text(token, 'No ingresaste el otro usuario. 😔')
+    BotClient.new(token).run_once
+  end
 end
