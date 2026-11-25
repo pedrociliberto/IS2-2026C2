@@ -6,4 +6,12 @@ class GeneradorMensajesAbstracto
   def generar
     @texto
   end
+
+  def opciones
+    []
+  end
+
+  def parse_mode
+    nil
+  end
 end

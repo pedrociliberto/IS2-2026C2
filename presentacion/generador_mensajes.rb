@@ -1,8 +1,6 @@
 require_relative 'generador_mensajes_abstracto'
 
 class GeneradorMensajes < GeneradorMensajesAbstracto
-  attr_reader :parse_mode
-
   def self.generar_mensaje_bienvenida
     new(<<~TEXT)
       ¡Bienvenido a FiuFlix! 🎬🍿

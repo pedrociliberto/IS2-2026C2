@@ -3,6 +3,12 @@ require 'spec_helper'
 require "#{File.dirname(__FILE__)}/../presentacion/generador_mensajes"
 
 describe 'GeneradorMensajes' do
+  it 'deberia generar mensajes sin opciones ni parse_mode' do
+    mensaje = GeneradorMensajes.generar_mensaje_confirmacion_registro
+
+    expect(mensaje).to have_attributes(opciones: [], parse_mode: nil)
+  end
+
   it 'deberia generar mensaje de bienvenida' do
     expect(GeneradorMensajes.generar_mensaje_bienvenida.generar).to eq(<<~TEXT)
       ¡Bienvenido a FiuFlix! 🎬🍿

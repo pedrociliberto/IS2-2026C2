@@ -55,17 +55,17 @@ class Routes
   end
 
   def self.enviar_respuesta(bot, chat_id, respuesta)
-    return enviar_mensaje_texto(bot, chat_id, respuesta) unless respuesta.is_a?(GeneradorMensajesConOpciones)
-
-    botones = respuesta.opciones.map do |texto, dato|
-      Telegram::Bot::Types::InlineKeyboardButton.new(text: texto, callback_data: dato)
-    end
-    markup = Telegram::Bot::Types::InlineKeyboardMarkup.new(inline_keyboard: [botones])
-    bot.api.send_message(chat_id: chat_id, text: respuesta.generar, reply_markup: markup)
+    bot.api.send_message(**{ chat_id: chat_id, text: respuesta.generar.strip, parse_mode: respuesta.parse_mode,
+                             reply_markup: teclado(respuesta.opciones) }.compact)
   end
 
-  def self.enviar_mensaje_texto(bot, chat_id, respuesta)
-    bot.api.send_message(**{ chat_id: chat_id, text: respuesta.generar.strip, parse_mode: respuesta.parse_mode }.compact)
+  def self.teclado(opciones)
+    return nil if opciones.empty?
+
+    botones = opciones.map do |texto, dato|
+      Telegram::Bot::Types::InlineKeyboardButton.new(text: texto, callback_data: dato)
+    end
+    Telegram::Bot::Types::InlineKeyboardMarkup.new(inline_keyboard: [botones])
   end
 
   def self.desactivar_botones(bot, message)
@@ -74,5 +74,5 @@ class Routes
     raise unless e.message.include?('message is not modified')
   end
 
-  private_class_method :enviar_respuesta, :enviar_mensaje_texto, :desactivar_botones
+  private_class_method :enviar_respuesta, :teclado, :desactivar_botones
 end
