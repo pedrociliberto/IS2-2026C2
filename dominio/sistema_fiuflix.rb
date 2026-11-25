@@ -9,7 +9,6 @@ require_relative 'estados/estado_calificando'
 class SistemaFiuFlix
   SEPARADOR_CALLBACK_DATA = ':'.freeze
   DECISION_AHORA_NO = 'ahora_no'.freeze
-  TIPOS_NOVEDADES = { 'peliculas' => 'películas', 'series' => 'series', 'miniseries' => 'miniseries' }.freeze
 
   def initialize(conector_api, proveedor_ia)
     @conector_api = conector_api
@@ -50,7 +49,7 @@ class SistemaFiuFlix
   def procesar_novedades(chat_id, callback_data)
     _, tipo = parsear_callback(callback_data)
     novedades = @conector_api.obtener_novedades_para(Usuario.new(chat_id, EstadoDisponible.new), tipo)
-    GeneradorMensajes.generar_mensaje_novedades(TIPOS_NOVEDADES.fetch(tipo), novedades)
+    GeneradorMensajes.generar_mensaje_novedades(EstadoDisponible::TIPOS_NOVEDADES.fetch(tipo), novedades)
   rescue SinNovedadesError
     GeneradorMensajes.generar_mensaje_sin_novedades
   rescue ApiDesconectadaError, ErrorInesperadoApiError
