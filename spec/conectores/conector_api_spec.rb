@@ -153,6 +153,7 @@ describe 'ConectorApi' do
 
   it 'deberia lanzar ApiDesconectadaError cuando la API no responde' do
     stub_request(:get, "#{url_base}/usuarios/123/chat").to_raise(Faraday::ConnectionFailed.new('Connection refused'))
+    allow(conector_api.logger).to receive(:error)
 
     expect do
       conector_api.recuperar_usuario_con_chat_id(123)

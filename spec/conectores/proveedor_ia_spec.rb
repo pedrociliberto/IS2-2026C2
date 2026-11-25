@@ -256,6 +256,7 @@ describe 'ProveedorIA' do
       )
 
     proveedor_ia = ProveedorIA.new(base_url)
+    allow(proveedor_ia.logger).to receive(:error)
 
     expect { proveedor_ia.interpretar_intencion('Hola') }.to raise_error(IaNoDisponibleError)
   end
@@ -264,6 +265,7 @@ describe 'ProveedorIA' do
     stub_request(:post, "#{base_url}/models/#{modelo}:generateContent").to_timeout
 
     proveedor_ia = ProveedorIA.new(base_url)
+    allow(proveedor_ia.logger).to receive(:error)
 
     expect { proveedor_ia.interpretar_intencion('Hola') }.to raise_error(IaNoDisponibleError)
   end
