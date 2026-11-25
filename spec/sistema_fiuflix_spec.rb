@@ -539,4 +539,15 @@ describe 'SistemaFiuFlix' do
 
     expect(respuesta.generar).to eq('Este usuario no se encuentra registrado. 😔')
   end
+
+  it 'deberia informar cuando el contenido a compartir no existe en FiuFlix' do
+    procesar_registro
+    conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
+    conector_api.guardar_usuario(Usuario.new(2, EstadoDisponible.new, 'ana'))
+
+    respuesta = sistema_fiuflix.manejar_mensaje(1, 'Che, avisale a @ana que vea Contenido no existente')
+
+    expect(respuesta.generar)
+      .to eq('¡Solo podés compartir contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
+  end
 end
