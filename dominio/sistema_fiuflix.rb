@@ -56,6 +56,13 @@ class SistemaFiuFlix
     GeneradorMensajes.generar_mensaje_error_inesperado
   end
 
+  def procesar_decision_contenido_compartido(chat_id, callback_data)
+    _, titulo = parsear_callback(callback_data)
+    usuario = Usuario.new(chat_id, EstadoDisponible.new)
+    titulo_agregado = @conector_api.agregar_a_mi_lista(usuario, titulo)
+    GeneradorMensajes.generar_mensaje_contenido_agregado_a_mi_lista(titulo_agregado)
+  end
+
   private
 
   def es_primer_mensaje?(usuario)

@@ -486,4 +486,12 @@ describe 'SistemaFiuFlix' do
     expect(respuesta).to be_nil
     expect(conector_api.contenidos_compartidos).to eq([{ user_handle: 'ana', nombre_contenido: 'Inception' }])
   end
+
+  it 'deberia agregar a Mi Lista el contenido compartido al elegir agregar' do
+    procesar_registro
+
+    respuesta = sistema_fiuflix.procesar_decision_contenido_compartido(1, 'agregar:Inception')
+
+    expect(respuesta.generar).to eq('¡Buenísimo 😝! Inception fue agregada a tu lista 🚀')
+  end
 end
