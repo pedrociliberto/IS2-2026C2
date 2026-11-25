@@ -267,7 +267,7 @@ describe 'SistemaUsuarios' do
       .with(ana, juan, pelicula, ['Agregar', 'Ahora no'])
   end
 
-  it 'deberia fallar al compartir con otro usuarioun contenido inexistente' do
+  it 'deberia fallar al compartir con otro usuario un contenido inexistente' do
     conector_telegram = instance_double('ConectorTelegram', enviar_contenido_compartido: nil)
     sistema_con_telegram = SistemaUsuarios.new(repositorio_usuarios, repositorio_chats,
                                                repositorio_mi_lista, repositorio_contenidos,
@@ -279,5 +279,20 @@ describe 'SistemaUsuarios' do
     expect do
       sistema_con_telegram.compartir_contenido('juan@mail.com', '@ana', 'Inception')
     end.to raise_error(ContenidoNoExisteError, 'El contenido no existe')
+  end
+
+  it 'deberia fallar al compartir cuando el usuario destinatario no esta registrado' do
+    conector_telegram = instance_double('ConectorTelegram', enviar_contenido_compartido: nil)
+    sistema_con_telegram = SistemaUsuarios.new(repositorio_usuarios, repositorio_chats,
+                                               repositorio_mi_lista, repositorio_contenidos,
+                                               conector_telegram)
+
+    sistema_con_telegram.crear_usuario('juan@mail.com', 1001, 'Juan', 'Perez', '@juan')
+    repositorio_contenidos.save(Pelicula.new('PELI001', 'Inception', 'Ciencia ficción', 2010,
+                                             Date.new(2020, 1, 1)))
+
+    expect do
+      sistema_con_telegram.compartir_contenido('juan@mail.com', '@inexistente', 'Inception')
+    end.to raise_error(UsuarioNoRegistradoError, 'El usuario no está registrado')
   end
 end
