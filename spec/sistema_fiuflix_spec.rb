@@ -523,4 +523,12 @@ describe 'SistemaFiuFlix' do
     expect(respuesta.generar)
       .to eq('¡@ana recibió tu recomendación de Inception correctamente! ¡Ojalá le guste! 😋🍿')
   end
+
+  it 'deberia informar cuando se intenta compartir sin indicar el otro usuario' do
+    procesar_registro
+
+    respuesta = sistema_fiuflix.manejar_mensaje(1, 'Quiero compartir Inception a un amigo')
+
+    expect(respuesta.generar).to eq('No ingresaste el otro usuario. 😔')
+  end
 end
