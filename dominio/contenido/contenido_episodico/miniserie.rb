@@ -1,17 +1,20 @@
 require_relative './contenido_episodico'
-require_relative '../../reportes/reporte_likes_dislikes'
 
 class Miniserie < ContenidoEpisodico
   TIPO = 'miniserie'.freeze
-
-  def reportar_likes_dislikes(repositorio_calificaciones)
-    calificaciones = episodios.flat_map do |episodio|
-      repositorio_calificaciones.buscar_por_contenido(episodio)
-    end
-    ReporteLikesDislikes.crear_para_miniserie(self, calificaciones)
-  end
+  PORCENTAJE_MINIMO_CALIFICADO = Rational(60, 100)
 
   private
+
+  def puntaje_de_usuario(calificaciones_usuario)
+    return unless califico_porcentaje_minimo?(calificaciones_usuario)
+
+    promedio_redondeado(calificaciones_usuario)
+  end
+
+  def califico_porcentaje_minimo?(calificaciones_usuario)
+    calificaciones_usuario.size >= episodios.size * PORCENTAJE_MINIMO_CALIFICADO
+  end
 
   def formatear_titulo_episodio(episodio)
     "Episodio #{episodio.numero}: #{episodio.nombre} - #{@titulo}"

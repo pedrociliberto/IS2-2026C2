@@ -3,23 +3,9 @@ class ReporteLikesDislikes
 
   UMBRAL_MINIMO_LIKE = 4
   UMBRAL_MAXIMO_DISLIKE = 2
-  PORCENTAJE_MINIMO_CALIFICADO_MINISERIE = Rational(60, 100)
 
-  def self.crear_para_pelicula(pelicula, calificaciones)
-    puntajes = calificaciones.map(&:puntaje)
-    new(pelicula, contar_likes(puntajes), contar_dislikes(puntajes))
-  end
-
-  def self.crear_para_serie(serie, calificaciones)
-    puntajes = por_usuario(calificaciones).filter_map { |calif| puntaje_en_serie(serie, calif) }
-    new(serie, contar_likes(puntajes), contar_dislikes(puntajes))
-  end
-
-  def self.crear_para_miniserie(miniserie, calificaciones)
-    puntajes = por_usuario(calificaciones).filter_map do |calif|
-      puntaje_en_miniserie(miniserie, calif)
-    end
-    new(miniserie, contar_likes(puntajes), contar_dislikes(puntajes))
+  def self.crear(contenido, puntajes)
+    new(contenido, contar_likes(puntajes), contar_dislikes(puntajes))
   end
 
   def initialize(contenido, likes, dislikes)
@@ -52,34 +38,5 @@ class ReporteLikesDislikes
     puntajes.count { |puntaje| puntaje <= UMBRAL_MAXIMO_DISLIKE }
   end
 
-  def self.por_usuario(calificaciones)
-    calificaciones.group_by { |calificacion| calificacion.usuario.email }.values
-  end
-
-  def self.puntaje_en_serie(serie, calificaciones_usuario)
-    episodios_calificados = calificaciones_usuario.map(&:contenido)
-    temporadas_completas = serie.que_temporadas_complete_si_vi?(episodios_calificados)
-    validas = calificaciones_usuario.select do |calificacion|
-      temporadas_completas.include?(calificacion.contenido.temporada)
-    end
-    promedio_redondeado(validas) if validas.any?
-  end
-
-  def self.puntaje_en_miniserie(miniserie, calificaciones_usuario)
-    return unless califico_porcentaje_minimo?(miniserie, calificaciones_usuario)
-
-    promedio_redondeado(calificaciones_usuario)
-  end
-
-  def self.califico_porcentaje_minimo?(miniserie, calificaciones_usuario)
-    calificaciones_usuario.size >=
-      miniserie.episodios.size * PORCENTAJE_MINIMO_CALIFICADO_MINISERIE
-  end
-
-  def self.promedio_redondeado(calificaciones)
-    (calificaciones.sum(&:puntaje).to_f / calificaciones.size).round
-  end
-
-  private_class_method :contar_likes, :contar_dislikes, :por_usuario, :puntaje_en_serie,
-                       :puntaje_en_miniserie, :califico_porcentaje_minimo?, :promedio_redondeado
+  private_class_method :contar_likes, :contar_dislikes
 end

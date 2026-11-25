@@ -1,5 +1,4 @@
 require_relative './contenido_episodico'
-require_relative '../../reportes/reporte_likes_dislikes'
 
 class Serie < ContenidoEpisodico
   TIPO = 'serie'.freeze
@@ -21,14 +20,15 @@ class Serie < ContenidoEpisodico
     end
   end
 
-  def reportar_likes_dislikes(repositorio_calificaciones)
-    calificaciones = episodios.flat_map do |episodio|
-      repositorio_calificaciones.buscar_por_contenido(episodio)
-    end
-    ReporteLikesDislikes.crear_para_serie(self, calificaciones)
-  end
-
   private
+
+  def puntaje_de_usuario(calificaciones_usuario)
+    temporadas_completas = que_temporadas_complete_si_vi?(calificaciones_usuario.map(&:contenido))
+    validas = calificaciones_usuario.select do |calificacion|
+      temporadas_completas.include?(calificacion.contenido.temporada)
+    end
+    promedio_redondeado(validas) if validas.any?
+  end
 
   def formatear_titulo_episodio(episodio)
     "Episodio #{episodio.numero}: #{episodio.nombre} - Temporada #{episodio.temporada} - #{@titulo}"

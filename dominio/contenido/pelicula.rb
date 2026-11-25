@@ -1,6 +1,5 @@
 require_relative './contenido_catalogo'
 require_relative '../errores/errores_contenido'
-require_relative '../reportes/reporte_likes_dislikes'
 
 class Pelicula < ContenidoCatalogo
   TIPO = 'pelicula'.freeze
@@ -33,8 +32,13 @@ class Pelicula < ContenidoCatalogo
     ids_vistos.include?(identificador)
   end
 
-  def reportar_likes_dislikes(repositorio_calificaciones)
-    calificaciones = repositorio_calificaciones.buscar_por_contenido(self)
-    ReporteLikesDislikes.crear_para_pelicula(self, calificaciones)
+  private
+
+  def calificaciones_para_reporte(repositorio_calificaciones)
+    repositorio_calificaciones.buscar_por_contenido(self)
+  end
+
+  def puntajes_para_reporte(calificaciones)
+    calificaciones.map(&:puntaje)
   end
 end

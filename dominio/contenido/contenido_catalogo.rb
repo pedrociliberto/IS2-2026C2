@@ -1,4 +1,5 @@
 require_relative './contenido'
+require_relative '../reportes/reporte_likes_dislikes'
 
 class ContenidoCatalogo < Contenido
   attr_reader :titulo, :genero, :anio
@@ -44,7 +45,20 @@ class ContenidoCatalogo < Contenido
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end
 
+  def reportar_likes_dislikes(repositorio_calificaciones)
+    calificaciones = calificaciones_para_reporte(repositorio_calificaciones)
+    ReporteLikesDislikes.crear(self, puntajes_para_reporte(calificaciones))
+  end
+
   private
+
+  def calificaciones_para_reporte(_repositorio_calificaciones)
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
+  end
+
+  def puntajes_para_reporte(_calificaciones)
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
+  end
 
   def validar_datos_obligatorios(titulo, genero, anio)
     if titulo.nil? || titulo.strip.empty? || genero.nil? || genero.strip.empty? || anio.nil?

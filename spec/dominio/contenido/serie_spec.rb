@@ -128,4 +128,15 @@ describe 'Serie' do
     reporte_esperado = ReporteLikesDislikes.new(serie, 1, 0)
     expect(serie.reportar_likes_dislikes(repositorio_calificaciones)).to eq(reporte_esperado)
   end
+
+  it 'deberia reportar dislikes en 1 si una temporada completa tiene promedio redondeado <= 2' do
+    serie.agregar_episodio(episodio1)
+    serie.agregar_episodio(episodio2)
+
+    repositorio_calificaciones.save(Calificacion.new(usuario, episodio1, 1))
+    repositorio_calificaciones.save(Calificacion.new(usuario, episodio2, 3))
+
+    reporte_esperado = ReporteLikesDislikes.new(serie, 0, 1)
+    expect(serie.reportar_likes_dislikes(repositorio_calificaciones)).to eq(reporte_esperado)
+  end
 end

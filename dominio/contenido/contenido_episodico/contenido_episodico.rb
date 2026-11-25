@@ -45,6 +45,24 @@ class ContenidoEpisodico < ContenidoCatalogo
     raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
   end
 
+  def calificaciones_para_reporte(repositorio_calificaciones)
+    episodios.flat_map { |episodio| repositorio_calificaciones.buscar_por_contenido(episodio) }
+  end
+
+  def puntajes_para_reporte(calificaciones)
+    calificaciones.group_by { |calificacion| calificacion.usuario.email }
+                  .values
+                  .filter_map { |de_un_usuario| puntaje_de_usuario(de_un_usuario) }
+  end
+
+  def puntaje_de_usuario(_calificaciones_usuario)
+    raise NotImplementedError, MSJ_RESPONSABILIDAD_DE_SUBCLASE
+  end
+
+  def promedio_redondeado(calificaciones)
+    (calificaciones.sum(&:puntaje).to_f / calificaciones.size).round
+  end
+
   def tiene_episodio?(identificador)
     @episodios.any? { |episodio| episodio.identificador == identificador }
   end
