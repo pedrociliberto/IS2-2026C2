@@ -32,6 +32,7 @@ class ProveedorIAMock
     [MENSAJE_ELIMINAR_DE_MI_LISTA_REGEX, :procesar_mensaje_eliminar_de_mi_lista],
     [/\AQuiero sacar algo de mi lista\z/, :procesar_mensaje_eliminar_de_mi_lista],
     [MENSAJE_COMPARTIR_CONTENIDO_REGEX, :procesar_mensaje_compartir_contenido],
+    [/\AQuiero compartir .+ a un amigo\z/, :procesar_mensaje_compartir_contenido],
     [/\A(hola|buenas tardes|buen día|¿qué tal\?)/i, :procesar_mensaje_saludo]
   ].freeze
 

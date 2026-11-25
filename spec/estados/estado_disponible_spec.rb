@@ -60,4 +60,10 @@ describe EstadoDisponible do
     respuesta = estado.procesar_mensaje(usuario, 'Hola', conector_api, proveedor_ia)
     expect(respuesta.generar).to eq(GeneradorMensajesMarkdown.generar_mensaje_saludo('Juan').generar)
   end
+
+  it 'despacha la intencion de compartir contenido y devuelve confirmacion' do
+    conector_api.guardar_usuario(Usuario.new(2, described_class.new, 'messi'))
+    respuesta = estado.procesar_mensaje(usuario, 'Che, avisale a @messi que vea Inception', conector_api, proveedor_ia)
+    expect(respuesta.generar).to eq(GeneradorMensajes.generar_mensaje_contenido_compartido('messi', 'Inception').generar)
+  end
 end

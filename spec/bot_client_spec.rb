@@ -567,20 +567,6 @@ describe 'BotClient' do
     BotClient.new(token).run_once
   end
 
-  it 'no deberia responder al usuario que comparte un contenido con otro usuario' do
-    token = 'fake_token'
-    primer_usuario_puede_registrarse(token)
-    WebMock::RequestRegistry.instance.reset!
-
-    when_i_send_text(token, 'Che, avisale a @ana que vea Inception')
-    envio_de_mensaje = stub_request(:post, "https://api.telegram.org/bot#{token}/sendMessage")
-                       .to_return(status: 200, body: { ok: true, result: { message_id: 12, date: 1_557_782_999,
-                                                                           chat: { id: 141_733_544, type: 'private' } } }.to_json)
-    BotClient.new(token).run_once
-
-    expect(envio_de_mensaje).not_to have_been_requested
-  end
-
   it 'deberia agregar a Mi Lista el contenido compartido y deshabilitar los botones al elegir agregar' do
     token = 'fake_token'
     primer_usuario_puede_registrarse(token)
