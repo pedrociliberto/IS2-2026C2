@@ -35,7 +35,7 @@ class SistemaFiuFlix
     @conector_api.calificar_contenido(datos_usuario.email, id_contenido, puntaje.to_i)
 
     GeneradorMensajes.generar_mensaje_confirmacion_calificacion(puntaje)
-  rescue ApiDesconectadaError
+  rescue ApiDesconectadaError, ErrorInesperadoApiError
     GeneradorMensajes.generar_mensaje_error_inesperado
   rescue SolicitudCalificacionNoEncontradaError
     nil

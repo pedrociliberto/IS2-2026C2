@@ -151,6 +151,16 @@ describe 'SistemaFiuFlix' do
     expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
   end
 
+  it 'deberia responder con error inesperado si la api devuelve un error desconocido al calificar' do
+    conector = ConectorApiMock.new
+    allow(conector).to receive(:recuperar_datos_usuario).and_raise(ErrorInesperadoApiError)
+    sistema = SistemaFiuFlix.new(conector, ProveedorIAMock.new)
+
+    respuesta = sistema.procesar_calificacion(1, 'calificar:PELI001:4')
+
+    expect(respuesta.generar).to eq('¡Ups! Algo salió mal 😓, por favor intentá nuevamente.')
+  end
+
   it 'deberia responder con error inesperado si la api devuelve un error desconocido al manejar un mensaje' do
     procesar_registro
     conector_api = sistema_fiuflix.instance_variable_get(:@conector_api)
