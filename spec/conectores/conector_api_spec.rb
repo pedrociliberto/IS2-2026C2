@@ -472,17 +472,20 @@ describe 'ConectorApi' do
     end.to raise_error(ContenidoNoEstaEnMiListaError)
   end
 
-  it 'deberia compartir un contenido con otro usuario' do
+  it 'deberia compartir un contenido con otro usuario y devolver su titulo' do
     stub = stub_request(:post, "#{url_base}/compartir")
            .with(body: { email: 'usuario@example.com', user_handle: 'ana', nombre_contenido: 'Inception' })
-           .to_return(status: 201, body: {}.to_json, headers: { 'Content-Type' => 'application/json' })
+           .to_return(status: 201,
+                      body: { titulo: 'Inception' }.to_json,
+                      headers: { 'Content-Type' => 'application/json' })
     stub_request(:get, "#{url_base}/usuarios/123")
       .to_return(status: 200,
                  body: { chat_id: 123, estado: 'disponible', email: 'usuario@example.com' }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
 
-    conector_api.compartir_contenido(Usuario.new(123, EstadoDisponible.new), 'ana', 'Inception')
+    titulo = conector_api.compartir_contenido(Usuario.new(123, EstadoDisponible.new), 'ana', 'Inception')
 
+    expect(titulo).to eq('Inception')
     expect(stub).to have_been_requested
   end
 end

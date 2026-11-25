@@ -133,7 +133,8 @@ class ConectorApi
   def compartir_contenido(usuario, user_handle, nombre_contenido)
     logger.info("Compartiendo '#{nombre_contenido}' con #{user_handle} desde el usuario con chat_id: #{usuario.chat_id}")
     email = recuperar_datos_usuario(usuario).email
-    request(:post, 'compartir', { email: email, user_handle: user_handle, nombre_contenido: nombre_contenido })
+    respuesta = request(:post, 'compartir', { email: email, user_handle: user_handle, nombre_contenido: nombre_contenido })
+    respuesta.body['titulo'] if respuesta.status == STATUS_CREATED
   end
 
   def obtener_mi_lista_para(usuario)
