@@ -627,4 +627,14 @@ describe 'BotClient' do
     then_i_get_text(token, 'Este usuario no se encuentra registrado. 😔')
     BotClient.new(token).run_once
   end
+
+  it 'deberia informar que solo se puede compartir contenido disponible al compartir uno inexistente' do
+    token = 'fake_token'
+    primer_usuario_puede_registrarse(token)
+    conector_api.guardar_usuario(Usuario.new(2, EstadoDisponible.new, 'ana'))
+
+    when_i_send_text(token, 'Che, avisale a @ana que vea Contenido no existente')
+    then_i_get_text(token, '¡Solo podés compartir contenido disponible en FiuFlix 🎥🍿! Probá con otro contenido 😁')
+    BotClient.new(token).run_once
+  end
 end
