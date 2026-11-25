@@ -25,7 +25,7 @@ Característica: US 23.3 - Confirmación y errores
     Escenario: CE3 - Si el contenido no existe, se le informa a quien comparte
       Cuando "juan@mail.com" comparte "Contenido Inexistente" con "@ana"
       Entonces se le informa a "juan@mail.com" que el contenido no existe
-    @wip
+
     Escenario: CE4 - Si se intenta compartir un capítulo, se le informa a quien comparte que solo se pueden compartir películas, series o miniseries
       Dado que existe el capítulo "CAP001" número 1 "Pilot" de la temporada 1 de la serie "The Office" con identificador "SERIE002"
       Cuando "juan@mail.com" comparte "Pilot" con "@ana"
