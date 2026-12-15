@@ -1,0 +1,8 @@
+FROM ruby:3.3.6
+RUN mkdir /temp
+WORKDIR /temp
+ADD . /temp
+RUN bundler install
+RUN mkdir /app
+WORKDIR /app
+EXPOSE 3000
