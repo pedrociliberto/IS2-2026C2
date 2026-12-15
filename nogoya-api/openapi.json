@@ -1,0 +1,2019 @@
+{
+    "openapi": "3.0.0",
+    "servers": [
+        {
+            "url": "http://localhost:3000",
+            "description": "Desarrollo local"
+        },
+        {
+            "url": "https://api.9521.com.ar/nogoya-test",
+            "description": "Ambiente de test"
+        },
+        {
+            "url": "https://api.9521.com.ar/nogoya-prod",
+            "description": "Ambiente de producción"
+        }
+    ],
+    "info": {
+        "description": "Swagger para la OpenAPI del servidor REST",
+        "version": "3.0.0",
+        "title": "Servidor REST",
+        "termsOfService": "",
+        "contact": {
+            "email": ""
+        }
+    },
+    "tags": [
+        {
+            "name": "sistema",
+            "description": "Operaciones del sistema"
+        },
+        {
+            "name": "usuarios",
+            "description": "Operaciones sobre las usuarios"
+        },
+        {
+            "name": "peliculas",
+            "description": "Operaciones sobre películas"
+        },
+        {
+            "name": "series",
+            "description": "Operaciones sobre series"
+        },
+        {
+            "name": "miniseries",
+            "description": "Operaciones sobre miniseries"
+        },
+        {
+            "name": "visualizaciones",
+            "description": "Operaciones sobre visualizaciones"
+        },
+        {
+            "name": "calificaciones",
+            "description": "Operaciones sobre calificaciones"
+        },
+        {
+            "name": "reportes",
+            "description": "Reportes para la plataforma"
+        },
+        {
+            "name": "sugerencias",
+            "description": "Sugerencias de contenido para los usuarios"
+        },
+        {
+            "name": "novedades",
+            "description": "Último contenido incorporado al catálogo"
+        },
+        {
+            "name": "mi-lista",
+            "description": "Operaciones sobre Mi Lista de cada usuario"
+        }
+    ],
+    "paths": {
+        "/version": {
+            "get": {
+                "summary": "Obtener versión del servicio",
+                "tags": ["sistema"],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Versión y equipo",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "version": { "type": "string", "example": "0.1.1" },
+                                        "equipo": { "type": "string", "example": "nogoya" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "summary": "Verificar estado del servicio y la base de datos",
+                "tags": ["sistema"],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Servicio y base de datos operativos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": { "type": "string", "example": "ok" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Error al conectar con la base de datos"
+                    }
+                }
+            }
+        },
+        "/reset": {
+            "post": {
+                "summary": "Resetear base de datos (solo local/test)",
+                "description": "Elimina todos los datos de chats y usuarios. Solo habilitado en entornos locales o de test.",
+                "tags": ["sistema"],
+                "responses": {
+                    "200": {
+                        "description": "Base de datos reseteada con éxito"
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
+        "/reset/fecha": {
+            "post": {
+                "summary": "Resetear la fecha del sistema (solo local/test)",
+                "description": "Restaura la fecha del sistema a la fecha real sin borrar los datos de la base. Solo habilitado en entornos locales o de test.",
+                "tags": ["sistema"],
+                "responses": {
+                    "200": {
+                        "description": "Fecha del sistema reseteada con éxito"
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
+        "/reset/clima": {
+            "post": {
+                "summary": "Resetear el estado del clima (solo local/test)",
+                "description": "Restaura el conector de clima a su estado por defecto sin borrar los datos de la base. Solo habilitado en entornos locales o de test.",
+                "tags": ["sistema"],
+                "responses": {
+                    "200": {
+                        "description": "Estado del clima reseteado con éxito"
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
+        "/clima": {
+            "post": {
+                "summary": "Configurar estado del clima (solo local/test)",
+                "description": "Permite simular si está lloviendo o no en el entorno de pruebas. Solo habilitado cuando TEST_FEATURES=true.",
+                "tags": ["sistema"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": { "$ref": "#/components/schemas/RequestClima" }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Estado del clima actualizado con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseClima" }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
+        "/fecha": {
+            "post": {
+                "summary": "Configurar la fecha del sistema (solo local/test)",
+                "description": "Fija la fecha que el sistema usa como 'hoy', por ejemplo para la fecha de carga del contenido. POST /reset vuelve a la fecha real. Solo habilitado cuando TEST_FEATURES=true.",
+                "tags": [
+                    "sistema"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "fecha": {
+                                        "type": "string",
+                                        "example": "10/11/2026",
+                                        "description": "Fecha con formato dd/mm/aaaa"
+                                    }
+                                },
+                                "required": [
+                                    "fecha"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Fecha del sistema actualizada con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "fecha": {
+                                            "type": "string",
+                                            "example": "10/11/2026",
+                                            "description": "Fecha con formato dd/mm/aaaa"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Fecha faltante o con formato inválido",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseError"
+                                },
+                                "example": {
+                                    "error": "La fecha debe tener el formato dd/mm/aaaa"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
+        "/usuarios": {
+            "get": {
+                "summary": "Obtener todos los usuarios",
+                "tags": ["usuarios"],
+                "responses": {
+                    "200": {
+                        "description": "Listado de usuarios",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": { "type": "integer", "example": 1 },
+                                            "email": { "type": "string", "example": "juan.perez@mail.com" }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/usuarios/{chat_id}": {
+            "parameters": [
+                {
+                    "name": "chat_id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID del chat de Telegram",
+                    "schema": { "type": "integer", "example": 8849573741 }
+                }
+            ],
+            "get": {
+                "summary": "Obtener usuario por chat_id",
+                "tags": ["usuarios"],
+                "responses": {
+                    "200": {
+                        "description": "Datos del usuario encontrados",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "chat_id": { "type": "integer", "example": 8849573741 },
+                                        "estado": { "type": "string", "example": "disponible" },
+                                        "nombre": { "type": "string", "example": "Juan" },
+                                        "apellido": { "type": "string", "example": "Perez" },
+                                        "email": { "type": "string", "example": "juan.perez@mail.com" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": { "description": "chat_id debe ser un número" },
+                    "404": { "description": "Usuario no encontrado" }
+                }
+            },
+            "post": {
+                "summary": "Crear nuevo usuario",
+                "tags": ["usuarios"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": { "type": "string", "example": "juan.perez@mail.com" },
+                                    "nombre": { "type": "string", "example": "Juan" },
+                                    "apellido": { "type": "string", "example": "Perez" }
+                                },
+                                "required": ["email", "nombre", "apellido"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Usuario creado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": { "type": "integer", "example": 1 },
+                                        "email": { "type": "string", "example": "juan.perez@mail.com" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": { "description": "chat_id debe ser un número" }
+                }
+            },
+            "put": {
+                "summary": "Guardar o actualizar estado del chat",
+                "tags": ["usuarios"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "estado": { "type": "string", "example": "registrando" },
+                                    "user_handle": { "type": "string", "nullable": true, "example": "juanperez" }
+                                },
+                                "required": ["estado"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Estado del chat actualizado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "chat_id": { "type": "integer", "example": 8849573741 },
+                                        "estado": { "type": "string", "example": "registrando" },
+                                        "user_handle": { "type": "string", "nullable": true, "example": "juanperez" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": { "description": "chat_id debe ser un número" }
+                }
+            },
+            "patch": {
+                "summary": "Registrar datos de usuario y estado de chat",
+                "tags": ["usuarios"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": { "type": "string", "example": "Juan" },
+                                    "apellido": { "type": "string", "example": "Perez" },
+                                    "email": { "type": "string", "example": "juan.perez@mail.com" },
+                                    "estado": { "type": "string", "example": "disponible" }
+                                },
+                                "required": ["nombre", "apellido", "email", "estado"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": { "description": "Registro exitoso" },
+                    "400": { "description": "chat_id debe ser un número" }
+                }
+            }
+        },
+        "/usuarios/{chat_id}/chat": {
+            "parameters": [
+                {
+                    "name": "chat_id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID del chat de Telegram",
+                    "schema": { "type": "integer", "example": 8849573741 }
+                }
+            ],
+            "get": {
+                "summary": "Obtener estado del chat",
+                "tags": ["usuarios"],
+                "responses": {
+                    "200": {
+                        "description": "Chat encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "chat_id": { "type": "integer", "example": 8849573741 },
+                                        "estado": { "type": "string", "example": "registrando" },
+                                        "user_handle": { "type": "string", "nullable": true, "example": "juanperez" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": { "description": "chat_id debe ser un número" },
+                    "404": { "description": "Chat no encontrado" }
+                }
+            }
+        },
+        "/usuarios/{chat_id}/solicitudes-calificacion/pendiente": {
+            "parameters": [
+                {
+                    "name": "chat_id",
+                    "in": "path",
+                    "required": true,
+                    "description": "ID del chat de Telegram",
+                    "schema": {
+                        "type": "integer",
+                        "example": 8849573741
+                    }
+                }
+            ],
+            "post": {
+                "summary": "Reenviar la solicitud de calificación pendiente",
+                "description": "Reenvía por Telegram la solicitud de calificación pendiente más antigua del usuario asociado al chat. No modifica las solicitudes ni el estado del usuario.",
+                "tags": [
+                    "calificaciones"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Solicitud reenviada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "chat_id": {
+                                            "type": "integer",
+                                            "example": 8849573741
+                                        },
+                                        "id_contenido": {
+                                            "type": "string",
+                                            "example": "PELI001"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "chat_id debe ser un número",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseError"
+                                },
+                                "example": {
+                                    "error": "chat_id debe ser un número"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado o sin solicitudes de calificación pendientes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseError"
+                                },
+                                "example": {
+                                    "error": "El usuario no tiene solicitudes de calificación pendientes"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/peliculas": {
+            "post": {
+                "summary": "Cargar lote de películas",
+                "tags": ["peliculas"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "total": { "type": "integer", "example": 1 },
+                                    "contenidos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id_pelicula": { "type": "string", "example": "PELI001" },
+                                                "titulo": { "type": "string", "example": "Inception" },
+                                                "genero": { "type": "string", "example": "Ciencia ficción" },
+                                                "anio": { "type": "integer", "example": 2010 },
+                                                "id_omdb": { "type": "string", "example": "tt1375666" }
+                                            },
+                                            "required": ["id_pelicula", "titulo", "genero", "anio"]
+                                        }
+                                    }
+                                },
+                                "required": ["total", "contenidos"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lote de películas procesado con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "procesados": { "type": "integer", "example": 1 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Error al procesar el lote de películas",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "La película ya está registrada" },
+                                        "errores": {
+                                            "type": "array",
+                                            "items": { "type": "string" },
+                                            "example": ["La película ya está registrada"]
+                                        },
+                                        "procesados": { "type": "integer", "example": 0 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/peliculas/{identificador}": {
+            "parameters": [
+                {
+                    "name": "identificador",
+                    "in": "path",
+                    "required": true,
+                    "description": "Identificador de la película",
+                    "schema": { "type": "string", "example": "PELI001" }
+                }
+            ],
+            "get": {
+                "summary": "Obtener película por identificador",
+                "tags": ["peliculas"],
+                "responses": {
+                    "200": {
+                        "description": "Película encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id_contenido": { "type": "string", "example": "PELI001" },
+                                        "tipo": { "type": "string", "example": "pelicula" },
+                                        "titulo": { "type": "string", "example": "Inception" },
+                                        "genero": { "type": "string", "example": "Ciencia ficción" },
+                                        "anio": { "type": "integer", "example": 2010 },
+                                        "resumen": { "type": "string", "nullable": true, "example": "A thief who steals corporate secrets..." }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "El tipo de contenido no coincide con la ruta utilizada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El tipo de contenido no coincide con la ruta utilizada" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    },
+                    "404": {
+                        "description": "Contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "contenido no encontrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/series/episodios": {
+            "post": {
+                "summary": "Cargar lote de episodios de series",
+                "tags": ["series"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "total": { "type": "integer", "example": 1 },
+                                    "contenidos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id_serie": { "type": "string", "example": "SER001" },
+                                                "id_episodio": { "type": "string", "example": "EP001" },
+                                                "titulo_serie": { "type": "string", "example": "El Mentalista" },
+                                                "genero": { "type": "string", "example": "Policial" },
+                                                "temporada": { "type": "integer", "example": 1 },
+                                                "numero_episodio": { "type": "integer", "example": 1 },
+                                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                                "anio_episodio": { "type": "integer", "example": 2008 },
+                                                "id_omdb": { "type": "string", "example": "tt1196946" }
+                                            },
+                                            "required": [
+                                                "id_serie",
+                                                "id_episodio",
+                                                "titulo_serie",
+                                                "genero",
+                                                "temporada",
+                                                "numero_episodio",
+                                                "nombre_capitulo",
+                                                "anio_episodio"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": ["total", "contenidos"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lote de episodios de serie procesado con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "procesados": { "type": "integer", "example": 1 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Error al procesar el lote de episodios",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El episodio ya está registrado" },
+                                        "errores": {
+                                            "type": "array",
+                                            "items": { "type": "string" },
+                                            "example": ["El episodio ya está registrado"]
+                                        },
+                                        "procesados": { "type": "integer", "example": 0 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/series/{identificador}": {
+            "parameters": [
+                {
+                    "name": "identificador",
+                    "in": "path",
+                    "required": true,
+                    "description": "Identificador de la serie",
+                    "schema": { "type": "string", "example": "SER001" }
+                }
+            ],
+            "get": {
+                "summary": "Obtener serie por identificador",
+                "tags": ["series"],
+                "responses": {
+                    "200": {
+                        "description": "Serie encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id_contenido": { "type": "string", "example": "SER001" },
+                                        "tipo": { "type": "string", "example": "serie" },
+                                        "titulo": { "type": "string", "example": "El Mentalista" },
+                                        "genero": { "type": "string", "example": "Policial" },
+                                        "anio": { "type": "integer", "example": 2008 },
+                                        "resumen": { "type": "string", "nullable": true, "example": "Resumen de la serie" },
+                                        "temporadas": {
+                                            "type": "array",
+                                            "items": { "type": "integer" },
+                                            "example": [1]
+                                        },
+                                        "episodios": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id_episodio": { "type": "string", "example": "EP001" },
+                                                    "numero_episodio": { "type": "integer", "example": 1 },
+                                                    "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                                    "temporada": { "type": "integer", "example": 1 },
+                                                    "resumen": { "type": "string", "nullable": true, "example": "Resumen de la serie" }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "El tipo de contenido no coincide con la ruta utilizada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El tipo de contenido no coincide con la ruta utilizada" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    },
+                    "404": {
+                        "description": "Contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "contenido no encontrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/miniseries/episodios": {
+            "post": {
+                "summary": "Cargar lote de episodios de miniseries",
+                "tags": ["miniseries"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "total": { "type": "integer", "example": 1 },
+                                    "contenidos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id_serie": { "type": "string", "example": "MINI001" },
+                                                "id_episodio": { "type": "string", "example": "MEP001" },
+                                                "titulo_serie": { "type": "string", "example": "Gambito de Dama" },
+                                                "genero": { "type": "string", "example": "Drama" },
+                                                "numero_episodio": { "type": "integer", "example": 1 },
+                                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                                "anio_episodio": { "type": "integer", "example": 2020 },
+                                                "id_omdb": { "type": "string", "example": "tt10048342" }
+                                            },
+                                            "required": [
+                                                "id_serie",
+                                                "id_episodio",
+                                                "titulo_serie",
+                                                "genero",
+                                                "numero_episodio",
+                                                "nombre_capitulo",
+                                                "anio_episodio"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": ["total", "contenidos"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lote de episodios de miniserie procesado con éxito",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "procesados": { "type": "integer", "example": 1 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Error al procesar el lote de episodios",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El episodio ya está registrado" },
+                                        "errores": {
+                                            "type": "array",
+                                            "items": { "type": "string" },
+                                            "example": ["El episodio ya está registrado"]
+                                        },
+                                        "procesados": { "type": "integer", "example": 0 },
+                                        "total": { "type": "integer", "example": 1 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/miniseries/{identificador}": {
+            "parameters": [
+                {
+                    "name": "identificador",
+                    "in": "path",
+                    "required": true,
+                    "description": "Identificador de la miniserie",
+                    "schema": { "type": "string", "example": "MINI001" }
+                }
+            ],
+            "get": {
+                "summary": "Obtener miniserie por identificador",
+                "tags": ["miniseries"],
+                "responses": {
+                    "200": {
+                        "description": "Miniserie encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id_contenido": { "type": "string", "example": "MINI001" },
+                                        "tipo": { "type": "string", "example": "miniserie" },
+                                        "titulo": { "type": "string", "example": "Gambito de Dama" },
+                                        "genero": { "type": "string", "example": "Drama" },
+                                        "anio": { "type": "integer", "example": 2020 },
+                                        "resumen": { "type": "string", "nullable": true, "example": "Resumen de la miniserie" },
+                                        "episodios": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id_episodio": { "type": "string", "example": "MEP001" },
+                                                    "numero_episodio": { "type": "integer", "example": 1 },
+                                                    "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                                    "resumen": { "type": "string", "nullable": true, "example": "Resumen de la miniserie" }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "El tipo de contenido no coincide con la ruta utilizada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "El tipo de contenido no coincide con la ruta utilizada" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    },
+                    "404": {
+                        "description": "Contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": { "type": "string", "example": "contenido no encontrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mi-lista": {
+            "get": {
+                "summary": "Consultar Mi Lista",
+                "description": "Devuelve los títulos de los contenidos guardados en la lista del usuario. Si la lista está vacía devuelve una lista vacía.",
+                "tags": ["mi-lista"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario registrado",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Contenidos de la lista del usuario (puede estar vacía)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response200ConsultarMiLista" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Agregar un contenido a Mi Lista",
+                "description": "Agrega una película, serie o miniserie a la lista del usuario, buscándola por su nombre sin distinguir mayúsculas y minúsculas. Devuelve el título tal como está cargado en el catálogo. Los episodios no se pueden agregar: se responden como contenido inexistente.",
+                "tags": ["mi-lista"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": { "$ref": "#/components/schemas/RequestAgregarAMiLista" }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Contenido agregado a la lista",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response201AgregarAMiLista" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado, o contenido inexistente en el catálogo (incluye episodios)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El contenido no existe" }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "El contenido ya estaba en la lista del usuario",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response409AgregarAMiLista" }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Eliminar un contenido de Mi Lista",
+                "description": "Elimina una película, serie o miniserie de la lista del usuario, buscándola por su nombre sin distinguir mayúsculas y minúsculas. Devuelve el título tal como está cargado en el catálogo. Si el contenido no está en la lista, no existe en el catálogo o es un episodio, se responde que no se encuentra en la lista. Un contenido eliminado se puede volver a agregar.",
+                "tags": ["mi-lista"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario registrado",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    },
+                    {
+                        "name": "nombre_contenido",
+                        "in": "query",
+                        "required": true,
+                        "description": "Nombre del contenido a eliminar (no distingue mayúsculas y minúsculas)",
+                        "schema": { "type": "string", "example": "inception" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Contenido eliminado de la lista",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response200EliminarDeMiLista" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado, o contenido que no se encuentra en la lista del usuario (incluye lista vacía, contenido inexistente y episodios)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "examples": {
+                                    "contenidoNoEnLista": {
+                                        "summary": "El contenido no está en la lista",
+                                        "value": { "error": "El contenido no se encuentra en tu lista" }
+                                    },
+                                    "usuarioNoRegistrado": {
+                                        "summary": "Usuario no registrado",
+                                        "value": { "error": "El usuario no está registrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/recomendaciones": {
+            "post": {
+                "summary": "Compartir un contenido con otro usuario",
+                "description": "Envía por Telegram una notificación con el título, el resumen y el remitente de una película, serie o miniserie al usuario destinatario identificado por su user_handle. Busca el contenido sin distinguir mayúsculas y minúsculas. Los episodios no se pueden compartir: se responden como contenido inexistente.",
+                "tags": ["usuarios"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": { "$ref": "#/components/schemas/RequestCompartirContenido" }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Contenido compartido exitosamente por Telegram",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/Response201CompartirContenido" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario origen o destinatario no registrado, o contenido inexistente en el catálogo (incluye episodios)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "examples": {
+                                    "contenidoNoExiste": {
+                                        "summary": "Contenido no encontrado",
+                                        "value": { "error": "El contenido no existe" }
+                                    },
+                                    "usuarioNoRegistrado": {
+                                        "summary": "Usuario no registrado",
+                                        "value": { "error": "El usuario no está registrado" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/visualizaciones": {
+            "post": {
+                "summary": "Registrar visualización de contenido",
+                "tags": ["visualizaciones"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "juan@mail.com"
+                                    },
+                                    "id_contenido": {
+                                        "type": "string",
+                                        "example": "PELI001"
+                                    }
+                                },
+                                "required": ["email", "id_contenido"]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Visualización registrada exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "email": {
+                                            "type": "string",
+                                            "example": "juan@mail.com"
+                                        },
+                                        "id_contenido": {
+                                            "type": "string",
+                                            "example": "PELI001"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Error en los datos (se debe notificar un capítulo, no una serie o miniserie completa)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Se debe notificar un capítulo, no una serie o miniserie completa"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado o contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "El usuario no está registrado"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "summary": "Obtener historial de visualizaciones",
+                "description": "Obtiene la lista de todas las visualizaciones registradas o filtradas por email de usuario (solo habilitado en entornos locales o de test).",
+                "tags": ["visualizaciones"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": false,
+                        "description": "Email del usuario para filtrar su historial",
+                        "schema": {
+                            "type": "string",
+                            "example": "juan@mail.com"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de visualizaciones",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "email": {
+                                                "type": "string",
+                                                "example": "juan@mail.com"
+                                            },
+                                            "id_contenido": {
+                                                "type": "string",
+                                                "example": "PELI001"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    }
+                }
+            }
+        },
+        "/calificaciones": {
+            "post": {
+                "summary": "Calificar un contenido visto",
+                "description": "Registra el puntaje (del 1 al 5) que un usuario le da a una película o a un capítulo. Si el usuario ya había calificado el contenido, la nueva calificación reemplaza a la anterior. Al calificar, se elimina la solicitud de calificación de ese contenido y se envía por Telegram la siguiente solicitud pendiente, si la hay.",
+                "tags": ["calificaciones"],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": { "$ref": "#/components/schemas/RequestCalificacion" }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Calificación registrada exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseCalificacion" }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Puntaje inválido o contenido no calificable (una serie o miniserie completa)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "La calificación debe ser un puntaje del 1 al 5" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado, contenido no encontrado o sin solicitud de calificación pendiente para ese contenido",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            },
+            "get": {
+                "summary": "Obtener calificaciones de un usuario",
+                "description": "Con email e id_contenido devuelve la calificación de ese usuario para ese contenido. Solo con email devuelve la lista de todas sus calificaciones (solo habilitado en entornos locales o de test).",
+                "tags": ["calificaciones"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    },
+                    {
+                        "name": "id_contenido",
+                        "in": "query",
+                        "required": false,
+                        "description": "Identificador de la película o capítulo. Si se omite, se devuelven todas las calificaciones del usuario",
+                        "schema": { "type": "string", "example": "PELI001" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Una calificación (con id_contenido) o la lista de calificaciones del usuario (sin id_contenido)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        { "$ref": "#/components/schemas/ResponseCalificacion" },
+                                        { "$ref": "#/components/schemas/Response200Calificaciones" }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Operación prohibida en este ambiente"
+                    },
+                    "404": {
+                        "description": "Usuario no registrado, contenido no encontrado o calificación no encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "calificación no encontrada" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/reportes": {
+            "get": {
+                "summary": "Reporte histórico de likes y dislikes",
+                "description": "Con id_contenido devuelve el reporte de likes y dislikes de esa película, serie o miniserie. Sin id_contenido devuelve el reporte de todos los contenidos, ordenado por tipo: primero películas, luego series y finalmente miniseries. Cada usuario aporta como mucho un like o un dislike por contenido: un puntaje de 4 o 5 es un like y uno de 1 o 2 es un dislike (un 3 no cuenta). En una película se usa la última calificación del usuario. En una serie se usa el promedio redondeado de los capítulos de las temporadas que el usuario calificó completas. En una miniserie se usa el promedio redondeado si el usuario calificó al menos el 60% de los capítulos.",
+                "tags": ["reportes"],
+                "parameters": [
+                    {
+                        "name": "id_contenido",
+                        "in": "query",
+                        "required": false,
+                        "description": "Identificador de la película, serie o miniserie. Si se omite, se devuelve el reporte de todos los contenidos",
+                        "schema": { "type": "string", "example": "PELI001" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "El reporte del contenido (con id_contenido) o la lista de reportes de todos los contenidos (sin id_contenido)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        { "$ref": "#/components/schemas/ResponseReporte" },
+                                        { "$ref": "#/components/schemas/Response200Reportes" }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Se pidió el reporte de un capítulo",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El reporte es solo de películas, series y miniseries" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Contenido no encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El contenido no existe" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sugerencias/distender": {
+            "get": {
+                "summary": "Obtener sugerencias para distenderse",
+                "description": "Devuelve hasta 3 títulos sugeridos acordes al clima actual para un usuario registrado, excluyendo los contenidos que ya vio (en series y miniseries se considera vista si vio al menos un episodio) y priorizando primero películas, luego series y por último miniseries. Si está lloviendo sugiere dramas; si no está lloviendo sugiere contenidos que no sean drama.",
+                "tags": ["sugerencias"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario registrado",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de títulos sugeridos",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseSugerencias" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sugerencias/salir-de-confort": {
+            "get": {
+                "summary": "Obtener sugerencias para salir de la zona de confort",
+                "description": "Devuelve hasta 3 títulos de películas no vistas por el usuario de un género que nunca haya visto (solo cuentan películas vistas). Si no hay películas disponibles en géneros nunca vistos, sugiere del género menos visto con películas sin ver.",
+                "tags": ["sugerencias"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario registrado",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de títulos sugeridos",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseSugerencias" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/sugerencias/juntarse": {
+            "get": {
+                "summary": "Obtener sugerencia para juntarse con otro usuario",
+                "description": "Sugiere una película para ver entre dos usuarios registrados a partir del email del solicitante y el user_handle del otro usuario, indicando además si el otro usuario ya vio el contenido.",
+                "tags": ["sugerencias"],
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "description": "Email del usuario que pide la sugerencia",
+                        "schema": { "type": "string", "example": "juan@mail.com" }
+                    },
+                    {
+                        "name": "user_handle",
+                        "in": "query",
+                        "required": true,
+                        "description": "Handle de Telegram del usuario con quien juntarse",
+                        "schema": { "type": "string", "example": "maria_g" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Película sugerida y estado de visualización del otro usuario",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseSugerenciaJuntarse" }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Parámetros inválidos (no añadir el otro usuario)",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "ArgumentError" }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no registrado",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "El usuario no está registrado" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/novedades/peliculas": {
+            "get": {
+                "summary": "Obtener las novedades de películas",
+                "description": "Devuelve hasta 10 películas, de la cargada más recientemente a la más antigua. Si hay más de 10 cargadas el mismo día, se eligen al azar entre ellas.",
+                "tags": ["novedades"],
+                "responses": {
+                    "200": {
+                        "description": "Listado de novedades de películas",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseNovedades" },
+                                "example": { "novedades": [{ "titulo": "Inception" }, { "titulo": "Interstellar" }] }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No hay películas cargadas",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "No hay novedades del tipo pedido" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/novedades/series": {
+            "get": {
+                "summary": "Obtener las novedades de series",
+                "description": "Devuelve hasta 10 episodios de series, del cargado más recientemente al más antiguo. Si hay más de 10 cargados el mismo día, se eligen al azar entre ellos.",
+                "tags": ["novedades"],
+                "responses": {
+                    "200": {
+                        "description": "Listado de novedades de series",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseNovedades" },
+                                "example": { "novedades": [{ "titulo": "Breaking Bad", "nombre_episodio": "Pilot", "episodio": 1, "temporada": 1 }] }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No hay episodios de series cargados",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "No hay novedades del tipo pedido" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/novedades/miniseries": {
+            "get": {
+                "summary": "Obtener las novedades de miniseries",
+                "description": "Devuelve hasta 10 episodios de miniseries, del cargado más recientemente al más antiguo. Si hay más de 10 cargados el mismo día, se eligen al azar entre ellos.",
+                "tags": ["novedades"],
+                "responses": {
+                    "200": {
+                        "description": "Listado de novedades de miniseries",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseNovedades" },
+                                "example": { "novedades": [{ "titulo": "Chernobyl", "nombre_episodio": "1:23:45", "episodio": 1 }] }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No hay episodios de miniseries cargados",
+                        "content": {
+                            "application/json": {
+                                "schema": { "$ref": "#/components/schemas/ResponseError" },
+                                "example": { "error": "No hay novedades del tipo pedido" }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "RequestCrearUsuario": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "example": "juan.perez@mail.com"
+                    }
+                },
+                "required": [
+                    "email"
+                ]
+            },
+            "Response201CrearUsuario": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": 1
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "juan.perez@mail.com"
+                    }
+                }
+            },
+            "Response200TodosUsuarios": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer",
+                            "example": 1
+                        },
+                        "email": {
+                            "type": "string",
+                            "example": "juan.perez@mail.com"
+                        }
+                    }
+                }
+            },
+            "RequestLotePeliculas": {
+                "type": "object",
+                "properties": {
+                    "total": { "type": "integer", "example": 1 },
+                    "contenidos": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_pelicula": { "type": "string", "example": "PELI001" },
+                                "titulo": { "type": "string", "example": "Inception" },
+                                "genero": { "type": "string", "example": "Ciencia ficción" },
+                                "anio": { "type": "integer", "example": 2010 },
+                                "id_omdb": { "type": "string", "example": "tt1375666" }
+                            },
+                            "required": ["id_pelicula", "titulo", "genero", "anio"]
+                        }
+                    }
+                },
+                "required": ["total", "contenidos"]
+            },
+            "RequestLoteSeriesEpisodios": {
+                "type": "object",
+                "properties": {
+                    "total": { "type": "integer", "example": 1 },
+                    "contenidos": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_serie": { "type": "string", "example": "SER001" },
+                                "id_episodio": { "type": "string", "example": "EP001" },
+                                "titulo_serie": { "type": "string", "example": "El Mentalista" },
+                                "genero": { "type": "string", "example": "Policial" },
+                                "temporada": { "type": "integer", "example": 1 },
+                                "numero_episodio": { "type": "integer", "example": 1 },
+                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                "anio_episodio": { "type": "integer", "example": 2008 },
+                                "id_omdb": { "type": "string", "example": "tt1196946" }
+                            },
+                            "required": [
+                                "id_serie",
+                                "id_episodio",
+                                "titulo_serie",
+                                "genero",
+                                "temporada",
+                                "numero_episodio",
+                                "nombre_capitulo",
+                                "anio_episodio"
+                            ]
+                        }
+                    }
+                },
+                "required": ["total", "contenidos"]
+            },
+            "RequestLoteMiniseriesEpisodios": {
+                "type": "object",
+                "properties": {
+                    "total": { "type": "integer", "example": 1 },
+                    "contenidos": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_serie": { "type": "string", "example": "MINI001" },
+                                "id_episodio": { "type": "string", "example": "MEP001" },
+                                "titulo_serie": { "type": "string", "example": "Gambito de Dama" },
+                                "genero": { "type": "string", "example": "Drama" },
+                                "numero_episodio": { "type": "integer", "example": 1 },
+                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                "anio_episodio": { "type": "integer", "example": 2020 },
+                                "id_omdb": { "type": "string", "example": "tt10048342" }
+                            },
+                            "required": [
+                                "id_serie",
+                                "id_episodio",
+                                "titulo_serie",
+                                "genero",
+                                "numero_episodio",
+                                "nombre_capitulo",
+                                "anio_episodio"
+                            ]
+                        }
+                    }
+                },
+                "required": ["total", "contenidos"]
+            },
+            "Response201LoteContenido": {
+                "type": "object",
+                "properties": {
+                    "procesados": { "type": "integer", "example": 1 },
+                    "total": { "type": "integer", "example": 1 }
+                }
+            },
+            "Response400LoteContenido": {
+                "type": "object",
+                "properties": {
+                    "error": { "type": "string", "example": "No se pudo procesar el lote completo de contenidos" },
+                    "errores": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "example": ["No se pudo procesar el lote completo de contenidos"]
+                    },
+                    "procesados": { "type": "integer", "example": 0 },
+                    "total": { "type": "integer", "example": 1 }
+                }
+            },
+            "Response200Pelicula": {
+                "type": "object",
+                "properties": {
+                    "id_contenido": { "type": "string", "example": "PELI001" },
+                    "tipo": { "type": "string", "example": "pelicula" },
+                    "titulo": { "type": "string", "example": "Inception" },
+                    "genero": { "type": "string", "example": "Ciencia ficción" },
+                    "anio": { "type": "integer", "example": 2010 },
+                    "resumen": { "type": "string", "nullable": true, "example": "A thief who steals corporate secrets..." }
+                }
+            },
+            "Response200Serie": {
+                "type": "object",
+                "properties": {
+                    "id_contenido": { "type": "string", "example": "SER001" },
+                    "tipo": { "type": "string", "example": "serie" },
+                    "titulo": { "type": "string", "example": "El Mentalista" },
+                    "genero": { "type": "string", "example": "Policial" },
+                    "anio": { "type": "integer", "example": 2008 },
+                    "resumen": { "type": "string", "nullable": true, "example": "Resumen de la serie" },
+                    "temporadas": {
+                        "type": "array",
+                        "items": { "type": "integer" },
+                        "example": [1]
+                    },
+                    "episodios": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_episodio": { "type": "string", "example": "EP001" },
+                                "numero_episodio": { "type": "integer", "example": 1 },
+                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                "temporada": { "type": "integer", "example": 1 },
+                                "resumen": { "type": "string", "nullable": true, "example": "Resumen de la serie" }
+                            }
+                        }
+                    }
+                }
+            },
+            "Response200Miniserie": {
+                "type": "object",
+                "properties": {
+                    "id_contenido": { "type": "string", "example": "MINI001" },
+                    "tipo": { "type": "string", "example": "miniserie" },
+                    "titulo": { "type": "string", "example": "Gambito de Dama" },
+                    "genero": { "type": "string", "example": "Drama" },
+                    "anio": { "type": "integer", "example": 2020 },
+                    "resumen": { "type": "string", "nullable": true, "example": "Resumen de la miniserie" },
+                    "episodios": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id_episodio": { "type": "string", "example": "MEP001" },
+                                "numero_episodio": { "type": "integer", "example": 1 },
+                                "nombre_capitulo": { "type": "string", "example": "Episodio" },
+                                "resumen": { "type": "string", "nullable": true, "example": "Resumen de la miniserie" }
+                            }
+                        }
+                    }
+                }
+            },
+            "ResponseError": {
+                "type": "object",
+                "properties": {
+                    "error": { "type": "string", "example": "Mensaje de error" }
+                }
+            },
+            "RequestVisualizacion": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "id_contenido": { "type": "string", "example": "PELI001" }
+                },
+                "required": ["email", "id_contenido"]
+            },
+            "Response201Visualizacion": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "id_contenido": { "type": "string", "example": "PELI001" }
+                }
+            },
+            "Response200Visualizaciones": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "email": { "type": "string", "example": "juan@mail.com" },
+                        "id_contenido": { "type": "string", "example": "PELI001" }
+                    }
+                }
+            },
+            "RequestCalificacion": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "id_contenido": { "type": "string", "example": "PELI001" },
+                    "puntaje": { "type": "integer", "minimum": 1, "maximum": 5, "example": 4 }
+                },
+                "required": ["email", "id_contenido", "puntaje"]
+            },
+            "ResponseCalificacion": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "id_contenido": { "type": "string", "example": "PELI001" },
+                    "puntaje": { "type": "integer", "example": 4 }
+                }
+            },
+            "Response200Calificaciones": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/ResponseCalificacion" }
+            },
+            "RequestAgregarAMiLista": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "nombre_contenido": { "type": "string", "example": "el padrino" }
+                },
+                "required": ["email", "nombre_contenido"]
+            },
+            "Response201AgregarAMiLista": {
+                "type": "object",
+                "properties": {
+                    "titulo": { "type": "string", "example": "El Padrino" }
+                }
+            },
+            "Response200EliminarDeMiLista": {
+                "type": "object",
+                "properties": {
+                    "titulo": { "type": "string", "example": "Inception" }
+                }
+            },
+            "Response200ConsultarMiLista": {
+                "type": "object",
+                "properties": {
+                    "contenidos": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "example": ["El Padrino", "Breaking Bad", "Chernobyl"]
+                    }
+                }
+            },
+            "Response409AgregarAMiLista": {
+                "type": "object",
+                "properties": {
+                    "error": { "type": "string", "example": "El contenido ya se encuentra en tu lista" },
+                    "titulo": { "type": "string", "example": "El Padrino" }
+                }
+            },
+            "RequestCompartirContenido": {
+                "type": "object",
+                "properties": {
+                    "email": { "type": "string", "example": "juan@mail.com" },
+                    "user_handle": { "type": "string", "example": "@ana" },
+                    "nombre_contenido": { "type": "string", "example": "Inception" }
+                },
+                "required": ["email", "user_handle", "nombre_contenido"]
+            },
+            "Response201CompartirContenido": {
+                "type": "object",
+                "properties": {
+                    "titulo": { "type": "string", "example": "Inception" }
+                }
+            },
+            "ResponseReporte": {
+                "type": "object",
+                "properties": {
+                    "tipo": { "type": "string", "enum": ["pelicula", "serie", "miniserie"], "example": "pelicula" },
+                    "id_contenido": { "type": "string", "example": "PELI001" },
+                    "titulo": { "type": "string", "example": "Inception" },
+                    "likes": { "type": "integer", "example": 2 },
+                    "dislikes": { "type": "integer", "example": 1 }
+                }
+            },
+            "Response200Reportes": {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/ResponseReporte" }
+            },
+            "RequestClima": {
+                "type": "object",
+                "properties": {
+                    "lloviendo": { "type": "boolean", "example": true }
+                },
+                "required": ["lloviendo"]
+            },
+            "ResponseClima": {
+                "type": "object",
+                "properties": {
+                    "lloviendo": { "type": "boolean", "example": true }
+                }
+            },
+            "ResponseSugerencias": {
+                "type": "object",
+                "properties": {
+                    "sugerencias": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "example": ["El Padrino", "Forrest Gump", "Titanic"]
+                    }
+                }
+            },
+            "ResponseSugerenciaJuntarse": {
+                "type": "object",
+                "properties": {
+                    "sugerencia": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "Inception"
+                    },
+                    "vio_contenido": {
+                        "type": "boolean",
+                        "example": false
+                    }
+                }
+            },
+            "Novedad": {
+                "type": "object",
+                "description": "Película o episodio. En películas solo viene el título; en miniseries no viene la temporada.",
+                "properties": {
+                    "titulo": { "type": "string", "example": "Breaking Bad", "description": "Título de la película, o de la serie/miniserie del episodio" },
+                    "nombre_episodio": { "type": "string", "example": "Pilot", "description": "Solo en series y miniseries" },
+                    "episodio": { "type": "integer", "example": 1, "description": "Número de episodio. Solo en series y miniseries" },
+                    "temporada": { "type": "integer", "example": 1, "description": "Solo en series" }
+                },
+                "required": ["titulo"]
+            },
+            "ResponseNovedades": {
+                "type": "object",
+                "properties": {
+                    "novedades": {
+                        "type": "array",
+                        "items": { "$ref": "#/components/schemas/Novedad" }
+                    }
+                }
+            }
+        },
+        "requestBodies": {},
+        "securitySchemes": {
+            "ApiKeyAuth": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "X-API-KEY",
+                "description": "API Key para autenticación en la API"
+            }
+        },
+        "links": {},
+        "callbacks": {}
+    },
+    "security": [
+        {
+            "ApiKeyAuth": []
+        }
+    ]
+}

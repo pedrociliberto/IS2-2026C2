@@ -1,0 +1,19 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/ruby
+{
+	"name": "Rest API",
+    "dockerComposeFile": "../compose.yml",
+    "service": "web",
+    "workspaceFolder": "/app",
+	"postCreateCommand": "bundle install",
+	"customizations": {
+		"vscode": {
+		  "extensions": [
+			"Shopify.ruby-extensions-pack",
+			"connorshea.vscode-ruby-test-adapter",
+			"CucumberOpen.cucumber-official",
+      "humao.rest-client"
+		  ]
+		}
+	}
+}

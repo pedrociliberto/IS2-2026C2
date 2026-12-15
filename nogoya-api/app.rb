@@ -1,0 +1,225 @@
+require 'sinatra'
+require 'sinatra/json'
+require 'sequel'
+require 'sinatra/custom_logger'
+require 'uuid'
+require_relative './config/configuration'
+require_relative './lib/version'
+require_relative './config/middleware'
+Dir[File.join(__dir__, 'dominio', '**', '*.rb')].each { |file| require file }
+Dir[File.join(__dir__, 'persistencia', '**', '*.rb')].each { |file| require file }
+Dir[File.join(__dir__, 'conectores', '**', '*.rb')].each { |file| require file }
+
+CARPETA_VISTAS = 'vistas'.freeze
+FILEPATH_RELATIVO_OPENAPI = './openapi.json'.freeze
+
+MSJ_DE_ERROR_CHAT_ID_INVALIDO = 'chat_id debe ser un número'.freeze
+MSJ_DE_ERROR_FECHA_INVALIDA = 'La fecha debe tener el formato dd/mm/aaaa'.freeze
+MSJ_DE_ERROR_INTERNO = 'Error interno del servidor'.freeze
+FORMATO_FECHA = '%d/%m/%Y'.freeze
+
+HEADER_API_KEY = 'HTTP_X_API_KEY'.freeze
+RUTAS_PUBLICAS = ['/swagger', '/openapi.json', '/version', '/health'].freeze
+API_KEY_VALIDA = ENV['API_KEY'].freeze
+
+STATUS_CREATED = 201
+STATUS_BAD_REQUEST = 400
+STATUS_NOT_FOUND = 404
+STATUS_CONFLICT = 409
+STATUS_FORBIDDEN = 403
+STATUS_INTERNAL_SERVER_ERROR = 500
+
+def conector_clima_por_defecto
+  if settings.test_features && settings.environment != :production
+    ConectorClimaMock.new
+  else
+    ConectorClima.new
+  end
+end
+
+def actualizar_proveedor_fecha(proveedor_fecha)
+  Sinatra::Application.set :proveedor_fecha, proveedor_fecha
+  Sinatra::Application.set :sistema_catalogo, construir_sistema_catalogo
+end
+
+def actualizar_conector_clima(conector_clima)
+  Sinatra::Application.set :conector_clima, conector_clima
+  Sinatra::Application.set :sistema_sugerencias, construir_sistema_sugerencias
+end
+
+configure do
+  customer_logger = Configuration.logger
+  DB = Configuration.db # rubocop:disable  Lint/ConstantDefinitionInBlock
+  DB.loggers << customer_logger
+  set :logger, customer_logger
+  set :host_authorization, { permitted_hosts: [] }
+  set :default_content_type, :json
+  set :environment, ENV['APP_MODE'].to_sym
+  use LogMiddleware
+  set :test_features, ENV['TEST_FEATURES'] == 'true'
+  set :views, File.join(__dir__, CARPETA_VISTAS)
+end
+
+configure do
+  set :repositorio_chats, RepositorioChats.new
+  set :repositorio_usuarios, RepositorioUsuarios.new(settings.repositorio_chats)
+  set :repositorio_contenidos, RepositorioContenidos.new
+  set :repositorio_mi_lista, RepositorioMiLista.new(settings.repositorio_usuarios,
+                                                    settings.repositorio_contenidos)
+  set :conector_catalogo, ConectorCatalogo.new(ENV['OMDB_API_KEY'])
+  set :repositorio_visualizaciones, RepositorioVisualizaciones.new(settings.repositorio_usuarios,
+                                                                   settings.repositorio_contenidos)
+  set :conector_telegram, ConectorTelegram.new
+  set :conector_clima, conector_clima_por_defecto
+  set :proveedor_fecha, ProveedorFecha.new
+  set :repositorio_calificaciones, RepositorioCalificaciones.new(settings.repositorio_usuarios,
+                                                                 settings.repositorio_contenidos)
+  set :repositorio_solicitudes_calificacion,
+      RepositorioSolicitudesCalificacion.new(settings.repositorio_usuarios,
+                                             settings.repositorio_contenidos)
+  settings.logger.info('Iniciando sistema...')
+end
+
+Dir[File.join(__dir__, 'rutas', '**', '*.rb')].each { |file| require file }
+
+def habilitar_cors(response)
+  response.headers['Access-Control-Allow-Origin'] = '*'
+  response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, PATCH, DELETE, OPTIONS'
+  response.headers['Access-Control-Allow-Headers'] =
+    'Origin, Content-Type, Accept, Authorization, X-API-KEY'
+end
+
+before do
+  habilitar_cors(response)
+  validar_autorizacion
+
+  if !request.body.nil? && request.body.size.positive?
+    request.body.rewind
+    @params = JSON.parse(request.body.read, symbolize_names: true)
+  end
+end
+
+error StandardError do
+  excepcion = env['sinatra.error']
+  logger.error("Error inesperado: #{excepcion.class} - #{excepcion.message}")
+  status STATUS_INTERNAL_SERVER_ERROR
+  { error: MSJ_DE_ERROR_INTERNO }.to_json
+end
+
+options '*' do
+  habilitar_cors(response)
+  200
+end
+
+def servir_swagger
+  erb :swagger
+end
+
+get '/version' do
+  json({ version: Version.current, equipo: 'nogoya' })
+end
+
+get '/health' do
+  DB.fetch('SELECT 1').first
+  json({ status: 'ok' })
+end
+
+get '/openapi.json' do
+  status 200
+  send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
+end
+
+get '/swagger' do
+  content_type 'text/html'
+  status 200
+  servir_swagger
+end
+
+post '/reset' do
+  logger.debug("POST /reset: #{@params}")
+  validar_test_features
+
+  settings.repositorio_chats.delete_all
+  settings.repositorio_mi_lista.delete_all
+  settings.repositorio_usuarios.delete_all
+  settings.repositorio_contenidos.delete_all
+  actualizar_conector_clima(conector_clima_por_defecto)
+  actualizar_proveedor_fecha(ProveedorFecha.new)
+
+  status :ok
+end
+
+post '/reset/fecha' do
+  logger.debug("POST /reset/fecha: #{@params}")
+  validar_test_features
+  actualizar_proveedor_fecha(ProveedorFecha.new)
+
+  status :ok
+end
+
+post '/reset/clima' do
+  logger.debug("POST /reset/clima: #{@params}")
+  validar_test_features
+  actualizar_conector_clima(conector_clima_por_defecto)
+
+  status :ok
+end
+
+post '/clima' do
+  logger.debug("POST /clima: #{@params}")
+  validar_test_features
+  conector_clima = ConectorClimaMock.new
+  conector_clima.configurar_lluvia(@params[:lloviendo])
+  actualizar_conector_clima(conector_clima)
+
+  status :ok
+  { lloviendo: settings.conector_clima.lloviendo? }.to_json
+end
+
+post '/fecha' do
+  logger.debug("POST /fecha: #{@params}")
+  validar_test_features
+  fecha = Date.strptime(@params[:fecha].to_s, FORMATO_FECHA)
+  actualizar_proveedor_fecha(ProveedorFechaMock.new(fecha))
+
+  status :ok
+  { fecha: settings.proveedor_fecha.hoy.strftime(FORMATO_FECHA) }.to_json
+rescue Date::Error
+  responder_error(MSJ_DE_ERROR_FECHA_INVALIDA, STATUS_BAD_REQUEST)
+end
+
+# Importante:
+# Los endpoints de funcionalidad de la aplicación se encuentran en el directorio rutas.
+
+helpers do
+  def pasar_a_entero(posible_entero)
+    Integer(posible_entero)
+  rescue TypeError, ArgumentError
+    responder_error(MSJ_DE_ERROR_CHAT_ID_INVALIDO, STATUS_BAD_REQUEST)
+  end
+
+  def validar_autorizacion
+    return if %i[development test].include?(settings.environment)
+    return if request.request_method == 'OPTIONS'
+
+    ruta = request.path_info.chomp('/')
+    return if RUTAS_PUBLICAS.include?(ruta.empty? ? '/' : ruta)
+    return if coincide_api_key?(request.env[HEADER_API_KEY])
+
+    halt STATUS_FORBIDDEN
+  end
+
+  def coincide_api_key?(api_key)
+    api_key == API_KEY_VALIDA
+  end
+
+  def validar_test_features
+    return if settings.test_features
+
+    halt STATUS_FORBIDDEN
+  end
+
+  def responder_error(mensaje, status)
+    halt status, { error: mensaje }.to_json
+  end
+end

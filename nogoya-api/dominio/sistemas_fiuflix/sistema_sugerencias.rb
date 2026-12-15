@@ -1,0 +1,64 @@
+require_relative '../errores/errores_contenido'
+require_relative '../agrupadores/repositorios_usuario'
+require_relative '../agrupadores/repositorios_contenido'
+
+class SistemaSugerencias
+  def initialize(repositorios_usuario, repositorios_contenido, conector_clima)
+    @repositorio_usuarios = repositorios_usuario.usuarios
+    @repositorio_chats = repositorios_usuario.chats
+    @repositorio_contenidos = repositorios_contenido.contenidos
+    @repositorio_visualizaciones = repositorios_contenido.visualizaciones
+    @repositorio_calificaciones = repositorios_contenido.calificaciones
+    @conector_clima = conector_clima
+  end
+
+  def obtener_sugerencias_para_distenderse(email)
+    usuario = recuperar_usuario(email)
+    sugerir_para(usuario) do |contenidos, vistos|
+      SugerenciaDistender.sugerir(contenidos, vistos, @conector_clima.lloviendo?)
+    end
+  end
+
+  def obtener_sugerencias_salir_de_confort(email)
+    usuario = recuperar_usuario(email)
+    sugerir_para(usuario) do |contenidos, vistos|
+      SugerenciaSalirDeConfort.sugerir(contenidos, vistos)
+    end
+  end
+
+  def obtener_sugerencia_para_juntarse(_email, user_handle_otro_usuario)
+    otro_usuario = recuperar_usuario_por_user_handle(user_handle_otro_usuario)
+    sugerir_para(otro_usuario) do |contenidos, vistos|
+      calificaciones = @repositorio_calificaciones.buscar_por_usuario(otro_usuario)
+      SugerenciaJuntarse.sugerir(contenidos, vistos, calificaciones)
+    end
+  end
+
+  private
+
+  def recuperar_usuario(email)
+    @repositorio_usuarios.buscar_por_email(email) || raise(UsuarioNoRegistradoError)
+  end
+
+  def recuperar_usuario_por_user_handle(user_handle)
+    raise UserHandleFaltanteError if user_handle.nil? || user_handle.strip.empty?
+
+    handle_normalizado = Chat.normalizar_user_handle(user_handle)
+    chat = @repositorio_chats.buscar_por_user_handle(handle_normalizado) ||
+           raise(UsuarioNoRegistradoError)
+    @repositorio_usuarios.buscar_por_chat_id(chat.chat_id)
+  end
+
+  def sugerir_para(usuario)
+    contenidos = @repositorio_contenidos.all
+    vistos = contenidos_vistos_por(usuario, contenidos)
+    yield(contenidos, vistos)
+  end
+
+  def contenidos_vistos_por(usuario, contenidos)
+    ids_vistos = @repositorio_visualizaciones.buscar_por_usuario(usuario)
+                                             .map { |v| v.contenido.identificador }
+                                             .to_set
+    contenidos.select { |contenido| contenido.visto_en?(ids_vistos) }
+  end
+end

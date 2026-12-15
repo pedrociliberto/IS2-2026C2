@@ -1,0 +1,12 @@
+# language: es
+Característica: Infraestructura
+
+Escenario: infra-1: endpoint /version incluye la version
+  Cuando pido get version
+  Entonces obtengo la version de la api
+  Y la respuesta es de tipo json
+
+Escenario: infra-2: endpoint /health verifica la base de datos
+  Cuando pido get health
+  Entonces obtengo un estado saludable
+  Y la respuesta es de tipo json
