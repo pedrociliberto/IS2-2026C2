@@ -1,0 +1,21 @@
+{
+	"name": "JobVacancy",
+	"dockerComposeFile": "../docker-compose.yml",
+	"service": "webapp",
+	"workspaceFolder": "/jobvacancy",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Shopify.ruby-extensions-pack",
+        "MateuszDrewniak.ruby-test-runner",
+        "connorshea.vscode-ruby-test-adapter",
+        "actboy168.tasks",
+        "cucumberopen.cucumber-official"
+      ]
+    }
+  },
+  "remoteEnv": {
+    "RACK_ENV": "development"
+  },
+  "postCreateCommand": "RACK_ENV=development bundle exec rake db:migrate"
+}

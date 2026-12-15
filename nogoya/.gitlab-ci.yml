@@ -1,0 +1,45 @@
+image: ruby:3.1.2
+
+services:
+  - postgres:14.4
+  - docker:dind
+
+variables:
+  POSTGRES_DB: jobvacancy_test
+  POSTGRES_USER: jobvacancy
+  POSTGRES_PASSWORD: jobvacancy
+  DB_HOST: postgres
+  TEST_DB_URL: postgres://jobvacancy:jobvacancy@postgres/jobvacancy_test
+  CUCUMBER_PUBLISH_QUIET: 'true'
+  ENABLE_TEST_ENDPOINTS: 'true'
+
+stages:
+  - build
+  - deploy_staging_test
+  - deploy_staging_prod
+
+job_build_and_test:
+  stage: build
+  script:
+    - bundle install
+    - RACK_ENV=test bundle exec rake build_server
+  artifacts:
+    when: always
+    paths:
+      - reports/
+    reports:
+      junit: reports/spec/rspec.xml
+
+job_deploy_staging_test:
+  stage: deploy_staging_test
+  script:
+    - curl --fail --show-error --silent "$DEPLOY_STAGING_URL_TEST?$DEPLOY_STAGING_PARAMS_TEST"
+  only:
+    - test
+  
+job_deploy_staging_prod:
+  stage: deploy_staging_prod
+  script:
+    - curl --fail --show-error --silent "$DEPLOY_STAGING_URL_PROD?$DEPLOY_STAGING_PARAMS_PROD"
+  only:
+    - prod

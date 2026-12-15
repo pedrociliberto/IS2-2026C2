@@ -1,0 +1,49 @@
+<h1>Current Job Offers</h1>
+<div class="search-box">
+	<form method="POST" action="<%= url_for(:job_offers, :search) %>" class="form-search">
+		 <%= csrf_token_field %>
+		<input type="text" name="q" />
+		<input type="submit" value="search" id="search-button" class="btn btn-primary"/>
+	</form>
+</div>
+
+<table class="table table-bordered">
+	<tr>
+		<th>Title</th>
+		<th>Location</th>
+		<th>Description</th>
+		<th>Required Experience</th>
+		<th>Expiration Date</th>
+		<th>Actions</th>
+	</tr>
+	<% @offers.each do | offer| %>
+
+	<tr data-title="<%= offer.title %>">
+		<td>
+			<%= offer.title %>
+		</td>
+		<td>
+			<%= offer.location %>
+		</td>
+		<td>
+			<%= offer.description %>
+		</td>
+		<td>
+			<% if offer.required_experience.positive? %>
+				<%= offer.required_experience %> <%= offer.required_experience == 1 ? 'year' : 'years' %>
+			<% else %>
+				No experience required
+			<% end %>
+		</td>
+		<td>
+			<%= offer.expiration_date %>
+		</td>		
+		<td>
+			<%= link_to 'Apply', url_for(:job_offers, :apply, :offer_id => offer.id), :class => "btn btn-primary" %>
+			<%= link_to 'Inquire', url_for(:job_offers, :inquire, :offer_id => offer.id), :class => "btn btn-info" %>
+		</td>		
+	</tr>
+
+  <% end %>
+
+</table>

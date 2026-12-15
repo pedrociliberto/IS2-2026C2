@@ -1,0 +1,1 @@
+class PasswordError < StandardError; end

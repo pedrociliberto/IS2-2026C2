@@ -1,0 +1,58 @@
+<h1>My Job Offers</h1>
+<table class="table table-bordered">
+	<tr>
+		<th>Title</th>
+		<th>Location</th>
+		<th>Description</th>
+		<th>Required Experience</th>
+		<th>Expiration Date</th>
+		<th>Is active</th>
+		<th>Actions</th>
+	</tr>
+	<% @offers.each do |offer| %>
+
+	<tr>
+			<td>
+			<%= offer.title %>
+		</td>
+		<td>
+			<%= offer.location %>
+		</td>
+		<td>
+			<%= offer.description %>
+		</td>		
+		<td>
+			<% if offer.required_experience.positive? %>
+				<%= offer.required_experience %> <%= offer.required_experience == 1 ? 'year' : 'years' %>
+			<% else %>
+				No experience required
+			<% end %>
+		</td>
+		<td>
+			<%= offer.expiration_date %>
+		</td>
+		<td>
+			<%= offer.is_active %>
+		</td>		
+
+		<td>
+			<%= link_to 'Applicants', url_for(:job_offers, :applicants, :offer_id => offer.id), :class => "btn btn-success" %>
+			<%= link_to 'Edit', url_for(:job_offers, :edit, :offer_id => offer.id), :class => "btn btn-primary" %>
+			<%- form_tag url(:job_offers, :destroy, :offer_id => offer.id), :method => :delete, :style => 'display:inline' do %>
+                <button type='submit' title="Delete offer" rel='tooltip' class="btn btn-secondary" >Delete
+                </button>
+       <% end %>
+       <% if offer.can_be_activated?(@current_date) %>
+				<%- form_tag url(:job_offers, :activate, :offer_id => offer.id), :method => :put, :style => 'display:inline' do %>
+	                <button type='submit' title="Activate offer" rel='tooltip' class="btn btn-secondary" >Activate
+	                </button>
+	       <% end %>
+       <% end %>
+		</td>	
+	</tr>
+
+  <% end %>
+
+
+
+</table>

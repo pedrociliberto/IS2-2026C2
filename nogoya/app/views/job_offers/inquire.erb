@@ -1,0 +1,25 @@
+<h1>Job Offer Inquiry</h1>
+
+<p>Please fill these fields to send your inquiry about "<%= @job_offer.title %>".</p>
+<% form_for(@inquiry, "/job_offers/inquire/#{@job_offer.id}") do |f| %>
+
+  <%= f.label :name %>
+  <%= f.text_field :name %>
+  <%= errors_for(@errors, :name) %>
+
+  <%= f.label :last_name %>
+  <%= f.text_field :last_name %>
+  <%= errors_for(@errors, :last_name) %>
+
+  <%= f.label :email %>
+  <%= f.text_field :email %>
+  <%= errors_for(@errors, :email) %>
+
+  <%= f.label :description %>
+  <%= f.text_area :description %>
+  <%= errors_for(@errors, :description) %>
+
+  <hr/>
+  <%= f.submit "Submit", :class => "btn btn-primary" %>
+  <%= link_to 'Cancel', url_for(:job_offers, :latest), :class => "btn btn-secondary" %>
+<% end %>
